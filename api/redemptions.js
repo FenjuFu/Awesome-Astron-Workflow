@@ -3,6 +3,11 @@ import { supabaseAdmin } from './_lib/supabase-admin.js';
 
 // Prizes currently on the shelf. Anything not listed here has been delisted and
 // can no longer be redeemed.
+const PRIZE_POINTS = {
+  linkedin_premium_business_2m_trial_20261130: 15,
+  loomy_5000_credits: 20,
+};
+
 const LIMITED_PRIZE_INVENTORY = {
   linkedin_premium_business_2m_trial_20261130: 10,
 };
@@ -171,26 +176,33 @@ async function handleCreateRedemption(githubLogin, body, res) {
   }
 
   try {
-    const inventory = LIMITED_PRIZE_INVENTORY[prizeId];
-    if (typeof inventory !== 'number') {
+    if (!Object.hasOwn(PRIZE_POINTS, prizeId)) {
       return res.status(400).json({ error: 'Prize not available' });
+    }
+
+    const prizePoints = PRIZE_POINTS[prizeId];
+    if (pointsSpent !== prizePoints) {
+      return res.status(400).json({ error: 'Incorrect points for this prize' });
     }
 
     if (isPrizeExpired(prizeId)) {
       return res.status(410).json({ error: 'Prize expired' });
     }
 
-    const { count, error: countError } = await supabaseAdmin
-      .from('redemptions')
-      .select('id', { count: 'exact', head: true })
-      .eq('prize_id', prizeId)
-      .in('status', ACTIVE_REDEMPTION_STATUSES);
+    const inventory = LIMITED_PRIZE_INVENTORY[prizeId];
+    if (typeof inventory === 'number') {
+      const { count, error: countError } = await supabaseAdmin
+        .from('redemptions')
+        .select('id', { count: 'exact', head: true })
+        .eq('prize_id', prizeId)
+        .in('status', ACTIVE_REDEMPTION_STATUSES);
 
-    if (countError) throw countError;
+      if (countError) throw countError;
 
-    const redeemed = (BASELINE_REDEEMED[prizeId] || 0) + (count || 0);
-    if (redeemed >= inventory) {
-      return res.status(409).json({ error: 'Prize sold out' });
+      const redeemed = (BASELINE_REDEEMED[prizeId] || 0) + (count || 0);
+      if (redeemed >= inventory) {
+        return res.status(409).json({ error: 'Prize sold out' });
+      }
     }
 
     const { data, error } = await supabaseAdmin
@@ -200,7 +212,7 @@ async function handleCreateRedemption(githubLogin, body, res) {
           github_login: githubLogin,
           prize_id: prizeId,
           prize_name: prizeName,
-          points_spent: pointsSpent,
+          points_spent: prizePoints,
           phone,
           email,
           recipient_name: name,

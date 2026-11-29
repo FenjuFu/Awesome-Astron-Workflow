@@ -41,6 +41,13 @@ const PRIZES: Prize[] = [
     inventory: 10,
     deadline: '2026-11-30T23:59:59.999+08:00',
   },
+  {
+    id: 'loomy_5000_credits',
+    nameKey: 'redeem.prize.loomy5000Credits',
+    descKey: 'redeem.prize.loomy5000Credits.desc',
+    points: 20,
+    icon: <Gift className="h-6 w-6 text-indigo-600" />,
+  },
 ];
 
 interface RedemptionSystemProps {
