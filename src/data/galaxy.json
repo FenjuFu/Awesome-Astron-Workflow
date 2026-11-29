@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-11-28T02:26:26.370952+00:00",
-  "calculatedAt": "2026-11-28T02:26:27.813151+00:00",
-  "calculatedThrough": "2026-11-28",
+  "capturedAt": "2026-11-29T05:14:42.897462+00:00",
+  "calculatedAt": "2026-11-29T05:14:44.154244+00:00",
+  "calculatedThrough": "2026-11-29",
   "captureRange": {
-    "from": "2026-11-28",
-    "through": "2026-11-28"
+    "from": "2026-11-29",
+    "through": "2026-11-29"
   },
-  "openrankMonth": "2026-11-28",
+  "openrankMonth": "2026-11-29",
   "openrankPeriod": "all-history-graph",
   "openrankMetric": "Locally calculated Community OpenRank",
   "method": "Independently collect public GitHub history and solve a full-history repository collaboration network with the OpenRank equation. No externally published scores are used.",
@@ -97,7 +97,7 @@
       "source": "https://api.github.com/repos/iflytek/astron-agent",
       "contributorsSource": "/galaxy-data/astron-agent-calculation.json",
       "openrankSource": "/galaxy-data/astron-agent-calculation.json",
-      "openrank": 669.9469277108,
+      "openrank": 670.5204216867,
       "openrankCoverage": {
         "firstMonth": "2025-09",
         "lastMonth": "2026-11",
@@ -106,27 +106,27 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2025-09-19",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
-          "issues": 320,
-          "pullRequests": 1408,
+          "issues": 321,
+          "pullRequests": 1409,
           "comments": 1213,
           "reviewComments": 1253,
           "defaultCommits": 3270,
           "codeContributors": 61
         },
         "participants": 198,
-        "events": 8728,
-        "workItems": 2522,
+        "events": 8732,
+        "workItems": 2524,
         "gaps": {
           "unlinkedCommitAuthorOccurrences": 1132,
           "unavailableParentItems": 19,
           "commentsWithUnavailableParent": 62
         },
         "iterations": 36,
-        "residual": 1.546140993013978e-11,
-        "graphSha256": "f0a48852a0d41ea9c27fd278c1304570a42ed643325fe1e04f9b45956a87a225"
+        "residual": 9.958966984413564e-11,
+        "graphSha256": "bdfc3fb66999421e835193027acb02e125b0ed34c0e3084bce0c21f2e01c12d2"
       },
       "automationExclusions": {
         "accounts": [
@@ -291,14 +291,14 @@
           "avatar": "https://avatars.githubusercontent.com/u/124077501?v=4",
           "type": "User",
           "stats": {
-            "open": 637,
-            "close": 885,
-            "commit": 1201,
+            "open": 638,
+            "close": 886,
+            "commit": 1202,
             "review": 4,
             "comment": 202
           },
           "contributions": 886,
-          "openrank": 2486.7025758346,
+          "openrank": 2490.3611617477,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -308,9 +308,9 @@
             "gapMonths": 0,
             "monthsSinceLast": 0
           },
-          "observedEvents": 2929,
+          "observedEvents": 2932,
           "firstObservedAt": "2025-09-23T07:49:37Z",
-          "lastObservedAt": "2026-11-27T09:25:27Z",
+          "lastObservedAt": "2026-11-28T15:08:53Z",
           "evidenceLinks": [
             "https://github.com/iflytek/astron-agent/pull/1002",
             "https://github.com/iflytek/astron-agent/pull/1003",
@@ -333,7 +333,7 @@
             "comment": 6
           },
           "contributions": 145,
-          "openrank": 334.781738668,
+          "openrank": 334.7823303357,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -361,7 +361,7 @@
           "avatar": "https://avatars.githubusercontent.com/u/92919259?v=4",
           "type": "User",
           "stats": {
-            "open": 97,
+            "open": 98,
             "close": 78,
             "commit": 169,
             "review": 42,
@@ -369,7 +369,7 @@
             "review_comment": 3
           },
           "contributions": 80,
-          "openrank": 315.90006849,
+          "openrank": 317.3689440891,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -379,9 +379,9 @@
             "gapMonths": 0,
             "monthsSinceLast": 0
           },
-          "observedEvents": 505,
+          "observedEvents": 506,
           "firstObservedAt": "2025-10-21T05:31:20Z",
-          "lastObservedAt": "2026-11-26T11:50:27Z",
+          "lastObservedAt": "2026-11-28T03:36:05Z",
           "evidenceLinks": [
             "https://github.com/iflytek/astron-agent/pull/1000",
             "https://github.com/iflytek/astron-agent/pull/1007",
@@ -405,7 +405,7 @@
             "review_comment": 1
           },
           "contributions": 185,
-          "openrank": 299.6382342448,
+          "openrank": 299.6391212023,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -441,7 +441,7 @@
             "review_comment": 29
           },
           "contributions": 136,
-          "openrank": 295.5916774746,
+          "openrank": 295.5926844103,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -477,7 +477,7 @@
             "review_comment": 1
           },
           "contributions": 35,
-          "openrank": 166.3153682576,
+          "openrank": 166.31691675,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -511,7 +511,7 @@
             "comment": 2
           },
           "contributions": 129,
-          "openrank": 166.113948551,
+          "openrank": 166.1142332245,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -547,7 +547,7 @@
             "review_comment": 1
           },
           "contributions": 209,
-          "openrank": 150.2081196919,
+          "openrank": 150.2084736551,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -581,7 +581,7 @@
             "comment": 9
           },
           "contributions": 93,
-          "openrank": 148.2578959909,
+          "openrank": 148.2588528204,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -616,7 +616,7 @@
             "comment": 3
           },
           "contributions": 113,
-          "openrank": 134.1862090388,
+          "openrank": 134.1864782026,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -650,7 +650,7 @@
             "comment": 12
           },
           "contributions": 154,
-          "openrank": 119.0672537362,
+          "openrank": 119.0675387871,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -684,7 +684,7 @@
             "comment": 3
           },
           "contributions": 37,
-          "openrank": 114.9603264475,
+          "openrank": 114.9604926554,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -717,7 +717,7 @@
             "commit": 58
           },
           "contributions": 58,
-          "openrank": 113.7634469026,
+          "openrank": 113.7636105961,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -751,7 +751,7 @@
             "comment": 13
           },
           "contributions": 18,
-          "openrank": 93.4606598439,
+          "openrank": 93.4609526466,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -785,7 +785,7 @@
             "comment": 13
           },
           "contributions": 37,
-          "openrank": 76.0282944885,
+          "openrank": 76.0284748225,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -821,7 +821,7 @@
             "review_comment": 9
           },
           "contributions": 14,
-          "openrank": 74.5797131786,
+          "openrank": 74.5831764256,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -854,7 +854,7 @@
             "commit": 15
           },
           "contributions": 15,
-          "openrank": 54.8307956783,
+          "openrank": 54.8308704255,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -888,7 +888,7 @@
             "comment": 6
           },
           "contributions": 32,
-          "openrank": 46.8840792929,
+          "openrank": 46.8841684979,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -923,7 +923,7 @@
             "review_comment": 4
           },
           "contributions": 12,
-          "openrank": 36.2914593205,
+          "openrank": 36.2917681877,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -957,7 +957,7 @@
             "comment": 1
           },
           "contributions": 19,
-          "openrank": 35.2195917133,
+          "openrank": 35.2196873456,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -991,7 +991,7 @@
             "comment": 4
           },
           "contributions": 10,
-          "openrank": 34.4687225335,
+          "openrank": 34.4689633698,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1025,7 +1025,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 34.1352522748,
+          "openrank": 34.1353476475,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1059,7 +1059,7 @@
             "comment": 3
           },
           "contributions": 42,
-          "openrank": 32.9052291079,
+          "openrank": 32.9053794901,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1093,7 +1093,7 @@
             "comment": 2
           },
           "contributions": 25,
-          "openrank": 28.1804925096,
+          "openrank": 28.1805651666,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1127,7 +1127,7 @@
             "comment": 2
           },
           "contributions": 7,
-          "openrank": 27.3220311939,
+          "openrank": 27.3221103322,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1161,7 +1161,7 @@
             "comment": 1
           },
           "contributions": 72,
-          "openrank": 26.5675304566,
+          "openrank": 26.567774233,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1196,7 +1196,7 @@
             "review_comment": 3
           },
           "contributions": 22,
-          "openrank": 26.542252309,
+          "openrank": 26.5423933076,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1230,7 +1230,7 @@
             "comment": 3
           },
           "contributions": 119,
-          "openrank": 25.0641421445,
+          "openrank": 25.0642370884,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1264,7 +1264,7 @@
             "comment": 1
           },
           "contributions": 27,
-          "openrank": 24.8542705289,
+          "openrank": 24.854356404,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1298,7 +1298,7 @@
             "comment": 1
           },
           "contributions": 6,
-          "openrank": 24.2917026723,
+          "openrank": 24.2917432444,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1331,7 +1331,7 @@
             "comment": 15
           },
           "contributions": 0,
-          "openrank": 22.7931902301,
+          "openrank": 22.793326154,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1365,7 +1365,7 @@
             "comment": 1
           },
           "contributions": 9,
-          "openrank": 22.7038262703,
+          "openrank": 22.7038673337,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1401,7 +1401,7 @@
             "review_comment": 7
           },
           "contributions": 34,
-          "openrank": 20.5675031811,
+          "openrank": 20.5680245721,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1434,7 +1434,7 @@
             "close": 3
           },
           "contributions": 19,
-          "openrank": 18.6906335786,
+          "openrank": 18.6906646223,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1468,7 +1468,7 @@
             "comment": 6
           },
           "contributions": 7,
-          "openrank": 17.0298715069,
+          "openrank": 17.030090081,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1502,7 +1502,7 @@
             "comment": 2
           },
           "contributions": 6,
-          "openrank": 16.6737450973,
+          "openrank": 16.6753700993,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1534,7 +1534,7 @@
             "comment": 18
           },
           "contributions": 0,
-          "openrank": 15.2600713439,
+          "openrank": 15.2609914065,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1568,7 +1568,7 @@
             "comment": 17
           },
           "contributions": 4,
-          "openrank": 14.2167991018,
+          "openrank": 14.2170042111,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1601,7 +1601,7 @@
             "commit": 96
           },
           "contributions": 65,
-          "openrank": 12.1563613594,
+          "openrank": 12.1563821995,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1632,7 +1632,7 @@
             "commit": 8
           },
           "contributions": 8,
-          "openrank": 11.0969913745,
+          "openrank": 11.0970057644,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1666,7 +1666,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 9.7374719252,
+          "openrank": 9.7376904388,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1699,7 +1699,7 @@
             "comment": 15
           },
           "contributions": 0,
-          "openrank": 9.4494180147,
+          "openrank": 9.4494996645,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1733,7 +1733,7 @@
             "comment": 6
           },
           "contributions": 2,
-          "openrank": 8.1578005278,
+          "openrank": 8.1578605861,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1765,7 +1765,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 7.8444541103,
+          "openrank": 7.8444624943,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1797,7 +1797,7 @@
             "comment": 7
           },
           "contributions": 0,
-          "openrank": 7.8051899078,
+          "openrank": 7.8054252125,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1830,7 +1830,7 @@
             "comment": 2
           },
           "contributions": 24,
-          "openrank": 7.7805009442,
+          "openrank": 7.780776675,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1864,7 +1864,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 7.193763827,
+          "openrank": 7.193904355,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1896,7 +1896,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 7.0786401254,
+          "openrank": 7.0788123919,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1930,7 +1930,7 @@
             "commit": 7
           },
           "contributions": 7,
-          "openrank": 7.0273882371,
+          "openrank": 7.0274620698,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1962,7 +1962,7 @@
             "comment": 6
           },
           "contributions": 0,
-          "openrank": 6.940364063,
+          "openrank": 6.9410123822,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -1994,7 +1994,7 @@
             "commit": 3
           },
           "contributions": 0,
-          "openrank": 6.8240015092,
+          "openrank": 6.8240105722,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2025,7 +2025,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 6.396502873,
+          "openrank": 6.3965109502,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2058,7 +2058,7 @@
             "comment": 12
           },
           "contributions": 1,
-          "openrank": 6.1820498869,
+          "openrank": 6.1830166182,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2091,7 +2091,7 @@
             "comment": 1
           },
           "contributions": 2,
-          "openrank": 6.0762268549,
+          "openrank": 6.0768378399,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2122,7 +2122,7 @@
             "commit": 32
           },
           "contributions": 15,
-          "openrank": 5.7920456457,
+          "openrank": 5.7920580223,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2157,7 +2157,7 @@
             "review_comment": 2
           },
           "contributions": 2,
-          "openrank": 5.609054258,
+          "openrank": 5.6093034852,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2190,7 +2190,7 @@
             "commit": 3
           },
           "contributions": 1,
-          "openrank": 4.9514771192,
+          "openrank": 4.9514854173,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2221,7 +2221,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 4.4004094146,
+          "openrank": 4.4004664156,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2253,7 +2253,7 @@
             "comment": 18
           },
           "contributions": 0,
-          "openrank": 4.3850516609,
+          "openrank": 4.3852394119,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2285,7 +2285,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 4.368177063,
+          "openrank": 4.3686832217,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2315,7 +2315,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 4.192227016,
+          "openrank": 4.1923097558,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2348,7 +2348,7 @@
             "commit": 3
           },
           "contributions": 2,
-          "openrank": 4.1768663674,
+          "openrank": 4.1768709304,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2377,7 +2377,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 3.9862891434,
+          "openrank": 3.9863799766,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2407,7 +2407,7 @@
             "comment": 1
           },
           "contributions": 11,
-          "openrank": 3.7844031837,
+          "openrank": 3.7844108957,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2438,7 +2438,7 @@
             "open": 4
           },
           "contributions": 0,
-          "openrank": 3.4580737604,
+          "openrank": 3.4582406767,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2471,7 +2471,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 3.4323912993,
+          "openrank": 3.4324290291,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2500,7 +2500,7 @@
             "comment": 7
           },
           "contributions": 0,
-          "openrank": 3.3122977456,
+          "openrank": 3.3123563182,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2532,7 +2532,7 @@
             "commit": 3
           },
           "contributions": 1,
-          "openrank": 2.9435352459,
+          "openrank": 2.9438212022,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2564,7 +2564,7 @@
             "review_comment": 10
           },
           "contributions": 0,
-          "openrank": 2.9119637839,
+          "openrank": 2.9124549537,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2595,7 +2595,7 @@
             "comment": 5
           },
           "contributions": 0,
-          "openrank": 2.8557387123,
+          "openrank": 2.8562673485,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2626,7 +2626,7 @@
             "comment": 4
           },
           "contributions": 1,
-          "openrank": 2.8407882765,
+          "openrank": 2.8412552208,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2655,7 +2655,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.8084809289,
+          "openrank": 2.8086644527,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2685,7 +2685,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.8008955494,
+          "openrank": 2.8010682249,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2716,7 +2716,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.7864549963,
+          "openrank": 2.7867925448,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2746,7 +2746,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.7786532283,
+          "openrank": 2.7789898317,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2775,7 +2775,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.7630371024,
+          "openrank": 2.7630909757,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2804,7 +2804,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 2.7234684918,
+          "openrank": 2.7236359447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2835,7 +2835,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.6749954047,
+          "openrank": 2.67506751,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2866,7 +2866,7 @@
             "review_comment": 10
           },
           "contributions": 0,
-          "openrank": 2.6334456214,
+          "openrank": 2.6340705853,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2895,7 +2895,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 2.6071900446,
+          "openrank": 2.6072721583,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2923,7 +2923,7 @@
             "commit": 35
           },
           "contributions": 7,
-          "openrank": 2.4117314387,
+          "openrank": 2.4117375818,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2956,7 +2956,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.3927309242,
+          "openrank": 2.3927339452,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -2985,7 +2985,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.3927309242,
+          "openrank": 2.3927339452,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3012,7 +3012,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.1148159469,
+          "openrank": 2.1148180968,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3040,7 +3040,7 @@
             "review_comment": 4
           },
           "contributions": 0,
-          "openrank": 2.0726143416,
+          "openrank": 2.0726961095,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3068,7 +3068,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.0589463222,
+          "openrank": 2.0590217194,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3099,7 +3099,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.0326224425,
+          "openrank": 2.0327991733,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3127,7 +3127,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 2.0263257009,
+          "openrank": 2.0263913924,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3154,7 +3154,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 2.0263257009,
+          "openrank": 2.0263913924,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3183,7 +3183,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.9993925942,
+          "openrank": 1.999529448,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3212,7 +3212,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.9844316692,
+          "openrank": 1.98454739,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3241,7 +3241,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.9548078474,
+          "openrank": 1.9549424059,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3269,7 +3269,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.9548078474,
+          "openrank": 1.9549424059,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3298,7 +3298,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.9337484197,
+          "openrank": 1.9337819581,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3325,7 +3325,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.93102779,
+          "openrank": 1.9310294815,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3353,7 +3353,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.9026827059,
+          "openrank": 1.9026873359,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3383,7 +3383,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.884594372,
+          "openrank": 1.8847123637,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3413,7 +3413,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.881792589,
+          "openrank": 1.8818596505,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3444,7 +3444,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.8402364983,
+          "openrank": 1.8404507717,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3472,7 +3472,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.809559773,
+          "openrank": 1.8096590029,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3500,7 +3500,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.809559773,
+          "openrank": 1.8096590029,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3529,7 +3529,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.809559773,
+          "openrank": 1.8096590029,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3557,7 +3557,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.7169824918,
+          "openrank": 1.7170495687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3587,7 +3587,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6701807471,
+          "openrank": 1.6701837681,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3615,7 +3615,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6701807471,
+          "openrank": 1.6701837681,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3642,7 +3642,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.6244052106,
+          "openrank": 1.6244401344,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3672,7 +3672,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6244052106,
+          "openrank": 1.6244401344,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3702,7 +3702,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.5169667822,
+          "openrank": 1.5172650028,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3732,7 +3732,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.4965834825,
+          "openrank": 1.4970081193,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3762,7 +3762,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.4743163207,
+          "openrank": 1.4747346395,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3793,7 +3793,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.4549718878,
+          "openrank": 1.4550582877,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3822,7 +3822,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.4401532384,
+          "openrank": 1.4402036459,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3851,7 +3851,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.4372544575,
+          "openrank": 1.4375085756,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3880,7 +3880,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.4099180773,
+          "openrank": 1.4099998453,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3907,7 +3907,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.4056367188,
+          "openrank": 1.4060254493,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3937,7 +3937,7 @@
             "review_comment": 1
           },
           "contributions": 0,
-          "openrank": 1.3786942467,
+          "openrank": 1.3789739486,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3965,7 +3965,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.3324056061,
+          "openrank": 1.3326692315,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -3993,7 +3993,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.3173407961,
+          "openrank": 1.317390411,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4021,7 +4021,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.3017288808,
+          "openrank": 1.3018774627,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4050,7 +4050,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 1.3017288808,
+          "openrank": 1.3018774627,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4078,7 +4078,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.2939229231,
+          "openrank": 1.2941209885,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4106,7 +4106,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.2939229231,
+          "openrank": 1.2941209885,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4133,7 +4133,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.2939229231,
+          "openrank": 1.2941209885,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4160,7 +4160,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.2751295871,
+          "openrank": 1.2751334688,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4188,7 +4188,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.2554402402,
+          "openrank": 1.2555727456,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4215,7 +4215,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.2358933383,
+          "openrank": 1.2359613859,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4243,7 +4243,7 @@
             "comment": 5
           },
           "contributions": 0,
-          "openrank": 1.1879949831,
+          "openrank": 1.1880500611,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4272,7 +4272,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.1805667054,
+          "openrank": 1.1807024729,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4300,7 +4300,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.1543752658,
+          "openrank": 1.1543774418,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4328,7 +4328,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.1536045442,
+          "openrank": 1.1537050739,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4356,7 +4356,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.0785699452,
+          "openrank": 1.0786517132,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4384,7 +4384,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.0772290849,
+          "openrank": 1.0772474624,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4412,7 +4412,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0736023785,
+          "openrank": 1.0736319619,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4440,7 +4440,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0577226513,
+          "openrank": 1.0578245555,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4467,7 +4467,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.044538794,
+          "openrank": 1.0445726467,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4495,7 +4495,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.042941791,
+          "openrank": 1.0429762545,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4522,7 +4522,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0395401569,
+          "openrank": 1.0398693424,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4550,7 +4550,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0322813046,
+          "openrank": 1.0323469961,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4577,7 +4577,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0307946145,
+          "openrank": 1.0308283927,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4604,7 +4604,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9959741783,
+          "openrank": 0.9959765971,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4632,7 +4632,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9959741783,
+          "openrank": 0.9959765971,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4659,7 +4659,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4686,7 +4686,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4713,7 +4713,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4740,7 +4740,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4768,7 +4768,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4795,7 +4795,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4822,7 +4822,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4849,7 +4849,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4876,7 +4876,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4903,7 +4903,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4930,7 +4930,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.985992664,
+          "openrank": 0.9860422789,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4957,7 +4957,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9846323492,
+          "openrank": 0.9846660406,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -4984,7 +4984,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9846323492,
+          "openrank": 0.9846660406,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5011,7 +5011,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9829513696,
+          "openrank": 0.9829531805,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5038,7 +5038,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9819117195,
+          "openrank": 0.981913564,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5065,7 +5065,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9819117195,
+          "openrank": 0.981913564,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5092,7 +5092,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.979235424,
+          "openrank": 0.9792370854,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5120,7 +5120,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9781867063,
+          "openrank": 0.9782858048,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5147,7 +5147,7 @@
             "commit": 9
           },
           "contributions": 9,
-          "openrank": 0.9761780485,
+          "openrank": 0.9761801433,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5175,7 +5175,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.970565789,
+          "openrank": 0.9706000784,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5202,7 +5202,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9699391844,
+          "openrank": 0.9699413624,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5229,7 +5229,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9680285556,
+          "openrank": 0.9680302989,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5256,7 +5256,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9680285556,
+          "openrank": 0.9680302989,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5283,7 +5283,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9668761075,
+          "openrank": 0.9668778122,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5311,7 +5311,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9628303189,
+          "openrank": 0.9628641542,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5338,7 +5338,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.962574791,
+          "openrank": 0.9627728564,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5365,7 +5365,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.962574791,
+          "openrank": 0.9627728564,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5392,7 +5392,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.962574791,
+          "openrank": 0.9627728564,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5419,7 +5419,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9496370185,
+          "openrank": 0.9496386454,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5446,7 +5446,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9472184036,
+          "openrank": 0.9473512058,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5474,7 +5474,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9397040234,
+          "openrank": 0.9397375618,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5501,7 +5501,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9397040234,
+          "openrank": 0.9397375618,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5528,7 +5528,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9397040234,
+          "openrank": 0.9397375618,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5555,7 +5555,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9397040234,
+          "openrank": 0.9397375618,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5582,7 +5582,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9390550518,
+          "openrank": 0.9390566572,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5609,7 +5609,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9383416783,
+          "openrank": 0.9383433185,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5637,7 +5637,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 0.8961554669,
+          "openrank": 0.8961573088,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5666,7 +5666,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.8934153828,
+          "openrank": 0.8934328447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5695,7 +5695,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.8934153828,
+          "openrank": 0.8934328447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5723,7 +5723,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.8934153828,
+          "openrank": 0.8934328447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5751,7 +5751,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.8856094251,
+          "openrank": 0.8856763705,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5780,7 +5780,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.8856094251,
+          "openrank": 0.8856763705,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5807,7 +5807,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.8856094251,
+          "openrank": 0.8856763705,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5834,7 +5834,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.8856094251,
+          "openrank": 0.8856763705,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5861,7 +5861,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 0.8549789808,
+          "openrank": 0.8552735711,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5888,7 +5888,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 0.7152738895,
+          "openrank": 0.7153096595,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5915,7 +5915,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.6889292913,
+          "openrank": 0.6889308466,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5943,7 +5943,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 0.6783046438,
+          "openrank": 0.6783536283,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5971,7 +5971,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 0.5119644461,
+          "openrank": 0.5119871286,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -5998,7 +5998,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.4496181752,
+          "openrank": 0.4496190748,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6025,7 +6025,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4359271212,
+          "openrank": 0.4359998445,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6052,7 +6052,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.411959507,
+          "openrank": 0.4119603984,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6079,7 +6079,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4110281987,
+          "openrank": 0.4110289106,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6106,7 +6106,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 0.3906534753,
+          "openrank": 0.3907653452,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6133,7 +6133,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.357308856,
+          "openrank": 0.3573092713,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6160,7 +6160,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.2988236318,
+          "openrank": 0.2988293757,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6187,7 +6187,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 0.2600185684,
+          "openrank": 0.2600421786,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-agent-calculation.json",
           "openrankCoverage": {
@@ -6210,13 +6210,13 @@
     {
       "id": "skillhub",
       "url": "https://github.com/iflytek/skillhub",
-      "stars": 5504,
-      "forks": 824,
+      "stars": 5505,
+      "forks": 823,
       "archived": false,
       "source": "https://api.github.com/repos/iflytek/skillhub",
       "contributorsSource": "/galaxy-data/skillhub-calculation.json",
       "openrankSource": "/galaxy-data/skillhub-calculation.json",
-      "openrank": 422.9359036145,
+      "openrank": 424.4106024096,
       "openrankCoverage": {
         "firstMonth": "2026-03",
         "lastMonth": "2026-11",
@@ -6225,19 +6225,19 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-03-11",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
           "issues": 346,
-          "pullRequests": 757,
-          "comments": 1279,
+          "pullRequests": 761,
+          "comments": 1286,
           "reviewComments": 154,
-          "defaultCommits": 2054,
+          "defaultCommits": 2058,
           "codeContributors": 52
         },
         "participants": 225,
-        "events": 7851,
-        "workItems": 2092,
+        "events": 7869,
+        "workItems": 2098,
         "gaps": {
           "unlinkedCommitAuthorOccurrences": 774,
           "unlinkedActorOccurrences": 1,
@@ -6246,8 +6246,8 @@
           "directCommitsWithoutLinkedAccount": 48
         },
         "iterations": 35,
-        "residual": 9.322320693172514e-11,
-        "graphSha256": "fe441203e118fd21119260398bb855dc26a1608840779b6aa414fe56f292a660"
+        "residual": 9.640643838793039e-11,
+        "graphSha256": "e0e5f6604cc8947804bbc2bf2c126e8a2261ef627a4d56c0bf6c7a74ff4b77fe"
       },
       "automationExclusions": {
         "accounts": [
@@ -6344,7 +6344,7 @@
           }
         ],
         "accountCount": 10,
-        "eventCount": 696,
+        "eventCount": 700,
         "removedAutomationOnlyWorkItems": [
           "569"
         ]
@@ -6356,15 +6356,15 @@
           "avatar": "https://avatars.githubusercontent.com/u/87064762?v=4",
           "type": "User",
           "stats": {
-            "open": 333,
-            "commit": 1612,
+            "open": 335,
+            "commit": 1616,
             "review": 61,
-            "close": 609,
-            "comment": 259,
+            "close": 613,
+            "comment": 261,
             "review_comment": 1
           },
-          "contributions": 868,
-          "openrank": 1509.5141840846,
+          "contributions": 872,
+          "openrank": 1520.5510205963,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6374,9 +6374,9 @@
             "gapMonths": 0,
             "monthsSinceLast": 0
           },
-          "observedEvents": 2875,
+          "observedEvents": 2887,
           "firstObservedAt": "2026-03-16T02:38:43Z",
-          "lastObservedAt": "2026-11-27T17:24:14Z",
+          "lastObservedAt": "2026-11-28T13:18:13Z",
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/1003",
             "https://github.com/iflytek/skillhub/pull/1004",
@@ -6400,7 +6400,7 @@
             "review_comment": 13
           },
           "contributions": 373,
-          "openrank": 596.0445708023,
+          "openrank": 596.0600733239,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6436,7 +6436,7 @@
             "review_comment": 3
           },
           "contributions": 236,
-          "openrank": 422.6691184273,
+          "openrank": 422.6882940308,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6471,7 +6471,7 @@
             "comment": 103
           },
           "contributions": 67,
-          "openrank": 258.8165779877,
+          "openrank": 258.8568470819,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6506,7 +6506,7 @@
             "comment": 2
           },
           "contributions": 190,
-          "openrank": 254.6730767365,
+          "openrank": 254.678483536,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6542,7 +6542,7 @@
             "review_comment": 4
           },
           "contributions": 66,
-          "openrank": 216.6277034745,
+          "openrank": 216.6373409503,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6578,7 +6578,7 @@
             "review_comment": 1
           },
           "contributions": 58,
-          "openrank": 31.3160170419,
+          "openrank": 31.3251573415,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6611,7 +6611,7 @@
             "commit": 13
           },
           "contributions": 6,
-          "openrank": 22.5256123353,
+          "openrank": 22.5258788733,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6645,7 +6645,7 @@
             "comment": 25
           },
           "contributions": 5,
-          "openrank": 22.3590994968,
+          "openrank": 22.3607528618,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6675,10 +6675,10 @@
           "stats": {
             "open": 16,
             "close": 2,
-            "comment": 6
+            "comment": 7
           },
           "contributions": 0,
-          "openrank": 17.8428268472,
+          "openrank": 17.8761636016,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6688,9 +6688,9 @@
             "gapMonths": 0,
             "monthsSinceLast": 0
           },
-          "observedEvents": 24,
+          "observedEvents": 25,
           "firstObservedAt": "2026-08-14T09:30:04Z",
-          "lastObservedAt": "2026-11-24T16:00:46Z",
+          "lastObservedAt": "2026-11-28T14:54:24Z",
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/1094",
             "https://github.com/iflytek/skillhub/issues/1095",
@@ -6713,7 +6713,7 @@
             "review_comment": 2
           },
           "contributions": 7,
-          "openrank": 17.7620108995,
+          "openrank": 17.7656096709,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6749,7 +6749,7 @@
             "review_comment": 5
           },
           "contributions": 19,
-          "openrank": 16.4895486553,
+          "openrank": 16.4899811019,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6782,7 +6782,7 @@
             "comment": 2
           },
           "contributions": 4,
-          "openrank": 14.4143969279,
+          "openrank": 14.4212960227,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6815,7 +6815,7 @@
             "commit": 26
           },
           "contributions": 13,
-          "openrank": 13.511489313,
+          "openrank": 13.5122303409,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6849,7 +6849,7 @@
             "comment": 4
           },
           "contributions": 2,
-          "openrank": 12.8959808036,
+          "openrank": 12.8962637766,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6885,7 +6885,7 @@
             "review_comment": 1
           },
           "contributions": 2,
-          "openrank": 12.547110892,
+          "openrank": 12.5473509642,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6919,7 +6919,7 @@
             "comment": 4
           },
           "contributions": 1,
-          "openrank": 12.4742773747,
+          "openrank": 12.4746451674,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6950,7 +6950,7 @@
             "commit": 8
           },
           "contributions": 0,
-          "openrank": 10.8581847066,
+          "openrank": 10.8582973372,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6984,7 +6984,7 @@
             "comment": 4
           },
           "contributions": 1,
-          "openrank": 10.8029200806,
+          "openrank": 10.8049962176,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7016,7 +7016,7 @@
             "commit": 4
           },
           "contributions": 3,
-          "openrank": 8.477715416,
+          "openrank": 8.4798635526,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7052,7 +7052,7 @@
             "review_comment": 4
           },
           "contributions": 1,
-          "openrank": 7.7498455253,
+          "openrank": 7.7503598031,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7085,7 +7085,7 @@
             "comment": 1
           },
           "contributions": 4,
-          "openrank": 7.5112533803,
+          "openrank": 7.5120129824,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7119,7 +7119,7 @@
             "comment": 5
           },
           "contributions": 4,
-          "openrank": 7.184936783,
+          "openrank": 7.1861205275,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7149,7 +7149,7 @@
             "open": 5
           },
           "contributions": 0,
-          "openrank": 6.7581434591,
+          "openrank": 6.7583334462,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7181,7 +7181,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 5.9386012668,
+          "openrank": 5.9398742388,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7215,7 +7215,7 @@
             "comment": 6
           },
           "contributions": 1,
-          "openrank": 5.9324934627,
+          "openrank": 5.9336895305,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7247,7 +7247,7 @@
             "comment": 3
           },
           "contributions": 4,
-          "openrank": 5.6833510586,
+          "openrank": 5.6845699863,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7277,7 +7277,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 5.6010019623,
+          "openrank": 5.6014927823,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7310,7 +7310,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 5.2852925126,
+          "openrank": 5.2853510752,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7343,7 +7343,7 @@
             "review_comment": 18
           },
           "contributions": 11,
-          "openrank": 5.0475351043,
+          "openrank": 5.0495725121,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7374,7 +7374,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 4.9718404917,
+          "openrank": 4.9720966396,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7406,7 +7406,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 4.8036785547,
+          "openrank": 4.8037977502,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7438,7 +7438,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 4.6986224309,
+          "openrank": 4.6999298251,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7469,7 +7469,7 @@
             "close": 3
           },
           "contributions": 0,
-          "openrank": 4.5323920487,
+          "openrank": 4.532436522,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7500,7 +7500,7 @@
             "comment": 1
           },
           "contributions": 7,
-          "openrank": 4.3627291316,
+          "openrank": 4.3647139681,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7531,7 +7531,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 4.347725774,
+          "openrank": 4.3485635973,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7564,7 +7564,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 3.9964349096,
+          "openrank": 3.9981778323,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7595,7 +7595,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 3.8628919359,
+          "openrank": 3.8636251029,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7618,6 +7618,36 @@
           "rank": 38
         },
         {
+          "login": "mapleyebaby",
+          "url": "https://github.com/mapleyebaby",
+          "avatar": "https://avatars.githubusercontent.com/u/216039363?v=4",
+          "type": "User",
+          "stats": {
+            "open": 3,
+            "commit": 5
+          },
+          "contributions": 3,
+          "openrank": 3.8557104485,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-11",
+            "lastMonth": "2026-11",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 8,
+          "firstObservedAt": "2026-11-20T07:22:07Z",
+          "lastObservedAt": "2026-11-28T13:40:00Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/1113",
+            "https://github.com/iflytek/skillhub/pull/1115",
+            "https://github.com/iflytek/skillhub/pull/1162"
+          ],
+          "rank": 39
+        },
+        {
           "login": "cw1427",
           "url": "https://github.com/cw1427",
           "avatar": "https://avatars.githubusercontent.com/u/4980410?u=e1ffbb02a4ebcc60534c1dd2bf4c0ab60b2ea38e&v=4",
@@ -7628,7 +7658,7 @@
             "comment": 5
           },
           "contributions": 0,
-          "openrank": 3.7118822523,
+          "openrank": 3.7121140633,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7648,7 +7678,7 @@
             "https://github.com/iflytek/skillhub/issues/276",
             "https://github.com/iflytek/skillhub/pull/283"
           ],
-          "rank": 39
+          "rank": 40
         },
         {
           "login": "iamsk",
@@ -7661,7 +7691,7 @@
             "comment": 12
           },
           "contributions": 0,
-          "openrank": 3.6886460423,
+          "openrank": 3.6888163423,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7681,7 +7711,7 @@
             "https://github.com/iflytek/skillhub/issues/314",
             "https://github.com/iflytek/skillhub/issues/318"
           ],
-          "rank": 40
+          "rank": 41
         },
         {
           "login": "konglong87",
@@ -7694,7 +7724,7 @@
             "comment": 6
           },
           "contributions": 0,
-          "openrank": 3.6579602384,
+          "openrank": 3.659887087,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7711,7 +7741,7 @@
             "https://github.com/iflytek/skillhub/pull/467",
             "https://github.com/iflytek/skillhub/pull/880"
           ],
-          "rank": 41
+          "rank": 42
         },
         {
           "login": "ShinyHero666",
@@ -7724,7 +7754,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 3.5481428111,
+          "openrank": 3.5487125464,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7742,7 +7772,7 @@
             "https://github.com/iflytek/skillhub/pull/689",
             "https://github.com/iflytek/skillhub/commit/470e79d6d2e6d8a95453fa2ab18575891e3736a6"
           ],
-          "rank": 42
+          "rank": 43
         },
         {
           "login": "davidgibbons",
@@ -7754,7 +7784,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 3.2237486518,
+          "openrank": 3.2244777566,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7773,7 +7803,7 @@
             "https://github.com/iflytek/skillhub/issues/1120",
             "https://github.com/iflytek/skillhub/issues/923"
           ],
-          "rank": 43
+          "rank": 44
         },
         {
           "login": "CaffreySun",
@@ -7786,7 +7816,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 3.1715880951,
+          "openrank": 3.1717996713,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7804,7 +7834,7 @@
             "https://github.com/iflytek/skillhub/issues/465",
             "https://github.com/iflytek/skillhub/commit/6fe4c4ac1507e3afd704c977c4e20b43a200b20a"
           ],
-          "rank": 44
+          "rank": 45
         },
         {
           "login": "Herxinsasa",
@@ -7815,7 +7845,7 @@
             "open": 3
           },
           "contributions": 0,
-          "openrank": 3.1647986749,
+          "openrank": 3.1653619849,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7833,7 +7863,7 @@
             "https://github.com/iflytek/skillhub/issues/1148",
             "https://github.com/iflytek/skillhub/issues/720"
           ],
-          "rank": 45
+          "rank": 46
         },
         {
           "login": "kjken23",
@@ -7846,7 +7876,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 3.1103036891,
+          "openrank": 3.1103383726,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7863,7 +7893,7 @@
             "https://github.com/iflytek/skillhub/issues/562",
             "https://github.com/iflytek/skillhub/pull/564"
           ],
-          "rank": 46
+          "rank": 47
         },
         {
           "login": "zhukai9527",
@@ -7876,7 +7906,7 @@
             "comment": 2
           },
           "contributions": 1,
-          "openrank": 3.0804157983,
+          "openrank": 3.0808833594,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7895,7 +7925,7 @@
             "https://github.com/iflytek/skillhub/pull/560",
             "https://github.com/iflytek/skillhub/commit/1d679c526ab498cba1d56a761d20d7028195e8d2"
           ],
-          "rank": 47
+          "rank": 48
         },
         {
           "login": "Jyoung706",
@@ -7907,7 +7937,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 2.9755189916,
+          "openrank": 2.9767213166,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7924,7 +7954,7 @@
             "https://github.com/iflytek/skillhub/issues/1020",
             "https://github.com/iflytek/skillhub/pull/1021"
           ],
-          "rank": 48
+          "rank": 49
         },
         {
           "login": "shychee",
@@ -7937,7 +7967,7 @@
             "comment": 2
           },
           "contributions": 2,
-          "openrank": 2.9246439871,
+          "openrank": 2.9255212354,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7954,7 +7984,7 @@
             "https://github.com/iflytek/skillhub/pull/592",
             "https://github.com/iflytek/skillhub/issues/597"
           ],
-          "rank": 49
+          "rank": 50
         },
         {
           "login": "tianlinzx",
@@ -7966,7 +7996,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 2.8780295319,
+          "openrank": 2.8783762061,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7985,35 +8015,6 @@
             "https://github.com/iflytek/skillhub/issues/220",
             "https://github.com/iflytek/skillhub/issues/235"
           ],
-          "rank": 50
-        },
-        {
-          "login": "mapleyebaby",
-          "url": "https://github.com/mapleyebaby",
-          "avatar": "https://avatars.githubusercontent.com/u/216039363?v=4",
-          "type": "User",
-          "stats": {
-            "open": 2,
-            "commit": 3
-          },
-          "contributions": 3,
-          "openrank": 2.8111752481,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-11",
-            "lastMonth": "2026-11",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 5,
-          "firstObservedAt": "2026-11-20T07:22:07Z",
-          "lastObservedAt": "2026-11-20T07:50:23Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/1113",
-            "https://github.com/iflytek/skillhub/pull/1115"
-          ],
           "rank": 51
         },
         {
@@ -8027,7 +8028,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.712569002,
+          "openrank": 2.7130960927,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8057,7 +8058,7 @@
             "comment": 2
           },
           "contributions": 1,
-          "openrank": 2.710516895,
+          "openrank": 2.7107317845,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8087,7 +8088,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.7038090433,
+          "openrank": 2.7038346098,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8107,6 +8108,35 @@
           "rank": 54
         },
         {
+          "login": "niejn",
+          "url": "https://github.com/niejn",
+          "avatar": "https://avatars.githubusercontent.com/u/24802306?u=bd7dc6ef7863a4cec40648563d7fe12835a8f8d4&v=4",
+          "type": "User",
+          "stats": {
+            "open": 2,
+            "commit": 1
+          },
+          "contributions": 0,
+          "openrank": 2.6529941405,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-11",
+            "lastMonth": "2026-11",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 3,
+          "firstObservedAt": "2026-11-28T03:53:41Z",
+          "lastObservedAt": "2026-11-28T03:54:20Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/1158",
+            "https://github.com/iflytek/skillhub/pull/1159"
+          ],
+          "rank": 55
+        },
+        {
           "login": "wanting12345",
           "url": "https://github.com/wanting12345",
           "avatar": "https://avatars.githubusercontent.com/u/58336151?v=4",
@@ -8116,7 +8146,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.6468315045,
+          "openrank": 2.6471897867,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8133,7 +8163,7 @@
             "https://github.com/iflytek/skillhub/issues/1039",
             "https://github.com/iflytek/skillhub/pull/1040"
           ],
-          "rank": 55
+          "rank": 56
         },
         {
           "login": "invertimflo",
@@ -8145,7 +8175,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 2.6398418127,
+          "openrank": 2.6398900323,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8163,7 +8193,7 @@
             "https://github.com/iflytek/skillhub/issues/229",
             "https://github.com/iflytek/skillhub/issues/230"
           ],
-          "rank": 56
+          "rank": 57
         },
         {
           "login": "FlashIvano",
@@ -8175,7 +8205,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.6030054796,
+          "openrank": 2.6034457531,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8194,7 +8224,7 @@
             "https://github.com/iflytek/skillhub/issues/710",
             "https://github.com/iflytek/skillhub/issues/726"
           ],
-          "rank": 57
+          "rank": 58
         },
         {
           "login": "yangzinan",
@@ -8206,7 +8236,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.5974703712,
+          "openrank": 2.5981831919,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8224,7 +8254,7 @@
             "https://github.com/iflytek/skillhub/issues/186",
             "https://github.com/iflytek/skillhub/issues/188"
           ],
-          "rank": 58
+          "rank": 59
         },
         {
           "login": "yehanyh",
@@ -8236,7 +8266,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.5829560832,
+          "openrank": 2.5833358523,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8254,7 +8284,7 @@
             "https://github.com/iflytek/skillhub/issues/194",
             "https://github.com/iflytek/skillhub/issues/207"
           ],
-          "rank": 59
+          "rank": 60
         },
         {
           "login": "Latexanna",
@@ -8265,7 +8295,7 @@
             "open": 3
           },
           "contributions": 0,
-          "openrank": 2.5653628955,
+          "openrank": 2.565993444,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8283,7 +8313,7 @@
             "https://github.com/iflytek/skillhub/issues/763",
             "https://github.com/iflytek/skillhub/issues/772"
           ],
-          "rank": 60
+          "rank": 61
         },
         {
           "login": "robin4732",
@@ -8294,7 +8324,7 @@
             "commit": 14
           },
           "contributions": 0,
-          "openrank": 2.4343083175,
+          "openrank": 2.4343314385,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8311,7 +8341,7 @@
             "https://github.com/iflytek/skillhub/pull/362",
             "https://github.com/iflytek/skillhub/pull/375"
           ],
-          "rank": 61
+          "rank": 62
         },
         {
           "login": "xring",
@@ -8324,7 +8354,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.4160063974,
+          "openrank": 2.4171202713,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8341,7 +8371,7 @@
             "https://github.com/iflytek/skillhub/issues/318",
             "https://github.com/iflytek/skillhub/pull/367"
           ],
-          "rank": 62
+          "rank": 63
         },
         {
           "login": "MYTHOFLEGEND",
@@ -8352,7 +8382,7 @@
             "open": 3
           },
           "contributions": 0,
-          "openrank": 2.3979678849,
+          "openrank": 2.3985053081,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8370,7 +8400,7 @@
             "https://github.com/iflytek/skillhub/issues/928",
             "https://github.com/iflytek/skillhub/issues/946"
           ],
-          "rank": 63
+          "rank": 64
         },
         {
           "login": "devashish-khatwani",
@@ -8383,7 +8413,7 @@
             "commit": 6
           },
           "contributions": 0,
-          "openrank": 2.3812653326,
+          "openrank": 2.3812878641,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8399,7 +8429,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/479"
           ],
-          "rank": 64
+          "rank": 65
         },
         {
           "login": "ivkond",
@@ -8412,7 +8442,7 @@
             "commit": 149
           },
           "contributions": 0,
-          "openrank": 2.3812653326,
+          "openrank": 2.3812878641,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8428,7 +8458,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/326"
           ],
-          "rank": 64
+          "rank": 65
         },
         {
           "login": "l3oferreira",
@@ -8442,7 +8472,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.3812653326,
+          "openrank": 2.3812878641,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8458,7 +8488,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/717"
           ],
-          "rank": 64
+          "rank": 65
         },
         {
           "login": "wei-shon",
@@ -8471,7 +8501,7 @@
             "commit": 4
           },
           "contributions": 0,
-          "openrank": 2.3812653326,
+          "openrank": 2.3812878641,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8487,7 +8517,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/476"
           ],
-          "rank": 64
+          "rank": 65
         },
         {
           "login": "zaizaizhao",
@@ -8500,7 +8530,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.3812653326,
+          "openrank": 2.3812878641,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8516,7 +8546,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/521"
           ],
-          "rank": 64
+          "rank": 65
         },
         {
           "login": "XuXcode",
@@ -8528,7 +8558,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 2.3319177468,
+          "openrank": 2.3323182311,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8545,7 +8575,7 @@
             "https://github.com/iflytek/skillhub/pull/1106",
             "https://github.com/iflytek/skillhub/commit/39debd75d7d9cab2917a925edbe0ecc837e374e2"
           ],
-          "rank": 69
+          "rank": 70
         },
         {
           "login": "hssuryawanshib23-afk",
@@ -8558,7 +8588,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 2.24708523,
+          "openrank": 2.2481187464,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8575,7 +8605,7 @@
             "https://github.com/iflytek/skillhub/issues/860",
             "https://github.com/iflytek/skillhub/pull/862"
           ],
-          "rank": 70
+          "rank": 71
         },
         {
           "login": "martinhuber601-stack",
@@ -8586,7 +8616,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.2128182977,
+          "openrank": 2.2128384331,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8602,7 +8632,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/279"
           ],
-          "rank": 71
+          "rank": 72
         },
         {
           "login": "mosesyu95",
@@ -8614,7 +8644,7 @@
             "commit": 3
           },
           "contributions": 3,
-          "openrank": 2.2049007127,
+          "openrank": 2.2057613583,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8630,7 +8660,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/505"
           ],
-          "rank": 72
+          "rank": 73
         },
         {
           "login": "X77seven",
@@ -8643,7 +8673,7 @@
             "comment": 2
           },
           "contributions": 1,
-          "openrank": 2.1856394803,
+          "openrank": 2.1859633425,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8660,7 +8690,7 @@
             "https://github.com/iflytek/skillhub/issues/922",
             "https://github.com/iflytek/skillhub/pull/925"
           ],
-          "rank": 73
+          "rank": 74
         },
         {
           "login": "yaffir",
@@ -8672,7 +8702,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.0734257179,
+          "openrank": 2.0739487463,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8688,7 +8718,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/480"
           ],
-          "rank": 74
+          "rank": 75
         },
         {
           "login": "zztdandan",
@@ -8700,7 +8730,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.0097040235,
+          "openrank": 2.009728773,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8717,7 +8747,7 @@
             "https://github.com/iflytek/skillhub/issues/509",
             "https://github.com/iflytek/skillhub/pull/510"
           ],
-          "rank": 75
+          "rank": 76
         },
         {
           "login": "15258725278",
@@ -8729,7 +8759,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.0076882205,
+          "openrank": 2.0080424404,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8745,7 +8775,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/724"
           ],
-          "rank": 76
+          "rank": 77
         },
         {
           "login": "betterlmy",
@@ -8758,7 +8788,7 @@
             "comment": 3
           },
           "contributions": 2,
-          "openrank": 2.001848248,
+          "openrank": 2.0018681184,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8774,7 +8804,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/585"
           ],
-          "rank": 77
+          "rank": 78
         },
         {
           "login": "twodogegg",
@@ -8787,7 +8817,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 1.9822507182,
+          "openrank": 1.9824423998,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8803,7 +8833,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/917"
           ],
-          "rank": 78
+          "rank": 79
         },
         {
           "login": "strawberryOJam",
@@ -8816,7 +8846,7 @@
             "comment": 2
           },
           "contributions": 3,
-          "openrank": 1.9748194718,
+          "openrank": 1.9750892874,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8832,7 +8862,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/876"
           ],
-          "rank": 79
+          "rank": 80
         },
         {
           "login": "shawn0915",
@@ -8844,7 +8874,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.9538413779,
+          "openrank": 1.9538646964,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8861,7 +8891,7 @@
             "https://github.com/iflytek/skillhub/issues/438",
             "https://github.com/iflytek/skillhub/pull/439"
           ],
-          "rank": 80
+          "rank": 81
         },
         {
           "login": "lys1313013",
@@ -8873,7 +8903,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9419507231,
+          "openrank": 1.9421361344,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8889,7 +8919,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/943"
           ],
-          "rank": 81
+          "rank": 82
         },
         {
           "login": "Tivonsico",
@@ -8901,7 +8931,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9419507231,
+          "openrank": 1.9421361344,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8917,7 +8947,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/941"
           ],
-          "rank": 81
+          "rank": 82
         },
         {
           "login": "vzpd",
@@ -8929,7 +8959,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9301394973,
+          "openrank": 1.9301522805,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8945,7 +8975,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/358"
           ],
-          "rank": 83
+          "rank": 84
         },
         {
           "login": "raymondtc",
@@ -8957,7 +8987,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9016507279,
+          "openrank": 1.901829869,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8973,7 +9003,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/950"
           ],
-          "rank": 84
+          "rank": 85
         },
         {
           "login": "dotbalo",
@@ -8985,7 +9015,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.8800360278,
+          "openrank": 1.8800680086,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9002,7 +9032,7 @@
             "https://github.com/iflytek/skillhub/issues/231",
             "https://github.com/iflytek/skillhub/issues/242"
           ],
-          "rank": 85
+          "rank": 86
         },
         {
           "login": "decade-zio",
@@ -9015,7 +9045,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.8573994412,
+          "openrank": 1.8574302515,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9033,7 +9063,7 @@
             "https://github.com/iflytek/skillhub/issues/44",
             "https://github.com/iflytek/skillhub/issues/66"
           ],
-          "rank": 86
+          "rank": 87
         },
         {
           "login": "lddlww",
@@ -9045,7 +9075,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.848702187,
+          "openrank": 1.848737464,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9063,7 +9093,7 @@
             "https://github.com/iflytek/skillhub/issues/281",
             "https://github.com/iflytek/skillhub/issues/284"
           ],
-          "rank": 87
+          "rank": 88
         },
         {
           "login": "Mrzhaohan",
@@ -9074,7 +9104,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.7720378092,
+          "openrank": 1.7720696286,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9091,7 +9121,7 @@
             "https://github.com/iflytek/skillhub/issues/204",
             "https://github.com/iflytek/skillhub/issues/205"
           ],
-          "rank": 88
+          "rank": 89
         },
         {
           "login": "randaliang",
@@ -9102,7 +9132,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.758883044,
+          "openrank": 1.7589164339,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9119,7 +9149,7 @@
             "https://github.com/iflytek/skillhub/issues/282",
             "https://github.com/iflytek/skillhub/issues/366"
           ],
-          "rank": 89
+          "rank": 90
         },
         {
           "login": "edward07",
@@ -9131,7 +9161,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7500646421,
+          "openrank": 1.7500964788,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9148,7 +9178,7 @@
             "https://github.com/iflytek/skillhub/issues/468",
             "https://github.com/iflytek/skillhub/issues/478"
           ],
-          "rank": 90
+          "rank": 91
         },
         {
           "login": "Zerorigin",
@@ -9160,7 +9190,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7245836937,
+          "openrank": 1.7247816419,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9177,7 +9207,7 @@
             "https://github.com/iflytek/skillhub/issues/574",
             "https://github.com/iflytek/skillhub/issues/709"
           ],
-          "rank": 91
+          "rank": 92
         },
         {
           "login": "out0fmemory",
@@ -9188,7 +9218,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.7214738135,
+          "openrank": 1.7219180934,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9205,7 +9235,7 @@
             "https://github.com/iflytek/skillhub/issues/209",
             "https://github.com/iflytek/skillhub/issues/658"
           ],
-          "rank": 92
+          "rank": 93
         },
         {
           "login": "Intelligent-GuoXin",
@@ -9217,7 +9247,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7079495963,
+          "openrank": 1.7081578806,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9234,7 +9264,7 @@
             "https://github.com/iflytek/skillhub/issues/819",
             "https://github.com/iflytek/skillhub/issues/955"
           ],
-          "rank": 93
+          "rank": 94
         },
         {
           "login": "kantorcodes",
@@ -9246,7 +9276,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.6930871034,
+          "openrank": 1.6934516558,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9263,7 +9293,7 @@
             "https://github.com/iflytek/skillhub/issues/727",
             "https://github.com/iflytek/skillhub/issues/728"
           ],
-          "rank": 94
+          "rank": 95
         },
         {
           "login": "HappyStupidChild",
@@ -9275,7 +9305,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6798158845,
+          "openrank": 1.6799242214,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9292,7 +9322,7 @@
             "https://github.com/iflytek/skillhub/issues/313",
             "https://github.com/iflytek/skillhub/issues/350"
           ],
-          "rank": 95
+          "rank": 96
         },
         {
           "login": "valefor",
@@ -9303,7 +9333,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.6783558914,
+          "openrank": 1.6783806409,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9320,7 +9350,7 @@
             "https://github.com/iflytek/skillhub/issues/361",
             "https://github.com/iflytek/skillhub/issues/365"
           ],
-          "rank": 96
+          "rank": 97
         },
         {
           "login": "aiaiduo",
@@ -9332,7 +9362,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6661289464,
+          "openrank": 1.6661533889,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9349,7 +9379,7 @@
             "https://github.com/iflytek/skillhub/issues/407",
             "https://github.com/iflytek/skillhub/issues/409"
           ],
-          "rank": 97
+          "rank": 98
         },
         {
           "login": "BruceLxw",
@@ -9362,7 +9392,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6587151555,
+          "openrank": 1.658737687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9378,7 +9408,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/352"
           ],
-          "rank": 98
+          "rank": 99
         },
         {
           "login": "jiahao6635",
@@ -9389,7 +9419,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.6587151555,
+          "openrank": 1.658737687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9405,34 +9435,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/732"
           ],
-          "rank": 98
-        },
-        {
-          "login": "jiangxingfan1-coder",
-          "url": "https://github.com/jiangxingfan1-coder",
-          "avatar": "https://avatars.githubusercontent.com/u/268002193?u=3f9c53a0d436e7e1a7e439b05fc6f58c1356bae9&v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 1.6587151555,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-11",
-            "lastMonth": "2026-11",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-11-23T20:44:45Z",
-          "lastObservedAt": "2026-11-23T20:44:45Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/1130"
-          ],
-          "rank": 98
+          "rank": 99
         },
         {
           "login": "kukuyuhai",
@@ -9444,7 +9447,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6587151555,
+          "openrank": 1.658737687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9460,7 +9463,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/343"
           ],
-          "rank": 98
+          "rank": 99
         },
         {
           "login": "LLLoisss",
@@ -9472,7 +9475,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6587151555,
+          "openrank": 1.658737687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9488,7 +9491,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/292"
           ],
-          "rank": 98
+          "rank": 99
         },
         {
           "login": "lucashaha",
@@ -9500,7 +9503,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6587151555,
+          "openrank": 1.658737687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9516,7 +9519,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/594"
           ],
-          "rank": 98
+          "rank": 99
         },
         {
           "login": "RocherKong",
@@ -9528,7 +9531,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6587151555,
+          "openrank": 1.658737687,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9544,7 +9547,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/161"
           ],
-          "rank": 98
+          "rank": 99
         },
         {
           "login": "PerfectWong",
@@ -9555,7 +9558,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.649867122,
+          "openrank": 1.6500582294,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9583,7 +9586,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.3332575393,
+          "openrank": 1.3335324719,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9611,7 +9614,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.3166344678,
+          "openrank": 1.3166589746,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9639,7 +9642,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.2941169517,
+          "openrank": 1.294146095,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9667,7 +9670,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.2567748216,
+          "openrank": 1.2568226045,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9696,7 +9699,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.2463857101,
+          "openrank": 1.2464867172,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9724,7 +9727,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.238352766,
+          "openrank": 1.2383647999,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9752,7 +9755,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.2360344775,
+          "openrank": 1.2360464438,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9780,7 +9783,7 @@
             "commit": 4
           },
           "contributions": 0,
-          "openrank": 1.2238075325,
+          "openrank": 1.2238191917,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9810,7 +9813,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.2135169614,
+          "openrank": 1.2135335642,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9837,7 +9840,7 @@
             "commit": 7
           },
           "contributions": 0,
-          "openrank": 1.137390465,
+          "openrank": 1.1374082263,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9865,7 +9868,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.101431345,
+          "openrank": 1.1016120437,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9894,7 +9897,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.0780226435,
+          "openrank": 1.0780818474,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9923,7 +9926,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.0676654063,
+          "openrank": 1.0676807528,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9951,7 +9954,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0552051833,
+          "openrank": 1.0553072538,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9978,7 +9981,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0505961231,
+          "openrank": 1.0507240259,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10005,7 +10008,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0278673559,
+          "openrank": 1.0278827623,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10033,7 +10036,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0062125777,
+          "openrank": 1.0066449316,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10061,7 +10064,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0062125777,
+          "openrank": 1.0066449316,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10088,7 +10091,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.00165739,
+          "openrank": 1.001673512,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10115,7 +10118,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9939108253,
+          "openrank": 0.9939246546,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10143,7 +10146,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9855286461,
+          "openrank": 0.9855454647,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10170,7 +10173,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9829204294,
+          "openrank": 0.9829556244,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10197,7 +10200,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9789144624,
+          "openrank": 0.978929895,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10225,7 +10228,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9786238518,
+          "openrank": 0.9786430903,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10252,7 +10255,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9763950961,
+          "openrank": 0.9764141496,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10279,7 +10282,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9763222585,
+          "openrank": 0.9763374118,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10306,7 +10309,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.973343829,
+          "openrank": 0.9736917786,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10333,7 +10336,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.973343829,
+          "openrank": 0.9736917786,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10360,7 +10363,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.973343829,
+          "openrank": 0.9736917786,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10379,33 +10382,6 @@
           "rank": 132
         },
         {
-          "login": "LiuYuLu",
-          "url": "https://github.com/LiuYuLu",
-          "avatar": "https://avatars.githubusercontent.com/u/16041268?u=6f01f4ff483d155fdf64cc3b4eebd33274e59e08&v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 0.9719130575,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-04",
-            "lastMonth": "2026-04",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-04-09T05:37:05Z",
-          "lastObservedAt": "2026-04-09T05:37:05Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/270"
-          ],
-          "rank": 135
-        },
-        {
           "login": "lvxinrong",
           "url": "https://github.com/lvxinrong",
           "avatar": "https://avatars.githubusercontent.com/u/20681488?v=4",
@@ -10414,7 +10390,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9718838359,
+          "openrank": 0.9721481982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10430,6 +10406,33 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/802"
           ],
+          "rank": 135
+        },
+        {
+          "login": "LiuYuLu",
+          "url": "https://github.com/LiuYuLu",
+          "avatar": "https://avatars.githubusercontent.com/u/16041268?u=6f01f4ff483d155fdf64cc3b4eebd33274e59e08&v=4",
+          "type": "User",
+          "stats": {
+            "open": 1
+          },
+          "contributions": 0,
+          "openrank": 0.9719274342,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-04",
+            "lastMonth": "2026-04",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-04-09T05:37:05Z",
+          "lastObservedAt": "2026-04-09T05:37:05Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/270"
+          ],
           "rank": 136
         },
         {
@@ -10442,7 +10445,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9712210871,
+          "openrank": 0.9714912231,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10469,7 +10472,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9699140023,
+          "openrank": 0.9700979277,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10496,7 +10499,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.969909576,
+          "openrank": 0.9699234226,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10523,7 +10526,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9654071328,
+          "openrank": 0.9654201864,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10550,7 +10553,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9627688196,
+          "openrank": 0.9627979629,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10577,7 +10580,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9627688196,
+          "openrank": 0.9627979629,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10604,7 +10607,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9503916504,
+          "openrank": 0.9504087603,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10631,7 +10634,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9497106896,
+          "openrank": 0.9497259146,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10658,7 +10661,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9493227038,
+          "openrank": 0.9493378168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10685,7 +10688,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9493227038,
+          "openrank": 0.9493378168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10712,7 +10715,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9479063267,
+          "openrank": 0.9480917381,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10739,7 +10742,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9479063267,
+          "openrank": 0.9480917381,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10766,7 +10769,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.946373496,
+          "openrank": 0.9464714197,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10793,7 +10796,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9404750803,
+          "openrank": 0.9407386257,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10820,7 +10823,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9404750803,
+          "openrank": 0.9407386257,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10847,7 +10850,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9404750803,
+          "openrank": 0.9407386257,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10874,7 +10877,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9404750803,
+          "openrank": 0.9407386257,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10895,13 +10898,13 @@
         {
           "login": "mjovanc",
           "url": "https://github.com/mjovanc",
-          "avatar": "https://avatars.githubusercontent.com/u/33717111?u=a5a827613b17fa23f8409205a2ed8dadb93dea04&v=4",
+          "avatar": "https://avatars.githubusercontent.com/u/33717111?u=a2a961d3022784d218f483f325545250123ca199&v=4",
           "type": "User",
           "stats": {
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9404750803,
+          "openrank": 0.9407386257,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10928,7 +10931,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9404750803,
+          "openrank": 0.9407386257,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10955,7 +10958,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10982,7 +10985,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11009,7 +11012,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11036,7 +11039,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11063,7 +11066,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11091,7 +11094,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11118,7 +11121,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11145,7 +11148,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11172,7 +11175,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11199,7 +11202,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11226,7 +11229,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11253,7 +11256,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.936095101,
+          "openrank": 0.9361078842,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11281,7 +11284,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9331093796,
+          "openrank": 0.9331220512,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11308,7 +11311,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9331093796,
+          "openrank": 0.9331220512,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11335,7 +11338,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9331093796,
+          "openrank": 0.9331220512,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11362,7 +11365,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11389,7 +11392,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11416,7 +11419,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11444,7 +11447,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11471,7 +11474,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11498,7 +11501,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11525,7 +11528,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11553,7 +11556,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11580,7 +11583,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11607,7 +11610,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11634,7 +11637,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11661,7 +11664,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11688,7 +11691,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11715,7 +11718,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11742,7 +11745,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11769,7 +11772,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9076063316,
+          "openrank": 0.9077854727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11797,7 +11800,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11824,7 +11827,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11851,7 +11854,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11878,7 +11881,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11905,7 +11908,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11932,7 +11935,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11959,7 +11962,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11986,7 +11989,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12014,7 +12017,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12041,7 +12044,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12068,7 +12071,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9046863454,
+          "openrank": 0.9046983117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12095,7 +12098,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.8821688293,
+          "openrank": 0.8821854321,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12122,7 +12125,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.8821688293,
+          "openrank": 0.8821854321,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12149,7 +12152,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.8821688293,
+          "openrank": 0.8821854321,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12177,7 +12180,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 0.8732775898,
+          "openrank": 0.8732887392,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12204,7 +12207,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 0.8564625551,
+          "openrank": 0.8565787734,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12231,7 +12234,7 @@
             "commit": 3
           },
           "contributions": 0,
-          "openrank": 0.7416287696,
+          "openrank": 0.741766236,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12259,7 +12262,7 @@
             "comment": 1
           },
           "contributions": 4,
-          "openrank": 0.6831218237,
+          "openrank": 0.6834046555,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12286,7 +12289,7 @@
             "comment": 6
           },
           "contributions": 0,
-          "openrank": 0.6022395217,
+          "openrank": 0.6022895273,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12313,7 +12316,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.5655398693,
+          "openrank": 0.5656183174,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12341,7 +12344,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.5640028431,
+          "openrank": 0.5641242581,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12369,7 +12372,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.5321790948,
+          "openrank": 0.5322416255,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12396,7 +12399,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 0.5072574513,
+          "openrank": 0.5072640661,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12423,7 +12426,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4154733133,
+          "openrank": 0.4154802012,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12450,7 +12453,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4055815536,
+          "openrank": 0.40563898,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12477,7 +12480,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.3745603698,
+          "openrank": 0.3745663704,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12504,7 +12507,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3582938759,
+          "openrank": 0.3583597942,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12531,7 +12534,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3572286156,
+          "openrank": 0.3572324738,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12558,7 +12561,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.354977394,
+          "openrank": 0.3549808556,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12585,7 +12588,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3538517832,
+          "openrank": 0.3538550466,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12612,7 +12615,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3187821651,
+          "openrank": 0.3187849309,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12639,7 +12642,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3176250812,
+          "openrank": 0.3176469121,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12666,7 +12669,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3130860203,
+          "openrank": 0.3131119137,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12693,7 +12696,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3130860203,
+          "openrank": 0.3131119137,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12720,7 +12723,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3130860203,
+          "openrank": 0.3131119137,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12747,7 +12750,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3025570147,
+          "openrank": 0.302600803,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12774,7 +12777,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.296311226,
+          "openrank": 0.2963137937,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12801,7 +12804,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 0.2910557807,
+          "openrank": 0.291058318,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12828,7 +12831,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.2902391078,
+          "openrank": 0.2902421447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12857,7 +12860,7 @@
       "source": "https://api.github.com/repos/iflytek/astron-rpa",
       "contributorsSource": "/galaxy-data/astron-rpa-calculation.json",
       "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
-      "openrank": 354.2815060241,
+      "openrank": 354.4453614458,
       "openrankCoverage": {
         "firstMonth": "2025-09",
         "lastMonth": "2026-11",
@@ -12866,10 +12869,10 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2025-09-20",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
-          "issues": 117,
+          "issues": 118,
           "pullRequests": 779,
           "comments": 825,
           "reviewComments": 1639,
@@ -12877,15 +12880,15 @@
           "codeContributors": 27
         },
         "participants": 92,
-        "events": 4579,
-        "workItems": 1330,
+        "events": 4580,
+        "workItems": 1331,
         "gaps": {
           "unlinkedCommitAuthorOccurrences": 132,
           "directCommitsWithoutLinkedAccount": 1
         },
         "iterations": 34,
-        "residual": 8.037659426918253e-11,
-        "graphSha256": "384600355bf6ec6117c4e51994bcf8a2af5dc1ca7a16b3b93b23206db418927f"
+        "residual": 7.44648787076585e-11,
+        "graphSha256": "2fb1df908a0d4d9ac9bff413d459cc0256f780b0cf5372261ba9cc83cb4fcabe"
       },
       "automationExclusions": {
         "accounts": [
@@ -12953,7 +12956,7 @@
             "comment": 3
           },
           "contributions": 76,
-          "openrank": 908.5179878899,
+          "openrank": 908.5172232672,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -12987,7 +12990,7 @@
             "comment": 96
           },
           "contributions": 93,
-          "openrank": 696.4502361393,
+          "openrank": 696.4477093762,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13020,7 +13023,7 @@
             "close": 101
           },
           "contributions": 79,
-          "openrank": 400.0713321581,
+          "openrank": 400.069189411,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13056,7 +13059,7 @@
             "review_comment": 11
           },
           "contributions": 54,
-          "openrank": 194.4505175593,
+          "openrank": 194.4497203355,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13085,13 +13088,13 @@
           "type": "User",
           "stats": {
             "close": 26,
-            "open": 57,
+            "open": 58,
             "commit": 61,
             "review": 33,
             "comment": 49
           },
           "contributions": 17,
-          "openrank": 167.8715784098,
+          "openrank": 169.3451082152,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13101,9 +13104,9 @@
             "gapMonths": 0,
             "monthsSinceLast": 0
           },
-          "observedEvents": 226,
+          "observedEvents": 227,
           "firstObservedAt": "2026-03-25T11:39:11Z",
-          "lastObservedAt": "2026-11-26T04:16:35Z",
+          "lastObservedAt": "2026-11-29T02:43:01Z",
           "evidenceLinks": [
             "https://github.com/iflytek/astron-rpa/issues/161",
             "https://github.com/iflytek/astron-rpa/issues/245",
@@ -13124,7 +13127,7 @@
             "close": 13
           },
           "contributions": 24,
-          "openrank": 155.8387889493,
+          "openrank": 155.8379373284,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13156,7 +13159,7 @@
             "commit": 212
           },
           "contributions": 31,
-          "openrank": 122.1700220975,
+          "openrank": 122.1692627666,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13189,7 +13192,7 @@
             "close": 6
           },
           "contributions": 26,
-          "openrank": 92.2680971902,
+          "openrank": 92.2674709143,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13224,7 +13227,7 @@
             "comment": 8
           },
           "contributions": 19,
-          "openrank": 58.5917184673,
+          "openrank": 58.594120848,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13258,7 +13261,7 @@
             "comment": 1
           },
           "contributions": 14,
-          "openrank": 48.7489917962,
+          "openrank": 48.7486475104,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13292,7 +13295,7 @@
             "comment": 9
           },
           "contributions": 15,
-          "openrank": 48.7142896811,
+          "openrank": 48.7139328561,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13325,7 +13328,7 @@
             "close": 5
           },
           "contributions": 11,
-          "openrank": 34.2534229564,
+          "openrank": 34.2531869661,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13357,7 +13360,7 @@
             "commit": 71
           },
           "contributions": 4,
-          "openrank": 28.9398551503,
+          "openrank": 28.9396875724,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13389,7 +13392,7 @@
             "commit": 45
           },
           "contributions": 7,
-          "openrank": 25.6172825789,
+          "openrank": 25.6171133009,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13421,7 +13424,7 @@
             "commit": 7
           },
           "contributions": 1,
-          "openrank": 16.4253784887,
+          "openrank": 16.426952196,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13454,7 +13457,7 @@
             "close": 3
           },
           "contributions": 2,
-          "openrank": 15.0624816241,
+          "openrank": 15.062822419,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13486,7 +13489,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 14.6832862333,
+          "openrank": 14.6832226848,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13520,7 +13523,7 @@
             "comment": 3
           },
           "contributions": 1,
-          "openrank": 13.6533900877,
+          "openrank": 13.6533194275,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13553,7 +13556,7 @@
             "comment": 6
           },
           "contributions": 4,
-          "openrank": 12.927008627,
+          "openrank": 12.9290195801,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13587,7 +13590,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 9.5715546615,
+          "openrank": 9.5715012618,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13619,7 +13622,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 8.4809511879,
+          "openrank": 8.4814311996,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13651,7 +13654,7 @@
             "commit": 5
           },
           "contributions": 3,
-          "openrank": 8.002375804,
+          "openrank": 8.0025258157,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13683,7 +13686,7 @@
             "comment": 18
           },
           "contributions": 0,
-          "openrank": 7.3940328034,
+          "openrank": 7.3940768625,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13715,7 +13718,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 6.3912418093,
+          "openrank": 6.3911950555,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13748,7 +13751,7 @@
             "review": 2
           },
           "contributions": 0,
-          "openrank": 5.8175679338,
+          "openrank": 5.8177001727,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13781,7 +13784,7 @@
             "comment": 9
           },
           "contributions": 0,
-          "openrank": 4.1542711001,
+          "openrank": 4.1546638562,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13817,7 +13820,7 @@
             "review_comment": 1
           },
           "contributions": 1,
-          "openrank": 3.954357891,
+          "openrank": 3.9543371843,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13849,7 +13852,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 3.5595539687,
+          "openrank": 3.5599653882,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13878,7 +13881,7 @@
             "commit": 3
           },
           "contributions": 0,
-          "openrank": 3.0906993507,
+          "openrank": 3.0906863026,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13908,7 +13911,7 @@
             "commit": 3
           },
           "contributions": 1,
-          "openrank": 2.8005099437,
+          "openrank": 2.8004897192,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13938,7 +13941,7 @@
             "comment": 7
           },
           "contributions": 0,
-          "openrank": 2.7576085742,
+          "openrank": 2.7579992107,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13968,7 +13971,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.7261544098,
+          "openrank": 2.7261341772,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -13997,7 +14000,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 2.7154224372,
+          "openrank": 2.7157150733,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14026,7 +14029,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 2.7151975577,
+          "openrank": 2.7151777741,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14056,7 +14059,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.4742777791,
+          "openrank": 2.4742577028,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14087,7 +14090,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 2.4485200395,
+          "openrank": 2.4486083599,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14118,7 +14121,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.3928638631,
+          "openrank": 2.3928499493,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14145,7 +14148,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 2.3632499034,
+          "openrank": 2.3632297264,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14174,7 +14177,7 @@
             "comment": 12
           },
           "contributions": 0,
-          "openrank": 2.2235909457,
+          "openrank": 2.2235755962,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14204,7 +14207,7 @@
             "comment": 5
           },
           "contributions": 0,
-          "openrank": 2.2111063346,
+          "openrank": 2.2110940374,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14234,7 +14237,7 @@
             "comment": 19
           },
           "contributions": 0,
-          "openrank": 2.03335732,
+          "openrank": 2.0333426405,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14267,7 +14270,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 2.0316593471,
+          "openrank": 2.0316526608,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14296,7 +14299,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.9620697904,
+          "openrank": 1.9620556413,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14326,7 +14329,7 @@
             "comment": 6
           },
           "contributions": 0,
-          "openrank": 1.9503335648,
+          "openrank": 1.9503183073,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14355,7 +14358,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.8410287831,
+          "openrank": 1.8410149005,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14383,7 +14386,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.8410287831,
+          "openrank": 1.8410149005,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14412,7 +14415,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7511271425,
+          "openrank": 1.7511133018,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14442,7 +14445,7 @@
             "comment": 5
           },
           "contributions": 0,
-          "openrank": 1.690652251,
+          "openrank": 1.690638681,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14471,7 +14474,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.670313686,
+          "openrank": 1.6702997722,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14498,7 +14501,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.670313686,
+          "openrank": 1.6702997722,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14526,7 +14529,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.670313686,
+          "openrank": 1.6702997722,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14554,7 +14557,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.3588403236,
+          "openrank": 1.3592450296,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14582,7 +14585,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.3588403236,
+          "openrank": 1.3592450296,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14610,7 +14613,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.3137642021,
+          "openrank": 1.3140661364,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14640,7 +14643,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.3137642021,
+          "openrank": 1.3140661364,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14668,7 +14671,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.2686880806,
+          "openrank": 1.2688872433,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14696,7 +14699,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.1854048177,
+          "openrank": 1.1855272282,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14725,7 +14728,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.1574368639,
+          "openrank": 1.1574292506,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14753,7 +14756,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.1047534781,
+          "openrank": 1.104746163,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14781,7 +14784,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.1047534781,
+          "openrank": 1.104746163,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14809,7 +14812,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0532403235,
+          "openrank": 1.0532331954,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14836,7 +14839,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0293342968,
+          "openrank": 1.0294337957,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14864,7 +14867,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0262063184,
+          "openrank": 1.0261987814,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14892,7 +14895,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.001727169,
+          "openrank": 1.0017202277,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14920,7 +14923,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.001727169,
+          "openrank": 1.0017202277,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14947,7 +14950,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.001727169,
+          "openrank": 1.0017202277,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -14974,7 +14977,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.001727169,
+          "openrank": 1.0017202277,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15002,7 +15005,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.001727169,
+          "openrank": 1.0017202277,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15029,7 +15032,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9851026776,
+          "openrank": 0.9852012207,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15057,7 +15060,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9851026776,
+          "openrank": 0.9852012207,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15085,7 +15088,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.9790958156,
+          "openrank": 0.9791947516,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15113,7 +15116,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.974425884,
+          "openrank": 0.9744193171,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15140,7 +15143,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9529546504,
+          "openrank": 0.9529478121,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15167,7 +15170,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 0.9477635089,
+          "openrank": 0.9477495951,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15194,7 +15197,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9372981014,
+          "openrank": 0.9373986573,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15221,7 +15224,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9335895231,
+          "openrank": 0.9336882531,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15248,7 +15251,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.89870086,
+          "openrank": 0.8986942925,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15275,7 +15278,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.89870086,
+          "openrank": 0.8986942925,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15302,7 +15305,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.89870086,
+          "openrank": 0.8986942925,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15330,7 +15333,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 0.89870086,
+          "openrank": 0.8986942925,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15357,7 +15360,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.892263827,
+          "openrank": 0.892360218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15384,7 +15387,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.892263827,
+          "openrank": 0.892360218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15411,7 +15414,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.892263827,
+          "openrank": 0.892360218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15438,7 +15441,7 @@
             "review": 1
           },
           "contributions": 0,
-          "openrank": 0.7286750352,
+          "openrank": 0.7287273708,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15465,7 +15468,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.6847015982,
+          "openrank": 0.6847691576,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15492,7 +15495,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.5436490507,
+          "openrank": 0.5436993286,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15519,7 +15522,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4318038445,
+          "openrank": 0.4318371706,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15546,7 +15549,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4263652719,
+          "openrank": 0.4263982505,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15573,7 +15576,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4218570812,
+          "openrank": 0.4218895931,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15600,7 +15603,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3567449421,
+          "openrank": 0.3567432438,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15627,7 +15630,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.293919552,
+          "openrank": 0.2939184644,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15654,7 +15657,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.2322751044,
+          "openrank": 0.2322747375,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/astron-rpa-calculation.json",
           "openrankCoverage": {
@@ -15692,12 +15695,12 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-03-19",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
           "issues": 30,
           "pullRequests": 40,
-          "comments": 126,
+          "comments": 127,
           "reviewComments": 22,
           "defaultCommits": 59,
           "codeContributors": 8
@@ -15799,7 +15802,7 @@
           }
         ],
         "accountCount": 9,
-        "eventCount": 205,
+        "eventCount": 206,
         "removedAutomationOnlyWorkItems": [
           "82",
           "83",
@@ -16154,7 +16157,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-03-30",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
           "issues": 30,
@@ -16588,7 +16591,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-06-16",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
           "issues": 8,
@@ -17115,7 +17118,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-08-07",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
           "issues": 14,
@@ -17576,7 +17579,7 @@
     {
       "id": "spark-mlx-llm",
       "url": "https://github.com/XHToken/Spark-MLX-LLM",
-      "stars": 17,
+      "stars": 16,
       "forks": 4,
       "archived": false,
       "source": "https://api.github.com/repos/XHToken/Spark-MLX-LLM",
@@ -17591,7 +17594,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-08-29",
-      "historyEnd": "2026-11-28",
+      "historyEnd": "2026-11-29",
       "calculation": {
         "coverage": {
           "issues": 7,
