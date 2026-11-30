@@ -1,11 +1,11 @@
 {
   "project": "astron-agent",
-  "capturedAt": "2026-11-29T05:14:42.897462+00:00",
-  "graphSha256": "bdfc3fb66999421e835193027acb02e125b0ed34c0e3084bce0c21f2e01c12d2",
+  "capturedAt": "2026-11-30T01:48:14.922312+00:00",
+  "graphSha256": "67462dce63df6eebd7dbac60b91fd3bdf0781b8d9f9c25977fad045c1ab4e649",
   "model": "astron-community-all-history-no-automation-v2",
   "formula": "x_i(next) = r_i * b_i + (1-r_i) * sum_j(w_ji * x_j)",
   "iterations": 36,
-  "residual": 9.958966984413564e-11,
+  "residual": 2.5011104298755527e-11,
   "source": "/galaxy-data/astron-agent-calculation.json",
   "fullBreakdown": "/galaxy-data/astron-agent-examples.json",
   "examples": [
@@ -17,39 +17,39 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 2929.660190291529,
-      "networkTerm": 2490.2111617477995,
-      "score": 2490.3611617477,
-      "recomputedScore": 2490.3611617477995,
-      "termCount": 1032,
+      "incomingTotal": 2942.583870181947,
+      "networkTerm": 2501.196289654655,
+      "score": 2501.3462896547,
+      "recomputedScore": 2501.3462896546553,
+      "termCount": 1035,
       "topTerms": [
         {
           "node": "item:1837",
           "label": "PR #1837",
           "url": "https://github.com/iflytek/astron-agent/pull/1837",
           "edgeWeight": 0.9,
-          "nodeScore": 10.313771443709634,
-          "weightedInput": 9.282394299338671
+          "nodeScore": 10.317518068231937,
+          "weightedInput": 9.285766261408744
         },
         {
           "node": "item:1294",
           "label": "PR #1294",
           "url": "https://github.com/iflytek/astron-agent/pull/1294",
           "edgeWeight": 0.9,
-          "nodeScore": 9.642988600168241,
-          "weightedInput": 8.678689740151418
+          "nodeScore": 9.646337463437195,
+          "weightedInput": 8.681703717093477
         },
         {
           "node": "item:1397",
           "label": "PR #1397",
           "url": "https://github.com/iflytek/astron-agent/pull/1397",
           "edgeWeight": 0.9,
-          "nodeScore": 8.636814334856151,
-          "weightedInput": 7.773132901370536
+          "nodeScore": 8.639566556245086,
+          "weightedInput": 7.775609900620577
         }
       ],
-      "otherTermCount": 1029,
-      "otherInputTotal": 2903.9259733506683
+      "otherTermCount": 1032,
+      "otherInputTotal": 2916.840790302824
     },
     {
       "rank": 2,
@@ -59,10 +59,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 393.68509451256665,
-      "networkTerm": 334.6323303356816,
-      "score": 334.7823303357,
-      "recomputedScore": 334.7823303356816,
+      "incomingTotal": 393.6908516514083,
+      "networkTerm": 334.6372239036971,
+      "score": 334.7872239037,
+      "recomputedScore": 334.78722390369705,
       "termCount": 173,
       "topTerms": [
         {
@@ -70,28 +70,28 @@
           "label": "PR #171",
           "url": "https://github.com/iflytek/astron-agent/pull/171",
           "edgeWeight": 0.9,
-          "nodeScore": 4.994286716178634,
-          "weightedInput": 4.494858044560771
+          "nodeScore": 4.994334659354873,
+          "weightedInput": 4.494901193419386
         },
         {
           "node": "item:179",
           "label": "PR #179",
           "url": "https://github.com/iflytek/astron-agent/pull/179",
           "edgeWeight": 0.9,
-          "nodeScore": 4.994286716178634,
-          "weightedInput": 4.494858044560771
+          "nodeScore": 4.994334659354873,
+          "weightedInput": 4.494901193419386
         },
         {
           "node": "item:233",
           "label": "PR #233",
           "url": "https://github.com/iflytek/astron-agent/pull/233",
           "edgeWeight": 0.9,
-          "nodeScore": 4.994286716178634,
-          "weightedInput": 4.494858044560771
+          "nodeScore": 4.994334659354873,
+          "weightedInput": 4.494901193419386
         }
       ],
       "otherTermCount": 170,
-      "otherInputTotal": 380.20052037888433
+      "otherInputTotal": 380.20614807115015
     }
   ]
 }
