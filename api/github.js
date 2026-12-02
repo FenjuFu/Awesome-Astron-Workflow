@@ -1784,7 +1784,7 @@ async function handleContributions(request, response) {
   }
 
   // Cache-first: if a fresh (< 6h) detailed snapshot exists, return it
-  // immediately and queue a background refresh. This keeps /stats responsive
+  // immediately and queue a background refresh. This keeps /DevStats responsive
   // and protects us from running fetchContributionSnapshot (which fans out to
   // dozens of GitHub search/REST calls and is very prone to rate-limit) on
   // every page load. ?force=1 bypasses the cache for the explicit refresh
@@ -1799,7 +1799,7 @@ async function handleContributions(request, response) {
     const cachedSnapshot = buildCachedContributionResponse(existingCacheEntry);
     if (cachedSnapshot) {
       // Fire-and-forget background refresh so the cache stays warm even when
-      // /stats is the only thing the user opens. Uses the soft threshold so it
+      // /DevStats is the only thing the user opens. Uses the soft threshold so it
       // actually recomputes once the entry is past its prime (rather than
       // no-opping until the hard TTL), without re-fetching on every page load.
       queueContributionCacheRefresh({
