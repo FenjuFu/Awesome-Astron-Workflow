@@ -42,7 +42,7 @@ What would you like to do? Tell me which tool you want to explore or what you ne
 
 - 🌐 Explore the projects: [awesome-astron-workflow.dev/landscape](https://awesome-astron-workflow.dev/landscape)
 - 💻 Contribute: [github.com/topics/iflytek-astron](https://github.com/topics/iflytek-astron) — ⭐ Star | 🍴 Fork | 🐞 Issue | 🔧 PR. Earn community points by contributing and redeem them for rewards.
-- 🎁 Community rewards: [awesome-astron-workflow.dev/stats](https://awesome-astron-workflow.dev/stats)`,
+- 🎁 Community rewards: [awesome-astron-workflow.dev/DevStats](https://awesome-astron-workflow.dev/DevStats)`,
     'privacy.updated': 'Last updated:',
     'privacy.back': '← Back to AI Chat',
     'privacy.content': `This page explains how the Astron Learning Assistant (“AI Chat”) collects, uses, and protects information generated when you use the service. By using AI Chat, you confirm that you have read and agree to this policy.
@@ -122,7 +122,7 @@ If you have questions about this policy or your data, open an issue in the relev
 
 - 🌐 项目全景图：[awesome-astron-workflow.dev/landscape](https://awesome-astron-workflow.dev/landscape)
 - 💻 参与项目贡献：[github.com/topics/iflytek-astron](https://github.com/topics/iflytek-astron) —— ⭐ Star ｜ 🍴 Fork ｜ 🐞 Issue ｜ 🔧 PR，参与社区共建即可攒积分换好礼
-- 🎁 社区积分商城：[awesome-astron-workflow.dev/stats](https://awesome-astron-workflow.dev/stats)`,
+- 🎁 社区积分商城：[awesome-astron-workflow.dev/DevStats](https://awesome-astron-workflow.dev/DevStats)`,
     'privacy.updated': '最近更新：',
     'privacy.back': '← 返回 AI Chat',
     'privacy.content': `本页面说明 Astron 学习助手（以下简称“AI Chat”）如何收集、使用和保护你在使用过程中产生的信息。使用 AI Chat 即表示你已阅读并同意本政策。

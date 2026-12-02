@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X, Globe, ChevronDown, Sparkles } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -44,7 +44,7 @@ export default function Navigation() {
     ] },
     { href: '/activities', label: t('nav.activities'), children: [{ href: '/activities/lucky_draw', label: t('nav.luckyDraw') }] },
     { href: '/chat', label: t('nav.chat') },
-    { href: '/stats', label: t('nav.stats') },
+    { href: '/DevStats', label: t('nav.devStats') },
   ];
   const close = () => { setIsOpen(false); setOpenDropdown(null); };
   return <nav className="spark-nav" ref={nav} aria-label={zh ? '主导航' : 'Main navigation'} onKeyDown={event => {

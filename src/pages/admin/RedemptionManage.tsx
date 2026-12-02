@@ -209,10 +209,10 @@ const RedemptionManage: React.FC = () => {
             <div className="flex items-center justify-between">
               <button
                 type="button"
-                onClick={() => navigate('/stats')}
+                onClick={() => navigate('/DevStats')}
                 className="text-gray-600 hover:text-gray-800 text-sm"
               >
-                返回统计页
+                返回 DevStats
               </button>
               <button
                 type="submit"

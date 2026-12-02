@@ -38,8 +38,8 @@ const routePatterns = [
   '/demo',
   '/api-sponsorship',
   '/galaxy',
-  '/stats',
-  '/stats/admin',
+  '/DevStats',
+  '/DevStats/admin',
   '/activities',
   '/activities/quiz',
   '/activities/lucky_draw',
@@ -118,8 +118,8 @@ function App() {
           <Route path="/demo" element={<DemoHub />} />
           <Route path="/api-sponsorship" element={<ApiSponsorship />} />
           <Route path="/galaxy" element={<Suspense fallback={<div className="min-h-screen bg-slate-950 text-white p-8" role="status">Loading Astron Galaxy…</div>}><AstronGalaxy /></Suspense>} />
-          <Route path="/stats" element={<ContributionStats />} />
-          <Route path="/stats/admin" element={<RedemptionManage />} />
+          <Route path="/DevStats" element={<ContributionStats />} />
+          <Route path="/DevStats/admin" element={<RedemptionManage />} />
           <Route path="/activities" element={<ActivityList />} />
           <Route path="/activities/quiz" element={<LiveQuiz />} />
           <Route path="/activities/lucky_draw" element={<LuckyDraw />} />

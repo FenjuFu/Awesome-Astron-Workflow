@@ -114,7 +114,7 @@ test('login handler falls back to request callback when redirect uri config is u
 
   try {
     const req = {
-      query: { action: 'login', from: '/stats' },
+      query: { action: 'login', from: '/DevStats' },
       headers: {
         host: 'www.awesome-astron-workflow.dev',
         'x-forwarded-proto': 'https',
@@ -216,7 +216,7 @@ test('callback handler reuses fallback redirect uri during token exchange', asyn
       headers: {
         host: 'www.awesome-astron-workflow.dev',
         'x-forwarded-proto': 'https',
-        cookie: 'github_auth_state=state-123; github_auth_return_to=/stats',
+        cookie: 'github_auth_state=state-123; github_auth_return_to=/DevStats',
       },
     };
     const res = createResponse();
@@ -224,7 +224,7 @@ test('callback handler reuses fallback redirect uri during token exchange', asyn
     await githubHandler(req, res);
 
     assert.equal(res.statusCode, 307);
-    assert.equal(res.headers.Location, '/stats');
+    assert.equal(res.headers.Location, '/DevStats');
 
     const tokenExchange = fetchCalls.find((call) => call.url === 'https://github.com/login/oauth/access_token');
     assert.ok(tokenExchange, 'expected OAuth token exchange call');

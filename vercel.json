@@ -18,6 +18,10 @@
       "schedule": "*/10 * * * *"
     }
   ],
+  "redirects": [
+    { "source": "/stats", "destination": "/DevStats", "permanent": true },
+    { "source": "/stats/admin", "destination": "/DevStats/admin", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/activities/quiz", "destination": "/index.html" },
     {

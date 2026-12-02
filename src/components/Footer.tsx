@@ -47,8 +47,8 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="/stats" className="text-gray-400 hover:text-white transition-colors duration-200">
-                  {t('nav.stats')}
+                <a href="/DevStats" className="text-gray-400 hover:text-white transition-colors duration-200">
+                  {t('nav.devStats')}
                 </a>
               </li>
             </ul>

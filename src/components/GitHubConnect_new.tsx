@@ -132,7 +132,7 @@ const GitHubConnect: React.FC = () => {
           <div>
             <div className="font-bold text-gray-900">{data.user.name || data.user.login}</div>
             <div className="text-xs text-gray-500">
-              Stats from {new Date(data.range.from).toLocaleDateString()} to {new Date(data.range.to).toLocaleDateString()}
+              DevStats · {new Date(data.range.from).toLocaleDateString()} to {new Date(data.range.to).toLocaleDateString()}
             </div>
           </div>
         </div>
