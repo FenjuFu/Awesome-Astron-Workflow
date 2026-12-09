@@ -169,7 +169,10 @@
 </main>
 <script>
   'use strict';
-  const zh = new URLSearchParams(location.search).get('lang') === 'zh-CN';
+  const downloadLanguage = /\/christmas-match\.(zh-CN|en)\b/.exec(location.pathname)?.[1];
+  const browserLanguage = navigator.language.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en';
+  const language = new URLSearchParams(location.search).get('lang') ?? downloadLanguage ?? browserLanguage;
+  const zh = language === 'zh-CN';
   const local = (en, chinese) => zh ? chinese : en;
   const tile = (icon, en, chinese, color) => ({ icon, name: local(en, chinese), color });
   const classics = [
@@ -221,7 +224,10 @@
   const title = local('Christmas Match', '圣诞消消乐');
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   document.title = byId('heading').textContent = title;
-  byId('instructions').textContent = local('Tap a group of two or more matching tiles that share an edge.', '点击任一方块，消除上下左右相连的两个或更多同图案方块。');
+  byId('instructions').textContent = local(
+    `Tap any tile in a group of 2+ matching tiles that share an edge. Each clear uses one move. The round ends after ${moveLimit} moves.`,
+    `点击一组同图案方块中的任意一个即可消除。组内至少两个方块，且上下左右相连。每消除一组扣 1 步，${moveLimit} 步用完即结算。`,
+  );
   byId('theme-label').textContent = local('Board theme', '棋盘主题');
   byId('score-label').textContent = local('Score', '分数');
   byId('moves-label').textContent = local('Moves left', '剩余步数');
