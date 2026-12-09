@@ -36,7 +36,8 @@ export default function Playground() {
               <div className="flex flex-wrap items-center gap-2 px-4 py-3">
                 <a href={christmasUrl} download={`christmas-match.${language}.html`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-200 px-3 py-2 text-sm font-semibold text-emerald-950 hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200">
                   <Download size={16} aria-hidden="true" />
-                  {zh ? '把游戏带回家 · 下载 HTML，离线也能玩' : 'Take the game home · Download HTML for offline play'}
+                  {zh ? '把游戏带回家 · 离线也能玩' : 'Take the game home · Play offline'}
+                  <span className="sr-only">{zh ? '（下载 HTML）' : ' (Download HTML)'}</span>
                 </a>
                 <a href={christmasUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-2 py-2 text-sm font-medium text-amber-200 underline underline-offset-4">
                   {zh ? '在新标签页打开' : 'Open in a new tab'} <span aria-hidden="true">↗</span>
