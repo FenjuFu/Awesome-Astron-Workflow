@@ -169,9 +169,7 @@
 </main>
 <script>
   'use strict';
-  const downloadLanguage = /\/christmas-match\.(zh-CN|en)\b/.exec(location.pathname)?.[1];
-  const browserLanguage = navigator.language.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en';
-  const language = new URLSearchParams(location.search).get('lang') ?? downloadLanguage ?? browserLanguage;
+  const language = new URLSearchParams(location.search).get('lang') ?? document.documentElement.lang;
   const zh = language === 'zh-CN';
   const local = (en, chinese) => zh ? chinese : en;
   const tile = (icon, en, chinese, color) => ({ icon, name: local(en, chinese), color });
