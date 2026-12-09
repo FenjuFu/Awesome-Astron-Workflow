@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Match</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    background: #0b211e;
+    color: #fff7e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: clamp(12px, 3vw, 28px);
+    background:
+      radial-gradient(ellipse at 50% 0%, #285140 0%, transparent 64%),
+      linear-gradient(155deg, #132d26, #081c18 75%);
+  }
+  main { width: min(100%, 440px); margin: auto; }
+  header { text-align: center; }
+  .trim {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #f8d58a;
+    font-size: .9rem;
+    letter-spacing: .25em;
+    margin: 0;
+  }
+  .trim::before, .trim::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d7a95f);
+  }
+  .trim::after { transform: scaleX(-1); }
+  h1 {
+    margin: 3px 0 5px;
+    font: 700 clamp(1.9rem, 6vw, 3rem)/1.15 Georgia, "Songti SC", "SimSun", serif;
+  }
+  #instructions { margin: 0; font-size: .875rem; color: #d6e4d6; }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 8px;
+    margin: 14px 0 8px;
+  }
+  .board-picker { flex: 1; min-width: 0; }
+  .board-picker label { display: block; margin-bottom: 3px; color: #d6e4d6; font-size: .75rem; }
+  button, select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  select, #restart {
+    min-height: 44px;
+    border: 1px solid #668373;
+    border-radius: 10px;
+    padding: 6px 10px;
+    background: #16372d;
+    font-size: .875rem;
+    font-weight: 650;
+  }
+  select { width: 100%; }
+  #restart { background: #772e39; border-color: #cf8087; }
+  #restart:hover { background: #903944; }
+  :focus-visible { outline: 3px solid #ffda7d; outline-offset: 2px; }
+  .stats {
+    margin: 0 0 8px;
+    padding: 6px 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid #507160;
+    border-radius: 10px;
+    background: #102920;
+    color: #d6e4d6;
+    font-size: .875rem;
+  }
+  .stats strong { color: #ffe1a4; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  #board {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(3px, 1vw, 5px);
+    padding: 8px;
+    border: 1px solid #d3a658;
+    border-radius: 16px;
+    background: #0b221a;
+    box-shadow: inset 0 0 0 3px #1b3a2e, 0 12px 25px #040f0b77;
+  }
+  .tile {
+    aspect-ratio: 1;
+    display: grid;
+    min-width: 0;
+    place-items: center;
+    border: 1px solid #ffffff80;
+    border-radius: clamp(5px, 1.6vw, 9px);
+    padding: 0;
+    background: linear-gradient(150deg, #ffffffb0, transparent), var(--tile);
+    box-shadow: inset 0 -3px 0 #132c2925;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: clamp(.9rem, min(6.4vw, 5vh), 1.85rem);
+    line-height: 1;
+  }
+  @media (hover: hover) {
+    .tile:hover:not(:disabled) { filter: brightness(1.1); }
+  }
+  .tile:active:not(:disabled) { scale: .91; }
+  .tile:disabled { cursor: default; opacity: .65; }
+  .tile.arriving { animation: settle .2s ease-out; }
+  @keyframes settle {
+    from { transform: translateY(-5px); opacity: .55; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tile.arriving { animation: none; } }
+  #message {
+    min-height: 1.4em;
+    margin: 8px 0;
+    color: #ffe1a4;
+    font-size: .875rem;
+    text-align: center;
+  }
+  #collection {
+    display: flex;
+    justify-content: center;
+    gap: clamp(3px, 1.5vw, 10px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  #collection li {
+    display: grid;
+    place-items: center;
+    width: clamp(23px, 7vw, 32px);
+    aspect-ratio: 1;
+    border: 1px solid #618070;
+    border-radius: 7px;
+    background: #19372d;
+    font: clamp(.875rem, 4.4vw, 1.15rem)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="trim" aria-hidden="true">✦ ✧ ✦</p>
+    <h1 id="heading">Christmas Match</h1>
+    <p id="instructions"></p>
+  </header>
+  <div class="controls">
+    <div class="board-picker">
+      <label for="theme" id="theme-label"></label>
+      <select id="theme"></select>
+    </div>
+    <button type="button" id="restart"></button>
+  </div>
+  <p class="stats">
+    <span><span id="score-label"></span> <strong id="score">0</strong></span>
+    <span><span id="moves-label"></span> <strong id="moves">20</strong></span>
+  </p>
+  <div id="board" role="group" aria-describedby="instructions"></div>
+  <p id="message" role="status"></p>
+  <ul id="collection"></ul>
+</main>
+<script>
+  'use strict';
+  const zh = new URLSearchParams(location.search).get('lang') === 'zh-CN';
+  const local = (en, chinese) => zh ? chinese : en;
+  const tile = (icon, en, chinese, color) => ({ icon, name: local(en, chinese), color });
+  const classics = [
+    tile('🎄', 'Christmas tree', '圣诞树', '#86c995'),
+    tile('🍎', 'Red apple', '红苹果', '#f3a4ab'),
+    tile('🔔', 'Golden bell', '金铃铛', '#f8d981'),
+    tile('🦌', 'Reindeer', '驯鹿', '#d4a985'),
+  ];
+  const themes = [
+    {
+      name: local('Santa’s Workshop', '圣诞工坊'),
+      tiles: [
+        tile('🎅', 'Santa', '圣诞老人', '#f1a49e'),
+        tile('🎁', 'Ribboned gift', '礼物盒', '#aca8e6'),
+        tile('🧦', 'Christmas stocking', '圣诞袜', '#f6b991'),
+        tile('🛷', 'Sleigh', '雪橇', '#a9ccd9'),
+        tile('🧸', 'Teddy bear', '泰迪熊', '#dec3a2'),
+      ],
+    },
+    {
+      name: local('Snowy Village', '雪夜村庄'),
+      tiles: [
+        tile('⛄', 'Snowman', '雪人', '#a7d4df'),
+        tile('❄️', 'Snowflake', '雪花', '#acbcec'),
+        tile('🧣', 'Knitted scarf', '针织围巾', '#ebb3cb'),
+        tile('🕯️', 'Candle', '蜡烛', '#f4c594'),
+        tile('⭐', 'Christmas star', '圣诞星', '#d5bded'),
+      ],
+    },
+    {
+      name: local('Holiday Bakery', '圣诞烘焙坊'),
+      tiles: [
+        tile('🍪', 'Christmas cookie', '圣诞饼干', '#e5bc93'),
+        tile('🍭', 'Lollipop', '棒棒糖', '#e7b0d6'),
+        tile('☕', 'Hot cocoa', '热可可', '#b3cae1'),
+        tile('🧁', 'Festive cupcake', '节日纸杯蛋糕', '#bcb4ef'),
+        tile('🍊', 'Christmas orange', '圣诞橙', '#efb378'),
+      ],
+    },
+  ];
+
+  const size = 7;
+  const moveLimit = 20;
+  const byId = (id) => document.getElementById(id);
+  const grid = byId('board');
+  const theme = byId('theme');
+  const restart = byId('restart');
+  const status = byId('message');
+  const title = local('Christmas Match', '圣诞消消乐');
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  document.title = byId('heading').textContent = title;
+  byId('instructions').textContent = local('Tap a group of two or more matching tiles that share an edge.', '点击任一方块，消除上下左右相连的两个或更多同图案方块。');
+  byId('theme-label').textContent = local('Board theme', '棋盘主题');
+  byId('score-label').textContent = local('Score', '分数');
+  byId('moves-label').textContent = local('Moves left', '剩余步数');
+  restart.textContent = local('Restart', '重新开始');
+  grid.setAttribute('aria-label', local('Game board', '消消乐棋盘'));
+  byId('collection').setAttribute('aria-label', local('Tiles on this theme', '本主题图案'));
+  themes.forEach(({ name }, index) => theme.add(new Option(name, index)));
+
+  let palette = [];
+  let board = [];
+  let score = 0;
+  let moves = moveLimit;
+  let focusedTile = 0;
+  const randomTile = () => Math.floor(Math.random() * palette.length);
+  const neighbors = Array.from({ length: size * size }, (_, index) => {
+    const row = Math.floor(index / size);
+    const column = index % size;
+    return {
+      ArrowUp: row > 0 ? index - size : undefined,
+      ArrowDown: row < size - 1 ? index + size : undefined,
+      ArrowLeft: column > 0 ? index - 1 : undefined,
+      ArrowRight: column < size - 1 ? index + 1 : undefined,
+    };
+  });
+  const buttons = neighbors.map((directions, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tile';
+    button.addEventListener('click', () => clearGroup(index));
+    button.addEventListener('focus', () => {
+      buttons[focusedTile].tabIndex = -1;
+      focusedTile = index;
+      button.tabIndex = 0;
+    });
+    button.addEventListener('keydown', (event) => {
+      if (!Object.hasOwn(directions, event.key)) return;
+      event.preventDefault();
+      buttons[directions[event.key]]?.focus();
+    });
+    button.addEventListener('animationend', () => button.classList.remove('arriving'));
+    grid.append(button);
+    return button;
+  });
+
+  function hasMove() {
+    return board.some((value, index) => {
+      const { ArrowRight, ArrowDown } = neighbors[index];
+      return value === board[ArrowRight] || value === board[ArrowDown];
+    });
+  }
+
+  function freshBoard() {
+    do {
+      board = Array.from({ length: size * size }, randomTile);
+    } while (!hasMove() || new Set(board).size !== palette.length);
+  }
+
+  function render(changed = []) {
+    byId('score').textContent = score;
+    byId('moves').textContent = moves;
+    if (!moves && grid.contains(document.activeElement)) restart.focus();
+    buttons.forEach((button, index) => {
+      const { icon, name, color } = palette[board[index]];
+      button.textContent = icon;
+      button.dataset.tile = board[index];
+      button.style.setProperty('--tile', color);
+      button.title = name;
+      button.setAttribute('aria-label', name);
+      button.disabled = moves === 0;
+      button.tabIndex = index === focusedTile ? 0 : -1;
+      button.classList.toggle('arriving', changed.includes(index));
+    });
+  }
+
+  function clearGroup(start) {
+    if (!moves) return;
+    const value = board[start];
+    const group = new Set([start]);
+    const pending = [start];
+    while (pending.length) {
+      for (const next of Object.values(neighbors[pending.pop()])) {
+        if (board[next] !== value || group.has(next)) continue;
+        group.add(next);
+        pending.push(next);
+      }
+    }
+    if (group.size < 2) {
+      status.textContent = local('Find two matching neighbors.', '找一找上下左右相邻的同图案方块。');
+      return;
+    }
+    const earned = group.size * 10;
+    score += earned;
+    moves--;
+    const changed = [];
+    for (let column = 0; column < size; column++) {
+      let landing = (size - 1) * size + column;
+      for (let index = landing; index >= 0; index -= size) {
+        if (group.has(index)) continue;
+        board[landing] = board[index];
+        if (landing !== index) changed.push(landing);
+        landing -= size;
+      }
+      for (; landing >= 0; landing -= size) {
+        board[landing] = randomTile();
+        changed.push(landing);
+      }
+    }
+    if (!moves) {
+      status.textContent = local('Game over · Final score ' + score, '游戏结束 · 最终得分 ' + score);
+    } else if (!hasMove()) {
+      freshBoard();
+      status.textContent = local('+' + earned + ' · Board reshuffled', '+' + earned + ' 分 · 已重排棋盘');
+    } else {
+      status.textContent = local('+' + earned + ' · ' + group.size + ' tiles cleared', '+' + earned + ' 分 · 消除 ' + group.size + ' 个方块');
+    }
+    render(changed);
+  }
+
+  function reset() {
+    score = 0;
+    moves = moveLimit;
+    status.textContent = '';
+    freshBoard();
+    render();
+  }
+
+  function pickTheme() {
+    palette = [...classics, ...themes[theme.selectedIndex].tiles];
+    byId('collection').replaceChildren(...palette.map(({ name, icon }) => {
+      const item = document.createElement('li');
+      item.textContent = icon;
+      item.title = name;
+      item.setAttribute('aria-label', name);
+      return item;
+    }));
+    reset();
+  }
+
+  theme.addEventListener('change', pickTheme);
+  restart.addEventListener('click', reset);
+  pickTheme();
+</script>
+</body>
+</html>
