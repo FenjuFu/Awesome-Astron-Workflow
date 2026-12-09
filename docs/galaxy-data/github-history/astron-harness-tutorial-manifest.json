@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T01:44:02.394073+00:00",
+  "capturedAt": "2026-12-09T02:13:12.660726+00:00",
   "repository": "iflytek/astron-harness-tutorial",
   "requests": {
     "a92eb9f7ef40634f7db26832e1c1fd5f67cb10580a50e5fd065615ee55844ed4": {
@@ -7,9 +7,9 @@
         "kind": "rest",
         "path": "repos/iflytek/astron-harness-tutorial"
       },
-      "sha256": "a2ec4836efce628deff28197a80db4193714442a2f476c0b6d916c8b559c8be2",
+      "sha256": "9887803a2cc616ea9b7550caf4a2a2c5d309bd9a32d4f9d22d162a2b864ee141",
       "cache": "a92eb9f7ef40634f7db26832e1c1fd5f67cb10580a50e5fd065615ee55844ed4.json",
-      "checkedAt": "2026-12-08T01:43:52.587260+00:00",
+      "checkedAt": "2026-12-09T02:13:03.925714+00:00",
       "repository": "astron-harness-tutorial"
     },
     "d85ad6b45106ad366ba8373bf9e8ab5afd89d5c7bc2510ebcd21d1e5482dbf75": {
@@ -22,9 +22,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "86df981212266d21dd0a52bf1bf2e1c8383bebbc3a971f246bb842481319e2a6",
+      "sha256": "b55fc839424031eb36fdae12e66446e2a5fdd341230ff95a1256515affaf2975",
       "cache": "d85ad6b45106ad366ba8373bf9e8ab5afd89d5c7bc2510ebcd21d1e5482dbf75.json",
-      "checkedAt": "2026-12-08T01:43:53.811381+00:00",
+      "checkedAt": "2026-12-09T02:13:04.813386+00:00",
       "repository": "astron-harness-tutorial"
     },
     "117735e43fa5f643ecbc50d2f92c6118a20045e5aabbf91135f39f74f30b5ee0": {
@@ -37,24 +37,24 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "4304e9185d832888d29945fe477c64bf2d23d3b7a37127d2098912ead6ce63d0",
+      "sha256": "ccee8c8538f2256b33ad29ad2fef0dbde6717c17033b831ff0b7fc3bd6cb3d1b",
       "cache": "117735e43fa5f643ecbc50d2f92c6118a20045e5aabbf91135f39f74f30b5ee0.json",
-      "checkedAt": "2026-12-08T01:43:58.199710+00:00",
+      "checkedAt": "2026-12-09T02:13:08.428312+00:00",
       "repository": "astron-harness-tutorial"
     },
-    "69d073c08d66fe8268e6764de5f1dfd3dacd8ff873e06f693a0bc1f1fc53a871": {
+    "aeede762b3c6770a5f26d4625e28e92420a0b36ec294c22ecf8a011d1eb2796e": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { pullRequests(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } } mergedAt mergedBy { login avatarUrl url __typename }\n reviews(first:100) { totalCount pageInfo { hasNextPage endCursor } nodes { id submittedAt state author { login avatarUrl url __typename } } }\n commits(first:100) { totalCount pageInfo { hasNextPage endCursor } nodes { commit { oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } } } } } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "astron-harness-tutorial",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOC0wNlQwODoyNzozNFrO-3xJXA==",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOC0yMFQwOToyOTo0MFrPAAAAAQGVTHE=",
           "owner": "iflytek"
         }
       },
-      "sha256": "f352b9109507bde11d322d29852fb225ebeb51a0a923726e911591b52090396d",
-      "cache": "69d073c08d66fe8268e6764de5f1dfd3dacd8ff873e06f693a0bc1f1fc53a871.json",
-      "checkedAt": "2026-12-08T01:43:59.699044+00:00",
+      "sha256": "d782e5d89ad75d4444c1434b779328a116748b1234a282f1eed0a555b1f821e3",
+      "cache": "aeede762b3c6770a5f26d4625e28e92420a0b36ec294c22ecf8a011d1eb2796e.json",
+      "checkedAt": "2026-12-09T02:13:09.984047+00:00",
       "repository": "astron-harness-tutorial"
     },
     "f01155a9ffc15c7649fba45db28b1d346cb510a0895c1d19646c6bd3f74f636b": {
@@ -62,9 +62,9 @@
         "kind": "rest",
         "path": "repos/iflytek/astron-harness-tutorial/issues/comments?per_page=100&page=1"
       },
-      "sha256": "0e573dddb3b90307e149d244b908ed9e1a8f9856427c42c272033555dad8c698",
+      "sha256": "5fb8be4d8ffb01af9fc8ba4bdcf33acad416044e60faba4f0bdc70e4e8d8877c",
       "cache": "f01155a9ffc15c7649fba45db28b1d346cb510a0895c1d19646c6bd3f74f636b.json",
-      "checkedAt": "2026-12-08T01:44:00.254859+00:00",
+      "checkedAt": "2026-12-09T02:13:10.498752+00:00",
       "repository": "astron-harness-tutorial"
     },
     "9a0514fabd9f5c5d1b61593af9afb3f0d02726b6285f22c39e74d5baec249814": {
@@ -72,9 +72,9 @@
         "kind": "rest",
         "path": "repos/iflytek/astron-harness-tutorial/issues/comments?per_page=100&page=2"
       },
-      "sha256": "d8ed6951558f0242d46aab6d62603ade6831c6941b2163260da93b50be1e738c",
+      "sha256": "89645aa46be738c8cb0c9648c12a02a8f52b7e541421ccc8b8b790446454b4e8",
       "cache": "9a0514fabd9f5c5d1b61593af9afb3f0d02726b6285f22c39e74d5baec249814.json",
-      "checkedAt": "2026-12-08T01:44:00.645166+00:00",
+      "checkedAt": "2026-12-09T02:13:10.988392+00:00",
       "repository": "astron-harness-tutorial"
     },
     "2fc7afb9b10dadae7dc2ed38613ea9014c2339fe838e9a602a3b25c41e797016": {
@@ -84,7 +84,7 @@
       },
       "sha256": "046e0e9fc7c153562c521ba1b248676b3b8b44c7bf0442799d9bf79c99421d40",
       "cache": "2fc7afb9b10dadae7dc2ed38613ea9014c2339fe838e9a602a3b25c41e797016.json",
-      "checkedAt": "2026-12-08T01:44:01.178359+00:00",
+      "checkedAt": "2026-12-09T02:13:11.553565+00:00",
       "repository": "astron-harness-tutorial"
     },
     "42a240f9d4e5c28048131edd943f879a575dd11c8d8974dc79eb23d1cad953dc": {
@@ -98,7 +98,7 @@
       },
       "sha256": "e948ada87d2fb31fd93ea27f1f97b0aa0c8944976a8f9fb04182c0350827a816",
       "cache": "42a240f9d4e5c28048131edd943f879a575dd11c8d8974dc79eb23d1cad953dc.json",
-      "checkedAt": "2026-12-08T01:44:01.437387+00:00",
+      "checkedAt": "2026-12-09T02:13:11.794963+00:00",
       "repository": "astron-harness-tutorial"
     },
     "aec84b4b7f58dbd22bb7e3fa833f492c10f36e9e1f29b37f79f5d91526b819b9": {
@@ -114,7 +114,7 @@
       },
       "sha256": "d8283367abd3e975033395e79aa35db3dca9c7ded5e6610663f65d5dd55e8af2",
       "cache": "aec84b4b7f58dbd22bb7e3fa833f492c10f36e9e1f29b37f79f5d91526b819b9.json",
-      "checkedAt": "2026-12-08T01:44:02.086009+00:00",
+      "checkedAt": "2026-12-09T02:13:12.285041+00:00",
       "repository": "astron-harness-tutorial"
     },
     "3299ce7a5f9fe6d4aad2726f0289f392c9ec9dda60b2ddf8758e994b61da0565": {
@@ -124,7 +124,7 @@
       },
       "sha256": "304b66de129ab3160f3ee0243de0c3db1c3a2781f4ecfd06fd2bc0e493cbab4e",
       "cache": "3299ce7a5f9fe6d4aad2726f0289f392c9ec9dda60b2ddf8758e994b61da0565.json",
-      "checkedAt": "2026-12-08T01:44:02.394073+00:00",
+      "checkedAt": "2026-12-09T02:13:12.660726+00:00",
       "repository": "astron-harness-tutorial"
     }
   }
