@@ -176,15 +176,21 @@ export default function ContributionGrantClaim({ campaign, onLogout }: {
           {method && (
             <>
               <label className="block text-sm font-medium text-gray-900">
-                {text.recipient}{method === 'paypay' ? text.optional : text.required}
-                <input className={inputClass} required={method !== 'paypay'} maxLength={120} disabled={busy}
+                {text.recipient}{method === 'paypal' ? text.optional : text.required}
+                <input className={inputClass} required={method !== 'paypal'} maxLength={120} disabled={busy}
                   value={recipient} onChange={(event) => setRecipient(event.target.value)} />
               </label>
               <label className="block text-sm font-medium text-gray-900">
-                {text.account}
-                <textarea className={inputClass} required maxLength={600} rows={3} disabled={busy}
-                  aria-describedby={campaign.id + '-account-hint'}
-                  value={account} onChange={(event) => setAccount(event.target.value)} />
+                {method === 'paypal' ? text.paypalEmail : text.account}
+                {method === 'paypal' ? (
+                  <input type="email" className={inputClass} required maxLength={254} disabled={busy}
+                    aria-describedby={campaign.id + '-account-hint'}
+                    value={account} onChange={(event) => setAccount(event.target.value)} />
+                ) : (
+                  <textarea className={inputClass} required maxLength={600} rows={3} disabled={busy}
+                    aria-describedby={campaign.id + '-account-hint'}
+                    value={account} onChange={(event) => setAccount(event.target.value)} />
+                )}
                 <span id={campaign.id + '-account-hint'} className="font-normal text-gray-600">{text.accountHint[method]}</span>
               </label>
             </>

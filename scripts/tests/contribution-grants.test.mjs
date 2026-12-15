@@ -71,7 +71,8 @@ test('signed-out, unlisted, cross-origin and incomplete payment requests do not 
   assert.equal((await send(contributor, { method: 'POST', body: payment, headers: { origin: 'https://different.invalid' } })).status, 403);
   assert.equal((await send(contributor, { method: 'POST', body: { account: 'valid' } })).status, 400);
   assert.equal((await send(contributor, { method: 'POST', body: { ...payment, recipient: ' ' } })).status, 400);
-  assert.equal((await send(contributor, { method: 'POST', body: { method: 'paypay', account: '' } })).status, 400);
+  assert.equal((await send(contributor, { method: 'POST', body: { method: 'paypay', account: 'old@example.invalid' } })).status, 400);
+  assert.equal((await send(contributor, { method: 'POST', body: { method: 'paypal', account: '123456789' } })).status, 400);
   assert.equal(stored.size, 0);
 });
 
@@ -83,7 +84,7 @@ test('two eligible GitHub IDs claim separately and retries cannot replace paymen
     method: 'POST', body: { ...payment, githubId: 55, githubLogin: 'another', amountCents: 9999 },
   });
   const retry = await send(contributor, { method: 'POST', body: { ...payment, account: 'never replace' } });
-  const second = await send(another, { method: 'POST', body: { method: 'paypay', account: 'paypay-id' } });
+  const second = await send(another, { method: 'POST', body: { method: 'paypal', account: ' paypal@example.invalid ' } });
   assert.deepEqual(first.data, { status: 'submitted', login: contributor.login, amountCents: 120 });
   assert.deepEqual(first, retry);
   assert.deepEqual(first, await send(contributor));
@@ -93,6 +94,6 @@ test('two eligible GitHub IDs claim separately and retries cannot replace paymen
   const { data } = await send(owner, { admin: '1' });
   assert.deepEqual(data.records.map(({ githubId, account, recipient, contact }) => ({ githubId, account, recipient, contact })), [
     { githubId: 42, account: 'test@example.invalid', recipient: 'Test', contact: 'optional' },
-    { githubId: 43, account: 'paypay-id', recipient: '', contact: '' },
+    { githubId: 43, account: 'paypal@example.invalid', recipient: '', contact: '' },
   ]);
 });
