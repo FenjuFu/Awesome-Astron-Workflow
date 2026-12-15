@@ -5,7 +5,7 @@ const allocationVariables = new Map([
   ['astron-agent-2026-12-15', 'ASTRON_AGENT_GRANT_ALLOCATIONS'],
 ]);
 const OWNER_ID = 92919259;
-const METHODS = new Set(['alipay', 'cn_bank', 'paypay', 'international_bank']);
+const METHODS = new Set(['alipay', 'cn_bank', 'paypal', 'international_bank']);
 const CLAIMS = 'contribution_grant_claims';
 const ADMIN_FIELDS = {
   _id: 0, githubId: 1, githubLogin: 1, amountCents: 1, method: 1,
@@ -35,12 +35,14 @@ function parsePayment(body) {
 
   const { method, account, recipient = '', contact = '' } = body;
   if (typeof account !== 'string' || !account.trim() || account.length > 600) return null;
-  if (typeof recipient !== 'string' || recipient.length > 120 || (method !== 'paypay' && !recipient.trim())) {
+  const accountValue = account.trim();
+  if (method === 'paypal' && (accountValue.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(accountValue))) return null;
+  if (typeof recipient !== 'string' || recipient.length > 120 || (method !== 'paypal' && !recipient.trim())) {
     return null;
   }
   if (typeof contact !== 'string' || contact.length > 200) return null;
 
-  return { method, account: account.trim(), recipient: recipient.trim(), contact: contact.trim() };
+  return { method, account: accountValue, recipient: recipient.trim(), contact: contact.trim() };
 }
 
 function isSameOriginJson(req) {
