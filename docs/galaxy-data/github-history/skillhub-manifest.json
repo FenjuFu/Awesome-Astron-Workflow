@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-14T18:02:49.474873+00:00",
+  "capturedAt": "2026-12-15T20:42:20.165232+00:00",
   "repository": "iflytek/skillhub",
   "requests": {
     "c9a37732547e006f53532370759c3655e75dc99be84d05adced0c92bdd4d410a": {
@@ -7,9 +7,9 @@
         "kind": "rest",
         "path": "repos/iflytek/skillhub"
       },
-      "sha256": "1b10d12face45fbb1a73d277a1458ccaeb0ae3984305897fad372a20368f987f",
+      "sha256": "b20295f3ab940979bc2bf5f934306c06c4e7fab70573600257b624c50b80d3ca",
       "cache": "c9a37732547e006f53532370759c3655e75dc99be84d05adced0c92bdd4d410a.json",
-      "checkedAt": "2026-12-14T17:59:43.520205+00:00",
+      "checkedAt": "2026-12-15T20:39:48.369161+00:00",
       "repository": "skillhub"
     },
     "714034bc74204bf44a20efd375c1320db2911c93770c79d88998c81f1ff48d0e": {
@@ -22,174 +22,174 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "9bbb9e59be0eba371105eb08cbef1863d204c609b9e80ed39a6f5e6e1427e2d0",
+      "sha256": "7b710adfc4742c72f93f49edbba201f581e6c4ed4d55b1888d8055ad1b41f7ca",
       "cache": "714034bc74204bf44a20efd375c1320db2911c93770c79d88998c81f1ff48d0e.json",
-      "checkedAt": "2026-12-14T17:59:44.639672+00:00",
+      "checkedAt": "2026-12-15T20:39:49.276041+00:00",
       "repository": "skillhub"
     },
-    "1b34719c0e7b0628c84f0bad53500bf852cf4501164ea47a9e772ec9e00daf2e": {
+    "6f11e3691ad52fe2b0423890939a3b40d556fa5cab7a251e0b6a5fe3e0da6632": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0wMlQwMzo0OTo0M1rO-dKlow==",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0wMlQwNjozMToxMVrO-d3LqA==",
           "owner": "iflytek"
         }
       },
-      "sha256": "2f3f7c85b1b740020f546b5890eeda7500e933661113a53b2a4bc20c69edd580",
-      "cache": "1b34719c0e7b0628c84f0bad53500bf852cf4501164ea47a9e772ec9e00daf2e.json",
-      "checkedAt": "2026-12-14T17:59:45.709939+00:00",
+      "sha256": "8e00994cb897d52a3690673255fe58425180565db950b06713146580fd13abb6",
+      "cache": "6f11e3691ad52fe2b0423890939a3b40d556fa5cab7a251e0b6a5fe3e0da6632.json",
+      "checkedAt": "2026-12-15T20:39:50.044603+00:00",
       "repository": "skillhub"
     },
-    "47452792fe16669a9327e0f80d251d8862d4dfc3ae8fd304d0292e028c517c59": {
+    "46e34c40c1307cae12d77c05ddf84a13e0d48527090399dba7081d4026b6f77f": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0xMFQwMjoyODo0MlrO_H5CRA==",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0xMFQwODo0NTowMlrO_JiD2A==",
           "owner": "iflytek"
         }
       },
-      "sha256": "a088cdf6fd6bc5c58b990fe9b38b3fd23dbdc37df83c9ddf44b3737ddd052965",
-      "cache": "47452792fe16669a9327e0f80d251d8862d4dfc3ae8fd304d0292e028c517c59.json",
-      "checkedAt": "2026-12-14T17:59:46.763459+00:00",
+      "sha256": "a70248ed7ff8b5ed2b6ec8b8480cf4b3242e6f8a503874ccd0b97b8f5ed8ced4",
+      "cache": "46e34c40c1307cae12d77c05ddf84a13e0d48527090399dba7081d4026b6f77f.json",
+      "checkedAt": "2026-12-15T20:39:50.902474+00:00",
       "repository": "skillhub"
     },
-    "e1a25ac75f35998d145bb104f9de4cdad7e075f812029b51535e06f77dbdbf3d": {
+    "8cba9ce9d2b788571dbc16c02ddac28c1c9c26d483fd7c87393146ff47040c00": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0yNFQwNjoyNToxNVrPAAAAAQGNK4M=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0yNFQwOTozNDozOFrPAAAAAQGcjK4=",
           "owner": "iflytek"
         }
       },
-      "sha256": "2661bacffe581770517ab67b4ee8ce761994b7d9d0e53b9a5ba67aa7cd9b774d",
-      "cache": "e1a25ac75f35998d145bb104f9de4cdad7e075f812029b51535e06f77dbdbf3d.json",
-      "checkedAt": "2026-12-14T17:59:47.721746+00:00",
+      "sha256": "7532f6c9bdcca9d6c0de3484eb27f294e47912fd35645c41b68f8eee232f3dd8",
+      "cache": "8cba9ce9d2b788571dbc16c02ddac28c1c9c26d483fd7c87393146ff47040c00.json",
+      "checkedAt": "2026-12-15T20:39:51.622940+00:00",
       "repository": "skillhub"
     },
-    "d2816cd10dcb3c217a9adedc959d959f109a2f568cf699c88fbfdc29d7f88655": {
+    "52b79939fe2ba4050ab8b0057c1482bfa2f2aff19c3c82f83c194eb42defd9cf": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNS0yN1QwODoyMDo0NlrPAAAAAQ4OAmU=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNS0yOFQwNjo1OTozNFrPAAAAAQ6CUOM=",
           "owner": "iflytek"
         }
       },
-      "sha256": "d1517c9e2e4e4f8ee638103653892ce4fa36cfc240ce52a4a645de1abf96f49a",
-      "cache": "d2816cd10dcb3c217a9adedc959d959f109a2f568cf699c88fbfdc29d7f88655.json",
-      "checkedAt": "2026-12-14T17:59:48.545589+00:00",
+      "sha256": "fa0c991e33b4af359080e38e1f656b0f0d08141722baf770e870a9a0512fae5c",
+      "cache": "52b79939fe2ba4050ab8b0057c1482bfa2f2aff19c3c82f83c194eb42defd9cf.json",
+      "checkedAt": "2026-12-15T20:39:52.346797+00:00",
       "repository": "skillhub"
     },
-    "09ea74c139e11da0b9f3fe3b0378e6aef0b4bdfb194baf6f42e75c3c49145170": {
+    "3f7ba181ef49143dc734ed180aab0c345c0bb238fd208fb6cf9b77724063dd0d": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNi0xOVQwMjowNzozMFrPAAAAARf7n5U=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNi0yMVQwMTo1ODo1OFrPAAAAARit414=",
           "owner": "iflytek"
         }
       },
-      "sha256": "bce5413c6b3f8cbdf730213e657a57c7e06b92cec9c20d26ade43a4126459fa3",
-      "cache": "09ea74c139e11da0b9f3fe3b0378e6aef0b4bdfb194baf6f42e75c3c49145170.json",
-      "checkedAt": "2026-12-14T17:59:49.504883+00:00",
+      "sha256": "df341b07cef3b713ac8ea7fbe25409d3d8c13bc97322b45cb112c678170b47a5",
+      "cache": "3f7ba181ef49143dc734ed180aab0c345c0bb238fd208fb6cf9b77724063dd0d.json",
+      "checkedAt": "2026-12-15T20:39:53.058810+00:00",
       "repository": "skillhub"
     },
-    "c8c887ec200f960c02fbf08093b3571b70d876b7ae81471d87484e9fb28e7bf8": {
+    "afc8b732c093f6606d85bb74139865d3816b2a95241f77f444bad153e0c7a7cc": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNy0yOVQwMjowMTo0N1rPAAAAASpMrNM=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wNy0yOVQwMjowMTo1MFrPAAAAASpMraE=",
           "owner": "iflytek"
         }
       },
-      "sha256": "8f88c52640496e38cda92972c21713b59314c4b089bc765d809b1155c44c2c70",
-      "cache": "c8c887ec200f960c02fbf08093b3571b70d876b7ae81471d87484e9fb28e7bf8.json",
-      "checkedAt": "2026-12-14T17:59:50.529226+00:00",
+      "sha256": "20ade819ba451c2727cd13a99fbe9b8c937a575b7d8ecd76c18800c8366e9f07",
+      "cache": "afc8b732c093f6606d85bb74139865d3816b2a95241f77f444bad153e0c7a7cc.json",
+      "checkedAt": "2026-12-15T20:39:53.778535+00:00",
       "repository": "skillhub"
     },
-    "d496eb0376196c26948f9b981fd9dc712a5ba776b8f0d9b964f19b4d2cb1f133": {
+    "2444c322c07ccff8851f253978db9d78ddc0da8d42134a4b781f90015c43c682": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOC0xMVQxMDoxNzoyM1rPAAAAATEev_g=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOC0xMlQwNjo1MzozM1rPAAAAATGoNaY=",
           "owner": "iflytek"
         }
       },
-      "sha256": "f476a96c877725758b7fcfdb68111730ef47b88b71fe24416bc22c7204a41a79",
-      "cache": "d496eb0376196c26948f9b981fd9dc712a5ba776b8f0d9b964f19b4d2cb1f133.json",
-      "checkedAt": "2026-12-14T17:59:51.531558+00:00",
+      "sha256": "10abd94776483f45b8b3470de7eeed622bb7565b81626a9f873a0896ae1ea75e",
+      "cache": "2444c322c07ccff8851f253978db9d78ddc0da8d42134a4b781f90015c43c682.json",
+      "checkedAt": "2026-12-15T20:39:54.489063+00:00",
       "repository": "skillhub"
     },
-    "fe22c641844942fe66a109e74c5656844075c8704f9a867621caf917b29e26b5": {
+    "7e5ae2471e0efb9b0f0629558c7f041f38ff5dc69001c604fb138ba0a9778f96": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOS0wMVQxMTo0MDoxNFrPAAAAATyUzd8=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOS0wMlQwMzozMTozN1rPAAAAAT0PX9s=",
           "owner": "iflytek"
         }
       },
-      "sha256": "cb52820ccac146c87a68650cdd3b828dfc02eaf93e339d28e20fd3fcd3daa244",
-      "cache": "fe22c641844942fe66a109e74c5656844075c8704f9a867621caf917b29e26b5.json",
-      "checkedAt": "2026-12-14T17:59:52.490396+00:00",
+      "sha256": "fdb882e8739e87f5234b64657916656b5416e5b92ba305464c1bd332928a6692",
+      "cache": "7e5ae2471e0efb9b0f0629558c7f041f38ff5dc69001c604fb138ba0a9778f96.json",
+      "checkedAt": "2026-12-15T20:39:55.278160+00:00",
       "repository": "skillhub"
     },
-    "a335202cc73dd46af86f7bd55b26f0cc2498546bb74cb465c74f3c1fff8be815": {
+    "2d679223fc5468edcfa829c86d5388f792f2ddb636a077473ec6a9cec5bce13c": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOS0yMFQwMjoxNTo1OVrPAAAAAUi69l0=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0wOS0yMFQwMjozODo0NFrPAAAAAUi8pD4=",
           "owner": "iflytek"
         }
       },
-      "sha256": "27c3deefc03a8f509283063ae6186717159d1d766b7db770971e7ce8b8202bba",
-      "cache": "a335202cc73dd46af86f7bd55b26f0cc2498546bb74cb465c74f3c1fff8be815.json",
-      "checkedAt": "2026-12-14T17:59:53.340981+00:00",
+      "sha256": "b21f913166d91124a7d8f8275e5896d226aa022bd37e91f0d3383af8a86d95d1",
+      "cache": "2d679223fc5468edcfa829c86d5388f792f2ddb636a077473ec6a9cec5bce13c.json",
+      "checkedAt": "2026-12-15T20:39:55.988235+00:00",
       "repository": "skillhub"
     },
-    "aa9c5a6a9cc47c8cf2010e6283c34c77866f6a7082563ec1a914b3f2af71f9d7": {
+    "f6c07b7ca0e01ff6dfbffdaa2bc903fd243b29f4607239c7b3c4772d41e76346": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0xMC0yMVQwNTo1OToyNFrPAAAAAWL1ZTw=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0xMC0yMVQwNjowMDo0MVrPAAAAAWL1mWQ=",
           "owner": "iflytek"
         }
       },
-      "sha256": "a73923a4cc04a258f65d8cf3b0b0dbbbd19f05ba5de80b0e3f717c5c9af9dd14",
-      "cache": "aa9c5a6a9cc47c8cf2010e6283c34c77866f6a7082563ec1a914b3f2af71f9d7.json",
-      "checkedAt": "2026-12-14T17:59:54.324544+00:00",
+      "sha256": "9c3c78161c8cb177084db8501e64299aae21268aa552141e3b6a456ca0d40522",
+      "cache": "f6c07b7ca0e01ff6dfbffdaa2bc903fd243b29f4607239c7b3c4772d41e76346.json",
+      "checkedAt": "2026-12-15T20:39:56.709008+00:00",
       "repository": "skillhub"
     },
-    "052a5cfc35ef67276c48cd3503ab41b6c77d80ebd084cdcf707567540f469615": {
+    "5682fc211a408a0db4547a9afce0fec3992a04f0dfbec46099563c79986a28a5": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$after:String) { repository(owner:$owner,name:$name) { issues(first:30,after:$after,orderBy:{field:CREATED_AT,direction:ASC}) { totalCount pageInfo { hasNextPage endCursor } nodes { id number url createdAt updatedAt closedAt author { login avatarUrl url __typename }\n timelineItems(first:100,itemTypes:[CLOSED_EVENT]) { totalCount pageInfo { hasNextPage endCursor } nodes { __typename ... on ClosedEvent { id createdAt actor { login avatarUrl url __typename } } } }  } } } rateLimit { remaining resetAt cost } }",
         "variables": {
           "name": "skillhub",
-          "after": "Y3Vyc29yOnYyOpK0MjAyNi0xMS0yMFQwMjo0MTo1NlrPAAAAAYOk30E=",
+          "after": "Y3Vyc29yOnYyOpK0MjAyNi0xMS0yMFQwNzoyNzo0MFrPAAAAAYPX9Bo=",
           "owner": "iflytek"
         }
       },
-      "sha256": "a5336e8790f90e9c36cc0fbe575965415ea5c5c7ea40b30131ff184bc420f4e0",
-      "cache": "052a5cfc35ef67276c48cd3503ab41b6c77d80ebd084cdcf707567540f469615.json",
-      "checkedAt": "2026-12-14T17:59:55.204901+00:00",
+      "sha256": "ac1d5e873a38b0707eaecc20eca95dd2e06156e57018181253fc39a03583165e",
+      "cache": "5682fc211a408a0db4547a9afce0fec3992a04f0dfbec46099563c79986a28a5.json",
+      "checkedAt": "2026-12-15T20:39:57.358940+00:00",
       "repository": "skillhub"
     },
     "1d0a4ccefc3da2ceb7e85654db9cf942193636753c4156e760ff4990293c7000": {
@@ -202,9 +202,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "79505b85c5c98d9778183947223346ca4cea5eca2bd4ef41eadd51989c58a6c0",
+      "sha256": "987d42103f9faa6f7a66db252bac614674945b569adad3603a0d9c2ff63f33c2",
       "cache": "1d0a4ccefc3da2ceb7e85654db9cf942193636753c4156e760ff4990293c7000.json",
-      "checkedAt": "2026-12-14T17:59:58.866117+00:00",
+      "checkedAt": "2026-12-15T20:40:01.021247+00:00",
       "repository": "skillhub"
     },
     "edff501ac201088fb1468b1f0187a4ebb06067777dcaf54bef2894bbe6568abc": {
@@ -218,7 +218,7 @@
       },
       "sha256": "f535d4e057beb826d90597f4babdaf8fded35332541aac250815e8e491a92091",
       "cache": "edff501ac201088fb1468b1f0187a4ebb06067777dcaf54bef2894bbe6568abc.json",
-      "checkedAt": "2026-12-14T17:59:59.858579+00:00",
+      "checkedAt": "2026-12-15T20:40:01.590107+00:00",
       "repository": "skillhub"
     },
     "8f441aa261d49d696070dd2f4a862b662f53489b4af22a905d7969ea6d574ee9": {
@@ -232,7 +232,7 @@
       },
       "sha256": "eb9c5f580ff1b9381cc2770b248763f275b194d87e68b4099a9f7b0901f1fda8",
       "cache": "8f441aa261d49d696070dd2f4a862b662f53489b4af22a905d7969ea6d574ee9.json",
-      "checkedAt": "2026-12-14T18:00:00.583208+00:00",
+      "checkedAt": "2026-12-15T20:40:02.322729+00:00",
       "repository": "skillhub"
     },
     "81e4359323b8380326ea4cfd529b724597ce26f4cb58e1e765dd2a970ea535a9": {
@@ -246,7 +246,7 @@
       },
       "sha256": "2634ba1a4c2720b7221a77f3da91d44c4dbcf89c018ea095f1ccb2125f32928f",
       "cache": "81e4359323b8380326ea4cfd529b724597ce26f4cb58e1e765dd2a970ea535a9.json",
-      "checkedAt": "2026-12-14T18:00:01.484608+00:00",
+      "checkedAt": "2026-12-15T20:40:02.977985+00:00",
       "repository": "skillhub"
     },
     "d4ef9d7ffbde7434d935f21d868d0f9b5f5bad9cdbf97463f6ab2782bd93245e": {
@@ -260,7 +260,7 @@
       },
       "sha256": "c6fbdf36ab613b5a4c298137f9612e99194657cb127fe458abd279fbc666016e",
       "cache": "d4ef9d7ffbde7434d935f21d868d0f9b5f5bad9cdbf97463f6ab2782bd93245e.json",
-      "checkedAt": "2026-12-14T18:00:02.259212+00:00",
+      "checkedAt": "2026-12-15T20:40:03.456099+00:00",
       "repository": "skillhub"
     },
     "1051194e89d6aec642ec4045b0b00438275a6b9d1853e0ba25c9a727b32788f2": {
@@ -273,7 +273,7 @@
       },
       "sha256": "1fe1d228293434f8b4294e23f50840e5cbc43b7b31164a511d25647067d8705e",
       "cache": "1051194e89d6aec642ec4045b0b00438275a6b9d1853e0ba25c9a727b32788f2.json",
-      "checkedAt": "2026-12-14T18:00:02.702151+00:00",
+      "checkedAt": "2026-12-15T20:40:03.715290+00:00",
       "repository": "skillhub"
     },
     "f5d2c997bd35d61030d416ea2867771e9831586fc635dae3efdd45e66953798e": {
@@ -289,7 +289,7 @@
       },
       "sha256": "bc9637fddf67cd62e89850befe94de772e832c82112c0f1290c5d97050c16d8b",
       "cache": "f5d2c997bd35d61030d416ea2867771e9831586fc635dae3efdd45e66953798e.json",
-      "checkedAt": "2026-12-14T18:00:04.170493+00:00",
+      "checkedAt": "2026-12-15T20:40:04.912918+00:00",
       "repository": "skillhub"
     },
     "c95f9803310c552455be79ceb867b3d2f946f99a074fca6649ecd01f1717a107": {
@@ -305,7 +305,7 @@
       },
       "sha256": "07457a1de7bb92e2482c61e02e75177a543a25f3dfa0d6ba1e36da2bb6040784",
       "cache": "c95f9803310c552455be79ceb867b3d2f946f99a074fca6649ecd01f1717a107.json",
-      "checkedAt": "2026-12-14T18:00:05.030482+00:00",
+      "checkedAt": "2026-12-15T20:40:05.495729+00:00",
       "repository": "skillhub"
     },
     "bf5b905e18549164e5fc70f5cf08197a9f957eb58f762a72a75329ac14014843": {
@@ -321,7 +321,7 @@
       },
       "sha256": "eae667ae29949d8a401ae744e067ae9285001f03c684d15b341b6e5130dcd2c1",
       "cache": "bf5b905e18549164e5fc70f5cf08197a9f957eb58f762a72a75329ac14014843.json",
-      "checkedAt": "2026-12-14T18:00:05.691619+00:00",
+      "checkedAt": "2026-12-15T20:40:05.860495+00:00",
       "repository": "skillhub"
     },
     "a23a44dd0bfbdbefe8c08ebe8f7eec150ff22fe6409bc47e59280d8ee337bf2a": {
@@ -334,9 +334,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "814e0a675f1deab6098c1c3628ce4b761fae789c3d95f2565804e615108065ea",
+      "sha256": "4eebba04524c55f6de34d8ed0e4cbc634537b8972da769ee47accdb4c31e7a1a",
       "cache": "a23a44dd0bfbdbefe8c08ebe8f7eec150ff22fe6409bc47e59280d8ee337bf2a.json",
-      "checkedAt": "2026-12-14T18:00:08.899499+00:00",
+      "checkedAt": "2026-12-15T20:40:08.974288+00:00",
       "repository": "skillhub"
     },
     "3d7fe6ad059581c9e3f9ebcdc4e7e18a2981af63acea7672be277358e4275aac": {
@@ -349,9 +349,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "62d48c9574587bcd96a386fe88576b860ff622ff591ebbdd27fb6a92077a8951",
+      "sha256": "9588c698614502da83f8c8386e550294aa3367d7e14f3184ae1aa5f24dc71655",
       "cache": "3d7fe6ad059581c9e3f9ebcdc4e7e18a2981af63acea7672be277358e4275aac.json",
-      "checkedAt": "2026-12-14T18:00:12.842701+00:00",
+      "checkedAt": "2026-12-15T20:40:12.424175+00:00",
       "repository": "skillhub"
     },
     "df0d5fde22189926edf2b5babde70fb168219f55dac73f4445d946a685788dce": {
@@ -365,7 +365,7 @@
       },
       "sha256": "7c89c57f1805c1566919368a1322fa8e8b2b5c494416e1d3b7cc6014237f7cbf",
       "cache": "df0d5fde22189926edf2b5babde70fb168219f55dac73f4445d946a685788dce.json",
-      "checkedAt": "2026-12-14T18:00:13.936872+00:00",
+      "checkedAt": "2026-12-15T20:40:13.018964+00:00",
       "repository": "skillhub"
     },
     "9a7d5a464c48b2b863de614b8638c1f4c1b7150dcab594355f9c09ca30a4606c": {
@@ -379,7 +379,7 @@
       },
       "sha256": "ce57eb978d4514f2a2c5212f6c197c9b5579e5187d1a678a81d8323d385ba0a8",
       "cache": "9a7d5a464c48b2b863de614b8638c1f4c1b7150dcab594355f9c09ca30a4606c.json",
-      "checkedAt": "2026-12-14T18:00:14.950221+00:00",
+      "checkedAt": "2026-12-15T20:40:13.561634+00:00",
       "repository": "skillhub"
     },
     "d6f9d04103efe02e59ad5f222924980d14541abace2a4b32e0ece96b7f863cb1": {
@@ -392,7 +392,7 @@
       },
       "sha256": "1e3a9a7db8c7f09d3f7286c38d3dd73fcf8740afe31334e4b8f268b59a141214",
       "cache": "d6f9d04103efe02e59ad5f222924980d14541abace2a4b32e0ece96b7f863cb1.json",
-      "checkedAt": "2026-12-14T18:00:15.343998+00:00",
+      "checkedAt": "2026-12-15T20:40:13.819890+00:00",
       "repository": "skillhub"
     },
     "9dde80102c68d966053be84c3495eccafc2031680827689aef3f5b9158e39e44": {
@@ -402,7 +402,7 @@
       },
       "sha256": "2fdbc84b4a34bcdf28a89746e0824022c33e9ef2c607ab9d52028880f49241f5",
       "cache": "9dde80102c68d966053be84c3495eccafc2031680827689aef3f5b9158e39e44.json",
-      "checkedAt": "2026-12-14T18:00:16.416154+00:00",
+      "checkedAt": "2026-12-15T20:40:15.673127+00:00",
       "repository": "skillhub"
     },
     "48b26326c65ba2b3d8f74c15db31cdf156e62a9aab6e44ebd73471cbdc1ef017": {
@@ -412,7 +412,7 @@
       },
       "sha256": "af0652cdca52af73a9e5fc5010546353d1613b9d42f2fb82f1447728b6436121",
       "cache": "48b26326c65ba2b3d8f74c15db31cdf156e62a9aab6e44ebd73471cbdc1ef017.json",
-      "checkedAt": "2026-12-14T18:00:17.160369+00:00",
+      "checkedAt": "2026-12-15T20:40:16.354180+00:00",
       "repository": "skillhub"
     },
     "a4b37057de17fa832d486c42b0970cd051bd741301b8848fd75cb29fa00a9453": {
@@ -422,7 +422,7 @@
       },
       "sha256": "9c03a7cd8d18cc014e24bc63d91ff8c4b5b52cc41b3299bb27ae0562db4285ad",
       "cache": "a4b37057de17fa832d486c42b0970cd051bd741301b8848fd75cb29fa00a9453.json",
-      "checkedAt": "2026-12-14T18:00:17.857284+00:00",
+      "checkedAt": "2026-12-15T20:40:16.821844+00:00",
       "repository": "skillhub"
     },
     "95450cad230ba18c0891fe723c0f8bdd2c2e5c91eb2051b858fda353d0352a4f": {
@@ -432,7 +432,7 @@
       },
       "sha256": "cf4414c8acfd7b3c0f86b17310541ba58d042ae2aa7ea925f616881bc6b682f7",
       "cache": "95450cad230ba18c0891fe723c0f8bdd2c2e5c91eb2051b858fda353d0352a4f.json",
-      "checkedAt": "2026-12-14T18:00:18.587647+00:00",
+      "checkedAt": "2026-12-15T20:40:17.408276+00:00",
       "repository": "skillhub"
     },
     "a5a4f91672366b5bd81d56541abc44f3c8d5342b7538813611ec1f5fd46d9cde": {
@@ -496,7 +496,7 @@
       },
       "sha256": "f5a68dc234b3c3de095fbb63c10add8712375a3d590b78201a46e3db7c99ee63",
       "cache": "a5a4f91672366b5bd81d56541abc44f3c8d5342b7538813611ec1f5fd46d9cde.json",
-      "checkedAt": "2026-12-14T18:00:19.268500+00:00",
+      "checkedAt": "2026-12-15T20:40:17.813077+00:00",
       "repository": "skillhub"
     },
     "174a306be46af45c07fb96377fbf3b0941af973594d5c245f7f43655002dbe1a": {
@@ -560,7 +560,7 @@
       },
       "sha256": "0dbb420fd2a17fbd2e2f944f2a03898b4bc67518fdcf868233b3d75b341f8148",
       "cache": "174a306be46af45c07fb96377fbf3b0941af973594d5c245f7f43655002dbe1a.json",
-      "checkedAt": "2026-12-14T18:00:19.892483+00:00",
+      "checkedAt": "2026-12-15T20:40:18.243063+00:00",
       "repository": "skillhub"
     },
     "f9d344b3379dded4062cbb34fda48730d40bee6e2051743b25be5892e69d89e9": {
@@ -624,7 +624,7 @@
       },
       "sha256": "82317d35704967297eef06906db0b5a87b4d10f7d0854c9b83d24d8d7be22ce7",
       "cache": "f9d344b3379dded4062cbb34fda48730d40bee6e2051743b25be5892e69d89e9.json",
-      "checkedAt": "2026-12-14T18:00:20.574834+00:00",
+      "checkedAt": "2026-12-15T20:40:18.608397+00:00",
       "repository": "skillhub"
     },
     "761361059ae407e070d553947aeb978cbe8da1fc5a12384bab83e4a02d4068e8": {
@@ -688,7 +688,7 @@
       },
       "sha256": "b2ffa799aee62fbe6fca0a38a8e6fe5ed93e0ef071985712cae84ebf29dc46a2",
       "cache": "761361059ae407e070d553947aeb978cbe8da1fc5a12384bab83e4a02d4068e8.json",
-      "checkedAt": "2026-12-14T18:00:21.313799+00:00",
+      "checkedAt": "2026-12-15T20:40:19.033276+00:00",
       "repository": "skillhub"
     },
     "e870a61d8b4293efd903b8c13cfdd52f482fd0215028e50f9abcb7a2550da72f": {
@@ -752,7 +752,7 @@
       },
       "sha256": "c8876a003143c9d3b6fa60fa29a68a08ba36544c2caa74d7da3129db1a169810",
       "cache": "e870a61d8b4293efd903b8c13cfdd52f482fd0215028e50f9abcb7a2550da72f.json",
-      "checkedAt": "2026-12-14T18:00:22.045109+00:00",
+      "checkedAt": "2026-12-15T20:40:19.504246+00:00",
       "repository": "skillhub"
     },
     "4d9006f950d9e422bc378f46b01fb35f1baea2cfd99b57b9be1fb552bf3fc317": {
@@ -816,7 +816,7 @@
       },
       "sha256": "030d973203b76bb7572615e3f2228135b4d3d6a18faa71dba32c07825e1ce20b",
       "cache": "4d9006f950d9e422bc378f46b01fb35f1baea2cfd99b57b9be1fb552bf3fc317.json",
-      "checkedAt": "2026-12-14T18:00:22.704823+00:00",
+      "checkedAt": "2026-12-15T20:40:20.679606+00:00",
       "repository": "skillhub"
     },
     "834bc65fecfca25e412ea7e97d8792373c93d485bb1a148ff3a652e49d55a783": {
@@ -880,7 +880,7 @@
       },
       "sha256": "293b9c319f2358f2829e6073c6a98f8f9b0cd081219028b542a96bdce47e8a9c",
       "cache": "834bc65fecfca25e412ea7e97d8792373c93d485bb1a148ff3a652e49d55a783.json",
-      "checkedAt": "2026-12-14T18:00:23.550453+00:00",
+      "checkedAt": "2026-12-15T20:40:21.028740+00:00",
       "repository": "skillhub"
     },
     "59132c305b46bdb4ca708b6ed9486551d1c8568a6c64ce8d2e3ee77e5b048ef4": {
@@ -922,7 +922,7 @@
       },
       "sha256": "7a2d4b36ae72b0f357816c566fb872cb42176df62c4fb3be8a084191862ba6dd",
       "cache": "59132c305b46bdb4ca708b6ed9486551d1c8568a6c64ce8d2e3ee77e5b048ef4.json",
-      "checkedAt": "2026-12-14T18:00:24.398004+00:00",
+      "checkedAt": "2026-12-15T20:40:21.474370+00:00",
       "repository": "skillhub"
     },
     "6537b1ca8ba9f32037aef462af09943148c431d54350e41846a4e7a90ae9bf5d": {
@@ -935,9 +935,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "798b2ff569807d3f9bd98da62f3331e7de018dc3e500a89b79bd6abe1b225f7e",
+      "sha256": "4c0ff3bb1ff1d0f2c85506007162682fc0ac09a936641f70ccf07979b75d847e",
       "cache": "6537b1ca8ba9f32037aef462af09943148c431d54350e41846a4e7a90ae9bf5d.json",
-      "checkedAt": "2026-12-14T18:00:27.471031+00:00",
+      "checkedAt": "2026-12-15T20:40:23.892620+00:00",
       "repository": "skillhub"
     },
     "0bacf7a4383ce720a7f5e58e27288ca56a243becbe40e5fe05fc4dc8c3857d56": {
@@ -950,9 +950,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "ee5c65b8fd53779e6c40bc17ab08ddd9de4d36c1c9e550cef9eab3eada131446",
+      "sha256": "ec48b33326685df07d43c70a331cfc2cb46480b5058b60662f01eb9ae95ee6f5",
       "cache": "0bacf7a4383ce720a7f5e58e27288ca56a243becbe40e5fe05fc4dc8c3857d56.json",
-      "checkedAt": "2026-12-14T18:00:31.101554+00:00",
+      "checkedAt": "2026-12-15T20:40:27.034826+00:00",
       "repository": "skillhub"
     },
     "e6571717dd387dadb3c9533cc9aa5f5b24a426ccf50b6f0f5b73bbfe0d7066ce": {
@@ -965,9 +965,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "1a6070ad3dc362842b29012ee579a3d8616fd82ce352fb66af4595c046ff6312",
+      "sha256": "ebd8f8e9252b1f728f40d031c676678af48f347153e8fe837d1e9cd8cb159288",
       "cache": "e6571717dd387dadb3c9533cc9aa5f5b24a426ccf50b6f0f5b73bbfe0d7066ce.json",
-      "checkedAt": "2026-12-14T18:00:34.612497+00:00",
+      "checkedAt": "2026-12-15T20:40:30.676641+00:00",
       "repository": "skillhub"
     },
     "d112426e4dd8521479bb722a2cc2226a70e449a360b9b422d89dae104bff60df": {
@@ -981,7 +981,7 @@
       },
       "sha256": "acb349d792c85a53c934c628cea4e7cdaf115f640318a91cbe359dc2189c4939",
       "cache": "d112426e4dd8521479bb722a2cc2226a70e449a360b9b422d89dae104bff60df.json",
-      "checkedAt": "2026-12-14T18:00:35.490937+00:00",
+      "checkedAt": "2026-12-15T20:40:31.248687+00:00",
       "repository": "skillhub"
     },
     "0ad283ce05f6572805ede34333832dad64966651af1cdd21a768bbd240506278": {
@@ -995,7 +995,7 @@
       },
       "sha256": "aa850f9ef57b283de6b014a7b136f9b3282333f2bc56a160f8582693dbbe266e",
       "cache": "0ad283ce05f6572805ede34333832dad64966651af1cdd21a768bbd240506278.json",
-      "checkedAt": "2026-12-14T18:00:36.386005+00:00",
+      "checkedAt": "2026-12-15T20:40:31.718146+00:00",
       "repository": "skillhub"
     },
     "ce5a3787c471e4e73ae0c308895d8c8a0a35cfeaf5a2428ac6c276b8420ef49a": {
@@ -1008,7 +1008,7 @@
       },
       "sha256": "fb129a7cb891211263e36763bceb3c65f89e7ed43db0fcbda863bbfc711c9085",
       "cache": "ce5a3787c471e4e73ae0c308895d8c8a0a35cfeaf5a2428ac6c276b8420ef49a.json",
-      "checkedAt": "2026-12-14T18:00:36.865450+00:00",
+      "checkedAt": "2026-12-15T20:40:32.022003+00:00",
       "repository": "skillhub"
     },
     "6396917faab18134382a5157f26829f546acdf5460c0937c83dad5c888f842fa": {
@@ -1018,7 +1018,7 @@
       },
       "sha256": "be8ffd3475a552c857d9a42ab31466386a9cf6011326d200c29b197a6bd2c8c5",
       "cache": "6396917faab18134382a5157f26829f546acdf5460c0937c83dad5c888f842fa.json",
-      "checkedAt": "2026-12-14T18:00:38.017668+00:00",
+      "checkedAt": "2026-12-15T20:40:33.245224+00:00",
       "repository": "skillhub"
     },
     "9fbe6bfb2a9a9130c72e8ca2e99ba31274dc57fc3b79248fa2159e9041e33f82": {
@@ -1028,7 +1028,7 @@
       },
       "sha256": "2b8bbde6a727c93cf116529d28c830f2f841f521d3d00e02c1e8252fc447cfc1",
       "cache": "9fbe6bfb2a9a9130c72e8ca2e99ba31274dc57fc3b79248fa2159e9041e33f82.json",
-      "checkedAt": "2026-12-14T18:00:38.737293+00:00",
+      "checkedAt": "2026-12-15T20:40:33.717015+00:00",
       "repository": "skillhub"
     },
     "2eb87de24e197238053986630766955662d32c715c008d8d5b1b07309e191cb3": {
@@ -1038,7 +1038,7 @@
       },
       "sha256": "a61e983d806d26896a6749aec8cd5e5da8745cb81e84d86db89bb1072131ae77",
       "cache": "2eb87de24e197238053986630766955662d32c715c008d8d5b1b07309e191cb3.json",
-      "checkedAt": "2026-12-14T18:00:39.399801+00:00",
+      "checkedAt": "2026-12-15T20:40:34.167895+00:00",
       "repository": "skillhub"
     },
     "adb078ff3f4254f5f948b0ee0675a3b21d64b7dcde2f629021a2f003e8630bcd": {
@@ -1048,7 +1048,7 @@
       },
       "sha256": "3e0820ff7405a84e15540f8dbec05524eb793e3021d17d21a4291f1b3c213574",
       "cache": "adb078ff3f4254f5f948b0ee0675a3b21d64b7dcde2f629021a2f003e8630bcd.json",
-      "checkedAt": "2026-12-14T18:00:40.100333+00:00",
+      "checkedAt": "2026-12-15T20:40:34.955389+00:00",
       "repository": "skillhub"
     },
     "acd626400accf3c4f26da9dea272521e0bf9bac5e9cfca08f8f284a66997dded": {
@@ -1058,7 +1058,7 @@
       },
       "sha256": "047d580e5200f68f097e34aa82cff99b918cbf4376f14cdb57f3194c9eb79140",
       "cache": "acd626400accf3c4f26da9dea272521e0bf9bac5e9cfca08f8f284a66997dded.json",
-      "checkedAt": "2026-12-14T18:00:40.836328+00:00",
+      "checkedAt": "2026-12-15T20:40:35.581562+00:00",
       "repository": "skillhub"
     },
     "34ffd96adb316ed4214b565fd556a3b0b9e638a1ca600449efca45f1485538f8": {
@@ -1068,7 +1068,7 @@
       },
       "sha256": "4b8e74b9b06e01384cede678989c97ca1a26ffa1eb5cfc6bbf0e04394078af8b",
       "cache": "34ffd96adb316ed4214b565fd556a3b0b9e638a1ca600449efca45f1485538f8.json",
-      "checkedAt": "2026-12-14T18:00:41.472602+00:00",
+      "checkedAt": "2026-12-15T20:40:36.047352+00:00",
       "repository": "skillhub"
     },
     "31f49df834f9445bd62916904879093545cfb9c1e0b3765e3f7438b6c8e7d798": {
@@ -1132,7 +1132,7 @@
       },
       "sha256": "037188a9a2ed7fc9f8e34e1bebd9070c36675857db0db4ebde1a177aa89d527b",
       "cache": "31f49df834f9445bd62916904879093545cfb9c1e0b3765e3f7438b6c8e7d798.json",
-      "checkedAt": "2026-12-14T18:00:42.149769+00:00",
+      "checkedAt": "2026-12-15T20:40:36.645116+00:00",
       "repository": "skillhub"
     },
     "03bdba2a0f1cab486ed091e19f3af331f124694c48915744622f91148fb6cd7f": {
@@ -1196,7 +1196,7 @@
       },
       "sha256": "9f34f401285cd674c9c32d9c5c71fd5cf52de06be6656f5a7c4711c55968c5b1",
       "cache": "03bdba2a0f1cab486ed091e19f3af331f124694c48915744622f91148fb6cd7f.json",
-      "checkedAt": "2026-12-14T18:00:42.764879+00:00",
+      "checkedAt": "2026-12-15T20:40:37.024270+00:00",
       "repository": "skillhub"
     },
     "7d8f938a5aed13c8d58ac2800f40eac548decbec70b61a6a0ec9495240f60e58": {
@@ -1260,7 +1260,7 @@
       },
       "sha256": "7c888dcfa9860dc989fdeff2d5adf9226fe5f928a6df968ee3b662c2b8e04da2",
       "cache": "7d8f938a5aed13c8d58ac2800f40eac548decbec70b61a6a0ec9495240f60e58.json",
-      "checkedAt": "2026-12-14T18:00:43.494322+00:00",
+      "checkedAt": "2026-12-15T20:40:37.519063+00:00",
       "repository": "skillhub"
     },
     "d980c8244bd5c2e64b86a9549561c039189428dc11be0faa897f7fe13e8d0b2d": {
@@ -1293,7 +1293,7 @@
       },
       "sha256": "86855ffc98d37c35edbc7a89577bd4bd1f3a77b317f06a834adddf0eaa3359ad",
       "cache": "d980c8244bd5c2e64b86a9549561c039189428dc11be0faa897f7fe13e8d0b2d.json",
-      "checkedAt": "2026-12-14T18:00:43.997008+00:00",
+      "checkedAt": "2026-12-15T20:40:37.900128+00:00",
       "repository": "skillhub"
     },
     "b45a2340b9fbdaa541d18d2f6aed6e13d74b51cb542307cf216af2b0fc8ea429": {
@@ -1307,7 +1307,7 @@
       },
       "sha256": "acb349d792c85a53c934c628cea4e7cdaf115f640318a91cbe359dc2189c4939",
       "cache": "b45a2340b9fbdaa541d18d2f6aed6e13d74b51cb542307cf216af2b0fc8ea429.json",
-      "checkedAt": "2026-12-14T18:00:44.870974+00:00",
+      "checkedAt": "2026-12-15T20:40:38.515513+00:00",
       "repository": "skillhub"
     },
     "022c7c996a983bfd579009fc0d288ba62334bf2657e634a6b4b9d0623a4061a3": {
@@ -1321,7 +1321,7 @@
       },
       "sha256": "a66e26068d526bb2deaebe87cd69c08dba5066613aba66455c993cf1b9385db1",
       "cache": "022c7c996a983bfd579009fc0d288ba62334bf2657e634a6b4b9d0623a4061a3.json",
-      "checkedAt": "2026-12-14T18:00:45.676270+00:00",
+      "checkedAt": "2026-12-15T20:40:39.022445+00:00",
       "repository": "skillhub"
     },
     "76e2513b571444d44d31d2477f37417d0fa4714d7fb3e0d4911dc262390310d1": {
@@ -1334,7 +1334,7 @@
       },
       "sha256": "0a8f9376ebfbda2fb22c84b71d101e6f71c9cab05c8ae17a5889edbbef9fb70e",
       "cache": "76e2513b571444d44d31d2477f37417d0fa4714d7fb3e0d4911dc262390310d1.json",
-      "checkedAt": "2026-12-14T18:00:46.084200+00:00",
+      "checkedAt": "2026-12-15T20:40:39.254083+00:00",
       "repository": "skillhub"
     },
     "fbf84e4fc75acc1764035461282bb06ac45bf259ce07689a8f23fb9488a79ba9": {
@@ -1344,7 +1344,7 @@
       },
       "sha256": "8530a82507f0c645495087832897f09b46ed2b97412c47500ac6b660cf1ce52b",
       "cache": "fbf84e4fc75acc1764035461282bb06ac45bf259ce07689a8f23fb9488a79ba9.json",
-      "checkedAt": "2026-12-14T18:00:47.261596+00:00",
+      "checkedAt": "2026-12-15T20:40:40.584636+00:00",
       "repository": "skillhub"
     },
     "350c4a3520e1ea216e34f6d0274ef6ce5fde19ea2548f2996ee7501ef1efb891": {
@@ -1354,7 +1354,7 @@
       },
       "sha256": "4404d6e6bca5bdf29e6e6865df5f19bfc85aae00f1002fe10f778efa57f98c8c",
       "cache": "350c4a3520e1ea216e34f6d0274ef6ce5fde19ea2548f2996ee7501ef1efb891.json",
-      "checkedAt": "2026-12-14T18:00:47.960648+00:00",
+      "checkedAt": "2026-12-15T20:40:41.039228+00:00",
       "repository": "skillhub"
     },
     "0e996711d1c61ea2faaf9882a687fb4fd2c83a5f2d00345c2aca685f47755f89": {
@@ -1364,7 +1364,7 @@
       },
       "sha256": "4b7f84cab141d489b3fe9ca00c414df459f539c9ed8ec4319484480db956229c",
       "cache": "0e996711d1c61ea2faaf9882a687fb4fd2c83a5f2d00345c2aca685f47755f89.json",
-      "checkedAt": "2026-12-14T18:00:48.636952+00:00",
+      "checkedAt": "2026-12-15T20:40:41.583787+00:00",
       "repository": "skillhub"
     },
     "68a75d0a5a01ddc90a8ae7a784b88f7e5e32af0625f18e8b97e6dce876eeb8be": {
@@ -1374,7 +1374,7 @@
       },
       "sha256": "5f7294cde98594955b18af47ff8f0af2238986271b0fc66d9baad1c6a62fc13e",
       "cache": "68a75d0a5a01ddc90a8ae7a784b88f7e5e32af0625f18e8b97e6dce876eeb8be.json",
-      "checkedAt": "2026-12-14T18:00:49.360412+00:00",
+      "checkedAt": "2026-12-15T20:40:42.021512+00:00",
       "repository": "skillhub"
     },
     "8385a5b6a680cbe6156e1e45fe1ec261b4fa9e2cfed407733e7794f3cf86baf1": {
@@ -1384,7 +1384,7 @@
       },
       "sha256": "ec524881c1a1c3e94cbb3b142142cda6a09c1410b93c9b5a7b63a1f9e4e185b3",
       "cache": "8385a5b6a680cbe6156e1e45fe1ec261b4fa9e2cfed407733e7794f3cf86baf1.json",
-      "checkedAt": "2026-12-14T18:00:50.089819+00:00",
+      "checkedAt": "2026-12-15T20:40:42.414690+00:00",
       "repository": "skillhub"
     },
     "d427f03d4cbe51a8fc5d1e49bbefe2bc89cd05f25f57ae9e1fde8ad705042b7d": {
@@ -1394,7 +1394,7 @@
       },
       "sha256": "d497876639f683ba4c1cf01637c95b3f1435e14437d32b62951d2b6d1feda3b0",
       "cache": "d427f03d4cbe51a8fc5d1e49bbefe2bc89cd05f25f57ae9e1fde8ad705042b7d.json",
-      "checkedAt": "2026-12-14T18:00:50.762126+00:00",
+      "checkedAt": "2026-12-15T20:40:42.781171+00:00",
       "repository": "skillhub"
     },
     "845ca7874028ca9d035f2c993bd0acb09bc8cb4e38fe149bf1387976ea54b355": {
@@ -1427,7 +1427,7 @@
       },
       "sha256": "c13faeaa994effac36d652f0d5fe3c20bbd9d414adb810a56b674a1e354f2b0c",
       "cache": "845ca7874028ca9d035f2c993bd0acb09bc8cb4e38fe149bf1387976ea54b355.json",
-      "checkedAt": "2026-12-14T18:00:51.512243+00:00",
+      "checkedAt": "2026-12-15T20:40:43.126594+00:00",
       "repository": "skillhub"
     },
     "ab761e6c5eb0257713aa13aecfaf1715d6121300619fe6ed3e308ab8754d589c": {
@@ -1441,7 +1441,7 @@
       },
       "sha256": "ef49b588950293e21e92251173c4a6653b236feba533c337b81d7efff7af45a1",
       "cache": "ab761e6c5eb0257713aa13aecfaf1715d6121300619fe6ed3e308ab8754d589c.json",
-      "checkedAt": "2026-12-14T18:00:52.603279+00:00",
+      "checkedAt": "2026-12-15T20:40:43.786181+00:00",
       "repository": "skillhub"
     },
     "6199631b45cd98aee09bedecead85f9090a47addf2f5a084c332cc1f6b5b4b27": {
@@ -1455,7 +1455,7 @@
       },
       "sha256": "2b22922ba137cd3d64e189a5a4056c105f1ab2bec588e58786e244589b639ae3",
       "cache": "6199631b45cd98aee09bedecead85f9090a47addf2f5a084c332cc1f6b5b4b27.json",
-      "checkedAt": "2026-12-14T18:00:53.371521+00:00",
+      "checkedAt": "2026-12-15T20:40:44.323943+00:00",
       "repository": "skillhub"
     },
     "beeb68e7fee680dcf99b7c908678974482df650d4d7daf1ede57abd03ff49e5b": {
@@ -1468,7 +1468,7 @@
       },
       "sha256": "3c50a6dc581c9da0750bbe07f2617d7e4ecb191483bfeda75732cdedc3da427a",
       "cache": "beeb68e7fee680dcf99b7c908678974482df650d4d7daf1ede57abd03ff49e5b.json",
-      "checkedAt": "2026-12-14T18:00:53.853906+00:00",
+      "checkedAt": "2026-12-15T20:40:44.547770+00:00",
       "repository": "skillhub"
     },
     "ddc5f3d96976e28bd8bb5ea6a267b8b832f8b6bdec920ece93cb73d5588dd0ed": {
@@ -1478,7 +1478,7 @@
       },
       "sha256": "d1c0fb2bb2fd23dda89ad0223690a563fe379bd36595bd06920d9c3fa28c68a1",
       "cache": "ddc5f3d96976e28bd8bb5ea6a267b8b832f8b6bdec920ece93cb73d5588dd0ed.json",
-      "checkedAt": "2026-12-14T18:00:54.960447+00:00",
+      "checkedAt": "2026-12-15T20:40:46.118174+00:00",
       "repository": "skillhub"
     },
     "ac6b9adc30213a96f1cc7b3b8477a1f9a2ae5d1fdb105882e1517134a94a0b8f": {
@@ -1488,7 +1488,7 @@
       },
       "sha256": "5e7c35599692532cd6c32611295a7de55d4fd6be0a5e9b536fb00993deb7f16b",
       "cache": "ac6b9adc30213a96f1cc7b3b8477a1f9a2ae5d1fdb105882e1517134a94a0b8f.json",
-      "checkedAt": "2026-12-14T18:00:55.621477+00:00",
+      "checkedAt": "2026-12-15T20:40:46.511778+00:00",
       "repository": "skillhub"
     },
     "100edc9ce930dea2ad1aea63439dc603bae77d0d88dc022ab80472d140ed5339": {
@@ -1498,7 +1498,7 @@
       },
       "sha256": "a80c896eca4d0cb77e41d0c5116c35fd60b6a2b5658ecedfe3614c5d70c87e55",
       "cache": "100edc9ce930dea2ad1aea63439dc603bae77d0d88dc022ab80472d140ed5339.json",
-      "checkedAt": "2026-12-14T18:00:56.459650+00:00",
+      "checkedAt": "2026-12-15T20:40:46.995028+00:00",
       "repository": "skillhub"
     },
     "43527d256e83e762b1399debdb67199a4c2687d18cadbbe0d3b6d98fab435ae5": {
@@ -1508,7 +1508,7 @@
       },
       "sha256": "546ca43a35297454c554424452ffc354f68a1e67499de7ffd5620cb41106b17b",
       "cache": "43527d256e83e762b1399debdb67199a4c2687d18cadbbe0d3b6d98fab435ae5.json",
-      "checkedAt": "2026-12-14T18:00:57.136254+00:00",
+      "checkedAt": "2026-12-15T20:40:47.435391+00:00",
       "repository": "skillhub"
     },
     "6c9e644ca3b3b7dc18de58f4aaf68a65572bc2b0f2deb2c847f501541fcfa24c": {
@@ -1518,7 +1518,7 @@
       },
       "sha256": "c3be0c750ea5eae31ebc5742e02dffc006d2b0b20f8048373554d62059f4835c",
       "cache": "6c9e644ca3b3b7dc18de58f4aaf68a65572bc2b0f2deb2c847f501541fcfa24c.json",
-      "checkedAt": "2026-12-14T18:00:57.828252+00:00",
+      "checkedAt": "2026-12-15T20:40:47.856048+00:00",
       "repository": "skillhub"
     },
     "5b5b8f1b31b249e54b47c22963557b6d41dd350f57b94c67d064fd6995e73a8e": {
@@ -1528,7 +1528,7 @@
       },
       "sha256": "9a035f0eb002d687b48dda2060adb7e5b63491785d1d7241ff4eb0df6a3ef97a",
       "cache": "5b5b8f1b31b249e54b47c22963557b6d41dd350f57b94c67d064fd6995e73a8e.json",
-      "checkedAt": "2026-12-14T18:00:58.610940+00:00",
+      "checkedAt": "2026-12-15T20:40:48.281575+00:00",
       "repository": "skillhub"
     },
     "a43eb9a6948a1c458bc34ceb72c23258f142128930beb066818255b445065fb1": {
@@ -1570,7 +1570,7 @@
       },
       "sha256": "2ba7247ebca98432f4166c88a0bbefccc5268f9167c62639aeb025368ec991a1",
       "cache": "a43eb9a6948a1c458bc34ceb72c23258f142128930beb066818255b445065fb1.json",
-      "checkedAt": "2026-12-14T18:00:59.139651+00:00",
+      "checkedAt": "2026-12-15T20:40:48.696020+00:00",
       "repository": "skillhub"
     },
     "bfa44b0a533aa09ffb7d4374be7f8447f0750240c04d67ff91f548648476b2ad": {
@@ -1583,9 +1583,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "3b9ff0332664e64f1181f3457650393a05c9af15e97684c418a2836d8b430018",
+      "sha256": "0b8c1d4be9689b0a6668467680ab80e653a82193f4c248096cf2fff22669968c",
       "cache": "bfa44b0a533aa09ffb7d4374be7f8447f0750240c04d67ff91f548648476b2ad.json",
-      "checkedAt": "2026-12-14T18:01:01.830634+00:00",
+      "checkedAt": "2026-12-15T20:40:50.811367+00:00",
       "repository": "skillhub"
     },
     "4ebbf6a5a35bdf1e3df0d8e98fcfb8ac977f1af8e8cd21c685165b01fc4b59f1": {
@@ -1598,9 +1598,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "a02a9c74dc0b0a0b64b380beed1500e5e1b86a97ebfe9a0625e9ec26cc8b6161",
+      "sha256": "d20d75d670da22ac46e5094b035539de247aaf881438f9440866d521f66a585d",
       "cache": "4ebbf6a5a35bdf1e3df0d8e98fcfb8ac977f1af8e8cd21c685165b01fc4b59f1.json",
-      "checkedAt": "2026-12-14T18:01:04.936419+00:00",
+      "checkedAt": "2026-12-15T20:40:53.953054+00:00",
       "repository": "skillhub"
     },
     "e0b399cdb5ebf88133b3ccfc89b5744ef2c3de91a1b9253071037a4e74e04ad3": {
@@ -1613,9 +1613,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "3b8cef67fe8763c6456fa77fef72ee0bb9756eb2b5319e53ec138afc1f344e7a",
+      "sha256": "1c8e8498473d4a043b2b62365692e3dafabe39f46b25c5e623ee259647d77265",
       "cache": "e0b399cdb5ebf88133b3ccfc89b5744ef2c3de91a1b9253071037a4e74e04ad3.json",
-      "checkedAt": "2026-12-14T18:01:08.010965+00:00",
+      "checkedAt": "2026-12-15T20:40:56.892770+00:00",
       "repository": "skillhub"
     },
     "da11de376ae6825e94b60bfa7ce0ab2243e6d995ff74103999e7af61ccbe75f0": {
@@ -1629,7 +1629,7 @@
       },
       "sha256": "4e7dc0a29bdfb6c451f35ee78acf63bf9cceb58abf770306e25837863ec48870",
       "cache": "da11de376ae6825e94b60bfa7ce0ab2243e6d995ff74103999e7af61ccbe75f0.json",
-      "checkedAt": "2026-12-14T18:01:08.728536+00:00",
+      "checkedAt": "2026-12-15T20:40:57.387119+00:00",
       "repository": "skillhub"
     },
     "8f5286a5ebe78cbd026fd7a804969b87d571e3c93e19d0759186ce0aacf9a5e2": {
@@ -1643,7 +1643,7 @@
       },
       "sha256": "87a3ca10f20c68bc67db101c5f4836901a2e0eef69a1e8af075012947cc3e07d",
       "cache": "8f5286a5ebe78cbd026fd7a804969b87d571e3c93e19d0759186ce0aacf9a5e2.json",
-      "checkedAt": "2026-12-14T18:01:09.445020+00:00",
+      "checkedAt": "2026-12-15T20:40:57.745511+00:00",
       "repository": "skillhub"
     },
     "4a0d3401c869378374a484efda54ec2a8c62673e8a6e546a1f79a47f476e3823": {
@@ -1656,9 +1656,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "daa8d80ef1ec88b4fff1e25817f9fbe75f6478a507831a93324fe4a8b737113a",
+      "sha256": "39a49f82ebe646a4de4acefb67b82bedd7aa938cd7f704bfbe78d411dcbae1dd",
       "cache": "4a0d3401c869378374a484efda54ec2a8c62673e8a6e546a1f79a47f476e3823.json",
-      "checkedAt": "2026-12-14T18:01:12.926984+00:00",
+      "checkedAt": "2026-12-15T20:41:01.957659+00:00",
       "repository": "skillhub"
     },
     "bc70b4c6126d7b6d4f7fcfc9570dbcc56a37c52737ec67bbda29ab7e2a745876": {
@@ -1672,7 +1672,7 @@
       },
       "sha256": "60d9778549c5c67cbf26d136897fbd61e4b48cf9e3e05af6f58db12aebab075b",
       "cache": "bc70b4c6126d7b6d4f7fcfc9570dbcc56a37c52737ec67bbda29ab7e2a745876.json",
-      "checkedAt": "2026-12-14T18:01:14.051959+00:00",
+      "checkedAt": "2026-12-15T20:41:02.392089+00:00",
       "repository": "skillhub"
     },
     "0ae5c4ca350ea1c85243ced74728bda57c6dbbb918475d1a617185d550396b66": {
@@ -1685,9 +1685,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "6936d4225d2f747bd44774e7e5270cac42dfcf3dc546535fdc80e802efd0ac21",
+      "sha256": "da6262588a45744171c8b3c3780d2107f21dca808c641de708b831edcc358c1a",
       "cache": "0ae5c4ca350ea1c85243ced74728bda57c6dbbb918475d1a617185d550396b66.json",
-      "checkedAt": "2026-12-14T18:01:16.670919+00:00",
+      "checkedAt": "2026-12-15T20:41:04.952664+00:00",
       "repository": "skillhub"
     },
     "a4d6cf64f2116d36f6aa88b604bfa079a97e3e83f8b79032d6ec07a32e7ba116": {
@@ -1700,9 +1700,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "cf3207587986f229a44de88c590d5fe21ad615cd082957fd7489476221a013f0",
+      "sha256": "02e866b22c9f116980cbd9489a70b1e14b4b547c4f1ebe595a569efdbe2ac7f7",
       "cache": "a4d6cf64f2116d36f6aa88b604bfa079a97e3e83f8b79032d6ec07a32e7ba116.json",
-      "checkedAt": "2026-12-14T18:01:20.159723+00:00",
+      "checkedAt": "2026-12-15T20:41:08.572406+00:00",
       "repository": "skillhub"
     },
     "4c25b4753cb603472afd35ba6287d18917401e72a366aa018858c2808d81ef1e": {
@@ -1715,9 +1715,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "1a7fec43a774609ccf4618c9dbe532d4e0ff4099ebdb75095e7ba701ed9b9ef4",
+      "sha256": "b54e6647b5bc7a4a72a03d0499bf75e1da20b79aec135bf5463e231ad317a318",
       "cache": "4c25b4753cb603472afd35ba6287d18917401e72a366aa018858c2808d81ef1e.json",
-      "checkedAt": "2026-12-14T18:01:23.188568+00:00",
+      "checkedAt": "2026-12-15T20:41:12.259849+00:00",
       "repository": "skillhub"
     },
     "2e6ea28b1a7541533053982d2780409e421c1a1898587355b8e587f3a57b304a": {
@@ -1731,7 +1731,7 @@
       },
       "sha256": "3ec9a154a3ea772d67b348bd221c74746de09b9e4da909df7ee6694126c4e94c",
       "cache": "2e6ea28b1a7541533053982d2780409e421c1a1898587355b8e587f3a57b304a.json",
-      "checkedAt": "2026-12-14T18:01:23.797891+00:00",
+      "checkedAt": "2026-12-15T20:41:12.689954+00:00",
       "repository": "skillhub"
     },
     "5dc250c77e0ab4534713439eed86f3ee43c6bae72d912b134798dc7e7446478b": {
@@ -1744,9 +1744,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "f6a61b20cc10afc50751e18e9ecc68b6bd4401242cbedd46add3d824e056b6c5",
+      "sha256": "2bffcbab4afcf8a250c512aac3526c8dc6c150c102c05813ad1ab0b8851f48e3",
       "cache": "5dc250c77e0ab4534713439eed86f3ee43c6bae72d912b134798dc7e7446478b.json",
-      "checkedAt": "2026-12-14T18:01:26.429730+00:00",
+      "checkedAt": "2026-12-15T20:41:15.231212+00:00",
       "repository": "skillhub"
     },
     "62cbbf84eabf7abc07d37c74a87efbe52436ef8b92c1edc0887e798d8cf5963e": {
@@ -1759,9 +1759,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "72186a2f54ca3bdd6f2bff4abf52ec889306b203781fe9cf749aff5decaa73e5",
+      "sha256": "22043c665e8ec94f836cde81227e0639158b4baf92a3d41a0931de84ce91d288",
       "cache": "62cbbf84eabf7abc07d37c74a87efbe52436ef8b92c1edc0887e798d8cf5963e.json",
-      "checkedAt": "2026-12-14T18:01:29.219938+00:00",
+      "checkedAt": "2026-12-15T20:41:17.894970+00:00",
       "repository": "skillhub"
     },
     "7d0495a1661bc34e3969aca5cb76bea0c995a5481ebde5a92da7ed2b622feaab": {
@@ -1774,9 +1774,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "668e171f42b591225b45b88712b827ca45140d7a2d8a275739a0340ab2c012e6",
+      "sha256": "4ceaa46f2fa91ab8634b0a0b0cbc2fbae81c45296c4433a4a1c4074871e54324",
       "cache": "7d0495a1661bc34e3969aca5cb76bea0c995a5481ebde5a92da7ed2b622feaab.json",
-      "checkedAt": "2026-12-14T18:01:33.053841+00:00",
+      "checkedAt": "2026-12-15T20:41:21.052385+00:00",
       "repository": "skillhub"
     },
     "c3c1626a667326f8bd54aee23f10fe19ccc7047c0d8cb71eb627b3e4a2962fe1": {
@@ -1789,9 +1789,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "359b85309c052ebb0b2f87f786cf2b413b53203b98fa89d1af8b5a08128672ba",
+      "sha256": "f17465981f14918322f63c00a18e67c10679beebcdc9dff453217c7941a46b92",
       "cache": "c3c1626a667326f8bd54aee23f10fe19ccc7047c0d8cb71eb627b3e4a2962fe1.json",
-      "checkedAt": "2026-12-14T18:01:36.122178+00:00",
+      "checkedAt": "2026-12-15T20:41:23.540740+00:00",
       "repository": "skillhub"
     },
     "0231e64dc789520df9fb43da077d80f308dec0ed2375dae2d62144c96a83fe32": {
@@ -1804,9 +1804,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "598a260be451caa162fbd8222f60cdd2c8d08ba76bd6c10baa9580d62c90775f",
+      "sha256": "ab90d97b2765c0255fb3986993ec81232f2fd318ea437f2e1a09b6fc0938328d",
       "cache": "0231e64dc789520df9fb43da077d80f308dec0ed2375dae2d62144c96a83fe32.json",
-      "checkedAt": "2026-12-14T18:01:39.594629+00:00",
+      "checkedAt": "2026-12-15T20:41:26.446516+00:00",
       "repository": "skillhub"
     },
     "7ded6c1aab313fc22b2a26ee9e60c10389b8a8747c666dde1abca627fe0ed779": {
@@ -1819,9 +1819,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "98b5cebd58c137716255d4883d20a1f5486fa544ca3e3675aa3abfa37379f7af",
+      "sha256": "21f05fa4562185488d710b5083bb981ba289d001728c9db359a303aeeba87d6c",
       "cache": "7ded6c1aab313fc22b2a26ee9e60c10389b8a8747c666dde1abca627fe0ed779.json",
-      "checkedAt": "2026-12-14T18:01:43.335710+00:00",
+      "checkedAt": "2026-12-15T20:41:30.141782+00:00",
       "repository": "skillhub"
     },
     "68eb4375e0bb2b340ee06161bc23d146b405364db4f317f27877321394d2436a": {
@@ -1834,9 +1834,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "bbd39145fab036f499ab7fe252b1d79cfae64591a000ff6b8b5d31cb4874087a",
+      "sha256": "7e85fca4c8ce34ebde8263ad144c4913ff2887745b8aafd978d9aa25f32bf701",
       "cache": "68eb4375e0bb2b340ee06161bc23d146b405364db4f317f27877321394d2436a.json",
-      "checkedAt": "2026-12-14T18:01:45.767713+00:00",
+      "checkedAt": "2026-12-15T20:41:32.853244+00:00",
       "repository": "skillhub"
     },
     "38958d132e7fa19c83d9c77e842aca5ec8845ed778e40f556a707b117e6dd5b6": {
@@ -1849,9 +1849,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "2916457457d28d351261635064fda711db4dcb53ce9cf4c46d6cc04c57f081c5",
+      "sha256": "d6f20ed196a9d85d9d849ca596d5f7409c65d888cb92ea2b5b92149ea49169cd",
       "cache": "38958d132e7fa19c83d9c77e842aca5ec8845ed778e40f556a707b117e6dd5b6.json",
-      "checkedAt": "2026-12-14T18:01:49.576123+00:00",
+      "checkedAt": "2026-12-15T20:41:35.816944+00:00",
       "repository": "skillhub"
     },
     "a07879cb5a6f6ceb68d4c830f6096d1e23083dbaf189c4481dc26aedd64b06ce": {
@@ -1864,9 +1864,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "88906b8b0daa0f3ab8aae07bfbfd76fa5f07ed139d1d8847672d05c2f29b6746",
+      "sha256": "fe7c6a992964c238476e1733fa3365a48b24c92b2802bf808e3d948fa0aa18a9",
       "cache": "a07879cb5a6f6ceb68d4c830f6096d1e23083dbaf189c4481dc26aedd64b06ce.json",
-      "checkedAt": "2026-12-14T18:01:52.112620+00:00",
+      "checkedAt": "2026-12-15T20:41:38.393661+00:00",
       "repository": "skillhub"
     },
     "7a3e060215b9e34ff1cb01e30bdc48f92583c7026586e71a865a256db38130b7": {
@@ -1879,9 +1879,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "359723c77b20153b6c3107c5ec24c9a48f2c3fe19591b2dcb95afaeb4ea10aad",
+      "sha256": "50a94f90f4940e46ec8fef89715371cd1cf891882865988fc9d2a0c2466ad305",
       "cache": "7a3e060215b9e34ff1cb01e30bdc48f92583c7026586e71a865a256db38130b7.json",
-      "checkedAt": "2026-12-14T18:01:56.181008+00:00",
+      "checkedAt": "2026-12-15T20:41:41.220613+00:00",
       "repository": "skillhub"
     },
     "d339c4cf22437b338bc540194a2f26f906c9086fe45155d894ee58131b568e84": {
@@ -1894,9 +1894,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "398f550accb415133438cf95927a3eabaeb8a2842534067a77db8b4ec8287449",
+      "sha256": "6c11f328236e06f2e5adb26149871bee3aa83db69b14cb856db9d387c03f040f",
       "cache": "d339c4cf22437b338bc540194a2f26f906c9086fe45155d894ee58131b568e84.json",
-      "checkedAt": "2026-12-14T18:01:58.709063+00:00",
+      "checkedAt": "2026-12-15T20:41:43.678740+00:00",
       "repository": "skillhub"
     },
     "251afb6b19d6122ea4769d3ca75c2dd453f903d489b7bfcf51c79d4c89d72b74": {
@@ -1909,9 +1909,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "30f85c1ca03f56ac8609b533ff446677865d51f69d74054d0c493e49628cafa0",
+      "sha256": "31d7563e90d954cf95278fb7a170cf557d868ba970b88e11b8dd18112095e274",
       "cache": "251afb6b19d6122ea4769d3ca75c2dd453f903d489b7bfcf51c79d4c89d72b74.json",
-      "checkedAt": "2026-12-14T18:02:02.290733+00:00",
+      "checkedAt": "2026-12-15T20:41:47.090159+00:00",
       "repository": "skillhub"
     },
     "5902206e32e192e7e118c475ebfd0869cbf4d6309ba9305c613276fc3f4a9601": {
@@ -1924,9 +1924,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "3f6665c9fdb49251f97d72998ea7ce13e2e883a07ba65a6e50d6f841aa2a9110",
+      "sha256": "d9813aaef6d8079d7f5a90ae1474659945c555e027f0a7b0fb80d62070ccd9f4",
       "cache": "5902206e32e192e7e118c475ebfd0869cbf4d6309ba9305c613276fc3f4a9601.json",
-      "checkedAt": "2026-12-14T18:02:05.562298+00:00",
+      "checkedAt": "2026-12-15T20:41:49.326081+00:00",
       "repository": "skillhub"
     },
     "76d4bb92b22f94d3ad019ef4a6a3ddaeab6e68871face0352a2b3b68c6883567": {
@@ -1939,9 +1939,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "751f8893930e51d0aca014cbbbde5d5f5002853e3ab22f9bae7a5fd46c84950a",
+      "sha256": "0db2789f116792ce192c648c49ba48e899e8c166980fbfe1d58cf9542b088ebe",
       "cache": "76d4bb92b22f94d3ad019ef4a6a3ddaeab6e68871face0352a2b3b68c6883567.json",
-      "checkedAt": "2026-12-14T18:02:08.253536+00:00",
+      "checkedAt": "2026-12-15T20:41:51.855041+00:00",
       "repository": "skillhub"
     },
     "7c85c1d30cd5e44b652d15c84c6fcd2777a7e0d69b587201b8666fd077a94982": {
@@ -1954,9 +1954,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "576329b11dbd28f4f9e0f6d72c1a0356867cd0386b80d4fb8f2391d72bdcdb39",
+      "sha256": "f1df419e00cf217a5bb4f1f947b1da6a6d56b22c79501432817ae586c0ee0284",
       "cache": "7c85c1d30cd5e44b652d15c84c6fcd2777a7e0d69b587201b8666fd077a94982.json",
-      "checkedAt": "2026-12-14T18:02:10.615642+00:00",
+      "checkedAt": "2026-12-15T20:41:55.159644+00:00",
       "repository": "skillhub"
     },
     "28e2abc4f8816e90f78c35192de43127a96ad24d71e0308a16e4c90f3e4b0f3c": {
@@ -1969,9 +1969,9 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "a5443cbbb7fbd19715019bee98948dd689b51d191093964ca6d5cd338643364c",
+      "sha256": "44d4496300ffa2364bed5ffb7820dee1e355ceedc03389b3b94f4646fc972498",
       "cache": "28e2abc4f8816e90f78c35192de43127a96ad24d71e0308a16e4c90f3e4b0f3c.json",
-      "checkedAt": "2026-12-14T18:02:11.304217+00:00",
+      "checkedAt": "2026-12-15T20:41:56.346579+00:00",
       "repository": "skillhub"
     },
     "88acd373190b9e4a39f630cdd6e6ce3b4b45b770353b670c6c943e7a8924a00f": {
@@ -1981,7 +1981,7 @@
       },
       "sha256": "7e3f525165bedb694e02ab35b9d1170e030700ea7bd91755d76455569fce0b9f",
       "cache": "88acd373190b9e4a39f630cdd6e6ce3b4b45b770353b670c6c943e7a8924a00f.json",
-      "checkedAt": "2026-12-14T18:02:12.149034+00:00",
+      "checkedAt": "2026-12-15T20:41:56.823757+00:00",
       "repository": "skillhub"
     },
     "a61a6951ab86a24d240399fd59fff7707940a4b7525531285a84a7d8d8dd4cd4": {
@@ -1991,7 +1991,7 @@
       },
       "sha256": "0a45cc7847ec447632ca2c3419e55ca0ff67b81258adfe4f086ae44764d0dae8",
       "cache": "a61a6951ab86a24d240399fd59fff7707940a4b7525531285a84a7d8d8dd4cd4.json",
-      "checkedAt": "2026-12-14T18:02:13.020717+00:00",
+      "checkedAt": "2026-12-15T20:41:57.219089+00:00",
       "repository": "skillhub"
     },
     "c60241bf889a337b8abffcee2bdd783648100bc34ca660c3e4da3725af20af52": {
@@ -2001,7 +2001,7 @@
       },
       "sha256": "d08b6cc69f54c3bfac540f7088356788657771ff11dde2e4ab9d3816eeff3056",
       "cache": "c60241bf889a337b8abffcee2bdd783648100bc34ca660c3e4da3725af20af52.json",
-      "checkedAt": "2026-12-14T18:02:13.929947+00:00",
+      "checkedAt": "2026-12-15T20:41:57.602173+00:00",
       "repository": "skillhub"
     },
     "d3ea3ece7eb3d9a404dbab4145cb3588e23bf2336adffc50a699fd815195bf3f": {
@@ -2011,7 +2011,7 @@
       },
       "sha256": "9ec16faf71cb6da3d5cc419f00db881ab77edfa3cffd755d9c2ab081a01007f1",
       "cache": "d3ea3ece7eb3d9a404dbab4145cb3588e23bf2336adffc50a699fd815195bf3f.json",
-      "checkedAt": "2026-12-14T18:02:14.769730+00:00",
+      "checkedAt": "2026-12-15T20:41:58.172255+00:00",
       "repository": "skillhub"
     },
     "964aeb77811c23a4eae23eb26ade71c3e05bc4e9b7a1597edb3fb01445c0280e": {
@@ -2021,7 +2021,7 @@
       },
       "sha256": "d14490b0f0b63587667340f3f93e60f62f4937b4ed94214342a217ad29f6bc08",
       "cache": "964aeb77811c23a4eae23eb26ade71c3e05bc4e9b7a1597edb3fb01445c0280e.json",
-      "checkedAt": "2026-12-14T18:02:15.776812+00:00",
+      "checkedAt": "2026-12-15T20:41:58.569376+00:00",
       "repository": "skillhub"
     },
     "48f58a1a1bdd9fa5d501f5d4578174dfd31dfebaad947db7d37d77e7d7789075": {
@@ -2029,9 +2029,9 @@
         "kind": "rest",
         "path": "repos/iflytek/skillhub/issues/comments?per_page=100&page=6"
       },
-      "sha256": "35fa541db95eeb12d43a05b707841b2b89dd65e06c768b9e53aabacc661a243f",
+      "sha256": "a42692970a52662878e52aea81c07fee6cd1a2a5222500793bb0f826e3218b93",
       "cache": "48f58a1a1bdd9fa5d501f5d4578174dfd31dfebaad947db7d37d77e7d7789075.json",
-      "checkedAt": "2026-12-14T18:02:16.651972+00:00",
+      "checkedAt": "2026-12-15T20:41:59.020869+00:00",
       "repository": "skillhub"
     },
     "19fc4c9f8db60eac69c82282370e55981aeac0d246a6f3dc6ed33af853075445": {
@@ -2041,7 +2041,7 @@
       },
       "sha256": "90f8eb00904b142b811296f30e8aeb06b5ef9b97b64c4e76964c98c9077c214b",
       "cache": "19fc4c9f8db60eac69c82282370e55981aeac0d246a6f3dc6ed33af853075445.json",
-      "checkedAt": "2026-12-14T18:02:17.514117+00:00",
+      "checkedAt": "2026-12-15T20:41:59.518060+00:00",
       "repository": "skillhub"
     },
     "e4a0c6a5c1c662d5d1dddceba434d98327addd11ce589d1161e166e59612be5d": {
@@ -2051,7 +2051,7 @@
       },
       "sha256": "1f4a46b3b40d966c356f8d4de17bac03162ec4f71013d3b02cd72c85800202fb",
       "cache": "e4a0c6a5c1c662d5d1dddceba434d98327addd11ce589d1161e166e59612be5d.json",
-      "checkedAt": "2026-12-14T18:02:18.383981+00:00",
+      "checkedAt": "2026-12-15T20:41:59.907574+00:00",
       "repository": "skillhub"
     },
     "7c8b95a08aeadc8bf048c9ea3ede70609c3c1b2bbb0cd36a8ac415b6443a7431": {
@@ -2061,7 +2061,7 @@
       },
       "sha256": "a529f2da44854d0e2c5b746ba4c7afbbcb3fc563c71ab8a7d017062913376701",
       "cache": "7c8b95a08aeadc8bf048c9ea3ede70609c3c1b2bbb0cd36a8ac415b6443a7431.json",
-      "checkedAt": "2026-12-14T18:02:19.188542+00:00",
+      "checkedAt": "2026-12-15T20:42:00.304112+00:00",
       "repository": "skillhub"
     },
     "a7d050a08a822985af28d00f5b751a997454fe5fa039376830f0835d57ff4b8a": {
@@ -2071,7 +2071,7 @@
       },
       "sha256": "3471265c55ef147973ac63e2788f9e96fa0c725060fd967e83148f16bf504c4a",
       "cache": "a7d050a08a822985af28d00f5b751a997454fe5fa039376830f0835d57ff4b8a.json",
-      "checkedAt": "2026-12-14T18:02:19.924599+00:00",
+      "checkedAt": "2026-12-15T20:42:00.803871+00:00",
       "repository": "skillhub"
     },
     "a3cc418a0ec7c633e0f52e5e6d44c7a5617f46be752c2ad8e390d069eb214359": {
@@ -2081,7 +2081,7 @@
       },
       "sha256": "8da6858f430670dc1793ddc916864af1f1b4c1a6f6af3f4827e0ea0ba0231cc4",
       "cache": "a3cc418a0ec7c633e0f52e5e6d44c7a5617f46be752c2ad8e390d069eb214359.json",
-      "checkedAt": "2026-12-14T18:02:20.681528+00:00",
+      "checkedAt": "2026-12-15T20:42:01.293292+00:00",
       "repository": "skillhub"
     },
     "816cf742f1ae6032156b61a66e2dcd7ace9ee67f33e0ffc01237a0e668ccfa21": {
@@ -2091,7 +2091,7 @@
       },
       "sha256": "6733c033dbc9caeefca8225550cb938478396dba286875a4cfb4f5dcdc851ce8",
       "cache": "816cf742f1ae6032156b61a66e2dcd7ace9ee67f33e0ffc01237a0e668ccfa21.json",
-      "checkedAt": "2026-12-14T18:02:21.502830+00:00",
+      "checkedAt": "2026-12-15T20:42:01.739746+00:00",
       "repository": "skillhub"
     },
     "7defbc5e4e793193fe4f82ff16d07b899d89d291b6a918977819cbfb1db59056": {
@@ -2101,7 +2101,7 @@
       },
       "sha256": "d8eb755d8576ed4158ef0a512ab6200d823651293856079f22a4c5635b985d74",
       "cache": "7defbc5e4e793193fe4f82ff16d07b899d89d291b6a918977819cbfb1db59056.json",
-      "checkedAt": "2026-12-14T18:02:22.316025+00:00",
+      "checkedAt": "2026-12-15T20:42:02.113912+00:00",
       "repository": "skillhub"
     },
     "433af59397da3f73c423e0839e8c5bcd462e4fc31afebffcf6f1a1dc7b11fad3": {
@@ -2109,9 +2109,19 @@
         "kind": "rest",
         "path": "repos/iflytek/skillhub/issues/comments?per_page=100&page=14"
       },
-      "sha256": "64c4f6016ed6d5f303ab4596e499d4c811d309114671d7f6916dd69955f6692d",
+      "sha256": "ddeb03089f0ced1ffc3fae36dc2393a7b76d8bc981ab83c73b23d1caf7abc833",
       "cache": "433af59397da3f73c423e0839e8c5bcd462e4fc31afebffcf6f1a1dc7b11fad3.json",
-      "checkedAt": "2026-12-14T18:02:23.015382+00:00",
+      "checkedAt": "2026-12-15T20:42:02.504261+00:00",
+      "repository": "skillhub"
+    },
+    "9835a80cc61bc52031510356fdc2d576917bd9acaea59c4f8e8af5c97141a39e": {
+      "request": {
+        "kind": "rest",
+        "path": "repos/iflytek/skillhub/issues/comments?per_page=100&page=15"
+      },
+      "sha256": "b457c153083944c070442b8b2fa9234422b9f7b63595308596edceda60c6bef5",
+      "cache": "9835a80cc61bc52031510356fdc2d576917bd9acaea59c4f8e8af5c97141a39e.json",
+      "checkedAt": "2026-12-15T20:42:02.808580+00:00",
       "repository": "skillhub"
     },
     "c39844e12197be914026c7d7391ebbd33fcbec9520b73f00cbfc52e7ecace2a0": {
@@ -2121,7 +2131,7 @@
       },
       "sha256": "70f1a297c7422e925c3afed20748a048338bb7d3f040e1bf972344e37e21507c",
       "cache": "c39844e12197be914026c7d7391ebbd33fcbec9520b73f00cbfc52e7ecace2a0.json",
-      "checkedAt": "2026-12-14T18:02:24.354582+00:00",
+      "checkedAt": "2026-12-15T20:42:03.632188+00:00",
       "repository": "skillhub"
     },
     "8fe8690be086de5c0376b4d452fad87c9530219d459a22f253cf2061f939c2d5": {
@@ -2129,9 +2139,9 @@
         "kind": "rest",
         "path": "repos/iflytek/skillhub/pulls/comments?per_page=100&page=2"
       },
-      "sha256": "7924a0a5272fb662c81dc691a9a6c4b4d434617c54879c167feea5db238614f8",
+      "sha256": "7f0417a9e5cad8b9305e4dc46e224e77f59113c8bddc9a1c7be412fc92f0084d",
       "cache": "8fe8690be086de5c0376b4d452fad87c9530219d459a22f253cf2061f939c2d5.json",
-      "checkedAt": "2026-12-14T18:02:25.304717+00:00",
+      "checkedAt": "2026-12-15T20:42:04.275611+00:00",
       "repository": "skillhub"
     },
     "0fcf08b599437901e8801793c608f7d4e4231b52ea7769401bf534e1a9c2ef70": {
@@ -2143,393 +2153,393 @@
           "owner": "iflytek"
         }
       },
-      "sha256": "fcd8856ba843ae19926076c929328f3a57cbcbeb8fe379b452f6384bdc2a49f4",
+      "sha256": "9795292392c94f9ed6d2e24ad1f066efb0b7283e4696621ebe08b17cdebf810b",
       "cache": "0fcf08b599437901e8801793c608f7d4e4231b52ea7769401bf534e1a9c2ef70.json",
-      "checkedAt": "2026-12-14T18:02:26.241780+00:00",
+      "checkedAt": "2026-12-15T20:42:04.720293+00:00",
       "repository": "skillhub"
     },
-    "a4949327ccaae78e99812fe68e78f218036b6dfc5c22f14699711bfa2ebaf923": {
+    "adacde4f676f77fa2546952bede29185bc7bf74cea7eb39081e78685f087016e": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
           "after": null,
           "owner": "iflytek"
         }
       },
-      "sha256": "14840a073f5a023e7dba5dad29d660640651593ada7a8364d28e85e823d3d358",
-      "cache": "a4949327ccaae78e99812fe68e78f218036b6dfc5c22f14699711bfa2ebaf923.json",
-      "checkedAt": "2026-12-14T18:02:27.127362+00:00",
+      "sha256": "dfdd44ed2508a10105a576e77d57b17005e585a6dabe9e6e5855bcac9ca9e47d",
+      "cache": "adacde4f676f77fa2546952bede29185bc7bf74cea7eb39081e78685f087016e.json",
+      "checkedAt": "2026-12-15T20:42:05.421274+00:00",
       "repository": "skillhub"
     },
-    "c90b0e608b1e4e455f8e954fb72c1dabf5da08ef22a92617bc258d2ae1eacf5a": {
+    "a4af26f001d60fb257f4ebd5208250f9e12dd75b06fb69b8a83d3a2c90c59b0f": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 99",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 99",
           "owner": "iflytek"
         }
       },
-      "sha256": "5c6fbdffc7e51da71ec1d77a6bb4b93a762345588f321d2e14313cd1c82261bb",
-      "cache": "c90b0e608b1e4e455f8e954fb72c1dabf5da08ef22a92617bc258d2ae1eacf5a.json",
-      "checkedAt": "2026-12-14T18:02:28.125618+00:00",
+      "sha256": "f56953a9d3a22b8df321a1d3184e772c160d111a43bdec5adda3f3f513ec68dd",
+      "cache": "a4af26f001d60fb257f4ebd5208250f9e12dd75b06fb69b8a83d3a2c90c59b0f.json",
+      "checkedAt": "2026-12-15T20:42:05.955204+00:00",
       "repository": "skillhub"
     },
-    "450490560c4517568255c7d4dff58b2cc289b4474625dfedb066e252860f2856": {
+    "8b6530e99bf232f6aaa1cdecfa7bf17ec3d34cc1d9d94a262e1b2e9d6b75184b": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 199",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 199",
           "owner": "iflytek"
         }
       },
-      "sha256": "fde3360cf26b102a7a7f87d365047d878b05071d2ad49becfe34808f50448052",
-      "cache": "450490560c4517568255c7d4dff58b2cc289b4474625dfedb066e252860f2856.json",
-      "checkedAt": "2026-12-14T18:02:28.990942+00:00",
+      "sha256": "b02ed33493f772c96742d7acaceef9755f7db7d1735dc081e5de09eb1aa77a79",
+      "cache": "8b6530e99bf232f6aaa1cdecfa7bf17ec3d34cc1d9d94a262e1b2e9d6b75184b.json",
+      "checkedAt": "2026-12-15T20:42:06.468912+00:00",
       "repository": "skillhub"
     },
-    "09666e521e6aee4f521d195782d4e474ac4c2d9d28dcf40fcb48f12ff26ec98c": {
+    "006c8e41c432db81b195388ddb90b451e85af4046b7a4b7406d2eee01d4c0678": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 299",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 299",
           "owner": "iflytek"
         }
       },
-      "sha256": "caf8be610bae3be2027bf4386a2bb64f77111f1f72d77f65cf9b43fd872af22e",
-      "cache": "09666e521e6aee4f521d195782d4e474ac4c2d9d28dcf40fcb48f12ff26ec98c.json",
-      "checkedAt": "2026-12-14T18:02:30.086418+00:00",
+      "sha256": "e77658bc4bb31093ba4afa24bfe7f469c567618877fd562db12ecbf725ca3de5",
+      "cache": "006c8e41c432db81b195388ddb90b451e85af4046b7a4b7406d2eee01d4c0678.json",
+      "checkedAt": "2026-12-15T20:42:07.145460+00:00",
       "repository": "skillhub"
     },
-    "d0a9acb1eaa0ee8f3baf3bac9689fd58187858f2df69a6d471e51733a4b78858": {
+    "0602d3ff2d239abe15ffcc2bf8549de9e3ad99c16d36454cb99742438c5c662c": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 399",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 399",
           "owner": "iflytek"
         }
       },
-      "sha256": "f9a66893f439ec4dfcb874edbb559f3e1e9cad5b80ecd3e9f129c2d21b1e28da",
-      "cache": "d0a9acb1eaa0ee8f3baf3bac9689fd58187858f2df69a6d471e51733a4b78858.json",
-      "checkedAt": "2026-12-14T18:02:31.255866+00:00",
+      "sha256": "19af55ac3255f49a7a393f64726a041ecce2b74cfe52d5bf0c9bff6b1b224cb6",
+      "cache": "0602d3ff2d239abe15ffcc2bf8549de9e3ad99c16d36454cb99742438c5c662c.json",
+      "checkedAt": "2026-12-15T20:42:07.819928+00:00",
       "repository": "skillhub"
     },
-    "552b53a7840020db8c0cfdedffd4bc27dfbf5971a3bae9afb3fdfa8a4e466348": {
+    "37c4f3b46d2f9119a9367cec168643e584a7c99f9d80e5206f37ede71a980a9f": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 499",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 499",
           "owner": "iflytek"
         }
       },
-      "sha256": "16a675e7cb2b0bbaa2b386798e1b92564e8bdabeee6088e1759dda8e8d231475",
-      "cache": "552b53a7840020db8c0cfdedffd4bc27dfbf5971a3bae9afb3fdfa8a4e466348.json",
-      "checkedAt": "2026-12-14T18:02:32.160346+00:00",
+      "sha256": "72e8612c1d7439e51d253a9fac32f25c43ed1b76762ed9a47ca7fdfe980c86ce",
+      "cache": "37c4f3b46d2f9119a9367cec168643e584a7c99f9d80e5206f37ede71a980a9f.json",
+      "checkedAt": "2026-12-15T20:42:08.413415+00:00",
       "repository": "skillhub"
     },
-    "d027dd9ba68b59a41c3c6afd8633716c26d4680e75146c0f67dc3b45939b9804": {
+    "e509707598141112866c4bb73ad07bc8e2a326917b897ea1f7cfe537b355d59b": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 599",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 599",
           "owner": "iflytek"
         }
       },
-      "sha256": "934b58c942fed5702b36108a1bbd0c6c3f3c7068c006ab0f38dc3f44d262f9fc",
-      "cache": "d027dd9ba68b59a41c3c6afd8633716c26d4680e75146c0f67dc3b45939b9804.json",
-      "checkedAt": "2026-12-14T18:02:32.980279+00:00",
+      "sha256": "442e4e23b7f0f2586b3aee7e94416adbd1b0e433519e3c7591aacd45cf604dde",
+      "cache": "e509707598141112866c4bb73ad07bc8e2a326917b897ea1f7cfe537b355d59b.json",
+      "checkedAt": "2026-12-15T20:42:09.163911+00:00",
       "repository": "skillhub"
     },
-    "832ec726234d4781ca6d66eba93183505ce3771fcd9ecefd9149e199b5e6129d": {
+    "b10d30ed506ac952d0ffe14533cbb41ddde77fa73b63ceaabfefd4f153f7f5c1": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 699",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 699",
           "owner": "iflytek"
         }
       },
-      "sha256": "c5b1a9d0fb9a81319b7cd1858356a0a5c55cfe82e0f68cc16633450415d7127c",
-      "cache": "832ec726234d4781ca6d66eba93183505ce3771fcd9ecefd9149e199b5e6129d.json",
-      "checkedAt": "2026-12-14T18:02:33.779818+00:00",
+      "sha256": "c473c11bb348a124a0c624be62757d7e48837b2bab515b384815b2f04e90c188",
+      "cache": "b10d30ed506ac952d0ffe14533cbb41ddde77fa73b63ceaabfefd4f153f7f5c1.json",
+      "checkedAt": "2026-12-15T20:42:09.768216+00:00",
       "repository": "skillhub"
     },
-    "5a0b44cb0ba9a682407af81724ec61523a70f7462f0336186e6c2bec6e479532": {
+    "aa467e37147ef9d1eaadfdac1863cb6b0c40ac14742171e42939156c8215ac8d": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 799",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 799",
           "owner": "iflytek"
         }
       },
-      "sha256": "4bb0ca56f0143aba16efd732e9fa841cf0d1ff9abbc6d75e3659c2bd2a37ca19",
-      "cache": "5a0b44cb0ba9a682407af81724ec61523a70f7462f0336186e6c2bec6e479532.json",
-      "checkedAt": "2026-12-14T18:02:35.042020+00:00",
+      "sha256": "ae74e86a29cbe5de80f30b5f2da7959bed78abff407ff7e6d4d9b2dba2dd01b8",
+      "cache": "aa467e37147ef9d1eaadfdac1863cb6b0c40ac14742171e42939156c8215ac8d.json",
+      "checkedAt": "2026-12-15T20:42:10.335065+00:00",
       "repository": "skillhub"
     },
-    "d275dc3f328a5497b93fab0207382afc1125bb38f0e1350e454601d35d4ce2ff": {
+    "8561e1be1411d173755e58a24105943441cac95c13dba42d5bbea7281e8f41b9": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 899",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 899",
           "owner": "iflytek"
         }
       },
-      "sha256": "8ea10a7b97b01412347083308d0c1d15da5abf19928d1c912722da14202ffc3f",
-      "cache": "d275dc3f328a5497b93fab0207382afc1125bb38f0e1350e454601d35d4ce2ff.json",
-      "checkedAt": "2026-12-14T18:02:35.985163+00:00",
+      "sha256": "490d6fd180054e441e25f71dc088043250be6837fd9adad585d435901c860090",
+      "cache": "8561e1be1411d173755e58a24105943441cac95c13dba42d5bbea7281e8f41b9.json",
+      "checkedAt": "2026-12-15T20:42:10.920473+00:00",
       "repository": "skillhub"
     },
-    "69161b86f53d7fd7473e4b9871e43fa5925a6e5f51e30a5621a2b012caad72cb": {
+    "ea725034699229a4c4112f2c4d27c4b440dc3743a7dd186f60680fbf0debcfe1": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 999",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 999",
           "owner": "iflytek"
         }
       },
-      "sha256": "8373ff4d73f2dd02fc6295db25f1cd0e2d2ccb3dd26ece6e1e83696868c825cc",
-      "cache": "69161b86f53d7fd7473e4b9871e43fa5925a6e5f51e30a5621a2b012caad72cb.json",
-      "checkedAt": "2026-12-14T18:02:36.854110+00:00",
+      "sha256": "9e3fac75dbdb92dc699f5e7b736d1f5bf4279d099852b4513134289be20c037f",
+      "cache": "ea725034699229a4c4112f2c4d27c4b440dc3743a7dd186f60680fbf0debcfe1.json",
+      "checkedAt": "2026-12-15T20:42:11.616550+00:00",
       "repository": "skillhub"
     },
-    "ce262a62585b1e86bfe32d67931c124857c2c842cb49cc22b649902e457f31a1": {
+    "dff29437c01794e49912b738ce82ea9e93fb39d9f4d17b1b94508111f97e3b1f": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1099",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1099",
           "owner": "iflytek"
         }
       },
-      "sha256": "928a68eebe0df309e38ad9e18585296ae9cb22159f43abad2f7a88cddea8b429",
-      "cache": "ce262a62585b1e86bfe32d67931c124857c2c842cb49cc22b649902e457f31a1.json",
-      "checkedAt": "2026-12-14T18:02:38.038808+00:00",
+      "sha256": "cdffdea9404b88537fc6808dead2b460d45858f38ab41ff28bd731b7d88f8e81",
+      "cache": "dff29437c01794e49912b738ce82ea9e93fb39d9f4d17b1b94508111f97e3b1f.json",
+      "checkedAt": "2026-12-15T20:42:12.225595+00:00",
       "repository": "skillhub"
     },
-    "f78b5e8fe3bb88ca887c0426474d640a1b92f198f02e4ad1fc4842742ae45011": {
+    "bd8b9461478fb7632d5909febd65aa764ebaf24a29dab30c2e2c5469f9133388": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1199",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1199",
           "owner": "iflytek"
         }
       },
-      "sha256": "0897b011baba6c91c062fd7f940ed2b7985bac46e9b5a3d7417c922751ba89b0",
-      "cache": "f78b5e8fe3bb88ca887c0426474d640a1b92f198f02e4ad1fc4842742ae45011.json",
-      "checkedAt": "2026-12-14T18:02:38.983850+00:00",
+      "sha256": "cef160534df9a0f2e45947be3c96b87f32d3be2e47363bbf58b6d30d1eced303",
+      "cache": "bd8b9461478fb7632d5909febd65aa764ebaf24a29dab30c2e2c5469f9133388.json",
+      "checkedAt": "2026-12-15T20:42:12.972346+00:00",
       "repository": "skillhub"
     },
-    "8fa43886e999d3a9d68fb170b7b52f4bb0af2ccde92e331048e01edfcf136bbc": {
+    "9e18a046bcd822c0172689fc68340315d356177030b482af11994c5b0a628301": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1299",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1299",
           "owner": "iflytek"
         }
       },
-      "sha256": "0b6c0951863f8fb30f892290c88f1eab879200a1698f2195fefefecda7dd1c17",
-      "cache": "8fa43886e999d3a9d68fb170b7b52f4bb0af2ccde92e331048e01edfcf136bbc.json",
-      "checkedAt": "2026-12-14T18:02:39.922089+00:00",
+      "sha256": "6bd3147a343d1a2dfb11e0553e27bc09aa519c1c84fc977a93d25e1e24e151b2",
+      "cache": "9e18a046bcd822c0172689fc68340315d356177030b482af11994c5b0a628301.json",
+      "checkedAt": "2026-12-15T20:42:13.735552+00:00",
       "repository": "skillhub"
     },
-    "e03b2ce176cbbb4628efa490478193a85b5b592e6ccc854573448cffe88f4551": {
+    "c2314fb7adf2d0022e07a7b7f6d7bfe3c6e8ef8ec53b8572a253fd51882017fd": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1399",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1399",
           "owner": "iflytek"
         }
       },
-      "sha256": "2eb8075e38e406134dc7667413196803fbf3ef70cb20e1aceb5ec6986d300e99",
-      "cache": "e03b2ce176cbbb4628efa490478193a85b5b592e6ccc854573448cffe88f4551.json",
-      "checkedAt": "2026-12-14T18:02:40.908126+00:00",
+      "sha256": "5d4d09ae006783f238c8a34c1d585f1625ae15d60d1006fe1d012a4cc4450f26",
+      "cache": "c2314fb7adf2d0022e07a7b7f6d7bfe3c6e8ef8ec53b8572a253fd51882017fd.json",
+      "checkedAt": "2026-12-15T20:42:14.401803+00:00",
       "repository": "skillhub"
     },
-    "5733a2599e754ca4e8d62ea972a589a6badad81e217ebbd425ef65693a9b644e": {
+    "b25acb19e8c976e60fdbb93671a8f28c73a527872e5a3bffb680d9189d964913": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1499",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1499",
           "owner": "iflytek"
         }
       },
-      "sha256": "ba6b2c3b9dd47b5e8b799683308224767ea5ac74e4ce0dc73ae0bcb32820f361",
-      "cache": "5733a2599e754ca4e8d62ea972a589a6badad81e217ebbd425ef65693a9b644e.json",
-      "checkedAt": "2026-12-14T18:02:41.785787+00:00",
+      "sha256": "31e930a90cef50f51b0114c0b5c1b7fb082d417d425a28171c2a7beedc118271",
+      "cache": "b25acb19e8c976e60fdbb93671a8f28c73a527872e5a3bffb680d9189d964913.json",
+      "checkedAt": "2026-12-15T20:42:15.004815+00:00",
       "repository": "skillhub"
     },
-    "b28b1f42c2f128a8fee82e31dabde92cc17cf4f85299a57e1c998162464a4e20": {
+    "9210b5eb2aaef529ced6a197e810aa182be0b32756fc479e34f59cf10735f6a9": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1599",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1599",
           "owner": "iflytek"
         }
       },
-      "sha256": "4169ff8242d2cc100c0aaa2bc8c3cb7cdec55d63895ef426f3fc94b82e257b89",
-      "cache": "b28b1f42c2f128a8fee82e31dabde92cc17cf4f85299a57e1c998162464a4e20.json",
-      "checkedAt": "2026-12-14T18:02:42.658903+00:00",
+      "sha256": "386eb59be2ba079ac629f96f5f11fe0c8c18460d9cb82210e7413e6e753c28e1",
+      "cache": "9210b5eb2aaef529ced6a197e810aa182be0b32756fc479e34f59cf10735f6a9.json",
+      "checkedAt": "2026-12-15T20:42:15.693442+00:00",
       "repository": "skillhub"
     },
-    "ce6980e039768321db956b5358954005838830f51b0656be2b5ec97d225eaa37": {
+    "3811d6d8badb580409f0db87819c2312da0fc74e51c17385c588a54dbb43a7e3": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1699",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1699",
           "owner": "iflytek"
         }
       },
-      "sha256": "bc1155ef43e85e77e19482c8b8476bacd95450b952c9e1e02dc10c4be90d9eb4",
-      "cache": "ce6980e039768321db956b5358954005838830f51b0656be2b5ec97d225eaa37.json",
-      "checkedAt": "2026-12-14T18:02:43.502987+00:00",
+      "sha256": "7f162b201d2afb5c44a701df7a1a1e9643434ea84afdccd68828d103e12253a4",
+      "cache": "3811d6d8badb580409f0db87819c2312da0fc74e51c17385c588a54dbb43a7e3.json",
+      "checkedAt": "2026-12-15T20:42:16.319040+00:00",
       "repository": "skillhub"
     },
-    "b7f834aa0a4f6a405357746b3d99201ff3812510cdb4917c6cd8332c744e3e7f": {
+    "34871fc7ad1f9f10550fc563c709811936b1403f2ddef038062b951f3515d89b": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1799",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1799",
           "owner": "iflytek"
         }
       },
-      "sha256": "56f5aa50a1d5ce262adf28df2d82da82ae71daddf86d591ae967576e7f820e37",
-      "cache": "b7f834aa0a4f6a405357746b3d99201ff3812510cdb4917c6cd8332c744e3e7f.json",
-      "checkedAt": "2026-12-14T18:02:44.395243+00:00",
+      "sha256": "0083d21aa660ff0692c05475ca274f54369de7013e9f67ddd0b0a5e7b57361dc",
+      "cache": "34871fc7ad1f9f10550fc563c709811936b1403f2ddef038062b951f3515d89b.json",
+      "checkedAt": "2026-12-15T20:42:16.919392+00:00",
       "repository": "skillhub"
     },
-    "5a8f61a594d4fcceb859295fa5d243cb67470ec17e38d101f44c5dc096715b9d": {
+    "436e9504d74625e639bd5ae92447d2a1a8fd12168cc8eafc52a6d57a3000fd3b": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1899",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1899",
           "owner": "iflytek"
         }
       },
-      "sha256": "9a13a202eae2dd2d48e796b2669987dc9736bc55bfa5bc59f7f25d39985debfe",
-      "cache": "5a8f61a594d4fcceb859295fa5d243cb67470ec17e38d101f44c5dc096715b9d.json",
-      "checkedAt": "2026-12-14T18:02:45.354536+00:00",
+      "sha256": "cc69f601b4a96cc483b439fc9777bb288aa65fa3f7ed65b3f82396218ca77d32",
+      "cache": "436e9504d74625e639bd5ae92447d2a1a8fd12168cc8eafc52a6d57a3000fd3b.json",
+      "checkedAt": "2026-12-15T20:42:17.500998+00:00",
       "repository": "skillhub"
     },
-    "8f69ed30e3bff00350b01dbcb05f3b169c50ccad30aab5c7b27b6e8fb3ba08a9": {
+    "fbcbed31e640a5877b36c6b49c3362b9da366ae81ace58dc203e2a4f92c49c4b": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 1999",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 1999",
           "owner": "iflytek"
         }
       },
-      "sha256": "1952a8719f48afb3487d91b75ef3e1c9edf704aa3ff65795ff4fac9a5db68b69",
-      "cache": "8f69ed30e3bff00350b01dbcb05f3b169c50ccad30aab5c7b27b6e8fb3ba08a9.json",
-      "checkedAt": "2026-12-14T18:02:46.220477+00:00",
+      "sha256": "226f0993a4f44d4435a44630a7b0152a3b23976cf4951262bdc6bb4edf9d05a1",
+      "cache": "fbcbed31e640a5877b36c6b49c3362b9da366ae81ace58dc203e2a4f92c49c4b.json",
+      "checkedAt": "2026-12-15T20:42:18.046676+00:00",
       "repository": "skillhub"
     },
-    "ba07463bfb7c944b94f6967a403300ad14aaed63fed8b31936e704d3876f8741": {
+    "21b59c65e8b5f1389bcd4b1348496bc489e00c671d03f268dd4d6911351f8bad": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 2099",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 2099",
           "owner": "iflytek"
         }
       },
-      "sha256": "3d23e4e2b861c214b66a7b5a79f304b88b0da5a4bfe83359b36fcfc694f67d7e",
-      "cache": "ba07463bfb7c944b94f6967a403300ad14aaed63fed8b31936e704d3876f8741.json",
-      "checkedAt": "2026-12-14T18:02:47.056178+00:00",
+      "sha256": "ca1649889724e6a0306d570cb46fa0e5e34e82909152b66acbf6ab24c997480f",
+      "cache": "21b59c65e8b5f1389bcd4b1348496bc489e00c671d03f268dd4d6911351f8bad.json",
+      "checkedAt": "2026-12-15T20:42:18.600633+00:00",
       "repository": "skillhub"
     },
-    "3fcfc2d8f168635bd9bfd4bf6e8f200e45c3cc346ca8090a2a601a4195bcbcf8": {
+    "6bc9639de8519da5e6bf670eefa4a47f5b4081e51ad57384852a7bd7d21652e3": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 2199",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 2199",
           "owner": "iflytek"
         }
       },
-      "sha256": "0410dca870454f43b312e0829143c8b00a4992afe1a855b1a477e6ed392cc41b",
-      "cache": "3fcfc2d8f168635bd9bfd4bf6e8f200e45c3cc346ca8090a2a601a4195bcbcf8.json",
-      "checkedAt": "2026-12-14T18:02:48.074485+00:00",
+      "sha256": "82d6b81739edd474f0c57b788cc5c40fe6eb7d0483b9be108c43844340cabe2d",
+      "cache": "6bc9639de8519da5e6bf670eefa4a47f5b4081e51ad57384852a7bd7d21652e3.json",
+      "checkedAt": "2026-12-15T20:42:19.152827+00:00",
       "repository": "skillhub"
     },
-    "f2a51ead05bb2458770f2df0923c80712daec61c1934ec9ceef2ddab276ff722": {
+    "677184c7f62527ef8f6c84afba240b9a23644e9c8ec9d627501d0f76bb649cae": {
       "request": {
         "kind": "graphql",
         "query": "query($name:String!,$owner:String!,$oid:GitObjectID!,$after:String){repository(owner:$owner,name:$name){object(oid:$oid){... on Commit{history(first:100,after:$after){totalCount pageInfo { hasNextPage endCursor } nodes{oid committedDate authors(first:10) { totalCount pageInfo { hasNextPage endCursor } nodes { user { login avatarUrl url __typename } } } parents(first:100){totalCount pageInfo { hasNextPage endCursor } nodes{oid}}}}}}}}",
         "variables": {
           "name": "skillhub",
-          "oid": "19e8cd4062f2418579799972da7f6a76415aa302",
-          "after": "19e8cd4062f2418579799972da7f6a76415aa302 2299",
+          "oid": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a",
+          "after": "99f4fdeff6dff5f4fd6791826e0cfc280e1ee37a 2299",
           "owner": "iflytek"
         }
       },
-      "sha256": "00194d03ff2d7f8967f276a1d1102aa39c3eac6d4c5512e7e46a61c32671fac5",
-      "cache": "f2a51ead05bb2458770f2df0923c80712daec61c1934ec9ceef2ddab276ff722.json",
-      "checkedAt": "2026-12-14T18:02:48.986151+00:00",
+      "sha256": "529352e2e5f6001dce4f317141726e3476b57e489c2a000bf2ef2f63aa9235a5",
+      "cache": "677184c7f62527ef8f6c84afba240b9a23644e9c8ec9d627501d0f76bb649cae.json",
+      "checkedAt": "2026-12-15T20:42:19.898567+00:00",
       "repository": "skillhub"
     },
     "c851038888f523a3ce243593e91572e035f8b440a1ac8bf235f3d79e3ab51a28": {
@@ -2537,9 +2547,9 @@
         "kind": "rest",
         "path": "repos/iflytek/skillhub/contributors?per_page=100&anon=false&page=1"
       },
-      "sha256": "2ae3ee4f8e3a43e0117af45efc5dd0f4c5adeb6e911762b84a198bcf6ac3d37e",
+      "sha256": "b72db5a26d04744569eafd593a76d850cf19324054e3f80344437de55605e778",
       "cache": "c851038888f523a3ce243593e91572e035f8b440a1ac8bf235f3d79e3ab51a28.json",
-      "checkedAt": "2026-12-14T18:02:49.474873+00:00",
+      "checkedAt": "2026-12-15T20:42:20.165232+00:00",
       "repository": "skillhub"
     }
   }
