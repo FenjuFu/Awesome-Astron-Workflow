@@ -181,7 +181,7 @@ export default function ContributionGrantClaim({ campaign, onLogout }: {
                   value={recipient} onChange={(event) => setRecipient(event.target.value)} />
               </label>
               <label className="block text-sm font-medium text-gray-900">
-                {method === 'paypal' ? text.paypalEmail : text.account}
+                {method === 'paypal' ? text.paypalEmail : method === 'alipay' ? text.alipayAccount : text.bankAccount}
                 {method === 'paypal' ? (
                   <input type="email" className={inputClass} required maxLength={254} disabled={busy}
                     aria-describedby={campaign.id + '-account-hint'}
