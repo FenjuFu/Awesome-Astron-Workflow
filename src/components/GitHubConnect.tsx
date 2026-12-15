@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange } from 'lucide-react';
+import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange, HandCoins } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import RedemptionSystem from './RedemptionSystem';
+import ContributionGrantClaim from './ContributionGrantClaim';
+import { contributionGrantCampaigns, useGrantLanguage } from '../data/contributionGrant';
 
 interface GitHubItem {
   html_url: string;
@@ -197,7 +199,10 @@ const GitHubConnect: React.FC = () => {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(true);
   const [leaderboardRefreshing, setLeaderboardRefreshing] = useState(false);
-  const [activeTab, setActiveTab] = useState<'leaderboard' | 'stats' | 'redeem'>('leaderboard');
+  const { text: grantText } = useGrantLanguage();
+  const [activeTab, setActiveTab] = useState<'leaderboard' | 'stats' | 'redeem' | 'claim'>(() =>
+    new URLSearchParams(window.location.search).get('tab') === 'claim' ? 'claim' : 'leaderboard'
+  );
   const [scope, setScope] = useState<StatsScope | null>(null);
 
   useEffect(() => {
@@ -257,7 +262,7 @@ const GitHubConnect: React.FC = () => {
       const json = await res.json();
       setData(json);
       if (json) {
-        setActiveTab('stats');
+        setActiveTab((current) => current === 'claim' ? current : 'stats');
         fetchLeaderboard({ silent: true });
       }
     } catch (err: unknown) {
@@ -436,7 +441,7 @@ const GitHubConnect: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-gray-200">
+      <div className="flex flex-wrap border-b border-gray-200">
         <button
           onClick={() => setActiveTab('leaderboard')}
           className={`px-6 py-3 text-sm font-medium transition-colors relative ${
@@ -483,6 +488,19 @@ const GitHubConnect: React.FC = () => {
             </button>
           </>
         )}
+        <button
+          type="button"
+          onClick={() => setActiveTab('claim')}
+          className={`px-6 py-3 text-sm font-medium transition-colors relative ${
+            activeTab === 'claim' ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-700'
+          }`}
+        >
+          <span className="flex items-center gap-2">
+            <HandCoins className="h-4 w-4" aria-hidden="true" />
+            {grantText.tab}
+          </span>
+          {activeTab === 'claim' && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-600" />}
+        </button>
       </div>
 
       {/* Tab content */}
@@ -508,6 +526,14 @@ const GitHubConnect: React.FC = () => {
       {activeTab === 'redeem' && data && (
         <RedemptionSystem totalContributions={totalContributions} />
       )}
+
+      {activeTab === 'claim' && contributionGrantCampaigns.map((campaign) => (
+        <ContributionGrantClaim key={campaign.id} campaign={campaign} onLogout={() => {
+          setAuthenticated(false);
+          setData(null);
+          setError(null);
+        }} />
+      ))}
     </div>
   );
 };
