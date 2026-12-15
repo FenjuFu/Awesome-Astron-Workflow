@@ -20,6 +20,7 @@ import RegistrationForm from './pages/activities/RegistrationForm';
 import RegistrationSuccess from './pages/activities/RegistrationSuccess';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import RedemptionManage from './pages/admin/RedemptionManage';
+import ContributionGrantManage from './pages/admin/ContributionGrantManage';
 import AIChat from './pages/AIChat';
 import Privacy from './pages/Privacy';
 import Playground from './pages/Playground';
@@ -40,6 +41,7 @@ const routePatterns = [
   '/galaxy',
   '/DevStats',
   '/DevStats/admin',
+  '/DevStats/admin/contribution-grants',
   '/activities',
   '/activities/quiz',
   '/activities/lucky_draw',
@@ -120,6 +122,7 @@ function App() {
           <Route path="/galaxy" element={<Suspense fallback={<div className="min-h-screen bg-slate-950 text-white p-8" role="status">Loading Astron Galaxy…</div>}><AstronGalaxy /></Suspense>} />
           <Route path="/DevStats" element={<ContributionStats />} />
           <Route path="/DevStats/admin" element={<RedemptionManage />} />
+          <Route path="/DevStats/admin/contribution-grants" element={<ContributionGrantManage />} />
           <Route path="/activities" element={<ActivityList />} />
           <Route path="/activities/quiz" element={<LiveQuiz />} />
           <Route path="/activities/lucky_draw" element={<LuckyDraw />} />

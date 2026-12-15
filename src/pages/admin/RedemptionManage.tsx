@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   Lock, 
   Search, 
@@ -222,6 +222,9 @@ const RedemptionManage: React.FC = () => {
               </button>
             </div>
           </form>
+          <Link to="/DevStats/admin/contribution-grants" className="mt-4 inline-block text-sm font-semibold text-indigo-700 underline">
+            贡献激励金管理
+          </Link>
         </div>
       </div>
     );
@@ -237,6 +240,9 @@ const RedemptionManage: React.FC = () => {
             <div>
               <h1 className="text-3xl font-bold text-gray-900">积分兑换审核</h1>
               <p className="text-gray-600 mt-1">管理用户积分兑换申请，审核并核销奖品。</p>
+              <Link to="/DevStats/admin/contribution-grants" className="mt-2 inline-block text-sm font-semibold text-indigo-700 underline">
+                贡献激励金管理
+              </Link>
             </div>
             <button 
               onClick={refreshAdminAndLeaderboardData}
