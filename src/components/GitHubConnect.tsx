@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange, HandCoins } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import RedemptionSystem from './RedemptionSystem';
-import ContributionGrantClaim from './ContributionGrantClaim';
+import ContributionGrantClaim, { grantCampaignUrl } from './ContributionGrantClaim';
 import { contributionGrantCampaigns, useGrantLanguage } from '../data/contributionGrant';
 
 interface GitHubItem {
@@ -199,7 +199,10 @@ const GitHubConnect: React.FC = () => {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(true);
   const [leaderboardRefreshing, setLeaderboardRefreshing] = useState(false);
-  const { text: grantText } = useGrantLanguage();
+  const { text: grantText, locale: grantLocale } = useGrantLanguage();
+  const selectedCampaign = new URLSearchParams(window.location.search).get('campaign');
+  const focusedCampaign = contributionGrantCampaigns.find((campaign) => campaign.id === selectedCampaign)
+    ?? contributionGrantCampaigns[0];
   const [activeTab, setActiveTab] = useState<'leaderboard' | 'stats' | 'redeem' | 'claim'>(() =>
     new URLSearchParams(window.location.search).get('tab') === 'claim' ? 'claim' : 'leaderboard'
   );
@@ -527,13 +530,24 @@ const GitHubConnect: React.FC = () => {
         <RedemptionSystem totalContributions={totalContributions} />
       )}
 
-      {activeTab === 'claim' && contributionGrantCampaigns.map((campaign) => (
-        <ContributionGrantClaim key={campaign.id} campaign={campaign} onLogout={() => {
+      {activeTab === 'claim' && (
+        <nav className="mb-4 flex flex-wrap gap-3" aria-label={grantText.tab}>
+          {contributionGrantCampaigns.map((campaign) => (
+            <a key={campaign.id} href={grantCampaignUrl(campaign.id)}
+              aria-current={focusedCampaign.id === campaign.id ? 'page' : undefined}
+              className="rounded-lg border border-indigo-100 px-3 py-2 text-sm font-medium text-indigo-700">
+              {campaign[grantLocale].title}
+            </a>
+          ))}
+        </nav>
+      )}
+      {activeTab === 'claim' && (
+        <ContributionGrantClaim key={focusedCampaign.id} campaign={focusedCampaign} onLogout={() => {
           setAuthenticated(false);
           setData(null);
           setError(null);
         }} />
-      ))}
+      )}
     </div>
   );
 };

@@ -4,6 +4,18 @@ export const paymentMethods = ['alipay', 'cn_bank', 'paypal', 'international_ban
 export type Method = typeof paymentMethods[number];
 
 export const contributionGrantCampaigns = [{
+  id: 'astron-agent-2026-12-17',
+  en: {
+    title: 'Astron Agent · Two Competition Awards',
+    funding: 'The maintainers received CNY 12,000 after tax from the Shanghai Open Source Software Application Innovation Competition and the OpenAtom competition to distribute as contribution grants.',
+    cutoff: 'Contribution data cutoff: December 17, 2026, 09:44:55 (UTC+8).',
+  },
+  zh: {
+    title: 'Astron Agent · 两项开源赛事贡献激励金',
+    funding: '维护团队收到上海开源软件应用创新大赛及开放原子大赛两笔税后奖金，共 12,000 元，用于本期贡献激励。',
+    cutoff: '贡献统计截至北京时间 2026 年 12 月 17 日 09:44:55（UTC+8）。',
+  },
+}, {
   id: 'astron-agent-2026-12-15',
   en: {
     title: 'Astron Agent · Youth Open Source Fund Seed Program',
@@ -44,6 +56,8 @@ const copy = {
     switch: '退出并切换账号', switchError: '退出失败，请重试。',
     switchInstructions: '请先在 GitHub 切换账号，再返回这里登录。',
     method: '收款方式（必填）', select: '请选择收款方式',
+    paymentChoice: '是否沿用上期收款信息？', reusePayment: '沿用上期收款信息', newPayment: '填写新的收款信息',
+    reuseHint: '沿用仅适用于本次申请。旧信息由服务器读取。',
     bankAccount: '银行账号信息（必填）', alipayAccount: '支付宝账号（必填）', paypalEmail: 'PayPal 收款邮箱（必填）', recipient: '收款人姓名', required: '（必填）', optional: '（选填）',
     contact: '联系方式（选填）', contactHint: '邮箱、手机号或微信，便于核对收款信息。',
     help: '如需详细沟通，可添加小助手或通过邮件联系。',
@@ -75,6 +89,8 @@ const copy = {
     switch: 'Sign out to switch accounts', switchError: 'Sign-out failed. Please try again.',
     switchInstructions: 'Switch accounts on GitHub, then return here to sign in.',
     method: 'Payment method (required)', select: 'Choose a payment method',
+    paymentChoice: 'Use the payment details from your previous claim?', reusePayment: 'Reuse previous payment details', newPayment: 'Enter new payment details',
+    reuseHint: 'Reuse applies to this claim. Your previous details are retrieved on the server.',
     bankAccount: 'Bank account details (required)', alipayAccount: 'Alipay account (required)', paypalEmail: 'PayPal email address (required)', recipient: 'Account holder name', required: ' (required)', optional: ' (optional)',
     contact: 'Contact information (optional)', contactHint: 'Email address, phone number, or WeChat ID for payment follow-up.',
     help: 'For help with your claim, add the grant assistant or email us.',
