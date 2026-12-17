@@ -3,6 +3,7 @@ import test from 'node:test';
 import { createHandler } from '../../api/contribution-grants.js';
 
 const CAMPAIGN = 'astron-agent-2026-12-15';
+const NEW_CAMPAIGN = 'astron-agent-2026-12-17';
 const owner = { id: 92919259, login: 'FenjuFu' };
 const contributor = { id: 42, login: 'contributor' };
 const another = { id: 43, login: 'another' };
@@ -13,7 +14,11 @@ function fixture({ enabled = true, allocations = { 42: 120, 43: 205 } } = {}) {
   const stored = new Map();
   let reads = 0;
   const claims = {
-    async findOne({ _id }) { return stored.has(_id) ? { _id } : null; },
+    async findOne(filter, { projection }) {
+      const record = stored.get(filter._id);
+      if (!record || Object.entries(filter).some(([key, value]) => record[key] !== value)) return null;
+      return Object.fromEntries(Object.keys(projection).filter((key) => projection[key]).map((key) => [key, record[key]]));
+    },
     async insertOne(record) {
       if (stored.has(record._id)) throw Object.assign(new Error('Duplicate'), { code: 11000 });
       stored.set(record._id, record);
@@ -62,6 +67,26 @@ test('signed-out, wrong account and preview requests cannot read the private lis
   assert.equal((await fixture({ enabled: false }).send(owner, { admin: '1' })).status, 503);
   assert.equal((await send(owner, { admin: '1', campaign: 'unknown' })).status, 404);
   assert.equal(readCount(), 0);
+});
+
+test('reuse is opt-in and reads only the signed-in account’s previous campaign', async () => {
+  const { send, stored } = fixture();
+  const later = { campaign: NEW_CAMPAIGN };
+  await send(contributor, { method: 'POST', body: payment });
+  assert.deepEqual((await send(contributor, later)).data, {
+    status: 'eligible', login: contributor.login, amountCents: 120, canReusePayment: true,
+  });
+  assert.equal((await send(another, later)).data.canReusePayment, false);
+  assert.equal((await send(another, { ...later, method: 'POST', body: {
+    reusePrevious: true, githubId: contributor.id, account: 'tampered',
+  } })).status, 400);
+  assert.equal((await send(contributor, { ...later, method: 'POST', body: {
+    reusePrevious: true, account: 'tampered', amountCents: 10000,
+  } })).data.status, 'submitted');
+  assert.equal(stored.get(NEW_CAMPAIGN + ':42').account, 'test@example.invalid');
+  assert.equal(stored.get(NEW_CAMPAIGN + ':42').amountCents, 120);
+  assert.equal(stored.get(NEW_CAMPAIGN + ':42').reusedFromCampaign, CAMPAIGN);
+  assert.equal((await send(another, { ...later, method: 'POST', body: payment })).data.status, 'submitted');
 });
 
 test('signed-out, unlisted, cross-origin and incomplete payment requests do not save claims', async () => {

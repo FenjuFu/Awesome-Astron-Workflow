@@ -3,6 +3,10 @@ import * as cookie from 'cookie';
 
 const allocationVariables = new Map([
   ['astron-agent-2026-12-15', 'ASTRON_AGENT_GRANT_ALLOCATIONS'],
+  ['astron-agent-2026-12-17', 'ASTRON_AGENT_GRANT_ALLOCATIONS_20261217'],
+]);
+const previousCampaigns = new Map([
+  ['astron-agent-2026-12-17', 'astron-agent-2026-12-15'],
 ]);
 const OWNER_ID = 92919259;
 const METHODS = new Set(['alipay', 'cn_bank', 'paypal', 'international_bank']);
@@ -103,20 +107,30 @@ export function createHandler({
       }
       const claims = (await getDatabase()).collection(CLAIMS);
       const submitted = { status: 'submitted', login: user.login, amountCents };
+      const previousCampaign = previousCampaigns.get(campaign);
+      const previousPayment = async () => {
+        if (!previousCampaign) return null;
+        const prior = await claims.findOne({ _id: `${previousCampaign}:${user.id}`, githubId: user.id, campaign: previousCampaign }, {
+          projection: { _id: 0, method: 1, account: 1, recipient: 1, contact: 1 },
+        });
+        return parsePayment(prior);
+      };
       if (req.method === 'GET') {
         const record = await claims.findOne({ _id: id }, { projection: { _id: 1 } });
-        return res.status(200).json(record
-          ? submitted
-          : { status: 'eligible', login: user.login, amountCents });
+        if (record) return res.status(200).json(submitted);
+        const reusable = previousCampaign ? { canReusePayment: Boolean(await previousPayment()) } : {};
+        return res.status(200).json({ status: 'eligible', login: user.login, amountCents, ...reusable });
       }
 
-      const payment = parsePayment(req.body);
+      const reuse = req.body?.reusePrevious === true;
+      const payment = reuse ? await previousPayment() : parsePayment(req.body);
       if (!payment) return res.status(400).json({ error: 'payment' });
 
       try {
         await claims.insertOne({
           _id: id, campaign, githubId: user.id, githubLogin: user.login,
           amountCents, submittedAt: new Date(), ...payment,
+          ...(reuse ? { reusedFromCampaign: previousCampaign } : {}),
         });
       } catch (error) {
         if (error.code !== 11000) throw error;
