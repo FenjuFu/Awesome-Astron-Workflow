@@ -1,11 +1,11 @@
 {
   "project": "astron-agent",
-  "capturedAt": "2026-12-15T20:43:41.778059+00:00",
-  "graphSha256": "e0319981e58130c6bc6f28e761366b409b545783723ecc183b2e4e4cfadc488f",
+  "capturedAt": "2026-12-17T01:44:55.551658+00:00",
+  "graphSha256": "a87275538910c16ddcc4d0b7d193f5de0705eb7f8cef950dac20efc9f2b34203",
   "model": "astron-community-all-history-no-automation-v2",
   "formula": "x_i(next) = r_i * b_i + (1-r_i) * sum_j(w_ji * x_j)",
   "iterations": 36,
-  "residual": 4.5929482439532876e-11,
+  "residual": 2.3646862246096134e-11,
   "source": "/galaxy-data/astron-agent-calculation.json",
   "fullBreakdown": "/galaxy-data/astron-agent-examples.json",
   "examples": [
@@ -17,10 +17,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 3133.172790407964,
-      "networkTerm": 2663.196871846769,
-      "score": 2663.3468718468,
-      "recomputedScore": 2663.3468718467693,
+      "incomingTotal": 3133.1865454353597,
+      "networkTerm": 2663.2085636200554,
+      "score": 2663.35856362,
+      "recomputedScore": 2663.3585636200555,
       "termCount": 1084,
       "topTerms": [
         {
@@ -28,70 +28,70 @@
           "label": "PR #1837",
           "url": "https://github.com/iflytek/astron-agent/pull/1837",
           "edgeWeight": 0.9,
-          "nodeScore": 10.381155630544345,
-          "weightedInput": 9.34304006748991
+          "nodeScore": 10.38118173094492,
+          "weightedInput": 9.343063557850428
         },
         {
           "node": "item:1294",
           "label": "PR #1294",
           "url": "https://github.com/iflytek/astron-agent/pull/1294",
           "edgeWeight": 0.9,
-          "nodeScore": 9.703192246092904,
-          "weightedInput": 8.732873021483615
+          "nodeScore": 9.70321537031555,
+          "weightedInput": 8.732893833283995
         },
         {
           "node": "item:1397",
           "label": "PR #1397",
           "url": "https://github.com/iflytek/astron-agent/pull/1397",
           "edgeWeight": 0.9,
-          "nodeScore": 8.686247169415743,
-          "weightedInput": 7.817622452474169
+          "nodeScore": 8.686265829371493,
+          "weightedInput": 7.817639246434344
         }
       ],
       "otherTermCount": 1081,
-      "otherInputTotal": 3107.279254866516
+      "otherInputTotal": 3107.292948797791
     },
     {
       "rank": 2,
-      "login": "Alex-Smith-1234",
-      "profileUrl": "https://github.com/Alex-Smith-1234",
+      "login": "FenjuFu",
+      "profileUrl": "https://github.com/FenjuFu",
       "base": 1,
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 393.74821430964806,
-      "networkTerm": 334.68598216320083,
-      "score": 334.8359821632,
-      "recomputedScore": 334.8359821632008,
-      "termCount": 173,
+      "incomingTotal": 395.02698815923077,
+      "networkTerm": 335.77293993534613,
+      "score": 335.9229399353,
+      "recomputedScore": 335.9229399353461,
+      "termCount": 221,
       "topTerms": [
         {
-          "node": "item:171",
-          "label": "PR #171",
-          "url": "https://github.com/iflytek/astron-agent/pull/171",
+          "node": "item:977",
+          "label": "PR #977",
+          "url": "https://github.com/iflytek/astron-agent/pull/977",
           "edgeWeight": 0.9,
-          "nodeScore": 4.994803349617012,
-          "weightedInput": 4.495323014655311
+          "nodeScore": 4.9984266124276076,
+          "weightedInput": 4.498583951184847
         },
         {
-          "node": "item:179",
-          "label": "PR #179",
-          "url": "https://github.com/iflytek/astron-agent/pull/179",
+          "node": "item:1708",
+          "label": "PR #1708",
+          "url": "https://github.com/iflytek/astron-agent/pull/1708",
           "edgeWeight": 0.9,
-          "nodeScore": 4.994803349617012,
-          "weightedInput": 4.495323014655311
+          "nodeScore": 4.90393352102526,
+          "weightedInput": 4.413540168922734
         },
         {
-          "node": "item:233",
-          "label": "PR #233",
-          "url": "https://github.com/iflytek/astron-agent/pull/233",
+          "node": "item:1616",
+          "label": "PR #1616",
+          "url": "https://github.com/iflytek/astron-agent/pull/1616",
           "edgeWeight": 0.9,
-          "nodeScore": 4.994803349617012,
-          "weightedInput": 4.495323014655311
+          "nodeScore": 4.809440429622911,
+          "weightedInput": 4.32849638666062
         }
       ],
-      "otherTermCount": 170,
-      "otherInputTotal": 380.2622452656821
+      "otherTermCount": 218,
+      "otherInputTotal": 381.78636765246256
     }
   ]
 }
