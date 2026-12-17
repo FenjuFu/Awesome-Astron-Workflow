@@ -20,6 +20,13 @@
     <meta name="twitter:title" content="Awesome Astron Workflow" />
     <meta name="twitter:description" content="Discover and share awesome Astron workflows and activities." />
     <meta name="twitter:image" content="https://awesome-astron-workflow.dev/swag/event/4Y4A6315.JPG" />
+    <style>
+      .startup { box-sizing: border-box; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #f8fafc; color: #35284a; text-align: center; font: 1rem/1.55 system-ui, sans-serif; }
+      .startup h1 { margin: 0 0 .5rem; font-size: 1.35rem; font-weight: 700; }
+      .startup a { display: inline-block; margin-top: .75rem; color: #6435bd; text-decoration: underline; }
+      .startup [lang="zh-CN"], .startup-zh .startup [lang="en"] { display: none; }
+      .startup-zh .startup [lang="zh-CN"] { display: block; }
+    </style>
     <script type="module">
       if (import.meta.hot?.on) {
         import.meta.hot.on('vite:error', (error) => {
@@ -33,7 +40,43 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="startup">
+        <div lang="en">
+          <h1>Awesome Astron Workflow</h1>
+          <p id="startup-status-en" role="status">Loading page…</p>
+          <a href="">Reload page</a>
+        </div>
+        <div lang="zh-CN">
+          <h1>Awesome Astron Workflow</h1>
+          <p id="startup-status-zh" role="status">正在加载页面…</p>
+          <a href="">重新加载</a>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (/^zh\b/i.test(navigator.language)) document.documentElement.classList.add('startup-zh');
+
+      function showStartupStatus(en, zh) {
+        const english = document.getElementById('startup-status-en');
+        const chinese = document.getElementById('startup-status-zh');
+        if (english && chinese) {
+          english.textContent = en;
+          chinese.textContent = zh;
+        }
+      }
+
+      const startupTimeout = window.setTimeout(() => {
+        showStartupStatus('This is taking longer than expected. You can reload the page.', '页面加载较慢，可以尝试重新加载。');
+      }, 8000);
+
+      window.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') {
+          window.clearTimeout(startupTimeout);
+          showStartupStatus('The page could not load. Please reload to try again.', '页面加载失败，请重新加载。');
+        }
+      }, true);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
