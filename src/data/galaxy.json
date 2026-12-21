@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-12-20T01:44:29.324925+00:00",
-  "calculatedAt": "2026-12-20T01:44:30.729533+00:00",
-  "calculatedThrough": "2026-12-20",
+  "capturedAt": "2026-12-21T01:44:20.691796+00:00",
+  "calculatedAt": "2026-12-21T01:44:22.106108+00:00",
+  "calculatedThrough": "2026-12-21",
   "captureRange": {
-    "from": "2026-12-20",
-    "through": "2026-12-20"
+    "from": "2026-12-21",
+    "through": "2026-12-21"
   },
-  "openrankMonth": "2026-12-20",
+  "openrankMonth": "2026-12-21",
   "openrankPeriod": "all-history-graph",
   "openrankMetric": "Locally calculated Community OpenRank",
   "method": "Independently collect public GitHub history and solve a full-history repository collaboration network with the OpenRank equation. No externally published scores are used.",
@@ -106,7 +106,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2025-09-19",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 329,
@@ -6212,13 +6212,13 @@
     {
       "id": "skillhub",
       "url": "https://github.com/iflytek/skillhub",
-      "stars": 5583,
+      "stars": 5586,
       "forks": 783,
       "archived": false,
       "source": "https://api.github.com/repos/iflytek/skillhub",
       "contributorsSource": "/galaxy-data/skillhub-calculation.json",
       "openrankSource": "/galaxy-data/skillhub-calculation.json",
-      "openrank": 475.4915060241,
+      "openrank": 475.4945783133,
       "openrankCoverage": {
         "firstMonth": "2026-03",
         "lastMonth": "2026-12",
@@ -6227,18 +6227,18 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-03-11",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 363,
           "pullRequests": 863,
-          "comments": 1416,
+          "comments": 1417,
           "reviewComments": 156,
           "defaultCommits": 2393,
           "codeContributors": 54
         },
-        "participants": 238,
-        "events": 8610,
+        "participants": 239,
+        "events": 8611,
         "workItems": 2310,
         "gaps": {
           "unlinkedCommitAuthorOccurrences": 804,
@@ -6248,8 +6248,8 @@
           "directCommitsWithoutLinkedAccount": 48
         },
         "iterations": 36,
-        "residual": 2.0463630789890885e-11,
-        "graphSha256": "8cc2c9dd9b96395604e9d4eea09507b4c8b68c38b967982b8ed03502703a0c39"
+        "residual": 3.387867764104158e-11,
+        "graphSha256": "8e410ce8a51ec56b51d2986bffdc6e936bdd07d0d51b001775a3507153bc0ca6"
       },
       "automationExclusions": {
         "accounts": [
@@ -6367,7 +6367,7 @@
             "review_comment": 1
           },
           "contributions": 1163,
-          "openrank": 1911.3631584471,
+          "openrank": 1911.3269307094,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6403,7 +6403,7 @@
             "review_comment": 13
           },
           "contributions": 374,
-          "openrank": 595.9872231846,
+          "openrank": 595.9834812157,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6439,7 +6439,7 @@
             "review_comment": 3
           },
           "contributions": 236,
-          "openrank": 422.998834065,
+          "openrank": 422.9972438172,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6474,7 +6474,7 @@
             "comment": 118
           },
           "contributions": 80,
-          "openrank": 289.2367427508,
+          "openrank": 288.5492100278,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6509,7 +6509,7 @@
             "comment": 2
           },
           "contributions": 190,
-          "openrank": 254.8232148786,
+          "openrank": 254.823051824,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6545,7 +6545,7 @@
             "review_comment": 4
           },
           "contributions": 66,
-          "openrank": 216.7825513664,
+          "openrank": 216.7796885922,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6581,7 +6581,7 @@
             "review_comment": 2
           },
           "contributions": 61,
-          "openrank": 33.9426763909,
+          "openrank": 33.9418362231,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6615,7 +6615,7 @@
             "comment": 29
           },
           "contributions": 9,
-          "openrank": 30.8418068143,
+          "openrank": 30.8412886323,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6648,7 +6648,7 @@
             "commit": 13
           },
           "contributions": 6,
-          "openrank": 22.5330598162,
+          "openrank": 22.5330501217,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6681,7 +6681,7 @@
             "comment": 8
           },
           "contributions": 0,
-          "openrank": 18.0691388224,
+          "openrank": 18.0687346094,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6716,7 +6716,7 @@
             "review_comment": 2
           },
           "contributions": 7,
-          "openrank": 17.8036988712,
+          "openrank": 17.8028969692,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6752,7 +6752,7 @@
             "review_comment": 5
           },
           "contributions": 19,
-          "openrank": 16.4971155474,
+          "openrank": 16.4970161254,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6785,7 +6785,7 @@
             "comment": 2
           },
           "contributions": 4,
-          "openrank": 14.4893105897,
+          "openrank": 14.4891640662,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6818,7 +6818,7 @@
             "commit": 26
           },
           "contributions": 13,
-          "openrank": 13.5249962459,
+          "openrank": 13.5249849386,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6852,7 +6852,7 @@
             "comment": 4
           },
           "contributions": 2,
-          "openrank": 12.9018678934,
+          "openrank": 12.901711148,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6888,7 +6888,7 @@
             "review_comment": 1
           },
           "contributions": 2,
-          "openrank": 12.5520684638,
+          "openrank": 12.5519633616,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6922,7 +6922,7 @@
             "comment": 4
           },
           "contributions": 1,
-          "openrank": 12.4818124365,
+          "openrank": 12.4815794135,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6953,7 +6953,7 @@
             "commit": 8
           },
           "contributions": 0,
-          "openrank": 10.8614349528,
+          "openrank": 10.8614348301,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -6987,7 +6987,7 @@
             "comment": 4
           },
           "contributions": 1,
-          "openrank": 10.8274310337,
+          "openrank": 10.8267049507,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7021,7 +7021,7 @@
             "comment": 5
           },
           "contributions": 7,
-          "openrank": 10.575330944,
+          "openrank": 10.5750243105,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7053,7 +7053,7 @@
             "commit": 10
           },
           "contributions": 6,
-          "openrank": 9.281043351,
+          "openrank": 9.2810344517,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7085,7 +7085,7 @@
             "commit": 4
           },
           "contributions": 3,
-          "openrank": 8.5017195071,
+          "openrank": 8.5016079239,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7121,7 +7121,7 @@
             "review_comment": 4
           },
           "contributions": 1,
-          "openrank": 7.7566808351,
+          "openrank": 7.7566763971,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7154,7 +7154,7 @@
             "comment": 1
           },
           "contributions": 4,
-          "openrank": 7.5211437363,
+          "openrank": 7.5205974392,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7186,7 +7186,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 5.9533958084,
+          "openrank": 5.9532894408,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7220,7 +7220,7 @@
             "comment": 6
           },
           "contributions": 1,
-          "openrank": 5.9464524277,
+          "openrank": 5.9461486157,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7252,7 +7252,7 @@
             "comment": 3
           },
           "contributions": 4,
-          "openrank": 5.6968553795,
+          "openrank": 5.6967504674,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7282,7 +7282,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 5.6751224192,
+          "openrank": 5.6749089138,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7315,7 +7315,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 5.2869740648,
+          "openrank": 5.2869743638,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7348,7 +7348,7 @@
             "review_comment": 18
           },
           "contributions": 11,
-          "openrank": 5.170999171,
+          "openrank": 5.1707748565,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7379,7 +7379,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 4.975653779,
+          "openrank": 4.9756466534,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7411,7 +7411,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 4.8060540369,
+          "openrank": 4.8060042317,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7443,7 +7443,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 4.7131092518,
+          "openrank": 4.7131000961,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7474,7 +7474,7 @@
             "close": 3
           },
           "contributions": 0,
-          "openrank": 4.5337013885,
+          "openrank": 4.5337018627,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7505,7 +7505,7 @@
             "comment": 1
           },
           "contributions": 7,
-          "openrank": 4.3844018339,
+          "openrank": 4.3841948779,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7536,7 +7536,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 4.3579217332,
+          "openrank": 4.3576249365,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7566,7 +7566,7 @@
             "open": 5
           },
           "contributions": 0,
-          "openrank": 4.101217619,
+          "openrank": 4.1012079338,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7600,7 +7600,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 4.0163905765,
+          "openrank": 4.0160865249,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7629,7 +7629,7 @@
             "open": 4
           },
           "contributions": 0,
-          "openrank": 3.9466764425,
+          "openrank": 3.9466711254,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7661,7 +7661,7 @@
             "comment": 4
           },
           "contributions": 0,
-          "openrank": 3.8716966467,
+          "openrank": 3.8715957935,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7694,7 +7694,7 @@
             "comment": 5
           },
           "contributions": 0,
-          "openrank": 3.7154013475,
+          "openrank": 3.7152994429,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7727,7 +7727,7 @@
             "comment": 12
           },
           "contributions": 0,
-          "openrank": 3.6911545298,
+          "openrank": 3.6911298086,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7760,7 +7760,7 @@
             "comment": 6
           },
           "contributions": 0,
-          "openrank": 3.6786770175,
+          "openrank": 3.6785663601,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7790,7 +7790,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 3.5551972271,
+          "openrank": 3.5549979558,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7820,7 +7820,7 @@
             "commit": 3
           },
           "contributions": 0,
-          "openrank": 3.4994931396,
+          "openrank": 3.4994877123,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7850,7 +7850,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 3.4480027143,
+          "openrank": 3.4479029187,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7880,7 +7880,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 3.2324555308,
+          "openrank": 3.2322582814,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7912,7 +7912,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 3.1743946803,
+          "openrank": 3.1743914564,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7943,7 +7943,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 3.1112672574,
+          "openrank": 3.1112671895,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -7973,7 +7973,7 @@
             "comment": 2
           },
           "contributions": 1,
-          "openrank": 3.0862389035,
+          "openrank": 3.0860447478,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8004,7 +8004,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 3.0835869591,
+          "openrank": 3.0835827012,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8033,7 +8033,7 @@
             "commit": 2
           },
           "contributions": 2,
-          "openrank": 2.9885127453,
+          "openrank": 2.988504009,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8063,7 +8063,7 @@
             "comment": 2
           },
           "contributions": 2,
-          "openrank": 2.9345118034,
+          "openrank": 2.9343130541,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8092,7 +8092,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 2.8822363583,
+          "openrank": 2.882231057,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8124,7 +8124,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.7184854101,
+          "openrank": 2.7184817919,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8154,7 +8154,7 @@
             "comment": 2
           },
           "contributions": 1,
-          "openrank": 2.7136486257,
+          "openrank": 2.7134527872,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8184,7 +8184,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.7043993106,
+          "openrank": 2.7043983479,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8213,7 +8213,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.6509785764,
+          "openrank": 2.6509762377,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8242,7 +8242,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 2.6409903533,
+          "openrank": 2.6409868316,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8272,7 +8272,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.6257967289,
+          "openrank": 2.6257680001,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8303,7 +8303,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.6055597651,
+          "openrank": 2.605553525,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8333,7 +8333,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.5875865761,
+          "openrank": 2.5875810342,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8362,7 +8362,7 @@
             "open": 3
           },
           "contributions": 0,
-          "openrank": 2.5726654732,
+          "openrank": 2.5725644479,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8391,7 +8391,7 @@
             "commit": 14
           },
           "contributions": 0,
-          "openrank": 2.4349890244,
+          "openrank": 2.434989271,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8421,7 +8421,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 2.4280755636,
+          "openrank": 2.4279554492,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8449,7 +8449,7 @@
             "open": 3
           },
           "contributions": 0,
-          "openrank": 2.4041884926,
+          "openrank": 2.4041849845,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8480,7 +8480,7 @@
             "commit": 6
           },
           "contributions": 0,
-          "openrank": 2.3819286815,
+          "openrank": 2.3819289218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8509,7 +8509,7 @@
             "commit": 149
           },
           "contributions": 0,
-          "openrank": 2.3819286815,
+          "openrank": 2.3819289218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8539,7 +8539,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.3819286815,
+          "openrank": 2.3819289218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8566,7 +8566,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 2.3819286815,
+          "openrank": 2.3819289218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8595,7 +8595,7 @@
             "commit": 4
           },
           "contributions": 0,
-          "openrank": 2.3819286815,
+          "openrank": 2.3819289218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8624,7 +8624,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.3819286815,
+          "openrank": 2.3819289218,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8652,7 +8652,7 @@
             "commit": 2
           },
           "contributions": 1,
-          "openrank": 2.3365071527,
+          "openrank": 2.3365044941,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8682,7 +8682,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 2.2583096473,
+          "openrank": 2.2583021905,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8711,7 +8711,7 @@
             "commit": 3
           },
           "contributions": 3,
-          "openrank": 2.2142579618,
+          "openrank": 2.2141553884,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8738,7 +8738,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 2.2130862338,
+          "openrank": 2.2130839777,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8767,7 +8767,7 @@
             "comment": 2
           },
           "contributions": 1,
-          "openrank": 2.1893850716,
+          "openrank": 2.1893194073,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8796,7 +8796,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.0792442942,
+          "openrank": 2.0791442798,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8824,7 +8824,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 2.0117374604,
+          "openrank": 2.0116387256,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8852,7 +8852,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 2.0102973128,
+          "openrank": 2.0102965472,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8882,7 +8882,7 @@
             "comment": 3
           },
           "contributions": 2,
-          "openrank": 2.0023467274,
+          "openrank": 2.0022497629,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8911,7 +8911,7 @@
             "comment": 1
           },
           "contributions": 1,
-          "openrank": 1.9847369895,
+          "openrank": 1.9845432481,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8940,7 +8940,7 @@
             "comment": 2
           },
           "contributions": 3,
-          "openrank": 1.9779840435,
+          "openrank": 1.9778859484,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8968,7 +8968,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.9544962079,
+          "openrank": 1.9544958182,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -8997,7 +8997,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9442306266,
+          "openrank": 1.9441331713,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9025,7 +9025,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9442306266,
+          "openrank": 1.9441331713,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9053,7 +9053,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.930434631,
+          "openrank": 1.9304341496,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9081,7 +9081,7 @@
             "commit": 1
           },
           "contributions": 1,
-          "openrank": 1.9037242638,
+          "openrank": 1.9037230945,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9109,7 +9109,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.8806970605,
+          "openrank": 1.8806942833,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9139,7 +9139,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.8582070497,
+          "openrank": 1.8582050876,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9169,7 +9169,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.849620333,
+          "openrank": 1.8495237418,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9199,7 +9199,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7784532685,
+          "openrank": 1.7781620718,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9227,7 +9227,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.7728254298,
+          "openrank": 1.7728223367,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9255,7 +9255,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.7597369291,
+          "openrank": 1.759639128,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9284,7 +9284,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7508612772,
+          "openrank": 1.7507640284,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9313,7 +9313,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.7271729223,
+          "openrank": 1.7270750481,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9341,7 +9341,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.7265311565,
+          "openrank": 1.7265277048,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9370,7 +9370,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 1.6974405429,
+          "openrank": 1.6973419182,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9399,7 +9399,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6812968639,
+          "openrank": 1.6812956558,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9427,7 +9427,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.6789491807,
+          "openrank": 1.6789484151,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9456,7 +9456,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6667514951,
+          "openrank": 1.6667508188,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9486,7 +9486,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.6593785044,
+          "openrank": 1.6593787447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9513,7 +9513,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.6593785044,
+          "openrank": 1.6593787447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9541,7 +9541,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6593785044,
+          "openrank": 1.6593787447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9569,7 +9569,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6593785044,
+          "openrank": 1.6593787447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9597,7 +9597,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6593785044,
+          "openrank": 1.6593787447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9625,7 +9625,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 1.6593785044,
+          "openrank": 1.6593787447,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9652,7 +9652,7 @@
             "open": 2
           },
           "contributions": 0,
-          "openrank": 1.6522388135,
+          "openrank": 1.65223736,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9681,7 +9681,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.3490411962,
+          "openrank": 1.3489424614,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9708,7 +9708,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.3363435619,
+          "openrank": 1.3363416746,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9736,7 +9736,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.3173453588,
+          "openrank": 1.3171525026,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9764,7 +9764,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.3085348334,
+          "openrank": 1.3085323845,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9792,7 +9792,7 @@
             "commit": 2
           },
           "contributions": 0,
-          "openrank": 1.2950402543,
+          "openrank": 1.2947515065,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9819,7 +9819,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.2795121566,
+          "openrank": 1.2795122767,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9846,7 +9846,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.2795121566,
+          "openrank": 1.2795122767,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9874,7 +9874,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.2575270462,
+          "openrank": 1.2574942499,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9903,7 +9903,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.2386694206,
+          "openrank": 1.2386691302,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9931,7 +9931,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 1.2363326331,
+          "openrank": 1.2363323489,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9959,7 +9959,7 @@
             "commit": 4
           },
           "contributions": 0,
-          "openrank": 1.2241349475,
+          "openrank": 1.2241347526,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -9989,7 +9989,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.2140275286,
+          "openrank": 1.2139313528,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10016,7 +10016,7 @@
             "commit": 7
           },
           "contributions": 0,
-          "openrank": 1.1378423685,
+          "openrank": 1.1377833005,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10044,7 +10044,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.1035610846,
+          "openrank": 1.1035597971,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10073,7 +10073,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.0789053709,
+          "openrank": 1.0788571492,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10102,7 +10102,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.068016174,
+          "openrank": 1.0680154549,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10131,7 +10131,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 1.0649523729,
+          "openrank": 1.0646617058,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10158,7 +10158,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0564236838,
+          "openrank": 1.05641714,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10185,7 +10185,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0523019534,
+          "openrank": 1.0522016105,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10212,7 +10212,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.051446481,
+          "openrank": 1.0513471064,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10240,7 +10240,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0446935351,
+          "openrank": 1.0446898067,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10267,7 +10267,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0281895185,
+          "openrank": 1.0281883505,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10295,7 +10295,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0109401182,
+          "openrank": 1.0109370296,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10323,7 +10323,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 1.0109401182,
+          "openrank": 1.0109370296,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10350,7 +10350,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 1.0020658508,
+          "openrank": 1.0020644983,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10377,7 +10377,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9942078581,
+          "openrank": 0.9942071681,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10405,7 +10405,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.985942574,
+          "openrank": 0.9859418051,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10432,7 +10432,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9839396472,
+          "openrank": 0.9838415521,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10459,7 +10459,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9834589209,
+          "openrank": 0.9834579635,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10486,7 +10486,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9793035284,
+          "openrank": 0.9793021909,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10514,7 +10514,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9789993803,
+          "openrank": 0.9789962184,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10541,7 +10541,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9771867013,
+          "openrank": 0.9771842524,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10568,7 +10568,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9771867013,
+          "openrank": 0.9771842524,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10595,7 +10595,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9771867013,
+          "openrank": 0.9771842524,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10622,7 +10622,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9768965975,
+          "openrank": 0.9767998301,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10649,7 +10649,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9766716202,
+          "openrank": 0.9766703893,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10676,7 +10676,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.974839018,
+          "openrank": 0.9748370117,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10704,7 +10704,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9742558872,
+          "openrank": 0.9742535274,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10731,7 +10731,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9722337943,
+          "openrank": 0.9722328395,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10758,7 +10758,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9720518614,
+          "openrank": 0.9720501699,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10785,7 +10785,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9702401813,
+          "openrank": 0.9702394078,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10812,7 +10812,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9657085077,
+          "openrank": 0.9657080162,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10839,7 +10839,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.9636921222,
+          "openrank": 0.9634033743,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10866,7 +10866,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9507987363,
+          "openrank": 0.9507958672,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -10885,141 +10885,6 @@
           "rank": 152
         },
         {
-          "login": "271912980",
-          "url": "https://github.com/271912980",
-          "avatar": "https://avatars.githubusercontent.com/u/315620653?v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 0.9501862303,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-08",
-            "lastMonth": "2026-08",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-08-26T07:28:33Z",
-          "lastObservedAt": "2026-08-26T07:28:33Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/758"
-          ],
-          "rank": 153
-        },
-        {
-          "login": "Chisj1",
-          "url": "https://github.com/Chisj1",
-          "avatar": "https://avatars.githubusercontent.com/u/90701818?u=d969ba183f532504746545c63b0af97eade40d87&v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 0.9501862303,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-12",
-            "lastMonth": "2026-12",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-12-01T09:43:40Z",
-          "lastObservedAt": "2026-12-01T09:43:40Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/1182"
-          ],
-          "rank": 153
-        },
-        {
-          "login": "Gerrylinux",
-          "url": "https://github.com/Gerrylinux",
-          "avatar": "https://avatars.githubusercontent.com/u/31839722?u=27e5a005fca0e926cb634d1873379a9718df7781&v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 0.9501862303,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-09",
-            "lastMonth": "2026-09",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-09-17T06:09:08Z",
-          "lastObservedAt": "2026-09-17T06:09:08Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/871"
-          ],
-          "rank": 153
-        },
-        {
-          "login": "LiRongFeng",
-          "url": "https://github.com/LiRongFeng",
-          "avatar": "https://avatars.githubusercontent.com/u/25002897?v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 0.9501862303,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-10",
-            "lastMonth": "2026-10",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-10-10T08:59:15Z",
-          "lastObservedAt": "2026-10-10T08:59:15Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/937"
-          ],
-          "rank": 153
-        },
-        {
-          "login": "ming-fung",
-          "url": "https://github.com/ming-fung",
-          "avatar": "https://avatars.githubusercontent.com/u/5225790?u=b319ef6d41a69e59505df8ae5828aeaa8a558979&v=4",
-          "type": "User",
-          "stats": {
-            "open": 1
-          },
-          "contributions": 0,
-          "openrank": 0.9501862303,
-          "openrankStatus": "calculated",
-          "openrankSource": "/galaxy-data/skillhub-calculation.json",
-          "openrankCoverage": {
-            "firstMonth": "2026-10",
-            "lastMonth": "2026-10",
-            "months": 1,
-            "gapMonths": 0,
-            "monthsSinceLast": 0
-          },
-          "observedEvents": 1,
-          "firstObservedAt": "2026-10-19T10:45:04Z",
-          "lastObservedAt": "2026-10-19T10:45:04Z",
-          "evidenceLinks": [
-            "https://github.com/iflytek/skillhub/issues/978"
-          ],
-          "rank": 153
-        },
-        {
           "login": "HanHan666666",
           "url": "https://github.com/HanHan666666",
           "avatar": "https://avatars.githubusercontent.com/u/60591430?u=5ec3a824364f9c89d1bf27bc4ab3bb137201683e&v=4",
@@ -11028,7 +10893,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9500990144,
+          "openrank": 0.9500987188,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11044,7 +10909,142 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/129"
           ],
-          "rank": 158
+          "rank": 153
+        },
+        {
+          "login": "271912980",
+          "url": "https://github.com/271912980",
+          "avatar": "https://avatars.githubusercontent.com/u/315620653?v=4",
+          "type": "User",
+          "stats": {
+            "open": 1
+          },
+          "contributions": 0,
+          "openrank": 0.950088775,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-08",
+            "lastMonth": "2026-08",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-08-26T07:28:33Z",
+          "lastObservedAt": "2026-08-26T07:28:33Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/758"
+          ],
+          "rank": 154
+        },
+        {
+          "login": "Chisj1",
+          "url": "https://github.com/Chisj1",
+          "avatar": "https://avatars.githubusercontent.com/u/90701818?u=d969ba183f532504746545c63b0af97eade40d87&v=4",
+          "type": "User",
+          "stats": {
+            "open": 1
+          },
+          "contributions": 0,
+          "openrank": 0.950088775,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-12",
+            "lastMonth": "2026-12",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-12-01T09:43:40Z",
+          "lastObservedAt": "2026-12-01T09:43:40Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/1182"
+          ],
+          "rank": 154
+        },
+        {
+          "login": "Gerrylinux",
+          "url": "https://github.com/Gerrylinux",
+          "avatar": "https://avatars.githubusercontent.com/u/31839722?u=27e5a005fca0e926cb634d1873379a9718df7781&v=4",
+          "type": "User",
+          "stats": {
+            "open": 1
+          },
+          "contributions": 0,
+          "openrank": 0.950088775,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-09",
+            "lastMonth": "2026-09",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-09-17T06:09:08Z",
+          "lastObservedAt": "2026-09-17T06:09:08Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/871"
+          ],
+          "rank": 154
+        },
+        {
+          "login": "LiRongFeng",
+          "url": "https://github.com/LiRongFeng",
+          "avatar": "https://avatars.githubusercontent.com/u/25002897?v=4",
+          "type": "User",
+          "stats": {
+            "open": 1
+          },
+          "contributions": 0,
+          "openrank": 0.950088775,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-10",
+            "lastMonth": "2026-10",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-10-10T08:59:15Z",
+          "lastObservedAt": "2026-10-10T08:59:15Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/937"
+          ],
+          "rank": 154
+        },
+        {
+          "login": "ming-fung",
+          "url": "https://github.com/ming-fung",
+          "avatar": "https://avatars.githubusercontent.com/u/5225790?u=b319ef6d41a69e59505df8ae5828aeaa8a558979&v=4",
+          "type": "User",
+          "stats": {
+            "open": 1
+          },
+          "contributions": 0,
+          "openrank": 0.950088775,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-10",
+            "lastMonth": "2026-10",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-10-19T10:45:04Z",
+          "lastObservedAt": "2026-10-19T10:45:04Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/978"
+          ],
+          "rank": 154
         },
         {
           "login": "dingyufei615",
@@ -11055,7 +11055,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9497037126,
+          "openrank": 0.9497024027,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11082,7 +11082,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9497037126,
+          "openrank": 0.9497024027,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11109,7 +11109,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9476135698,
+          "openrank": 0.9476120936,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11136,7 +11136,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11163,7 +11163,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11190,7 +11190,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11217,7 +11217,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11244,7 +11244,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11271,7 +11271,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11298,7 +11298,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9434332844,
+          "openrank": 0.9434314753,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11325,7 +11325,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11352,7 +11352,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11379,7 +11379,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11406,7 +11406,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11433,7 +11433,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11461,7 +11461,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11488,7 +11488,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11515,7 +11515,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11542,7 +11542,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11569,7 +11569,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11596,7 +11596,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11623,7 +11623,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9363902346,
+          "openrank": 0.9363897533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11651,7 +11651,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9334215908,
+          "openrank": 0.9334210119,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11678,7 +11678,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9334215908,
+          "openrank": 0.9334210119,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11705,7 +11705,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9334215908,
+          "openrank": 0.9334210119,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11724,6 +11724,33 @@
           "rank": 181
         },
         {
+          "login": "phiomegaruntime-rgb",
+          "url": "https://github.com/phiomegaruntime-rgb",
+          "avatar": "https://avatars.githubusercontent.com/u/309435662?v=4",
+          "type": "User",
+          "stats": {
+            "comment": 1
+          },
+          "contributions": 0,
+          "openrank": 0.9229932975,
+          "openrankStatus": "calculated",
+          "openrankSource": "/galaxy-data/skillhub-calculation.json",
+          "openrankCoverage": {
+            "firstMonth": "2026-12",
+            "lastMonth": "2026-12",
+            "months": 1,
+            "gapMonths": 0,
+            "monthsSinceLast": 0
+          },
+          "observedEvents": 1,
+          "firstObservedAt": "2026-12-20T06:08:11Z",
+          "lastObservedAt": "2026-12-20T06:08:11Z",
+          "evidenceLinks": [
+            "https://github.com/iflytek/skillhub/issues/1284"
+          ],
+          "rank": 184
+        },
+        {
           "login": "2niuhe",
           "url": "https://github.com/2niuhe",
           "avatar": "https://avatars.githubusercontent.com/u/13382324?u=ac918d72e0329c87ba29b3bf85e03e98a4ee9427&v=4",
@@ -11732,7 +11759,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11748,7 +11775,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/843"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "carfeii",
@@ -11759,7 +11786,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11775,7 +11802,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/921"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "cashton-coleman",
@@ -11787,7 +11814,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11803,7 +11830,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/899"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "elieabouaad",
@@ -11814,7 +11841,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11830,7 +11857,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/1176"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "Erlin0220",
@@ -11841,7 +11868,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11857,7 +11884,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/1188"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "fanzhenyu95",
@@ -11868,7 +11895,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11884,7 +11911,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/713"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "heiyanquan",
@@ -11895,7 +11922,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11911,7 +11938,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/800"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "jivaklong",
@@ -11922,7 +11949,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11938,7 +11965,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/582"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "lodgekeeper",
@@ -11949,7 +11976,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11965,7 +11992,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/898"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "manavmishra",
@@ -11976,7 +12003,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -11992,7 +12019,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/823"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "oder0001",
@@ -12003,7 +12030,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12019,7 +12046,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/737"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "painAdmin",
@@ -12030,7 +12057,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12046,7 +12073,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/714"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "shaojun",
@@ -12057,7 +12084,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12073,7 +12100,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/722"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "tony8382",
@@ -12085,7 +12112,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12101,7 +12128,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/1272"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "wangzhilu8668",
@@ -12112,7 +12139,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12128,7 +12155,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/1268"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "Yuangx",
@@ -12139,7 +12166,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12155,7 +12182,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/951"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "z1645444",
@@ -12166,7 +12193,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12182,7 +12209,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/683"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "zj1123581321",
@@ -12193,7 +12220,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.9096798675,
+          "openrank": 0.9096786982,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12209,7 +12236,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/810"
           ],
-          "rank": 184
+          "rank": 185
         },
         {
           "login": "5452",
@@ -12221,7 +12248,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12237,7 +12264,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/519"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "kinhunt",
@@ -12248,7 +12275,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12264,7 +12291,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/573"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "lurui563556411",
@@ -12275,7 +12302,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12291,7 +12318,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/331"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "mwe-support",
@@ -12302,7 +12329,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12318,7 +12345,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/524"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "NorderZ",
@@ -12329,7 +12356,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12345,7 +12372,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/563"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "sampsonye",
@@ -12356,7 +12383,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12372,7 +12399,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/541"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "tclazz",
@@ -12383,7 +12410,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12399,7 +12426,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/338"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "yxmeco",
@@ -12410,7 +12437,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12426,7 +12453,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/415"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "zeje",
@@ -12438,7 +12465,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12454,7 +12481,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/500"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "zhangxu1129",
@@ -12465,7 +12492,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12481,7 +12508,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/315"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "zhulianzhai",
@@ -12492,7 +12519,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.904984501,
+          "openrank": 0.9049842168,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12508,7 +12535,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/471"
           ],
-          "rank": 202
+          "rank": 203
         },
         {
           "login": "OakcoderX",
@@ -12519,7 +12546,7 @@
             "open": 1
           },
           "contributions": 0,
-          "openrank": 0.8826793965,
+          "openrank": 0.8825832207,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12535,7 +12562,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/1077"
           ],
-          "rank": 213
+          "rank": 214
         },
         {
           "login": "jmgx001",
@@ -12547,7 +12574,7 @@
             "close": 1
           },
           "contributions": 0,
-          "openrank": 0.8735787674,
+          "openrank": 0.8735786803,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12563,7 +12590,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/223"
           ],
-          "rank": 214
+          "rank": 215
         },
         {
           "login": "Mr-Lucky",
@@ -12574,7 +12601,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 0.8578077679,
+          "openrank": 0.8578070093,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12590,7 +12617,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/424"
           ],
-          "rank": 215
+          "rank": 216
         },
         {
           "login": "xfgong",
@@ -12601,7 +12628,7 @@
             "commit": 3
           },
           "contributions": 0,
-          "openrank": 0.7431717809,
+          "openrank": 0.7431708373,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12617,7 +12644,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/837"
           ],
-          "rank": 216
+          "rank": 217
         },
         {
           "login": "LHB6540",
@@ -12629,7 +12656,7 @@
             "comment": 1
           },
           "contributions": 4,
-          "openrank": 0.6869021302,
+          "openrank": 0.6868983533,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12645,7 +12672,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/445"
           ],
-          "rank": 217
+          "rank": 218
         },
         {
           "login": "this-BaiShi",
@@ -12656,7 +12683,7 @@
             "comment": 6
           },
           "contributions": 0,
-          "openrank": 0.6028378673,
+          "openrank": 0.6028369024,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12672,7 +12699,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/220"
           ],
-          "rank": 218
+          "rank": 219
         },
         {
           "login": "lsky-walt",
@@ -12683,7 +12710,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.5816423334,
+          "openrank": 0.5815764461,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12700,7 +12727,7 @@
             "https://github.com/iflytek/skillhub/issues/456",
             "https://github.com/iflytek/skillhub/pull/696"
           ],
-          "rank": 219
+          "rank": 220
         },
         {
           "login": "brandonfang06",
@@ -12711,7 +12738,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.5666201249,
+          "openrank": 0.5664987221,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12728,7 +12755,7 @@
             "https://github.com/iflytek/skillhub/issues/319",
             "https://github.com/iflytek/skillhub/issues/516"
           ],
-          "rank": 220
+          "rank": 221
         },
         {
           "login": "liqigang63",
@@ -12739,7 +12766,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.5330296685,
+          "openrank": 0.5329380522,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12755,7 +12782,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/906"
           ],
-          "rank": 221
+          "rank": 222
         },
         {
           "login": "zhangxingshuai",
@@ -12766,7 +12793,7 @@
             "comment": 3
           },
           "contributions": 0,
-          "openrank": 0.507392444,
+          "openrank": 0.5073920139,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12782,7 +12809,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/309"
           ],
-          "rank": 222
+          "rank": 223
         },
         {
           "login": "zivyou",
@@ -12793,7 +12820,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4156081491,
+          "openrank": 0.4156065226,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12809,7 +12836,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/574"
           ],
-          "rank": 223
+          "rank": 224
         },
         {
           "login": "wjm0913",
@@ -12820,7 +12847,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.4062490326,
+          "openrank": 0.4062486399,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12836,7 +12863,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/320"
           ],
-          "rank": 224
+          "rank": 225
         },
         {
           "login": "kaerwang",
@@ -12847,7 +12874,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.375163719,
+          "openrank": 0.3751396062,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12863,7 +12890,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/456"
           ],
-          "rank": 225
+          "rank": 226
         },
         {
           "login": "taojun5619-code",
@@ -12874,7 +12901,7 @@
             "comment": 2
           },
           "contributions": 0,
-          "openrank": 0.3746585675,
+          "openrank": 0.3746575702,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12890,7 +12917,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/310"
           ],
-          "rank": 226
+          "rank": 227
         },
         {
           "login": "Vincy2021",
@@ -12901,7 +12928,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3573258821,
+          "openrank": 0.3573255477,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12917,7 +12944,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/152"
           ],
-          "rank": 227
+          "rank": 228
         },
         {
           "login": "Tutututu2020",
@@ -12928,7 +12955,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3550600453,
+          "openrank": 0.3550598519,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12944,7 +12971,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/237"
           ],
-          "rank": 228
+          "rank": 229
         },
         {
           "login": "admh",
@@ -12955,7 +12982,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3539271269,
+          "openrank": 0.353927004,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12971,7 +12998,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/344"
           ],
-          "rank": 229
+          "rank": 230
         },
         {
           "login": "BruceMiao305",
@@ -12982,7 +13009,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3188415716,
+          "openrank": 0.3188414336,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -12998,7 +13025,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/586"
           ],
-          "rank": 230
+          "rank": 231
         },
         {
           "login": "bluejadezhou",
@@ -13009,7 +13036,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3178983957,
+          "openrank": 0.3178980023,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13025,7 +13052,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/174"
           ],
-          "rank": 231
+          "rank": 232
         },
         {
           "login": "MadokaSama",
@@ -13036,7 +13063,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3134195632,
+          "openrank": 0.3134061023,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13052,7 +13079,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/283"
           ],
-          "rank": 232
+          "rank": 233
         },
         {
           "login": "moyu2012",
@@ -13063,7 +13090,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3134195632,
+          "openrank": 0.3134061023,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13079,7 +13106,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/283"
           ],
-          "rank": 232
+          "rank": 233
         },
         {
           "login": "skyhit",
@@ -13090,7 +13117,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.3134195632,
+          "openrank": 0.3134061023,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13106,7 +13133,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/283"
           ],
-          "rank": 232
+          "rank": 233
         },
         {
           "login": "PsiACE",
@@ -13117,7 +13144,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.303094534,
+          "openrank": 0.3030640077,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13133,7 +13160,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/247"
           ],
-          "rank": 235
+          "rank": 236
         },
         {
           "login": "jery-Shen",
@@ -13144,7 +13171,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.2963649198,
+          "openrank": 0.2963647251,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13160,7 +13187,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/224"
           ],
-          "rank": 236
+          "rank": 237
         },
         {
           "login": "qwencoder",
@@ -13171,7 +13198,7 @@
             "commit": 1
           },
           "contributions": 0,
-          "openrank": 0.2911203384,
+          "openrank": 0.2911119001,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13187,7 +13214,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/pull/300"
           ],
-          "rank": 237
+          "rank": 238
         },
         {
           "login": "flyrun9527",
@@ -13198,7 +13225,7 @@
             "comment": 1
           },
           "contributions": 0,
-          "openrank": 0.2903097096,
+          "openrank": 0.290309167,
           "openrankStatus": "calculated",
           "openrankSource": "/galaxy-data/skillhub-calculation.json",
           "openrankCoverage": {
@@ -13214,7 +13241,7 @@
           "evidenceLinks": [
             "https://github.com/iflytek/skillhub/issues/261"
           ],
-          "rank": 238
+          "rank": 239
         }
       ]
     },
@@ -13236,7 +13263,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2025-09-20",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 126,
@@ -16231,7 +16258,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-03-19",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 31,
@@ -16662,7 +16689,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-03-30",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 30,
@@ -17105,7 +17132,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-06-16",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 8,
@@ -17629,7 +17656,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-08-07",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 15,
@@ -18106,7 +18133,7 @@
         "monthsSinceLast": 0
       },
       "historyStart": "2026-08-29",
-      "historyEnd": "2026-12-20",
+      "historyEnd": "2026-12-21",
       "calculation": {
         "coverage": {
           "issues": 7,
