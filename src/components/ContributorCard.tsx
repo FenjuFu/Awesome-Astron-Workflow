@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, CalendarDays, Download, Link2, Loader2, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
+import { sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import './ContributorCard.css';
 
 type Period = '2026' | 'all' | 'custom';
@@ -26,11 +28,13 @@ export type CardData = {
   latest: Activity | null;
   topRepos: { repo: string; count: number }[];
   collaborators: {
-    top: { login: string; threads: number }[];
-    checked: number;
-    sampled: number;
-    total: number;
-    complete: boolean;
+    top: { login: string; threads: number; score: number; evidence: { repo: string; number: string; url: string }[] }[];
+    coveredRepos: number;
+    scopeRepos: number;
+    coveredActiveRepos: number;
+    activeRepos: number;
+    earliestCutoff: string | null;
+    latestCutoff: string | null;
   };
 };
 
@@ -49,15 +53,17 @@ const labels = {
     total: 'Public contributions', active: 'Active days', streak: 'Best streak', repos: 'Repositories',
     journey: 'Activity over time', highlights: 'First & latest contributions', projects: 'Top repositories',
     collaborators: 'Top 3 collaborators', empty: 'No public contributions in this period.',
-    emptyCollaborators: 'No collaborators found in the public threads checked.',
+    emptyCollaborators: 'No direct collaborators found in the available Galaxy records.',
     partial: 'GitHub returned partial results. These figures cover the records retrieved.',
-    partialCollaboration: 'Some thread activity could not be retrieved.',
     source: 'Source: public GitHub activity in the DevStats repository set.',
     dates: 'Dates in UTC', scope: (count: number) => count + ' repositories tracked',
     time: (from: string | null, to: string) => from ? from + ' – ' + to : 'Through ' + to,
-    sample: (checked: number, sampled: number, total: number) => checked + ' of ' + sampled + ' recent threads checked · ' + total + ' authored in this period',
-    methods: 'Ranked by distinct PRs and issues with a public comment or review.',
-    threads: (n: number) => n + (n === 1 ? ' shared thread' : ' shared threads'),
+    collaborationScope: (covered: number, scope: number, cutoff: string) => 'Galaxy records · ' + covered + '/' + scope + ' DevStats repositories' + (cutoff ? ' · through ' + cutoff + ' UTC' : ''),
+    collaborationActive: (covered: number, active: number) => covered + '/' + active + ' of your contribution repositories',
+    methods: 'Direct author–participant activity. Close/merge = 2 points. Comments, reviews and code = 1.',
+    collaborationEvidence: 'See collaboration evidence',
+    threads: (n: number) => n + (n === 1 ? ' shared PR/issue' : ' shared PRs/issues'),
+    points: (n: number) => n + ' pts',
     commit: 'Commits', pr: 'PRs opened', issue: 'Issues opened',
   },
   zh: {
@@ -70,15 +76,17 @@ const labels = {
     total: '公开贡献', active: '活跃天数', streak: '最长连续天数', repos: '参与仓库',
     journey: '贡献节奏', highlights: '首条与最近贡献', projects: '贡献最多的仓库',
     collaborators: 'Top 3 协作者', empty: '这个时间段没有公开贡献。',
-    emptyCollaborators: '已核对的公开讨论中未找到协作者。',
+    emptyCollaborators: '现有 Galaxy 公开账本中未找到直接协作者。',
     partial: 'GitHub 返回的数据不完整，图表仅统计已取得的记录。',
-    partialCollaboration: '部分讨论的互动记录未能获取。',
     source: '数据来自 DevStats 统计范围内的 GitHub 公开贡献。',
     dates: '日期按 UTC', scope: (count: number) => '统计范围 ' + count + ' 个仓库',
     time: (from: string | null, to: string) => from ? from + ' 至 ' + to : '截至 ' + to,
-    sample: (checked: number, sampled: number, total: number) => '已核对最近 ' + sampled + ' 条中的 ' + checked + ' 条 · 期间共发起 ' + total + ' 条',
-    methods: '按对方评论或审阅过的不同 PR 与 Issue 数量排名。',
-    threads: (n: number) => n + ' 条共同讨论',
+    collaborationScope: (covered: number, scope: number, cutoff: string) => 'Galaxy 账本覆盖 ' + covered + '/' + scope + ' 个 DevStats 仓库' + (cutoff ? ' · 截至 ' + cutoff + ' UTC' : ''),
+    collaborationActive: (covered: number, active: number) => '其中覆盖你的 ' + covered + '/' + active + ' 个参与仓库',
+    methods: '按主题作者与参与者的直接互动计分。关闭或合并计 2 分，评论、审阅和代码计 1 分。',
+    collaborationEvidence: '查看协作证据',
+    threads: (n: number) => n + ' 条共同 PR / Issue',
+    points: (n: number) => n + ' 分',
     commit: '提交', pr: '发起 PR', issue: '发起 Issue',
   },
 };
@@ -118,7 +126,9 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
   );
 }
 
-function CardFaces({ card, period, locale, text }: { card: CardData; period: Period; locale: string; text: CardLabels }) {
+function CardFaces({ card, period, locale, text, spark }: {
+  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null;
+}) {
   const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
   const format = new Intl.NumberFormat(locale);
@@ -155,6 +165,7 @@ function CardFaces({ card, period, locale, text }: { card: CardData; period: Per
           {card.total > 0
             ? <JourneyChart chart={card.chart} text={text} locale={locale} />
             : <p className="cc-empty">{text.empty}</p>}
+          {spark && <SparkEcosystemSignals data={spark} locale={locale} />}
           <footer className="cc-footer">{text.scope(card.scopeCount)} · awesome-astron-workflow.dev</footer>
         </div>
       </article>
@@ -198,19 +209,31 @@ function CardFaces({ card, period, locale, text }: { card: CardData; period: Per
         <section className="cc-section cc-collaborators">
           <h4>{text.collaborators}</h4>
           {card.collaborators.top.length ? <ol>
-            {card.collaborators.top.map(({ login, threads }, index) => (
+            {card.collaborators.top.map(({ login, threads, score }, index) => (
               <li key={login}>
                 <span className="cc-rank">{index + 1}</span>
                 <a href={'https://github.com/' + login} target="_blank" rel="noreferrer">@{login}</a>
-                <span>{text.threads(threads)}</span>
+                <span>{text.threads(threads)} · {text.points(score)}</span>
               </li>
             ))}
           </ol> : <p className="cc-empty">{text.emptyCollaborators}</p>}
-          <p className="cc-method">{text.sample(card.collaborators.checked, card.collaborators.sampled, card.collaborators.total)}<br />{text.methods}</p>
+          <p className="cc-method">
+            {text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? '')}
+            {card.collaborators.activeRepos > 0 && <> · {text.collaborationActive(card.collaborators.coveredActiveRepos, card.collaborators.activeRepos)}</>}
+            <br />{text.methods} <a href="/galaxyopenrank" target="_blank" rel="noreferrer">Galaxy OpenRank ↗</a>
+          </p>
+          {card.collaborators.top.some((person) => person.evidence.length > 0) && <details className="cc-evidence">
+            <summary>{text.collaborationEvidence}</summary>
+            {card.collaborators.top.map((person) => <div key={person.login}>
+              <strong>@{person.login}</strong>{person.evidence.map((item) => <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
+                {item.repo} #{item.number} ↗
+              </a>)}
+            </div>)}
+          </details>}
         </section>
+        {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
         <footer className="cc-footer">
           {text.source}
-          {!card.collaborators.complete && <><br />{text.partialCollaboration}</>}
           {!card.complete && <><br />{text.partial}</>}
         </footer>
       </article>
@@ -231,15 +254,23 @@ type CardState =
   | { key: string; data: CardData }
   | { key: string; error: 'missing' | 'unavailable' | 'invalid' };
 
+type SparkState = { key: string; data: SparkEcosystemData } | { key: string; error: 'missing' | 'unavailable' | 'invalid' };
+
 function CardDialog({ login }: { login: string }) {
   const { language } = useLanguage();
   const locale = language === 'zh-CN' ? 'zh-CN' : 'en-US';
   const text = labels[language === 'zh-CN' ? 'zh' : 'en'];
+  const hfText = sparkText(locale);
   const [params, setParams] = useSearchParams();
   const selected = params.get('period');
   const period = selected === 'all' || selected === 'custom' ? selected : '2026';
   const from = params.get('from') || '';
   const to = params.get('to') || '';
+  const rawHf = params.get('hf') || '';
+  const hfLogin = validHfLogin(rawHf) ? rawHf : '';
+  const [draftHf, setDraftHf] = useState(hfLogin);
+  const [sparkState, setSparkState] = useState<SparkState | null>(null);
+  const [sparkAttempt, setSparkAttempt] = useState(0);
   const [draftFrom, setDraftFrom] = useState(from || '2026-01-01');
   const [draftTo, setDraftTo] = useState(to || utcToday());
   const [state, setState] = useState<CardState | null>(null);
@@ -255,10 +286,17 @@ function CardDialog({ login }: { login: string }) {
     cardQuery.set('to', to);
   }
   const query = cardQuery.toString();
+  const sparkQueryParams = new URLSearchParams(query);
+  sparkQueryParams.set('login', hfLogin);
+  const sparkQuery = sparkQueryParams.toString();
+  const sparkKey = sparkQuery + '&attempt=' + sparkAttempt;
   const key = query + '&attempt=' + attempt;
   const current = state?.key === key ? state : null;
   const card = current && 'data' in current ? current.data : null;
   const error = current && 'error' in current ? current.error : null;
+  const currentSpark = hfLogin && sparkState?.key === sparkKey ? sparkState : null;
+  const spark = currentSpark && 'data' in currentSpark ? currentSpark.data : null;
+  const sparkError = currentSpark && 'error' in currentSpark ? currentSpark.error : null;
   const validDraft = draftFrom && draftTo && draftFrom <= draftTo && draftTo <= utcToday();
   const [choosingCustom, setChoosingCustom] = useState(period === 'custom');
 
@@ -289,12 +327,44 @@ function CardDialog({ login }: { login: string }) {
   }, [key, query]);
 
   useEffect(() => {
+    if (!hfLogin) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort('timeout'), 45_000);
+    fetch('/api/github/spark-ecosystem?' + sparkQuery, { signal: controller.signal }).then(async (response) => {
+      if (!response.ok) {
+        if (!controller.signal.aborted) {
+          setSparkState({ key: sparkKey, error: response.status === 404 ? 'missing' : response.status === 400 ? 'invalid' : 'unavailable' });
+        }
+      } else {
+        const data = await response.json();
+        if (!controller.signal.aborted) setSparkState({ key: sparkKey, data });
+      }
+    }).catch(() => {
+      if (controller.signal.reason !== 'closed') setSparkState({ key: sparkKey, error: 'unavailable' });
+    }).finally(() => window.clearTimeout(timer));
+    return () => {
+      controller.abort('closed');
+      window.clearTimeout(timer);
+    };
+  }, [hfLogin, sparkKey, sparkQuery]);
+
+  useEffect(() => {
     if (showShare) shareRef.current?.select();
   }, [showShare]);
 
   function close() {
     const next = new URLSearchParams(params);
-    for (const field of ['contributor', 'period', 'from', 'to']) next.delete(field);
+    for (const field of ['contributor', 'period', 'from', 'to', 'hf']) next.delete(field);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+
+  function changeHf(nextLogin: string) {
+    setDraftHf(nextLogin);
+    setNotice('');
+    setShowShare(false);
+    const next = new URLSearchParams(params);
+    if (nextLogin) next.set('hf', nextLogin);
+    else next.delete('hf');
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
@@ -324,13 +394,13 @@ function CardDialog({ login }: { login: string }) {
   }
 
   async function save() {
-    if (!card) return;
+    if (!card || (hfLogin && !spark)) return;
     setSaving(true);
     setNotice('');
     try {
       const { renderContributorPng } = await import('./contributorCardPng');
       const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
-      downloadCard(await renderContributorPng(card, text, title, locale), login, period, from, to);
+      downloadCard(await renderContributorPng(card, text, title, locale, spark), login, period, from, to);
       setNotice(text.saved);
     } catch (error) {
       console.warn('Could not export the contribution card', error);
@@ -356,7 +426,7 @@ function CardDialog({ login }: { login: string }) {
           </div>
           <div className="cc-actions">
             <button type="button" onClick={copyLink} disabled={!card}><Link2 size={16} />{text.copy}</button>
-            <button type="button" className="cc-save" onClick={save} disabled={!card || saving}>
+            <button type="button" className="cc-save" onClick={save} disabled={!card || saving || Boolean(hfLogin && !spark)}>
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving ? text.saving : text.save}
             </button>
           </div>
@@ -370,6 +440,26 @@ function CardDialog({ login }: { login: string }) {
           <label>{text.to}<input aria-label={text.to} type="date" required value={draftTo} min={draftFrom || undefined} max={utcToday()} onChange={(event) => setDraftTo(event.target.value)} /></label>
           <button type="submit" disabled={!validDraft}>{text.apply}</button>
         </form>}
+        <form className="cc-hf-controls" onSubmit={(event) => {
+          event.preventDefault();
+          const next = draftHf.trim().replace(/^@/, '');
+          if (validHfLogin(next)) changeHf(next);
+        }}>
+          <label>
+            <span>{hfText.account}</span>
+            <input type="text" value={draftHf} onChange={(event) => setDraftHf(event.target.value)} placeholder="@username"
+              spellCheck={false} autoCapitalize="none" maxLength={65} />
+          </label>
+          <button type="submit" disabled={!validHfLogin(draftHf.trim().replace(/^@/, ''))}>{hfLogin ? hfText.updateAccount : hfText.setAccount}</button>
+          {hfLogin && <button type="button" onClick={() => changeHf('')}>{hfText.remove}</button>}
+        </form>
+        {hfLogin && !spark && (
+          <div className="cc-hf-status" role={sparkError ? 'alert' : 'status'}>
+            {!sparkError && <Loader2 size={15} className="animate-spin" aria-hidden="true" />}
+            {sparkError ? hfText[sparkError] : hfText.loading}
+            {sparkError === 'unavailable' && <button type="button" onClick={() => setSparkAttempt((value) => value + 1)}>{hfText.retry}</button>}
+          </div>
+        )}
         {showShare && <input ref={shareRef} aria-label={text.copy} className="cc-share-input" value={window.location.href} readOnly />}
         {notice && <p className="cc-notice" role="status">{notice}</p>}
         {!card && !error && <div className="cc-feedback" role="status"><Loader2 size={20} className="animate-spin" />{text.loading}</div>}
@@ -378,7 +468,7 @@ function CardDialog({ login }: { login: string }) {
         </div>}
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
-          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} /></div>
+          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} /></div>
         </>}
       </div>
     </dialog>

@@ -1,6 +1,7 @@
+import { getGalaxyCollaborators } from './galaxy-collaborators.js';
+
 const YEAR = '2026';
 const DAY_MS = 86_400_000;
-const THREAD_LIMIT = 18;
 const PAGE_SIZE = 100;
 const SEARCH_LIMIT = 1_000;
 const KINDS = ['commit', 'pr', 'issue'];
@@ -16,13 +17,17 @@ function isDay(value) {
 export function parseContributorCardRequest(query, now = new Date()) {
   const login = typeof query.login === 'string' ? query.login.trim().replace(/^@/, '').toLowerCase() : '';
   if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/.test(login)) return null;
+  const range = parseContributorPeriod(query, now);
+  return range ? { login, ...range } : null;
+}
 
+export function parseContributorPeriod(query, now = new Date()) {
   const period = query.period ?? YEAR;
   const today = day(now);
-  if (period === YEAR) return { login, period, from: YEAR + '-01-01', to: [today, YEAR + '-12-31'].sort()[0] };
-  if (period === 'all') return { login, period, from: null, to: today };
+  if (period === YEAR) return { period, from: YEAR + '-01-01', to: [today, YEAR + '-12-31'].sort()[0] };
+  if (period === 'all') return { period, from: null, to: today };
   if (period === 'custom' && isDay(query.from) && isDay(query.to) && query.from <= query.to && query.to <= today) {
-    return { login, period, from: query.from, to: query.to };
+    return { period, from: query.from, to: query.to };
   }
   return null;
 }
@@ -136,48 +141,10 @@ function readActivity(kind, item, repoMap, from, to) {
     key: repo + '/' + path, kind: eventKind, repo, date, timestamp: new Date(timestamp).toISOString(),
     title: (title || '').slice(0, 180),
     url: 'https://github.com/' + repo + '/' + path,
-    number: commit ? null : item.number,
-    comments: commit ? 0 : item.comments ?? 0,
   };
 }
 
-async function readCollaborators(fetchJson, threads, login, to) {
-  const sampled = threads.slice(-THREAD_LIMIT);
-  let complete = true;
-  let scanned = 0;
-  const people = new Map();
-  await Promise.all(sampled.map(async ({ kind, repo, number, comments }) => {
-    const paths = [];
-    if (kind === 'pr') paths.push('/repos/' + repo + '/pulls/' + number + '/reviews');
-    if (comments > 0) paths.push('/repos/' + repo + '/issues/' + number + '/comments');
-    const results = await Promise.allSettled(paths.map((path) => fetchJson(path + '?per_page=100', true)));
-    if (results.every((result) => result.status === 'fulfilled')) scanned += 1;
-    const threadPeople = new Map();
-    for (const result of results) {
-      if (result.status === 'rejected') { complete = false; continue; }
-      if (result.value.hasNext) complete = false;
-      for (const interaction of result.value.data) {
-        const user = interaction.user;
-        const timestamp = interaction.submitted_at ?? interaction.created_at;
-        if (!user?.login || user.type !== 'User' || user.login.toLowerCase() === login || !timestamp || timestamp.slice(0, 10) > to) continue;
-        threadPeople.set(user.login.toLowerCase(), user.login);
-      }
-    }
-    for (const [key, name] of threadPeople) {
-      const previous = people.get(key);
-      people.set(key, { login: name, threads: (previous?.threads ?? 0) + 1 });
-    }
-  }));
-  return {
-    top: [...people.values()].sort((a, b) => b.threads - a.threads || a.login.localeCompare(b.login)).slice(0, 3),
-    checked: scanned,
-    sampled: sampled.length,
-    total: threads.length,
-    complete,
-  };
-}
-
-export async function buildContributorCard({ fetchJson, repos, range, profile }) {
+export async function buildContributorCard({ fetchJson, repos, range, profile, getCollaborators = getGalaxyCollaborators }) {
   const repoMap = new Map(repos.map((repo) => [repo.toLowerCase(), repo]));
   const searches = [];
   // Keep the Search API query size predictable as the public topic grows.
@@ -205,7 +172,7 @@ export async function buildContributorCard({ fetchJson, repos, range, profile })
     }
   }
   const events = [...found.values()].sort((a, b) => a.timestamp.localeCompare(b.timestamp) || a.key.localeCompare(b.key));
-  const collaborators = await readCollaborators(fetchJson, events.filter((event) => event.kind !== 'commit'), range.login, range.to);
+  const collaborators = await getCollaborators(repos, range, range.login, [...new Set(events.map(({ repo }) => repo))]);
   return {
     profile: { login: profile.login, name: profile.name || profile.login, avatar: profile.avatar_url },
     period: range.period,

@@ -1,7 +1,7 @@
 import type { CardData, CardLabels } from './ContributorCard';
+import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 
 const WIDTH = 420;
-const HEIGHT = 654;
 const MARGIN = 17;
 const GAP = 18;
 const SCALE = 3;
@@ -75,13 +75,14 @@ function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: str
   return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(value + '-01T00:00:00Z'));
 }
 
-export async function renderContributorPng(card: CardData, text: CardLabels, title: string, locale: string) {
+export async function renderContributorPng(card: CardData, text: CardLabels, title: string, locale: string, spark: SparkEcosystemData | null = null) {
   const [art, avatar] = await Promise.all([
     loadImage('/devstats-spark-journey.webp'),
     loadImage(card.profile.avatar),
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const canvas = document.createElement('canvas');
+  const HEIGHT = spark ? 846 : 654;
   canvas.width = (2 * WIDTH + 2 * MARGIN + GAP) * SCALE;
   canvas.height = (HEIGHT + 2 * MARGIN) * SCALE;
   const ctx = canvas.getContext('2d');
@@ -90,6 +91,7 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
   ctx.fillStyle = '#120d1e';
   ctx.fillRect(0, 0, canvas.width / SCALE, canvas.height / SCALE);
   const format = new Intl.NumberFormat(locale);
+  const hfText = sparkText(locale);
   const { rect, line, right, rule, brand, section, legend, cover } = makePainter(ctx);
 
   function panel(x: number, paint: () => void) {
@@ -158,8 +160,23 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
       });
       legend(text, 590);
     }
-    rule(612);
-    line(text.scope(card.scopeCount) + ' · awesome-astron-workflow.dev', 20, 632, 10, 520, MUTED);
+    if (spark) {
+      rule(613);
+      line(hfText.title, 20, 637, 15, 770, '#f2d5ff');
+      right('@' + spark.login, 400, 637, 11, MUTED);
+      const metrics = [[hfText.like, spark.likes, '#f3c982'], [hfText.discussion, spark.discussion, '#91dbc9'], [hfText.projects, spark.projects, '#d0a3f9']] as const;
+      metrics.forEach(([label, value, tint], i) => {
+        const x = 20 + 129 * i;
+        rect(x, 650, 121, 56, '#3c2a50', 8);
+        line(countLabel(value, locale), x + 10, 677, 22, 810, tint);
+        line(label, x + 10, 694, 10, 600, MUTED, 105);
+      });
+      line(hfText.coverage(spark.scopeCount), 20, 726, 10, 600, MUTED);
+      line(hfText.method, 20, 742, 10, 500, MUTED);
+      if (sparkHasGaps(spark)) line(hfText.partial, 20, 758, 10, 600, '#efd0bf');
+    }
+    rule(HEIGHT - 42);
+    line(text.scope(card.scopeCount) + ' · awesome-astron-workflow.dev', 20, HEIGHT - 22, 10, 520, MUTED);
   });
 
   panel(MARGIN + WIDTH + GAP, () => {
@@ -208,21 +225,39 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
 
     section(text.collaborators, collaboratorsY);
     if (!card.collaborators.top.length) line(text.emptyCollaborators, 20, collaboratorsY + 26, 11, 500, MUTED);
-    card.collaborators.top.forEach(({ login, threads }, i) => {
+    card.collaborators.top.forEach(({ login, threads, score }, i) => {
       const y = collaboratorsY + 13 + 31 * i;
       rect(20, y, 380, 25, '#42275b', 6);
       rect(26, y + 3, 20, 19, '#d0a3f9', 5);
       line(String(i + 1), 33, y + 17, 11, 830, '#241136');
       line('@' + login, 53, y + 17, 12, 660, WHITE, 201);
-      right(text.threads(threads), 393, y + 17, 11, MUTED);
+      right(text.threads(threads) + ' · ' + text.points(score), 393, y + 17, 10, MUTED);
     });
     const noteY = collaboratorsY + Math.max(1, card.collaborators.top.length) * 31 + 28;
-    line(text.sample(card.collaborators.checked, card.collaborators.sampled, card.collaborators.total), 20, noteY, 10, 500, MUTED);
+    line(text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? ''), 20, noteY, 10, 500, MUTED);
     line(text.methods, 20, noteY + 15, 10, 500, MUTED);
-    rule(card.complete && card.collaborators.complete ? 612 : 591);
-    line(text.source, 20, card.complete && card.collaborators.complete ? 632 : 607, 10, 500, MUTED);
-    if (!card.complete) line(text.partial, 20, 623, 10, 600, '#ecd0fe');
-    if (!card.collaborators.complete) line(text.partialCollaboration, 20, 638, 10, 500, MUTED);
+    if (spark) {
+      const projects = spark.projects.items.slice(0, 3);
+      const titleY = noteY + 42;
+      const suffix = spark.projects.items.length > 3 ? ' · ' + projects.length + '/' + spark.projects.items.length : '';
+      line(hfText.projectsTitle + suffix, 20, titleY, 15, 750);
+      if (!projects.length) line(spark.projects.complete ? hfText.noProjects : hfText.partial, 20, titleY + 24, 11, 550, MUTED);
+      projects.forEach((project, i) => {
+        const y = titleY + 12 + 58 * i;
+        rect(20, y, 380, 52, '#3d2850', 7);
+        line(project.id, 28, y + 16, 11, 700, WHITE, 310);
+        right(project.format?.toUpperCase() || (project.type === 'space' ? 'Space' : project.type === 'dataset' ? 'Dataset' : 'Model'), 392, y + 16, 9, '#eed0ab');
+        line(project.date + ' · ' + hfText.base + ' ' + project.base, 28, y + 31, 9, 500, MUTED, 358);
+        const downloads = modelDownloads(project, locale);
+        if (downloads) line(downloads, 28, y + 44, 10, 700, '#f5daae', 358);
+      });
+      if (projects.some((project) => project.type === 'model')) {
+        line(hfText.downloadsDate(spark.observedAt.slice(0, 10)), 20, titleY + 20 + projects.length * 58, 10, 500, MUTED);
+      }
+    }
+    rule(HEIGHT - (card.complete ? 42 : 55));
+    line(text.source, 20, HEIGHT - (card.complete ? 22 : 38), 10, 500, MUTED);
+    if (!card.complete) line(text.partial, 20, HEIGHT - 20, 10, 600, '#ecd0fe');
   });
 
   return new Promise<Blob>((resolve, reject) => {

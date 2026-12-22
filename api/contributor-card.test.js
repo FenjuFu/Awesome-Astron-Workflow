@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildContributorCard, parseContributorCardRequest } from './_lib/contributor-card.js';
+import { rankGalaxyCollaborators } from './_lib/galaxy-collaborators.js';
 
 const now = new Date('2026-12-22T12:00:00Z');
 const scope = ['XHToken/spark-ace-harness'];
@@ -23,13 +24,9 @@ function thread(number, kind, createdAt) {
   };
 }
 
-function actor(login, date, type = 'User') {
-  return { user: { login, type }, created_at: date };
-}
-
-test('card uses public in-scope authored actions, UTC buckets, and collaborators ranked by distinct threads', async () => {
+test('card uses public in-scope authored actions, UTC buckets and Galaxy collaboration', async () => {
   const range = parseContributorCardRequest({ login: 'octocat', period: 'custom', from: '2026-06-01', to: '2026-06-03' }, now);
-  const fetchJson = async (path, includePagination) => {
+  const fetchJson = async (path) => {
     const url = new URL(path, 'https://api.github.com');
     if (url.pathname === '/search/issues') {
       assert.match(url.searchParams.get('q'), /author:octocat is:public repo:XHToken\/spark-ace-harness created:2026-06-01\.\.2026-06-03/);
@@ -45,14 +42,13 @@ test('card uses public in-scope authored actions, UTC buckets, and collaborators
         })),
       };
     }
-    assert.equal(includePagination, true);
-    const alex = actor('Alex', '2026-06-02T05:00:00Z');
-    const owner = actor('Octocat', '2026-06-02T06:00:00Z');
-    const bot = actor('runner[bot]', '2026-06-02T07:00:00Z', 'Bot');
-    const late = actor('AfterEnd', '2026-06-04T07:00:00Z');
-    return { data: path.includes('/6/') ? [alex] : [alex, alex, owner, bot, late, actor('Brie', '2026-06-02T07:00:00Z')], hasNext: false };
+    throw new Error('An unexpected live thread request was made');
   };
-  const card = await buildContributorCard({ range, repos: scope, profile: { login: 'Octocat' }, fetchJson });
+  const getCollaborators = (repos, selectedRange, login, active) => {
+    assert.deepEqual([repos, selectedRange, login, active], [scope, range, 'octocat', scope]);
+    return { top: [], coveredRepos: 1 };
+  };
+  const card = await buildContributorCard({ range, repos: scope, profile: { login: 'Octocat' }, fetchJson, getCollaborators });
   assert.equal(card.complete, true);
   assert.deepEqual(card.counts, { commit: 1, pr: 1, issue: 1 });
   assert.equal(card.activeDays, 3);
@@ -62,8 +58,7 @@ test('card uses public in-scope authored actions, UTC buckets, and collaborators
     { key: '2026-06-02', commit: 0, pr: 0, issue: 1 },
     { key: '2026-06-03', commit: 1, pr: 0, issue: 0 },
   ]);
-  assert.deepEqual(card.collaborators.top, [{ login: 'Alex', threads: 2 }, { login: 'Brie', threads: 1 }]);
-  assert.equal(card.collaborators.checked, 2);
+  assert.equal(card.collaborators.coveredRepos, 1);
   assert.equal(card.first.date, '2026-06-01');
   assert.equal(card.latest.date, '2026-06-03');
 });
@@ -80,5 +75,31 @@ test('partial GitHub searches preserve available records and mark incomplete cov
   assert.equal(card.from, null);
   assert.equal(card.complete, false);
   assert.equal(card.total, 1);
-  assert.equal(card.collaborators.complete, false);
+  assert.equal(card.collaborators.coveredRepos, 0);
+});
+
+test('direct Galaxy ranking covers older work in both directions and uses the selected event date', () => {
+  const range = { from: '2026-01-01', to: '2026-12-22' };
+  const make = (unit, login, kind, date, id = unit + '-' + login + '-' + kind) => ({ unit, login, kind, at: date, id });
+  const repo = scope[0];
+  const ledger = {
+    repository: repo, capture: { completedAt: '2026-12-22T01:00:00Z' },
+    parameters: { activityWeights: { close: 2, comment: 1, review: 1, review_comment: 1, commit: 1 } },
+    eventLedger: [
+      make('1', 'OctoCat', 'open', '2025-12-24'), make('1', 'Alex', 'review', '2026-01-18'),
+      make('1', 'Alex', 'close', '2026-02-10'), make('1', 'Alex', 'review', '2026-01-18'),
+      make('2', 'Alex', 'open', '2026-09-15'), make('2', 'octocat', 'review_comment', '2026-09-16'),
+      make('2', 'Bree', 'comment', '2026-09-17'), make('2', 'Later', 'close', '2026-12-23'),
+      make('3', 'Taylor', 'open', '2026-12-01'), make('3', 'octocat', 'comment', '2026-12-02'),
+      make('4', 'octocat', 'open', '2026-12-23'), make('4', 'Later', 'comment', '2026-12-23'),
+    ],
+  };
+  const result = rankGalaxyCollaborators([ledger], [repo, 'example/uncovered'], range, 'octocat', [repo]);
+  assert.deepEqual(result.top.map(({ login, score, threads }) => ({ login, score, threads })), [
+    { login: 'Alex', score: 4, threads: 2 }, { login: 'Taylor', score: 1, threads: 1 },
+  ]);
+  assert.equal(result.top[0].evidence[0].url, 'https://github.com/' + repo + '/issues/2');
+  assert.equal(result.coveredRepos, 1);
+  assert.equal(result.scopeRepos, 2);
+  assert.equal(result.coveredActiveRepos, 1);
 });

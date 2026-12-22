@@ -1,0 +1,79 @@
+type Count = { count: number | null; complete: boolean };
+
+export type SparkProject = {
+  id: string;
+  type: 'model' | 'space' | 'dataset';
+  format?: string;
+  base: string;
+  date: string;
+  url: string;
+  downloads30d: number | null;
+  downloadsAllTime: number | null;
+};
+
+export type SparkEcosystemData = {
+  login: string;
+  scopeCount: number;
+  observedAt: string;
+  likes: Count;
+  discussion: Count & {
+    opened: number;
+    replies: number;
+    highlights: { title: string; date: string; url: string }[];
+  };
+  projects: Count & { items: SparkProject[] };
+};
+
+export const validHfLogin = (value: string) => /^[a-z\d](?:[a-z\d._-]{0,62}[a-z\d])?$/i.test(value);
+
+const translations = {
+  en: {
+    title: 'Spark on Hugging Face', account: 'Hugging Face username', setAccount: 'Add HF account',
+    updateAccount: 'Update', remove: 'Remove', loading: 'Gathering public Hugging Face activity…',
+    invalid: 'Choose a valid date range.', missing: 'Hugging Face user not found.',
+    unavailable: 'Hugging Face data is temporarily unavailable.', retry: 'Retry',
+    like: 'Likes', discussion: 'Discussions', projects: 'Created projects',
+    projectsTitle: 'Third-party ecosystem projects', noProjects: 'No matching public projects in this period.',
+    matching: 'All matching projects', threads: 'Public discussion links',
+    missingDownloads: 'Downloads unavailable', allDownloads: 'All-time', recentDownloads: '30-day',
+    downloadsDate: (date: string) => 'Download data as of ' + date + ' (UTC)',
+    coverage: (scope: number) => scope + ' public XHToken repositories',
+    method: 'Public likes still active, distinct discussion threads, and projects with declared Spark lineage or dependencies.',
+    partial: 'Some public Hugging Face data could not be retrieved.',
+    base: 'Base',
+  },
+  zh: {
+    title: 'Spark 模型生态 · Hugging Face', account: 'Hugging Face 用户名', setAccount: '添加 HF 账号',
+    updateAccount: '更新', remove: '移除', loading: '正在读取 Hugging Face 公开参与记录…',
+    invalid: '请选择有效的日期范围。', missing: '未找到该 Hugging Face 用户。',
+    unavailable: '暂时无法获取 Hugging Face 数据。', retry: '重试',
+    like: 'Like', discussion: 'Discussion', projects: '创建衍生',
+    projectsTitle: '第三方生态项目', noProjects: '这段时间未找到符合条件的公开项目。',
+    matching: '查看全部匹配项目', threads: '公开讨论原帖',
+    missingDownloads: '下载量未提供', allDownloads: '累计', recentDownloads: '近 30 天',
+    downloadsDate: (date: string) => '下载数据截至 ' + date + '（UTC）',
+    coverage: (scope: number) => 'XHToken 公开仓库 ' + scope + ' 个',
+    method: '按仍保留的公开点赞、参与的不同讨论主题和公开声明 Spark 依赖的项目统计。',
+    partial: '部分 Hugging Face 公开数据未能获取。',
+    base: '基础模型',
+  },
+};
+
+export const sparkText = (locale: string) => translations[locale === 'zh-CN' ? 'zh' : 'en'];
+export const sparkHasGaps = (data: SparkEcosystemData) =>
+  !data.likes.complete || !data.discussion.complete || !data.projects.complete;
+
+export function countLabel(signal: Count, locale: string) {
+  if (signal.count === null) return '—';
+  return (signal.complete ? '' : '≥') + new Intl.NumberFormat(locale).format(signal.count);
+}
+
+export function modelDownloads(project: SparkProject, locale: string) {
+  if (project.type !== 'model') return '';
+  const text = sparkText(locale);
+  const format = new Intl.NumberFormat(locale);
+  const values = [];
+  if (project.downloadsAllTime !== null) values.push(text.allDownloads + ' ' + format.format(project.downloadsAllTime));
+  if (project.downloads30d !== null) values.push(text.recentDownloads + ' ' + format.format(project.downloads30d));
+  return values.join(' · ') || text.missingDownloads;
+}
