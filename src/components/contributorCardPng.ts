@@ -1,5 +1,6 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { buildContributorRecap } from '../utils/contributorRecap';
 
 const WIDTH = 420;
 const MARGIN = 17;
@@ -44,6 +45,18 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     ctx.fillStyle = color;
     ctx.fillText(truncate(value, max), x, y);
   };
+  function wrapped(value: string, x: number, y: number, width: number, size = 10, color = MUTED) {
+    ctx.font = '500 ' + size + 'px ' + FONT;
+    const tokens = /\p{Script=Han}/u.test(value) ? Array.from(value) : value.match(/\S+\s*/g) ?? [];
+    const rows: string[] = [''];
+    for (const token of tokens) {
+      const last = rows.length - 1;
+      if (rows[last] && ctx.measureText(rows[last] + token).width > width) rows.push(token);
+      else rows[last] += token;
+    }
+    line(rows[0].trim(), x, y, size, 500, color, width);
+    if (rows.length > 1) line(rows.slice(1).join('').trim(), x, y + size + 3, size, 500, color, width);
+  }
   const right = (value: string, x: number, y: number, size = 12, color = WHITE) => {
     ctx.textAlign = 'right'; line(value, x, y, size, 650, color); ctx.textAlign = 'left';
   };
@@ -66,7 +79,7 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     const sourceH = h / scale;
     ctx.drawImage(image, (image.width - sourceW) / 2, (image.height - sourceH) * vertical, sourceW, sourceH, x, y, w, h);
   }
-  return { rect, line, right, rule, brand, section, legend, cover };
+  return { rect, line, right, rule, brand, section, legend, cover, wrapped };
 }
 
 function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: string) {
@@ -82,7 +95,10 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const canvas = document.createElement('canvas');
-  const HEIGHT = spark ? 846 : 654;
+  const recap = buildContributorRecap(card, spark, locale);
+  const recapHeight = recap.persona || recap.traits.length > 0 ? 146 : 0;
+  const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
+  const HEIGHT = (spark ? 846 : 654) + Math.max(recapHeight, keywordHeight);
   canvas.width = (2 * WIDTH + 2 * MARGIN + GAP) * SCALE;
   canvas.height = (HEIGHT + 2 * MARGIN) * SCALE;
   const ctx = canvas.getContext('2d');
@@ -92,7 +108,7 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
   ctx.fillRect(0, 0, canvas.width / SCALE, canvas.height / SCALE);
   const format = new Intl.NumberFormat(locale);
   const hfText = sparkText(locale);
-  const { rect, line, right, rule, brand, section, legend, cover } = makePainter(ctx);
+  const { rect, line, right, rule, brand, section, legend, cover, wrapped } = makePainter(ctx);
 
   function panel(x: number, paint: () => void) {
     if (!ctx) return;
@@ -132,22 +148,22 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
     const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
     metrics.forEach(([label, value], i) => {
       const x = 20 + (i % 2) * 194;
-      const y = 282 + Math.floor(i / 2) * 66;
+      const y = 282 + recapHeight + Math.floor(i / 2) * 66;
       rect(x, y, 186, 58, '#583977', 9);
       rect(x + 1, y + 1, 184, 56, '#302042', 8);
       line(format.format(value), x + 10, y + 27, 24, 810, '#f1d8ff');
       line(label, x + 10, y + 45, 11, 600, MUTED);
     });
 
-    section(text.journey, 438);
-    if (card.total === 0) line(text.empty, 20, 465, 12, 500, MUTED);
+    section(text.journey, 438 + recapHeight);
+    if (card.total === 0) line(text.empty, 20, 465 + recapHeight, 12, 500, MUTED);
     else {
       const { buckets, unit } = card.chart;
       const max = Math.max(1, ...buckets.map((p) => p.commit + p.pr + p.issue));
       const every = Math.ceil(buckets.length / 12);
       const step = 380 / buckets.length;
-      const bottom = 554;
-      for (let y = 454; y <= bottom; y += 25) rect(20, y, 380, 1, '#4b365f');
+      const bottom = 554 + recapHeight;
+      for (let y = 454 + recapHeight; y <= bottom; y += 25) rect(20, y, 380, 1, '#4b365f');
       buckets.forEach((point, i) => {
         const x = 20 + step * i;
         let y = bottom;
@@ -156,24 +172,49 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
           y -= height;
           rect(x, y, Math.max(1, step - 3), height, COLORS[kind], 1);
         }
-        if (i % every === 0) line(bucketLabel(point.key, unit, locale), x, 570, 9, 550, MUTED, Math.max(15, step * every - 1));
+        if (i % every === 0) line(bucketLabel(point.key, unit, locale), x, 570 + recapHeight, 9, 550, MUTED, Math.max(15, step * every - 1));
       });
-      legend(text, 590);
+      legend(text, 590 + recapHeight);
+    }
+    if (recapHeight) {
+      const y = 280;
+      const backdrop = ctx.createLinearGradient(20, y, 400, y + 134);
+      backdrop.addColorStop(0, '#35234a');
+      backdrop.addColorStop(1, '#53335e');
+      rect(20, y, 380, 134, '#916aa9', 10);
+      rect(21, y + 1, 378, 132, backdrop, 9);
+      line('✦ ' + recap.labels.persona, 31, y + 20, 11, 780, '#efcfff');
+      if (recap.persona) {
+        line(recap.persona.name, 31, y + 45, 22, 830, WHITE, 354);
+        wrapped(recap.persona.evidence, 31, y + 63, 354, 10);
+      }
+      if (recap.traits.length) {
+        const top = y + (recap.persona ? 93 : 42);
+        const width = (358 - 6 * (recap.traits.length - 1)) / recap.traits.length;
+        line(recap.labels.traits, 31, top - 5, 9, 700, '#f0d5fc');
+        recap.traits.forEach((trait, i) => {
+          const x = 31 + (width + 6) * i;
+          rect(x, top, width, 35, '#2a1a3c', 6);
+          line(trait.name, x + 5, top + 12, 9, 740, '#fadcf7', width - 10);
+          wrapped(trait.evidence, x + 5, top + 23, width - 10, 8, MUTED);
+        });
+      }
     }
     if (spark) {
-      rule(613);
-      line(hfText.title, 20, 637, 15, 770, '#f2d5ff');
-      right('@' + spark.login, 400, 637, 11, MUTED);
+      const offset = recapHeight;
+      rule(613 + offset);
+      line(hfText.title, 20, 637 + offset, 15, 770, '#f2d5ff');
+      right('@' + spark.login, 400, 637 + offset, 11, MUTED);
       const metrics = [[hfText.like, spark.likes, '#f3c982'], [hfText.discussion, spark.discussion, '#91dbc9'], [hfText.projects, spark.projects, '#d0a3f9']] as const;
       metrics.forEach(([label, value, tint], i) => {
         const x = 20 + 129 * i;
-        rect(x, 650, 121, 56, '#3c2a50', 8);
-        line(countLabel(value, locale), x + 10, 677, 22, 810, tint);
-        line(label, x + 10, 694, 10, 600, MUTED, 105);
+        rect(x, 650 + offset, 121, 56, '#3c2a50', 8);
+        line(countLabel(value, locale), x + 10, 677 + offset, 22, 810, tint);
+        line(label, x + 10, 694 + offset, 10, 600, MUTED, 105);
       });
-      line(hfText.coverage(spark.scopeCount), 20, 726, 10, 600, MUTED);
-      line(hfText.method, 20, 742, 10, 500, MUTED);
-      if (sparkHasGaps(spark)) line(hfText.partial, 20, 758, 10, 600, '#efd0bf');
+      line(hfText.coverage(spark.scopeCount), 20, 726 + offset, 10, 600, MUTED);
+      line(hfText.method, 20, 742 + offset, 10, 500, MUTED);
+      if (sparkHasGaps(spark)) line(hfText.partial, 20, 758 + offset, 10, 600, '#efd0bf');
     }
     rule(HEIGHT - 42);
     line(text.scope(card.scopeCount) + ' · awesome-astron-workflow.dev', 20, HEIGHT - 22, 10, 520, MUTED);
@@ -236,9 +277,19 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
     const noteY = collaboratorsY + Math.max(1, card.collaborators.top.length) * 31 + 28;
     line(text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? ''), 20, noteY, 10, 500, MUTED);
     line(text.methods, 20, noteY + 15, 10, 500, MUTED);
+    if (recap.keywords.length) {
+      const y = noteY + 42;
+      line(title === text.year ? recap.labels.yearKeywords : recap.labels.keywords, 20, y, 15, 750);
+      recap.keywords.forEach((keyword, i) => {
+        const x = 20 + (i % 2) * 192;
+        const top = y + 10 + Math.floor(i / 2) * 24;
+        rect(x, top, 185, 19, i % 3 === 1 ? '#553752' : '#442d5d', 9);
+        line(keyword, x + 9, top + 13, 10, 650, '#f3d9fb', 168);
+      });
+    }
     if (spark) {
       const projects = spark.projects.items.slice(0, 3);
-      const titleY = noteY + 42;
+      const titleY = noteY + 42 + keywordHeight;
       const suffix = spark.projects.items.length > 3 ? ' · ' + projects.length + '/' + spark.projects.items.length : '';
       line(hfText.projectsTitle + suffix, 20, titleY, 15, 750);
       if (!projects.length) line(spark.projects.complete ? hfText.noProjects : hfText.partial, 20, titleY + 24, 11, 550, MUTED);
