@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange, HandCoins } from 'lucide-react';
+import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange, HandCoins, Search, ArrowUpRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import RedemptionSystem from './RedemptionSystem';
 import ContributionGrantClaim, { grantCampaignUrl } from './ContributionGrantClaim';
 import { contributionGrantCampaigns, useGrantLanguage } from '../data/contributionGrant';
+import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 
 interface GitHubItem {
   html_url: string;
@@ -73,6 +75,7 @@ interface LeaderboardEntry {
 }
 
 const normalizeGitHubLogin = (login?: string | null) => login?.trim().toLowerCase() || '';
+const contributorCardPath = (login: string) => '/DevStats?' + new URLSearchParams({ contributor: contributorLogin(login) });
 
 const BEHAVIOR_LABELS: Record<string, string> = {
   fork_date_list: 'Fork 仓库',
@@ -577,17 +580,33 @@ const LeaderboardView: React.FC<{
   onRetry: () => void;
   t: (key: string) => string;
 }> = ({ leaderboard, loading, refreshing, isLoggedIn, personalLoading, personalError, onRefresh, onLogin, onRetry, t }) => {
-  if (loading) {
-    return (
-      <div className="flex justify-center p-8">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
-      </div>
-    );
-  }
+  const [search, setSearch] = useState('');
+  const { language } = useLanguage();
+  const navigate = useNavigate();
+  const zh = language === 'zh-CN';
+  const query = contributorLogin(search);
+  const visibleEntries = query ? leaderboard.filter((entry) => contributorLogin(entry.login).includes(query)) : leaderboard;
+  const details = zh ? '详情' : 'Details';
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <form className="flex min-w-0 flex-1 items-center gap-2" onSubmit={(event) => {
+          event.preventDefault();
+          if (isContributorLogin(query)) navigate(contributorCardPath(query), { preventScrollReset: true });
+        }}>
+          <label className="relative block min-w-0 flex-1 sm:max-w-xs">
+            <span className="sr-only">{zh ? 'GitHub 用户名' : 'GitHub username'}</span>
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" aria-hidden="true" />
+            <input type="search" className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900"
+              value={search} onChange={(event) => setSearch(event.target.value)} spellCheck={false}
+              autoCapitalize="none" placeholder={zh ? '输入 GitHub 用户名' : 'Find by GitHub username'} />
+          </label>
+          <button type="submit" disabled={!isContributorLogin(query)}
+            className="shrink-0 rounded-lg bg-indigo-700 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50">
+            {zh ? '打开卡片' : 'Open card'}
+          </button>
+        </form>
         <button
           onClick={onRefresh}
           disabled={refreshing}
@@ -653,7 +672,11 @@ const LeaderboardView: React.FC<{
       )}
 
       {/* Leaderboard table */}
-      {leaderboard.length > 0 ? (
+      {loading ? (
+        <div className="flex justify-center p-8" role="status" aria-label={zh ? '正在加载排行榜' : 'Loading leaderboard'}>
+          <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+        </div>
+      ) : visibleEntries.length > 0 ? (
         <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
           <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4">
             <div className="flex items-center gap-2 text-white">
@@ -665,7 +688,7 @@ const LeaderboardView: React.FC<{
             </p>
           </div>
           <div className="divide-y divide-gray-100">
-            {leaderboard.map((entry) => {
+            {visibleEntries.map((entry) => {
               const rankStyle = entry.rank <= 3 ? RANK_STYLES[entry.rank - 1] : null;
               const totalPR = Object.values(entry.repo_summary || {}).reduce((s, r) => s + (r.pr_created || 0), 0);
               const totalMerged = Object.values(entry.repo_summary || {}).reduce((s, r) => s + (r.pr_merged || 0), 0);
@@ -674,7 +697,7 @@ const LeaderboardView: React.FC<{
               return (
                 <div
                   key={entry.login}
-                  className={`flex items-center gap-4 px-6 py-3 hover:bg-gray-50 transition-colors ${rankStyle ? rankStyle.bg : ''}`}
+                  className={`flex items-center gap-2 px-3 py-3 hover:bg-gray-50 transition-colors sm:gap-4 sm:px-6 ${rankStyle ? rankStyle.bg : ''}`}
                 >
                   {/* Rank */}
                   <div className="w-8 text-center flex-shrink-0">
@@ -722,10 +745,19 @@ const LeaderboardView: React.FC<{
                   }`}>
                     {entry.total_contributions}
                   </div>
+                  <Link to={contributorCardPath(entry.login)} preventScrollReset
+                    aria-label={details + ' @' + entry.login}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-indigo-200 bg-white px-2 py-1 text-xs font-semibold text-indigo-800 hover:bg-indigo-50">
+                    {details}<ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </Link>
                 </div>
               );
             })}
           </div>
+        </div>
+      ) : query ? (
+        <div className="rounded-xl border border-gray-100 bg-white p-6 text-center text-sm text-gray-600">
+          {zh ? '排行榜没有匹配项。输入完整用户名即可打开公开贡献卡片。' : 'No leaderboard matches. Enter the full username to open a public contribution card.'}
         </div>
       ) : (
         <div className="bg-white rounded-xl shadow-lg p-12 border border-gray-100 text-center">
