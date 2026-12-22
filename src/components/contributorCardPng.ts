@@ -213,8 +213,8 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
         line(label, x + 10, 694 + offset, 10, 600, MUTED, 105);
       });
       line(hfText.coverage(spark.scopeCount), 20, 726 + offset, 10, 600, MUTED);
-      line(hfText.method, 20, 742 + offset, 10, 500, MUTED);
-      if (sparkHasGaps(spark)) line(hfText.partial, 20, 758 + offset, 10, 600, '#efd0bf');
+      wrapped(hfText.method, 20, 742 + offset, 380, 10);
+      if (sparkHasGaps(spark)) line(hfText.partial, 20, 773 + offset, 10, 600, '#efd0bf');
     }
     rule(HEIGHT - 42);
     line(text.scope(card.scopeCount) + ' · awesome-astron-workflow.dev', 20, HEIGHT - 22, 10, 520, MUTED);
@@ -276,7 +276,7 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
     });
     const noteY = collaboratorsY + Math.max(1, card.collaborators.top.length) * 31 + 28;
     line(text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? ''), 20, noteY, 10, 500, MUTED);
-    line(text.methods, 20, noteY + 15, 10, 500, MUTED);
+    wrapped(text.methods, 20, noteY + 15, 380, 10);
     if (recap.keywords.length) {
       const y = noteY + 42;
       line(title === text.year ? recap.labels.yearKeywords : recap.labels.keywords, 20, y, 15, 750);

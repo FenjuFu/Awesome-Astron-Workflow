@@ -74,7 +74,7 @@ export function buildContributorRecap(card: RecapInputs, spark: SparkEcosystemDa
     persona = {
       name: text('Cross-project collaborator', '跨项目协作者'),
       evidence: text(
-        number(card.repoCount) + ' repositories contributed to. One direct collaboration spans ' + number(shared) + ' repositories.',
+        'Contributed to ' + number(card.repoCount) + ' repositories. One peer collaborated with you in ' + number(shared) + '.',
         '参与 ' + number(card.repoCount) + ' 个仓库，与同一位协作者在 ' + number(shared) + ' 个仓库直接互动。',
       ),
     };
