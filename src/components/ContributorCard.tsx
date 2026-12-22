@@ -10,7 +10,7 @@ type Kind = 'commit' | 'pr' | 'issue';
 type Counts = Record<Kind, number>;
 type Point = Counts & { key: string };
 type Activity = { kind: Kind; repo: string; date: string; title: string; url: string };
-type CardData = {
+export type CardData = {
   profile: { login: string; name: string; avatar: string };
   from: string | null;
   to: string;
@@ -37,7 +37,6 @@ type CardData = {
 const kinds: Kind[] = ['commit', 'pr', 'issue'];
 const utcToday = () => new Date().toISOString().slice(0, 10);
 const sum = (point: Counts) => point.commit + point.pr + point.issue;
-const fallbackAvatar = 'https://github.com/identicons/github.png';
 
 const labels = {
   en: {
@@ -84,7 +83,7 @@ const labels = {
   },
 };
 
-type CardLabels = typeof labels.en;
+export type CardLabels = typeof labels.en;
 
 function chartLabel(value: string, unit: CardData['chart']['unit'], locale: string, wide: boolean) {
   if (unit === 'day') return wide ? value : value.slice(-2);
@@ -120,6 +119,7 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
 }
 
 function CardFaces({ card, period, locale, text }: { card: CardData; period: Period; locale: string; text: CardLabels }) {
+  const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
   const format = new Intl.NumberFormat(locale);
   const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
@@ -134,8 +134,11 @@ function CardFaces({ card, period, locale, text }: { card: CardData; period: Per
             <div className="cc-edition">{title}</div>
           </div>
           <div className="cc-identity">
-            <img className="cc-avatar" src={card.profile.avatar || fallbackAvatar} crossOrigin="anonymous" alt=""
-              onError={(event) => { if (event.currentTarget.src !== fallbackAvatar) event.currentTarget.src = fallbackAvatar; }} />
+            <div className="cc-avatar" aria-hidden="true">
+              {card.profile.avatar && badAvatar !== card.profile.avatar
+                ? <img src={card.profile.avatar} crossOrigin="anonymous" alt="" onError={() => setBadAvatar(card.profile.avatar)} />
+                : card.profile.login.slice(0, 2).toUpperCase()}
+            </div>
             <div>
               <h3 title={card.profile.name}>{card.profile.name}</h3>
               <span>@{card.profile.login}</span>
@@ -215,28 +218,7 @@ function CardFaces({ card, period, locale, text }: { card: CardData; period: Per
   );
 }
 
-async function downloadFaces(container: HTMLDivElement, login: string, period: Period, from: string, to: string) {
-  await document.fonts.ready;
-  await Promise.all([...container.querySelectorAll('img')].map((image) => image.decode().catch(() => undefined)));
-  const { toCanvas } = await import('html-to-image');
-  const nodes = [...container.children];
-  const images = await Promise.all(nodes.map((node) => toCanvas(node as HTMLElement, { pixelRatio: 3 })));
-  const margin = 52;
-  const canvas = document.createElement('canvas');
-  canvas.width = images.reduce((total, image) => total + image.width, margin * 3);
-  canvas.height = Math.max(...images.map((image) => image.height)) + margin * 2;
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('Canvas unavailable');
-  context.fillStyle = '#120d1e';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  let x = margin;
-  for (const image of images) {
-    context.drawImage(image, x, margin);
-    x += image.width + margin;
-  }
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((result) => result ? resolve(result) : reject(new Error('PNG unavailable')), 'image/png');
-  });
+function downloadCard(blob: Blob, login: string, period: Period, from: string, to: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -266,7 +248,6 @@ function CardDialog({ login }: { login: string }) {
   const [showShare, setShowShare] = useState(false);
   const [saving, setSaving] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const exportRef = useRef<HTMLDivElement | null>(null);
   const shareRef = useRef<HTMLInputElement>(null);
   const cardQuery = new URLSearchParams({ login, period });
   if (period === 'custom') {
@@ -343,13 +324,16 @@ function CardDialog({ login }: { login: string }) {
   }
 
   async function save() {
-    if (!exportRef.current) return;
+    if (!card) return;
     setSaving(true);
     setNotice('');
     try {
-      await downloadFaces(exportRef.current, login, period, from, to);
+      const { renderContributorPng } = await import('./contributorCardPng');
+      const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
+      downloadCard(await renderContributorPng(card, text, title, locale), login, period, from, to);
       setNotice(text.saved);
-    } catch {
+    } catch (error) {
+      console.warn('Could not export the contribution card', error);
       setNotice(text.exportError);
     } finally {
       setSaving(false);
@@ -395,12 +379,6 @@ function CardDialog({ login }: { login: string }) {
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
           <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} /></div>
-          <div className="cc-print" aria-hidden="true" ref={(node) => {
-            exportRef.current = node;
-            if (node) node.inert = true;
-          }}>
-            <CardFaces card={card} period={period} locale={locale} text={text} />
-          </div>
         </>}
       </div>
     </dialog>
