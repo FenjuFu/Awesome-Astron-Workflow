@@ -219,10 +219,23 @@ function summarizeDiscussions(index, user, range) {
 export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)) {
   let cache;
   function makeGet(signal) {
-    return async (path) => {
+    return async (path, { resolveUserCase = false } = {}) => {
       const url = new URL(path, ORIGIN);
       if (url.origin !== ORIGIN || !url.pathname.startsWith('/api/')) throw new Error('Invalid Hugging Face API URL');
-      const response = await fetcher(url, { signal, headers: { Accept: 'application/json' }, redirect: 'error' });
+      const options = { signal, headers: { Accept: 'application/json' }, redirect: 'error' };
+      let response = await fetcher(url, resolveUserCase ? { ...options, redirect: 'manual' } : options);
+      if (resolveUserCase && [301, 302, 303, 307, 308].includes(response.status)) {
+        const location = response.headers.get('location');
+        const destination = location ? new URL(location, url) : null;
+        const handle = destination?.pathname.match(/^\/api\/users\/([^/]+)\/overview$/)?.[1];
+        // The Hub redirects case variants to the canonical profile. Follow only that profile.
+        if (!destination || destination.origin !== ORIGIN || destination.username || destination.password ||
+            destination.search || destination.hash || !isHuggingFaceHandle(handle) ||
+            destination.pathname === url.pathname || lower(destination.pathname) !== lower(url.pathname)) {
+          throw new Error('Unexpected Hugging Face profile redirect');
+        }
+        response = await fetcher(destination, options);
+      }
       if (!response.ok) {
         const error = new Error('Hugging Face request returned ' + response.status);
         error.statusCode = response.status;
@@ -249,8 +262,9 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
 
   return async (login, range) => {
     const get = makeGet(AbortSignal.timeout(18_000));
-    const { data: profile } = await get('/api/users/' + encodeURIComponent(login) + '/overview');
-    if (profile.type !== 'user' || !isHuggingFaceHandle(profile.user)) {
+    const userPath = '/api/users/' + encodeURIComponent(login) + '/overview';
+    const { data: profile } = await get(userPath, { resolveUserCase: true });
+    if (profile?.type !== 'user' || !isHuggingFaceHandle(profile.user) || lower(profile.user) !== lower(login)) {
       const error = new Error('Hugging Face user not found');
       error.statusCode = 404;
       throw error;

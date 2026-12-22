@@ -93,3 +93,46 @@ test('unavailable data stays distinct from zero and off-platform avatars are exc
   assert.equal(result.avatar, null);
   assert.equal(isHuggingFaceHandle('alice/../../api'), false);
 });
+
+test('Hub redirects resolve lowercase and uppercase usernames to the same canonical profile', async () => {
+  const upstream = fixtures();
+  const overviews = [];
+  const read = createSparkEcosystemReader(async (url, options) => {
+    if (url.pathname.endsWith('/overview')) {
+      overviews.push([url.pathname, options.redirect]);
+      if (url.pathname !== '/api/users/Example/overview') {
+        return new Response(null, { status: 307, headers: { Location: '/api/users/Example/overview' } });
+      }
+    }
+    return upstream(url);
+  });
+  const exact = await read('Example', range);
+  for (const login of ['example', 'EXAMPLE']) {
+    const result = await read(login, range);
+    assert.equal(result.login, 'Example');
+    assert.deepEqual(result.likes, exact.likes);
+    assert.deepEqual(result.discussion, exact.discussion);
+    assert.deepEqual(result.projects, exact.projects);
+  }
+  assert.deepEqual(overviews, [
+    ['/api/users/Example/overview', 'manual'],
+    ['/api/users/example/overview', 'manual'], ['/api/users/Example/overview', 'error'],
+    ['/api/users/EXAMPLE/overview', 'manual'], ['/api/users/Example/overview', 'error'],
+  ]);
+});
+
+test('only canonical casing redirects for the same Hub profile are followed', async () => {
+  for (const location of [
+    'https://example.com/api/users/Example/overview',
+    '/api/users/Another/overview',
+    '/api/users/Example/likes',
+  ]) {
+    let requests = 0;
+    const read = createSparkEcosystemReader(async () => {
+      requests += 1;
+      return new Response(null, { status: 307, headers: { Location: location } });
+    });
+    await assert.rejects(read('example', range), /Unexpected Hugging Face profile redirect/);
+    assert.equal(requests, 1);
+  }
+});
