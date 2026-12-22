@@ -220,7 +220,7 @@ function CardFaces({ card, period, locale, text, spark }: {
           <p className="cc-method">
             {text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? '')}
             {card.collaborators.activeRepos > 0 && <> · {text.collaborationActive(card.collaborators.coveredActiveRepos, card.collaborators.activeRepos)}</>}
-            <br />{text.methods} <a href="/galaxyopenrank" target="_blank" rel="noreferrer">Galaxy OpenRank ↗</a>
+            <br />{text.methods} <a href="/galaxy#galaxy-openrank-method" target="_blank" rel="noreferrer">Galaxy OpenRank ↗</a>
           </p>
           {card.collaborators.top.some((person) => person.evidence.length > 0) && <details className="cc-evidence">
             <summary>{text.collaborationEvidence}</summary>
