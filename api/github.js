@@ -27,7 +27,7 @@ export default async function handler(req, res) {
       case 'leaderboard':
         return await handleLeaderboard(req, res);
       case 'scope':
-        return handleScope(req, res);
+        return await handleScope(req, res);
       default:
         return res.status(404).json({ error: 'Not Found' });
     }
@@ -653,10 +653,12 @@ const CONTRIBUTION_FIELDS = {
 };
 
 const DATE_FIELD_KEYS = Object.values(CONTRIBUTION_FIELDS).flat();
-// Repos always counted in a snapshot, on top of anything tagged with
-// CONTRIBUTION_TOPIC. Also served by /api/github/scope so the stats page can
-// show visitors exactly what is being counted.
-const CONTRIBUTION_TOPIC = 'iflytek-astron';
+const CONTRIBUTION_TOPIC_RULES = [
+  { topic: 'iflytek-astron' },
+  { topic: 'sparkllm', owner: 'XHToken' },
+];
+
+// Fixed baseline shared by the public scope and contribution snapshots.
 const PINNED_TARGET_REPOS = [
   'iflytek/astron-agent',
   'iflytek/astron-rpa',
@@ -670,14 +672,52 @@ const PINNED_TARGET_REPOS = [
   'iflytek/website',
   'harnessclaw/harnessclaw',
   'harnessclaw/harnessclaw-engine',
-  // XHToken repositories tagged sparkllm (verified 2026-11-05).
   // Spark-X2.5 redirects to Spark-X2.6; count the canonical repository once.
   'XHToken/Spark-X2.6',
   'XHToken/Spark-MLX-LLM',
   'XHToken/opencode-XCoSpan',
   'XHToken/dsh-intelligent-router',
   'XHToken/codex-XCoSpan',
+  'XHToken/spark-ace-harness',
 ];
+
+const resolveContributionRepos = async (fetchRepoPage, headers) => {
+  const results = await Promise.allSettled(CONTRIBUTION_TOPIC_RULES.map(async ({ topic, owner }) => {
+    const query = encodeURIComponent(`topic:${topic} is:public${owner ? ` org:${owner}` : ''}`);
+    const signal = AbortSignal.timeout(5000);
+    const items = await fetchAllPages(async (page) => {
+      const url = `https://api.github.com/search/repositories?q=${query}&per_page=100&page=${page}`;
+      const response = await fetchRepoPage(url, { headers, signal, redirect: 'error' });
+      if (!response.ok) throw new Error(`GitHub repository search returned ${response.status}`);
+
+      const data = await response.json();
+      if (data.incomplete_results || !Array.isArray(data.items)) {
+        throw new Error('GitHub repository search returned incomplete results');
+      }
+      return { items: data.items, hasNext: hasNextPage(response.headers.get('link')) };
+    });
+    const ownerPrefix = owner ? `${owner.toLowerCase()}/` : null;
+    return items
+      .map((repo) => repo.full_name)
+      .filter((name) => name && (!ownerPrefix || normalizeRepoFullName(name).startsWith(ownerPrefix)));
+  }));
+
+  const reposByName = new Map(PINNED_TARGET_REPOS.map((repo) => [normalizeRepoFullName(repo), repo]));
+  let complete = true;
+  for (const [index, result] of results.entries()) {
+    if (result.status === 'rejected') {
+      complete = false;
+      console.warn(`DevStats topic ${CONTRIBUTION_TOPIC_RULES[index].topic}: ${result.reason.message}`);
+      continue;
+    }
+    for (const repo of result.value) {
+      const key = normalizeRepoFullName(repo);
+      if (!reposByName.has(key)) reposByName.set(key, repo);
+    }
+  }
+  return { repos: [...reposByName.values()], complete };
+};
+
 const CACHE_REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000;
 // Soft threshold for stale-while-revalidate: a cached snapshot is still served
 // instantly until CACHE_REFRESH_INTERVAL_MS, but once it is older than this we
@@ -1217,24 +1257,13 @@ async function fetchContributionSnapshot({ token, login, fromDate, toDate }) {
 
   const fromStr = fromDate.toISOString().split('T')[0];
   const toStr = toDate.toISOString().split('T')[0];
-  const topicRepos = await fetchAllPages(async (page) => {
-    const res = await gatedFetch(`https://api.github.com/search/repositories?q=topic:${CONTRIBUTION_TOPIC}&per_page=100&page=${page}`, {
-      headers: authHeaders,
-    });
-    if (!res.ok) return { items: [], hasNext: false };
-    const data = await res.json();
-    return { items: data.items.map((repo) => repo.full_name), hasNext: hasNextPage(res.headers.get('link')) };
-  });
-
-  // Pin every known Astron repo as a hardcoded baseline. The topic search above
-  // only *adds* repos on top of this set, so a failed/rate-limited topic query
-  // (which returns []) can never silently drop a repo from a user's snapshot and
-  // undercount their totals — it just misses repos tagged after this list was
-  // last updated.
-  const baseTargetRepos = Array.from(new Set([
-    ...topicRepos,
-    ...PINNED_TARGET_REPOS,
-  ]));
+  const { repos: baseTargetRepos, complete } = await resolveContributionRepos(gatedFetch, authHeaders);
+  if (!complete) {
+    // A partial repo list could overwrite a complete snapshot and undercount contributions.
+    const error = new Error('GitHub repository discovery is temporarily unavailable');
+    error.statusCode = 503;
+    throw error;
+  }
   const targetRepoAliases = createTargetRepoAliases(baseTargetRepos, targetLogin);
   const targetReposMap = baseTargetRepos.reduce((acc, repo) => {
     (targetRepoAliases[repo] || [repo]).forEach((alias) => {
@@ -2230,13 +2259,23 @@ async function handleDiagnoseSnapshot(request, response) {
   }
 }
 
-function handleScope(request, response) {
+async function handleScope(request, response) {
   const { fromDate, toDate } = getDefaultContributionWindow();
-  response.setHeader('Cache-Control', 'public, s-maxage=3600');
+  const headers = buildGitHubHeaders();
+  const clientId = process.env.GITHUB_CLIENT_ID || process.env.VITE_GITHUB_CLIENT_ID;
+  const clientSecret = process.env.GITHUB_CLIENT_SECRET;
+  if (clientId && clientSecret) {
+    // OAuth apps can authenticate public-data requests with their own rate limit.
+    headers.Authorization = `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`;
+  }
+  const { repos, complete } = await resolveContributionRepos(fetch, headers);
+  response.setHeader('Cache-Control', `public, s-maxage=${complete ? 3600 : 60}`);
   return response.status(200).json({
     range: { from: fromDate, to: toDate },
-    repos: PINNED_TARGET_REPOS,
-    topic: CONTRIBUTION_TOPIC,
+    repos,
+    topic: CONTRIBUTION_TOPIC_RULES[0].topic,
+    topicRules: CONTRIBUTION_TOPIC_RULES,
+    complete,
   });
 }
 

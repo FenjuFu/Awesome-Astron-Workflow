@@ -58,6 +58,8 @@ interface StatsScope {
   };
   repos: string[];
   topic: string;
+  topicRules?: { topic: string; owner?: string }[];
+  complete?: boolean;
 }
 
 interface LeaderboardEntry {
@@ -361,14 +363,14 @@ const GitHubConnect: React.FC = () => {
   } : null;
   const displayLeaderboard = mergeCurrentUserIntoLeaderboard(leaderboard, currentUserEntry);
 
-  // Prefer the logged-in user's own snapshot (its window and the repos it was
-  // actually computed over, including topic-tagged ones); fall back to the
-  // public scope for visitors.
   const scopeRange = data?.range ?? scope?.range;
-  const scopeRepos = Array.from(new Set([
-    ...(scope?.repos ?? []),
-    ...Object.keys(data?.repos ?? {}),
-  ]));
+  const reposByName = new Map<string, string>();
+  for (const repo of [...(scope?.repos ?? []), ...Object.keys(data?.repos ?? {})]) {
+    const key = repo.toLowerCase();
+    if (!reposByName.has(key)) reposByName.set(key, repo);
+  }
+  const scopeRepos = [...reposByName.values()];
+  const topicRules = scope?.topicRules ?? (scope?.topic ? [{ topic: scope.topic }] : []);
 
   return (
     <div className="space-y-6">
@@ -435,10 +437,19 @@ const GitHubConnect: React.FC = () => {
               </div>
             </div>
           )}
-          {scope?.topic && (
+          {topicRules.length > 0 && (
             <div className="mt-2 text-xs text-gray-400">
-              {t('contribute.github.scope.topicNote').replace('{topic}', scope.topic)}
+              {topicRules.map(({ topic, owner }) => (
+                <div key={`${owner ?? ''}:${topic}`}>
+                  {t(owner ? 'contribute.github.scope.organizationTopicNote' : 'contribute.github.scope.topicNote')
+                    .replace('{topic}', topic)
+                    .replace('{owner}', owner ?? '')}
+                </div>
+              ))}
             </div>
+          )}
+          {scope?.complete === false && (
+            <p className="mt-2 text-xs text-gray-500">{t('contribute.github.scope.incomplete')}</p>
           )}
         </div>
       )}
