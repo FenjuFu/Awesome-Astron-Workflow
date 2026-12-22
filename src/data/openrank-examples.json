@@ -1,11 +1,11 @@
 {
   "project": "astron-agent",
-  "capturedAt": "2026-12-21T01:44:20.691796+00:00",
-  "graphSha256": "46b888309aafd2b2ea5681772ae0f455e4c9b7a2be56f8168b306d21de8c5d13",
+  "capturedAt": "2026-12-22T01:44:25.378268+00:00",
+  "graphSha256": "157d0308ddf38595119e24a944dbc0c107592ea50cbc0f1e9a69ff090158c2d8",
   "model": "astron-community-all-history-no-automation-v2",
   "formula": "x_i(next) = r_i * b_i + (1-r_i) * sum_j(w_ji * x_j)",
-  "iterations": 38,
-  "residual": 5.9117155615240335e-12,
+  "iterations": 36,
+  "residual": 4.3655745685100555e-11,
   "source": "/galaxy-data/astron-agent-calculation.json",
   "fullBreakdown": "/galaxy-data/astron-agent-examples.json",
   "examples": [
@@ -17,10 +17,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 3133.216240333392,
-      "networkTerm": 2663.233804283383,
-      "score": 2663.3838042834,
-      "recomputedScore": 2663.383804283383,
+      "incomingTotal": 3133.2091484923094,
+      "networkTerm": 2663.227776218463,
+      "score": 2663.3777762185,
+      "recomputedScore": 2663.377776218463,
       "termCount": 1084,
       "topTerms": [
         {
@@ -28,28 +28,28 @@
           "label": "PR #1837",
           "url": "https://github.com/iflytek/astron-agent/pull/1837",
           "edgeWeight": 0.9,
-          "nodeScore": 10.381233456253035,
-          "weightedInput": 9.343110110627732
+          "nodeScore": 10.381217699705555,
+          "weightedInput": 9.343095929735
         },
         {
           "node": "item:1294",
           "label": "PR #1294",
           "url": "https://github.com/iflytek/astron-agent/pull/1294",
           "edgeWeight": 0.9,
-          "nodeScore": 9.703260670532844,
-          "weightedInput": 8.73293460347956
+          "nodeScore": 9.703246448448386,
+          "weightedInput": 8.732921803603547
         },
         {
           "node": "item:1397",
           "label": "PR #1397",
           "url": "https://github.com/iflytek/astron-agent/pull/1397",
           "edgeWeight": 0.9,
-          "nodeScore": 8.686301491952555,
-          "weightedInput": 7.8176713427573
+          "nodeScore": 8.686289571562629,
+          "weightedInput": 7.817660614406366
         }
       ],
       "otherTermCount": 1081,
-      "otherInputTotal": 3107.322524276527
+      "otherInputTotal": 3107.315470144564
     },
     {
       "rank": 2,
@@ -59,10 +59,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 395.4848925670488,
-      "networkTerm": 336.16215868199146,
-      "score": 336.312158682,
-      "recomputedScore": 336.31215868199143,
+      "incomingTotal": 395.4740180514936,
+      "networkTerm": 336.15291534376956,
+      "score": 336.3029153438,
+      "recomputedScore": 336.30291534376954,
       "termCount": 221,
       "topTerms": [
         {
@@ -70,28 +70,28 @@
           "label": "PR #977",
           "url": "https://github.com/iflytek/astron-agent/pull/977",
           "edgeWeight": 0.9,
-          "nodeScore": 5.0008456496683085,
-          "weightedInput": 4.500761084701478
+          "nodeScore": 5.000818177203242,
+          "weightedInput": 4.500736359482918
         },
         {
           "node": "item:1708",
           "label": "PR #1708",
           "url": "https://github.com/iflytek/astron-agent/pull/1708",
           "edgeWeight": 0.9,
-          "nodeScore": 4.9061098303212685,
-          "weightedInput": 4.415498847289141
+          "nodeScore": 4.906084961613447,
+          "weightedInput": 4.415476465452103
         },
         {
           "node": "item:1616",
           "label": "PR #1616",
           "url": "https://github.com/iflytek/astron-agent/pull/1616",
           "edgeWeight": 0.9,
-          "nodeScore": 4.8113740109742285,
-          "weightedInput": 4.330236609876806
+          "nodeScore": 4.811351746023653,
+          "weightedInput": 4.330216571421287
         }
       ],
       "otherTermCount": 218,
-      "otherInputTotal": 382.2383960251814
+      "otherInputTotal": 382.22758865513725
     }
   ]
 }
