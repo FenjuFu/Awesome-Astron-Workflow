@@ -7,11 +7,13 @@ const base = 'XHToken/Spark-X2.6-4B';
 const stamp = '2026-10-04T09:00:00.000Z';
 const payload = (data, headers) => Response.json(data, { headers });
 
-function fixtures({ makeLikesUnavailable = false } = {}) {
+function fixtures({ makeLikesUnavailable = false, avatarUrl = '/avatars/example.svg' } = {}) {
   return async (url) => {
     assert.equal(url.hostname, 'huggingface.co');
     const { pathname, searchParams } = url;
-    if (pathname === '/api/users/Example/overview') return payload({ type: 'user', user: 'Example' });
+    if (pathname === '/api/users/Example/overview') {
+      return payload({ type: 'user', user: 'Example', fullname: 'Example Author', avatarUrl });
+    }
     if (pathname === '/api/users/Example/likes') {
       if (makeLikesUnavailable) return new Response(null, { status: 429 });
       if (searchParams.has('cursor')) return payload([
@@ -70,6 +72,8 @@ test('Spark ecosystem counts dated public likes and discussion threads and shows
   const read = createSparkEcosystemReader(fixtures());
   const data = await read('Example', range);
   assert.equal(data.scopeCount, 3);
+  assert.deepEqual([data.name, data.avatar, data.from, data.to],
+    ['Example Author', 'https://huggingface.co/avatars/example.svg', range.from, range.to]);
   assert.deepEqual(data.likes, { count: 2, complete: true });
   assert.equal(data.discussion.count, 2);
   assert.equal(data.discussion.opened, 1);
@@ -81,10 +85,11 @@ test('Spark ecosystem counts dated public likes and discussion threads and shows
   assert.deepEqual([demo.type, demo.downloadsAllTime], ['space', null]);
 });
 
-test('unavailable data stays distinct from zero', async () => {
-  const read = createSparkEcosystemReader(fixtures({ makeLikesUnavailable: true }));
+test('unavailable data stays distinct from zero and off-platform avatars are excluded', async () => {
+  const read = createSparkEcosystemReader(fixtures({ makeLikesUnavailable: true, avatarUrl: 'https://example.org/avatar.png' }));
   const result = await read('Example', range);
   assert.deepEqual(result.likes, { count: null, complete: false });
   assert.equal(result.projects.count, 2);
+  assert.equal(result.avatar, null);
   assert.equal(isHuggingFaceHandle('alice/../../api'), false);
 });

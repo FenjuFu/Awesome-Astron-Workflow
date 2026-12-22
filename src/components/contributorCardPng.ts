@@ -1,5 +1,5 @@
 import type { CardData, CardLabels } from './ContributorCard';
-import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { countLabel, huggingFaceCardArt, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
 
@@ -83,6 +83,92 @@ function makePainter(ctx: CanvasRenderingContext2D) {
   return { rect, line, right, rule, brand, section, legend, cover, wrapped };
 }
 
+function createCardCanvas(height: number) {
+  const canvas = document.createElement('canvas');
+  canvas.width = (2 * WIDTH + 2 * MARGIN + GAP) * SCALE;
+  canvas.height = (height + 2 * MARGIN) * SCALE;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+  ctx.scale(SCALE, SCALE);
+  ctx.fillStyle = '#120d1e';
+  ctx.fillRect(0, 0, canvas.width / SCALE, canvas.height / SCALE);
+  const painter = makePainter(ctx);
+
+  function panel(x: number, paint: () => void) {
+    if (!ctx) return;
+    ctx.save();
+    ctx.translate(x, MARGIN);
+    painter.rect(0, 0, WIDTH, height, '#7856a0', 17);
+    ctx.beginPath();
+    ctx.roundRect(1, 1, WIDTH - 2, height - 2, 16);
+    ctx.clip();
+    paint();
+    ctx.restore();
+  }
+
+  const png = () => new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png');
+  });
+  return { ctx, painter, panel, png };
+}
+
+function drawCardHero(
+  ctx: CanvasRenderingContext2D,
+  painter: ReturnType<typeof makePainter>,
+  art: HTMLImageElement,
+  avatar: HTMLImageElement | null,
+  title: string,
+  locale: string,
+  identity: { name: string; login: string; prefix?: string },
+) {
+  const { cover, rect, brand, line } = painter;
+  cover(art, 0, 0, WIDTH, 249);
+  const shade = ctx.createLinearGradient(0, 110, 0, 249);
+  shade.addColorStop(0, '#1d122b00'); shade.addColorStop(.7, '#1d122bbc'); shade.addColorStop(1, '#1d122b');
+  rect(0, 100, WIDTH, 149, shade);
+  brand();
+  if (title === '2026 in review') {
+    line('2026 in', 20, 73, 35, 830, WHITE);
+    line('review', 20, 111, 35, 830, WHITE);
+  } else {
+    line(title, 20, 78, locale === 'zh-CN' ? 27 : 32, 810, WHITE, 210);
+  }
+  rect(20, 191, 46, 46, '#d9adfa', 12);
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(22, 193, 42, 42, 10); ctx.clip();
+  if (avatar) cover(avatar, 22, 193, 42, 42, .5);
+  else {
+    rect(22, 193, 42, 42, '#36224f');
+    line(identity.login.slice(0, 2).toUpperCase(), 33, 219, 14, 800);
+  }
+  ctx.restore();
+  line(identity.name, 76, 213, 23, 800, WHITE, 321);
+  line((identity.prefix ?? '') + '@' + identity.login, 77, 232, 12, 550, MUTED, 321);
+}
+
+function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: SparkEcosystemData, locale: string, titleY: number) {
+  const { line, right, rect } = painter;
+  const hf = sparkText(locale);
+  const projects = spark.projects.items.slice(0, 3);
+  const suffix = spark.projects.items.length > 3 ? ' · ' + projects.length + '/' + spark.projects.items.length : '';
+  line(hf.projectsTitle + suffix, 20, titleY, 15, 750);
+  if (!projects.length) line(spark.projects.complete ? hf.noProjects : hf.partial, 20, titleY + 24, 11, 550, MUTED);
+  projects.forEach((project, i) => {
+    const y = titleY + 12 + 58 * i;
+    rect(20, y, 380, 52, '#3d2850', 7);
+    line(project.id, 28, y + 16, 11, 700, WHITE, 310);
+    right(project.format?.toUpperCase() || (project.type === 'space' ? 'Space' : project.type === 'dataset' ? 'Dataset' : 'Model'), 392, y + 16, 9, '#eed0ab');
+    line(project.date + ' · ' + hf.base + ' ' + project.base, 28, y + 31, 9, 500, MUTED, 358);
+    const downloads = modelDownloads(project, locale);
+    if (downloads) line(downloads, 28, y + 44, 10, 700, '#f5daae', 358);
+  });
+  const end = titleY + 20 + projects.length * 58;
+  if (projects.some((project) => project.type === 'model')) {
+    line(hf.downloadsDate(spark.observedAt.slice(0, 10)), 20, end, 10, 500, MUTED);
+  }
+  return Math.max(end, titleY + 24);
+}
+
 function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: string) {
   if (unit === 'day') return value.slice(-2);
   if (unit !== 'month') return value;
@@ -98,56 +184,19 @@ export async function renderContributorPng(
     loadImage(card.profile.avatar),
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
-  const canvas = document.createElement('canvas');
   const recapHeight = recap.persona || recap.traits.length > 0 ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
   const coreHeight = (spark ? 846 : 654) + Math.max(recapHeight, keywordHeight);
   const selectedProjects = projects.slice(0, 4);
   const HEIGHT = coreHeight + (selectedProjects.length ? 42 + selectedProjects.length * 48 : 0);
-  canvas.width = (2 * WIDTH + 2 * MARGIN + GAP) * SCALE;
-  canvas.height = (HEIGHT + 2 * MARGIN) * SCALE;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas unavailable');
-  ctx.scale(SCALE, SCALE);
-  ctx.fillStyle = '#120d1e';
-  ctx.fillRect(0, 0, canvas.width / SCALE, canvas.height / SCALE);
+  const { ctx, painter, panel, png } = createCardCanvas(HEIGHT);
   const format = new Intl.NumberFormat(locale);
   const hfText = sparkText(locale);
-  const { rect, line, right, rule, brand, section, legend, cover, wrapped } = makePainter(ctx);
-
-  function panel(x: number, paint: () => void) {
-    if (!ctx) return;
-    ctx.save();
-    ctx.translate(x, MARGIN);
-    rect(0, 0, WIDTH, HEIGHT, '#7856a0', 17);
-    ctx.beginPath();
-    ctx.roundRect(1, 1, WIDTH - 2, HEIGHT - 2, 16);
-    ctx.clip();
-    paint();
-    ctx.restore();
-  }
+  const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
 
   panel(MARGIN, () => {
     rect(0, 0, WIDTH, HEIGHT, '#1d122b');
-    cover(art, 0, 0, WIDTH, 249);
-    const shade = ctx.createLinearGradient(0, 110, 0, 249);
-    shade.addColorStop(0, '#1d122b00'); shade.addColorStop(.7, '#1d122bbc'); shade.addColorStop(1, '#1d122b');
-    rect(0, 100, WIDTH, 149, shade);
-    brand();
-    if (title === '2026 in review') {
-      line('2026 in', 20, 73, 35, 830, WHITE);
-      line('review', 20, 111, 35, 830, WHITE);
-    } else {
-      line(title, 20, 78, locale === 'zh-CN' ? 27 : 32, 810, WHITE, 210);
-    }
-    rect(20, 191, 46, 46, '#d9adfa', 12);
-    ctx.save();
-    ctx.beginPath(); ctx.roundRect(22, 193, 42, 42, 10); ctx.clip();
-    if (avatar) cover(avatar, 22, 193, 42, 42, .5);
-    else { rect(22, 193, 42, 42, '#36224f'); line(card.profile.login.slice(0, 2).toUpperCase(), 33, 219, 14, 800); }
-    ctx.restore();
-    line(card.profile.name, 76, 213, 23, 800, WHITE, 321);
-    line('@' + card.profile.login, 77, 232, 12, 550, MUTED);
+    drawCardHero(ctx, painter, art, avatar, title, locale, card.profile);
     line(text.time(card.from, card.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
 
     const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
@@ -293,23 +342,7 @@ export async function renderContributorPng(
       });
     }
     if (spark) {
-      const projects = spark.projects.items.slice(0, 3);
-      const titleY = noteY + 42 + keywordHeight;
-      const suffix = spark.projects.items.length > 3 ? ' · ' + projects.length + '/' + spark.projects.items.length : '';
-      line(hfText.projectsTitle + suffix, 20, titleY, 15, 750);
-      if (!projects.length) line(spark.projects.complete ? hfText.noProjects : hfText.partial, 20, titleY + 24, 11, 550, MUTED);
-      projects.forEach((project, i) => {
-        const y = titleY + 12 + 58 * i;
-        rect(20, y, 380, 52, '#3d2850', 7);
-        line(project.id, 28, y + 16, 11, 700, WHITE, 310);
-        right(project.format?.toUpperCase() || (project.type === 'space' ? 'Space' : project.type === 'dataset' ? 'Dataset' : 'Model'), 392, y + 16, 9, '#eed0ab');
-        line(project.date + ' · ' + hfText.base + ' ' + project.base, 28, y + 31, 9, 500, MUTED, 358);
-        const downloads = modelDownloads(project, locale);
-        if (downloads) line(downloads, 28, y + 44, 10, 700, '#f5daae', 358);
-      });
-      if (projects.some((project) => project.type === 'model')) {
-        line(hfText.downloadsDate(spark.observedAt.slice(0, 10)), 20, titleY + 20 + projects.length * 58, 10, 500, MUTED);
-      }
+      drawSparkProjects(painter, spark, locale, noteY + 42 + keywordHeight);
     }
     if (selectedProjects.length) {
       const zh = locale === 'zh-CN';
@@ -331,7 +364,68 @@ export async function renderContributorPng(
     if (!card.complete) line(text.partial, 20, HEIGHT - 20, 10, 600, '#ecd0fe');
   });
 
-  return new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png');
+  return png();
+}
+
+export async function renderHuggingFacePng(spark: SparkEcosystemData, text: CardLabels, title: string, locale: string) {
+  const hf = sparkText(locale);
+  const artUrl = huggingFaceCardArt(spark);
+  const [art, avatar] = await Promise.all([
+    loadImage(artUrl).then((image) => image ?? (artUrl === defaultRecapArt ? null : loadImage(defaultRecapArt))),
+    loadImage(spark.avatar || ''),
+  ]);
+  if (!art) throw new Error('The contribution illustration could not be loaded');
+  const height = 585;
+  const { ctx, painter, panel, png } = createCardCanvas(height);
+  const { rect, line, right, rule, brand, section, wrapped } = painter;
+
+  panel(MARGIN, () => {
+    rect(0, 0, WIDTH, height, '#1d122b');
+    drawCardHero(ctx, painter, art, avatar, title, locale, {
+      login: spark.login, name: spark.name || spark.login, prefix: 'Hugging Face ',
+    });
+    line(text.time(spark.from, spark.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
+    section(hf.title, 294);
+    const metrics = [[hf.like, spark.likes, '#f3c982'], [hf.discussion, spark.discussion, '#91dbc9'], [hf.projects, spark.projects, '#d0a3f9']] as const;
+    metrics.forEach(([label, value, tint], index) => {
+      const x = 20 + 129 * index;
+      rect(x, 305, 121, 56, '#3c2a50', 8);
+      line(countLabel(value, locale), x + 10, 331, 22, 810, tint);
+      line(label, x + 10, 349, 10, 600, MUTED, 105);
+    });
+    section(hf.discussion, 397);
+    const available = spark.discussion.count !== null;
+    const breakdown = [[hf.opened, spark.discussion.opened], [hf.replies, spark.discussion.replies]] as const;
+    breakdown.forEach(([label, count], index) => {
+      const x = 20 + index * 194;
+      rect(x, 408, 186, 52, '#302042', 9);
+      line(countLabel({ count: available ? count : null, complete: spark.discussion.complete }, locale), x + 10, 433, 20, 810, '#f1d8ff');
+      line(label, x + 10, 450, 11, 600, MUTED);
+    });
+    wrapped(hf.method, 20, 482, 380, 10);
+    if (sparkHasGaps(spark)) line(hf.partial, 20, 516, 10, 600, '#efd0bf');
+    rule(height - 42);
+    line(hf.coverage(spark.scopeCount), 20, height - 22, 10, 520, MUTED);
   });
+
+  panel(MARGIN + WIDTH + GAP, () => {
+    rect(0, 0, WIDTH, height, '#21162e');
+    brand();
+    right('@' + spark.login, 397, 28, 11, MUTED);
+    const end = drawSparkProjects(painter, spark, locale, 70);
+    const threads = spark.discussion.highlights;
+    if (threads.length > 0) {
+      const titleY = end + 43;
+      section(hf.threads, titleY);
+      threads.forEach((thread, i) => {
+        const y = titleY + 12 + 55 * i;
+        rect(20, y, 380, 47, '#3d2850', 7);
+        wrapped(thread.title || hf.discussion, 28, y + 16, 361, 11, WHITE);
+        line(thread.date, 28, y + 40, 9, 500, MUTED);
+      });
+    }
+    rule(height - 42);
+    line('huggingface.co/' + spark.login, 20, height - 22, 10, 520, MUTED);
+  });
+  return png();
 }

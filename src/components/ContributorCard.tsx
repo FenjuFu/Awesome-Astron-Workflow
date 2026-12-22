@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, CalendarDays, Download, Link2, Loader2, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
-import { sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { countLabel, huggingFaceCardArt, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
@@ -270,6 +270,61 @@ function CardFaces({ card, period, locale, text, spark, projects }: {
   );
 }
 
+function HuggingFaceCardFaces({ spark, title, locale, text }: {
+  spark: SparkEcosystemData; title: string; locale: string; text: CardLabels;
+}) {
+  const hf = sparkText(locale);
+  const [badAvatar, setBadAvatar] = useState<string | null>(null);
+  const profile = 'https://huggingface.co/' + encodeURIComponent(spark.login);
+  const available = spark.discussion.count !== null;
+  const discussionBreakdown = [
+    { label: hf.opened, count: available ? spark.discussion.opened : null },
+    { label: hf.replies, count: available ? spark.discussion.replies : null },
+  ];
+  return <>
+    <article className="cc-face cc-front" aria-label={hf.cardTitle}>
+      <div className="cc-front-hero">
+        <img className="cc-art" src={huggingFaceCardArt(spark)} alt="" onError={(event) => {
+          if (event.currentTarget.getAttribute('src') !== defaultRecapArt) event.currentTarget.src = defaultRecapArt;
+        }} />
+        <div className="cc-hero-text">
+          <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> Astron DevStats</div>
+          <div className="cc-edition">{title}</div>
+        </div>
+        <div className="cc-identity">
+          <div className="cc-avatar" aria-hidden="true">
+            {spark.avatar && spark.avatar !== badAvatar
+              ? <img src={spark.avatar} alt="" onError={() => setBadAvatar(spark.avatar)} />
+              : spark.login.slice(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <h3>{spark.name || spark.login}</h3>
+            <span><a href={profile} target="_blank" rel="noreferrer">Hugging Face @{spark.login}</a></span>
+          </div>
+        </div>
+      </div>
+      <div className="cc-front-body">
+        <p className="cc-period-caption">{text.time(spark.from, spark.to)} · {text.dates}</p>
+        <SparkEcosystemSignals data={spark} locale={locale} showIdentity={false} />
+        <dl className="cc-metrics">
+          {discussionBreakdown.map(({ label, count }) => <div key={label}>
+            <dt>{label}</dt><dd>{countLabel({ count, complete: spark.discussion.complete }, locale)}</dd>
+          </div>)}
+        </dl>
+        <footer className="cc-footer">awesome-astron-workflow.dev · Hugging Face</footer>
+      </div>
+    </article>
+    <article className="cc-face cc-back" aria-label={hf.title}>
+      <div className="cc-back-heading">
+        <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> {hf.title}</div>
+        <span>@{spark.login}</span>
+      </div>
+      <SparkEcosystemProjects data={spark} locale={locale} openDiscussions />
+      <footer className="cc-footer">{hf.coverage(spark.scopeCount)} · {text.dates}</footer>
+    </article>
+  </>;
+}
+
 function downloadCard(blob: Blob, login: string, period: Period, from: string, to: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -295,7 +350,7 @@ function CardDialog({ login }: { login: string }) {
   const period = selected === 'all' || selected === 'custom' ? selected : '2026';
   const from = params.get('from') || '';
   const to = params.get('to') || '';
-  const rawHf = params.get('hf') || '';
+  const rawHf = normalizeHfLogin(params.get('hf') || '');
   const hfLogin = validHfLogin(rawHf) ? rawHf : '';
   const [draftHf, setDraftHf] = useState(hfLogin);
   const [sparkState, setSparkState] = useState<SparkState | null>(null);
@@ -329,6 +384,9 @@ function CardDialog({ login }: { login: string }) {
   const currentSpark = hfLogin && sparkState?.key === sparkKey ? sparkState : null;
   const spark = currentSpark && 'data' in currentSpark ? currentSpark.data : null;
   const sparkError = currentSpark && 'error' in currentSpark ? currentSpark.error : null;
+  const hfOnly = !login;
+  const canSave = hfOnly ? Boolean(spark) : Boolean(card && projectsReady && (!hfLogin || spark));
+  const title = period === '2026' ? text.year : period === 'all' ? text.all : hfOnly ? hfText.cardTitle : text.summary;
   const validDraft = draftFrom && draftTo && draftFrom <= draftTo && draftTo <= utcToday();
   const [choosingCustom, setChoosingCustom] = useState(period === 'custom');
 
@@ -339,6 +397,7 @@ function CardDialog({ login }: { login: string }) {
   }, []);
 
   useEffect(() => {
+    if (!login) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort('timeout'), 40_000);
     fetch('/api/github/contributor-card?' + query, { signal: controller.signal }).then(async (response) => {
@@ -356,7 +415,7 @@ function CardDialog({ login }: { login: string }) {
       controller.abort('closed');
       window.clearTimeout(timer);
     };
-  }, [key, query]);
+  }, [key, login, query]);
 
   useEffect(() => {
     if (!hfLogin) return;
@@ -381,6 +440,7 @@ function CardDialog({ login }: { login: string }) {
   }, [hfLogin, sparkKey, sparkQuery]);
 
   useEffect(() => {
+    if (!login) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort('timeout'), 10_000);
     fetch(sparkProjectEndpoint + '?' + new URLSearchParams({ login }), { signal: controller.signal })
@@ -445,13 +505,16 @@ function CardDialog({ login }: { login: string }) {
   }
 
   async function save() {
-    if (!card || (hfLogin && !spark)) return;
+    if (!canSave) return;
     setSaving(true);
     setNotice('');
     try {
-      const { renderContributorPng } = await import('./contributorCardPng');
-      const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
-      downloadCard(await renderContributorPng(card, text, title, locale, spark, projects), login, period, from, to);
+      const { renderContributorPng, renderHuggingFacePng } = await import('./contributorCardPng');
+      if (card) {
+        downloadCard(await renderContributorPng(card, text, title, locale, spark, projects), login, period, from, to);
+      } else if (spark) {
+        downloadCard(await renderHuggingFacePng(spark, text, title, locale), 'hf-' + spark.login, period, from, to);
+      }
       setNotice(text.saved);
     } catch (error) {
       console.warn('Could not export the contribution card', error);
@@ -466,7 +529,7 @@ function CardDialog({ login }: { login: string }) {
       onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
       <div className="cc-dialog-content">
         <header className="cc-dialog-head">
-          <div><span className="cc-dialog-login">@{login}</span><h2 id="cc-title">{text.title}</h2></div>
+          <div><span className="cc-dialog-login">@{login || hfLogin}</span><h2 id="cc-title">{hfOnly ? hfText.cardTitle : text.title}</h2></div>
           <button className="cc-close" type="button" onClick={close} aria-label={text.close}><X size={20} aria-hidden="true" /></button>
         </header>
         <div className="cc-controls">
@@ -476,8 +539,8 @@ function CardDialog({ login }: { login: string }) {
             <button type="button" aria-pressed={choosingCustom} onClick={() => setChoosingCustom(true)}><CalendarDays size={14} />{text.custom}</button>
           </div>
           <div className="cc-actions">
-            <button type="button" onClick={copyLink} disabled={!card}><Link2 size={16} />{text.copy}</button>
-            <button type="button" className="cc-save" onClick={save} disabled={!card || !projectsReady || saving || Boolean(hfLogin && !spark)}>
+            <button type="button" onClick={copyLink} disabled={hfOnly ? !spark : !card}><Link2 size={16} />{text.copy}</button>
+            <button type="button" className="cc-save" onClick={save} disabled={!canSave || saving}>
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving ? text.saving : text.save}
             </button>
           </div>
@@ -491,9 +554,9 @@ function CardDialog({ login }: { login: string }) {
           <label>{text.to}<input aria-label={text.to} type="date" required value={draftTo} min={draftFrom || undefined} max={utcToday()} onChange={(event) => setDraftTo(event.target.value)} /></label>
           <button type="submit" disabled={!validDraft}>{text.apply}</button>
         </form>}
-        <form className="cc-hf-controls" onSubmit={(event) => {
+        {!hfOnly && <form className="cc-hf-controls" onSubmit={(event) => {
           event.preventDefault();
-          const next = draftHf.trim().replace(/^@/, '');
+          const next = normalizeHfLogin(draftHf);
           if (validHfLogin(next)) changeHf(next);
         }}>
           <label>
@@ -501,9 +564,9 @@ function CardDialog({ login }: { login: string }) {
             <input type="text" value={draftHf} onChange={(event) => setDraftHf(event.target.value)} placeholder="@username"
               spellCheck={false} autoCapitalize="none" maxLength={65} />
           </label>
-          <button type="submit" disabled={!validHfLogin(draftHf.trim().replace(/^@/, ''))}>{hfLogin ? hfText.updateAccount : hfText.setAccount}</button>
+          <button type="submit" disabled={!validHfLogin(normalizeHfLogin(draftHf))}>{hfLogin ? hfText.updateAccount : hfText.setAccount}</button>
           {hfLogin && <button type="button" onClick={() => changeHf('')}>{hfText.remove}</button>}
-        </form>
+        </form>}
         {hfLogin && !spark && (
           <div className="cc-hf-status" role={sparkError ? 'alert' : 'status'}>
             {!sparkError && <Loader2 size={15} className="animate-spin" aria-hidden="true" />}
@@ -511,11 +574,11 @@ function CardDialog({ login }: { login: string }) {
             {sparkError === 'unavailable' && <button type="button" onClick={() => setSparkAttempt((value) => value + 1)}>{hfText.retry}</button>}
           </div>
         )}
-        <SparkProjectSubmission login={login} zh={locale === 'zh-CN'} initiallyOpen={params.get('addSpark') === '1'}
-          onVerified={() => setProjectRevision((value) => value + 1)} />
+        {!hfOnly && <SparkProjectSubmission login={login} zh={locale === 'zh-CN'} initiallyOpen={params.get('addSpark') === '1'}
+          onVerified={() => setProjectRevision((value) => value + 1)} />}
         {showShare && <input ref={shareRef} aria-label={text.copy} className="cc-share-input" value={window.location.href} readOnly />}
         {notice && <p className="cc-notice" role="status">{notice}</p>}
-        {!card && !error && <div className="cc-feedback" role="status"><Loader2 size={20} className="animate-spin" />{text.loading}</div>}
+        {!hfOnly && !card && !error && <div className="cc-feedback" role="status"><Loader2 size={20} className="animate-spin" />{text.loading}</div>}
         {error && <div className="cc-feedback" role="alert">{text[error]}
           {error === 'unavailable' && <button type="button" onClick={() => setAttempt((value) => value + 1)}>{text.retry}</button>}
         </div>}
@@ -523,6 +586,7 @@ function CardDialog({ login }: { login: string }) {
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
           <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects} /></div>
         </>}
+        {hfOnly && spark && <div className="cc-faces"><HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} /></div>}
       </div>
     </dialog>
   );
@@ -531,5 +595,7 @@ function CardDialog({ login }: { login: string }) {
 export default function ContributorCard() {
   const [params] = useSearchParams();
   const login = contributorLogin(params.get('contributor') || '');
-  return isContributorLogin(login) ? <CardDialog key={login} login={login} /> : null;
+  const hf = normalizeHfLogin(params.get('hf') || '');
+  if (isContributorLogin(login)) return <CardDialog key={login} login={login} />;
+  return validHfLogin(hf) ? <CardDialog key={'hf:' + hf} login="" /> : null;
 }

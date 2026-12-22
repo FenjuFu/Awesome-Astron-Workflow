@@ -270,6 +270,11 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
     ]);
     return {
       login: profile.user,
+      name: typeof profile.fullname === 'string' && profile.fullname.trim()
+        ? profile.fullname.trim().slice(0, 100) : profile.user,
+      avatar: publicHfAvatar(profile.avatarUrl),
+      from: range.from,
+      to: range.to,
       scopeCount: catalog.items.length,
       observedAt: new Date().toISOString(),
       likes: summarizeLikes(likeResults[0], catalog, range),
@@ -277,4 +282,17 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       projects: findOwnProjects(resources, catalog, user, range),
     };
   };
+}
+
+function publicHfAvatar(value) {
+  if (typeof value !== 'string' || !value || value.length > 1200) return null;
+  try {
+    const url = new URL(value, ORIGIN);
+    if (url.username || url.password || url.port || url.protocol !== 'https:') return null;
+    const onHub = url.hostname === 'huggingface.co' && url.pathname.startsWith('/avatars/');
+    const onCdn = url.hostname === 'cdn-avatars.huggingface.co' && url.pathname.startsWith('/v1/');
+    return onHub || onCdn ? url.href : null;
+  } catch {
+    return null;
+  }
 }

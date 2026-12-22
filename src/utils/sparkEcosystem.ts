@@ -13,6 +13,10 @@ export type SparkProject = {
 
 export type SparkEcosystemData = {
   login: string;
+  name: string;
+  avatar: string | null;
+  from: string | null;
+  to: string;
   scopeCount: number;
   observedAt: string;
   likes: Count;
@@ -25,10 +29,12 @@ export type SparkEcosystemData = {
 };
 
 export const validHfLogin = (value: string) => /^[a-z\d](?:[a-z\d._-]{0,62}[a-z\d])?$/i.test(value);
+export const normalizeHfLogin = (value: string) => value.trim().replace(/^@/, '');
 
 const translations = {
   en: {
     title: 'Spark on Hugging Face', account: 'Hugging Face username', setAccount: 'Add HF account',
+    cardTitle: 'Hugging Face contribution card', opened: 'Topics started', replies: 'Replies',
     updateAccount: 'Update', remove: 'Remove', loading: 'Gathering public Hugging Face activity…',
     invalid: 'Choose a valid date range.', missing: 'Hugging Face user not found.',
     unavailable: 'Hugging Face data is temporarily unavailable.', retry: 'Retry',
@@ -44,6 +50,7 @@ const translations = {
   },
   zh: {
     title: 'Spark 模型生态 · Hugging Face', account: 'Hugging Face 用户名', setAccount: '添加 HF 账号',
+    cardTitle: 'Hugging Face 贡献卡片', opened: '发起讨论', replies: '讨论回复',
     updateAccount: '更新', remove: '移除', loading: '正在读取 Hugging Face 公开参与记录…',
     invalid: '请选择有效的日期范围。', missing: '未找到该 Hugging Face 用户。',
     unavailable: '暂时无法获取 Hugging Face 数据。', retry: '重试',
@@ -62,6 +69,13 @@ const translations = {
 export const sparkText = (locale: string) => translations[locale === 'zh-CN' ? 'zh' : 'en'];
 export const sparkHasGaps = (data: SparkEcosystemData) =>
   !data.likes.complete || !data.discussion.complete || !data.projects.complete;
+
+export function huggingFaceCardArt(data: SparkEcosystemData) {
+  if (data.projects.items.some((project) => project.type === 'model')) return '/recap-personas/modding.webp';
+  if (data.projects.items.length > 0) return '/recap-personas/builder.webp';
+  if (data.discussion.count) return '/recap-personas/issues.webp';
+  return '/devstats-spark-journey.webp';
+}
 
 export function countLabel(signal: Count, locale: string) {
   if (signal.count === null) return '—';
