@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange, HandCoins, Search, ArrowUpRight } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Github, Loader2, ShieldCheck, LogOut, GitPullRequest, GitMerge, AlertCircle, Coins, Trophy, Medal, RefreshCcw, CalendarRange, HandCoins, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import RedemptionSystem from './RedemptionSystem';
 import ContributionGrantClaim, { grantCampaignUrl } from './ContributionGrantClaim';
 import { contributionGrantCampaigns, useGrantLanguage } from '../data/contributionGrant';
-import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
+import { contributorLogin } from '../utils/githubUsername';
 
 interface GitHubItem {
   html_url: string;
@@ -195,7 +195,7 @@ const mergeCurrentUserIntoLeaderboard = (
       rank: index + 1,
     }));
 };
-const GitHubConnect: React.FC = () => {
+const GitHubConnect: React.FC<{ leaderboardSearch: string }> = ({ leaderboardSearch }) => {
   const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<ContributionsData | null>(null);
@@ -524,6 +524,7 @@ const GitHubConnect: React.FC = () => {
       {activeTab === 'leaderboard' && (
         <LeaderboardView
           leaderboard={displayLeaderboard}
+          search={leaderboardSearch}
           loading={leaderboardLoading}
           refreshing={leaderboardRefreshing}
           isLoggedIn={isLoggedIn}
@@ -570,6 +571,7 @@ const GitHubConnect: React.FC = () => {
 
 const LeaderboardView: React.FC<{
   leaderboard: LeaderboardEntry[];
+  search: string;
   loading: boolean;
   refreshing: boolean;
   isLoggedIn: boolean;
@@ -579,10 +581,8 @@ const LeaderboardView: React.FC<{
   onLogin: () => void;
   onRetry: () => void;
   t: (key: string) => string;
-}> = ({ leaderboard, loading, refreshing, isLoggedIn, personalLoading, personalError, onRefresh, onLogin, onRetry, t }) => {
-  const [search, setSearch] = useState('');
+}> = ({ leaderboard, search, loading, refreshing, isLoggedIn, personalLoading, personalError, onRefresh, onLogin, onRetry, t }) => {
   const { language } = useLanguage();
-  const navigate = useNavigate();
   const zh = language === 'zh-CN';
   const query = contributorLogin(search);
   const visibleEntries = query ? leaderboard.filter((entry) => contributorLogin(entry.login).includes(query)) : leaderboard;
@@ -590,23 +590,7 @@ const LeaderboardView: React.FC<{
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <form className="flex min-w-0 flex-1 items-center gap-2" onSubmit={(event) => {
-          event.preventDefault();
-          if (isContributorLogin(query)) navigate(contributorCardPath(query), { preventScrollReset: true });
-        }}>
-          <label className="relative block min-w-0 flex-1 sm:max-w-xs">
-            <span className="sr-only">{zh ? 'GitHub 用户名' : 'GitHub username'}</span>
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" aria-hidden="true" />
-            <input type="search" className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900"
-              value={search} onChange={(event) => setSearch(event.target.value)} spellCheck={false}
-              autoCapitalize="none" placeholder={zh ? '输入 GitHub 用户名' : 'Find by GitHub username'} />
-          </label>
-          <button type="submit" disabled={!isContributorLogin(query)}
-            className="shrink-0 rounded-lg bg-indigo-700 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50">
-            {zh ? '打开卡片' : 'Open card'}
-          </button>
-        </form>
+      <div className="flex justify-end">
         <button
           onClick={onRefresh}
           disabled={refreshing}
