@@ -3,7 +3,7 @@ import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosyste
 
 type Props = { data: SparkEcosystemData; locale: string };
 
-export function SparkEcosystemSignals({ data, locale }: Props) {
+export function SparkEcosystemSignals({ data, locale, showIdentity = true }: Props & { showIdentity?: boolean }) {
   const text = sparkText(locale);
   const signals = [
     { label: text.like, value: data.likes, color: 'like' },
@@ -12,10 +12,10 @@ export function SparkEcosystemSignals({ data, locale }: Props) {
   ];
   return (
     <section className="cc-spark" aria-label={text.title}>
-      <div className="cc-spark-head">
+      {showIdentity && <div className="cc-spark-head">
         <h4><Flame size={14} aria-hidden="true" />{text.title}</h4>
         <a href={'https://huggingface.co/' + encodeURIComponent(data.login)} target="_blank" rel="noreferrer">@{data.login}</a>
-      </div>
+      </div>}
       <dl className="cc-spark-signals">
         {signals.map(({ label, value, color }) => (
           <div key={color} data-signal={color}><dt>{label}</dt><dd>{countLabel(value, locale)}</dd></div>
@@ -45,7 +45,7 @@ function ProjectRows({ items, locale }: { items: SparkProject[]; locale: string 
   );
 }
 
-export function SparkEcosystemProjects({ data, locale }: Props) {
+export function SparkEcosystemProjects({ data, locale, openDiscussions = false }: Props & { openDiscussions?: boolean }) {
   const text = sparkText(locale);
   const { items } = data.projects;
   return (
@@ -59,7 +59,7 @@ export function SparkEcosystemProjects({ data, locale }: Props) {
         <ProjectRows items={items.slice(3)} locale={locale} />
       </details>}
       {items.some((project) => project.type === 'model') && <p className="cc-method">{text.downloadsDate(data.observedAt.slice(0, 10))}</p>}
-      {data.discussion.highlights.length > 0 && <details>
+      {data.discussion.highlights.length > 0 && <details open={openDiscussions || undefined}>
         <summary>{text.threads}</summary>
         <ul className="cc-spark-rows">
           {data.discussion.highlights.map((thread) => <li key={thread.url}>
