@@ -1,5 +1,6 @@
 import cookie from 'cookie';
 import crypto from 'crypto';
+import { buildContributorCard, parseContributorCardRequest } from './_lib/contributor-card.js';
 
 export default async function handler(req, res) {
   const action = req.query.action;
@@ -28,6 +29,8 @@ export default async function handler(req, res) {
         return await handleLeaderboard(req, res);
       case 'scope':
         return await handleScope(req, res);
+      case 'contributor-card':
+        return await handleContributorCard(req, res);
       default:
         return res.status(404).json({ error: 'Not Found' });
     }
@@ -2259,8 +2262,7 @@ async function handleDiagnoseSnapshot(request, response) {
   }
 }
 
-async function handleScope(request, response) {
-  const { fromDate, toDate } = getDefaultContributionWindow();
+function buildPublicGitHubHeaders() {
   const headers = buildGitHubHeaders();
   const clientId = process.env.GITHUB_CLIENT_ID || process.env.VITE_GITHUB_CLIENT_ID;
   const clientSecret = process.env.GITHUB_CLIENT_SECRET;
@@ -2268,7 +2270,26 @@ async function handleScope(request, response) {
     // OAuth apps can authenticate public-data requests with their own rate limit.
     headers.Authorization = `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`;
   }
-  const { repos, complete } = await resolveContributionRepos(fetch, headers);
+  return headers;
+}
+
+let publicScopePromise;
+let publicScopeExpiresAt = 0;
+
+function getPublicContributionScope() {
+  if (!publicScopePromise || Date.now() >= publicScopeExpiresAt) {
+    publicScopeExpiresAt = Date.now() + 10 * 60_000;
+    publicScopePromise = resolveContributionRepos(fetch, buildPublicGitHubHeaders()).then((scope) => {
+      if (!scope.complete) publicScopeExpiresAt = Date.now() + 15_000;
+      return scope;
+    });
+  }
+  return publicScopePromise;
+}
+
+async function handleScope(request, response) {
+  const { fromDate, toDate } = getDefaultContributionWindow();
+  const { repos, complete } = await resolveContributionRepos(fetch, buildPublicGitHubHeaders());
   response.setHeader('Cache-Control', `public, s-maxage=${complete ? 3600 : 60}`);
   return response.status(200).json({
     range: { from: fromDate, to: toDate },
@@ -2277,6 +2298,42 @@ async function handleScope(request, response) {
     topicRules: CONTRIBUTION_TOPIC_RULES,
     complete,
   });
+}
+
+async function handleContributorCard(request, response) {
+  if (request.method !== 'GET') return response.status(405).json({ error: 'method_not_allowed' });
+  const range = parseContributorCardRequest(request.query);
+  if (!range) return response.status(400).json({ error: 'invalid_card_request' });
+
+  const headers = buildPublicGitHubHeaders();
+  const searchGate = createConcurrencyGate(6);
+  const signal = AbortSignal.timeout(30_000);
+  const fetchJson = (path, includePagination = false) => searchGate(async () => {
+    const res = await fetch('https://api.github.com' + path, { headers, signal, redirect: 'error' });
+    if (!res.ok) {
+      const error = new Error('GitHub public request returned ' + res.status);
+      error.statusCode = res.status;
+      throw error;
+    }
+    const data = await res.json();
+    return includePagination ? { data, hasNext: hasNextPage(res.headers.get('link')) } : data;
+  });
+
+  try {
+    const profile = await fetchJson('/users/' + encodeURIComponent(range.login));
+    if (profile.type !== 'User') return response.status(404).json({ error: 'github_user_not_found' });
+    const scope = await getPublicContributionScope();
+    if (!scope.complete) return response.status(503).json({ error: 'public_github_unavailable' });
+
+    const card = await buildContributorCard({ fetchJson, repos: scope.repos, range, profile });
+    const ttl = card.complete && card.collaborators.complete ? 900 : 60;
+    response.setHeader('Cache-Control', 'public, s-maxage=' + ttl);
+    return response.status(200).json(card);
+  } catch (error) {
+    if (error.statusCode === 404) return response.status(404).json({ error: 'github_user_not_found' });
+    console.warn('Public contributor card unavailable:', error.message);
+    return response.status(503).json({ error: 'public_github_unavailable' });
+  }
 }
 
 async function handleLeaderboard(request, response) {

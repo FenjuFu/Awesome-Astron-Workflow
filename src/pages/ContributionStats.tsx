@@ -2,6 +2,7 @@ import React from 'react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import GitHubConnect from '../components/GitHubConnect';
+import ContributorCard from '../components/ContributorCard';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const ContributionStats: React.FC = () => {
@@ -20,6 +21,7 @@ const ContributionStats: React.FC = () => {
           </div>
           
           <GitHubConnect />
+          <ContributorCard />
         </div>
       </main>
 
