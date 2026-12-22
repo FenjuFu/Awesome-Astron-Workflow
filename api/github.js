@@ -713,6 +713,8 @@ const resolveContributionRepos = async (fetchRepoPage, headers) => {
   }));
 
   const reposByName = new Map(PINNED_TARGET_REPOS.map((repo) => [normalizeRepoFullName(repo), repo]));
+  const sparkOwnerPrefix = CONTRIBUTION_TOPIC_RULES[1].owner.toLowerCase() + '/';
+  const sparkRepos = new Set([...reposByName.keys()].filter((repo) => repo.startsWith(sparkOwnerPrefix)));
   let complete = true;
   for (const [index, result] of results.entries()) {
     if (result.status === 'rejected') {
@@ -723,9 +725,10 @@ const resolveContributionRepos = async (fetchRepoPage, headers) => {
     for (const repo of result.value) {
       const key = normalizeRepoFullName(repo);
       if (!reposByName.has(key)) reposByName.set(key, repo);
+      if (CONTRIBUTION_TOPIC_RULES[index].owner) sparkRepos.add(key);
     }
   }
-  return { repos: [...reposByName.values()], complete };
+  return { repos: [...reposByName.values()], sparkRepos, complete };
 };
 
 const CACHE_REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000;
@@ -2359,7 +2362,7 @@ async function handleContributorCard(request, response) {
     const scope = await getPublicContributionScope();
     if (!scope.complete) return response.status(503).json({ error: 'public_github_unavailable' });
 
-    const card = await buildContributorCard({ fetchJson, repos: scope.repos, range, profile });
+    const card = await buildContributorCard({ fetchJson, repos: scope.repos, sparkRepos: scope.sparkRepos, range, profile });
     const ttl = card.complete ? 900 : 60;
     response.setHeader('Cache-Control', 'public, s-maxage=' + ttl);
     return response.status(200).json(card);

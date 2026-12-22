@@ -144,7 +144,7 @@ function readActivity(kind, item, repoMap, from, to) {
   };
 }
 
-export async function buildContributorCard({ fetchJson, repos, range, profile, getCollaborators = getGalaxyCollaborators }) {
+export async function buildContributorCard({ fetchJson, repos, sparkRepos, range, profile, getCollaborators = getGalaxyCollaborators }) {
   const repoMap = new Map(repos.map((repo) => [repo.toLowerCase(), repo]));
   const searches = [];
   // Keep the Search API query size predictable as the public topic grows.
@@ -172,7 +172,12 @@ export async function buildContributorCard({ fetchJson, repos, range, profile, g
     }
   }
   const events = [...found.values()].sort((a, b) => a.timestamp.localeCompare(b.timestamp) || a.key.localeCompare(b.key));
-  const collaborators = await getCollaborators(repos, range, range.login, [...new Set(events.map(({ repo }) => repo))]);
+  const activeRepos = [...new Set(events.map(({ repo }) => repo))];
+  const ecosystems = { astron: false, spark: false };
+  for (const repo of activeRepos) {
+    ecosystems[sparkRepos.has(repo.toLowerCase()) ? 'spark' : 'astron'] = true;
+  }
+  const collaborators = await getCollaborators(repos, range, range.login, activeRepos);
   return {
     profile: { login: profile.login, name: profile.name || profile.login, avatar: profile.avatar_url },
     period: range.period,
@@ -180,6 +185,7 @@ export async function buildContributorCard({ fetchJson, repos, range, profile, g
     to: range.to,
     scopeCount: repos.length,
     complete,
+    ecosystems,
     ...summarize(events, range),
     collaborators,
   };

@@ -58,11 +58,11 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     line(rows[0].trim(), x, y, size, 500, color, width);
     if (rows.length > 1) line(rows.slice(1).join('').trim(), x, y + size + 3, size, 500, color, width);
   }
-  const right = (value: string, x: number, y: number, size = 12, color = WHITE) => {
-    ctx.textAlign = 'right'; line(value, x, y, size, 650, color); ctx.textAlign = 'left';
+  const right = (value: string, x: number, y: number, size = 12, color = WHITE, max = 380) => {
+    ctx.textAlign = 'right'; line(value, x, y, size, 650, color, max); ctx.textAlign = 'left';
   };
   const rule = (y: number) => rect(19, y, 382, 1, '#5b4075');
-  const brand = () => line('✦  Astron DevStats', 20, 28, 12, 740, '#e3c4ff');
+  const brand = (name: string) => line('✦  ' + name, 20, 28, 12, 740, '#e3c4ff');
   const section = (label: string, y: number) => line(label, 20, y, 15, 750);
   const legend = (text: CardLabels, y: number, counts?: CardData['counts']) => {
     let x = 20;
@@ -118,6 +118,7 @@ function drawCardHero(
   art: HTMLImageElement,
   avatar: HTMLImageElement | null,
   title: string,
+  brandName: string,
   locale: string,
   identity: { name: string; login: string; prefix?: string },
 ) {
@@ -126,7 +127,7 @@ function drawCardHero(
   const shade = ctx.createLinearGradient(0, 110, 0, 249);
   shade.addColorStop(0, '#1d122b00'); shade.addColorStop(.7, '#1d122bbc'); shade.addColorStop(1, '#1d122b');
   rect(0, 100, WIDTH, 149, shade);
-  brand();
+  brand(brandName);
   if (title === '2026 in review') {
     line('2026 in', 20, 73, 35, 830, WHITE);
     line('review', 20, 111, 35, 830, WHITE);
@@ -176,7 +177,8 @@ function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: str
 }
 
 export async function renderContributorPng(
-  card: CardData, text: CardLabels, title: string, locale: string, spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [],
+  card: CardData, text: CardLabels, title: string, brandName: string, locale: string,
+  spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [],
 ) {
   const recap = buildContributorRecap(card, spark, locale);
   const [art, avatar] = await Promise.all([
@@ -196,7 +198,7 @@ export async function renderContributorPng(
 
   panel(MARGIN, () => {
     rect(0, 0, WIDTH, HEIGHT, '#1d122b');
-    drawCardHero(ctx, painter, art, avatar, title, locale, card.profile);
+    drawCardHero(ctx, painter, art, avatar, title, brandName, locale, card.profile);
     line(text.time(card.from, card.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
 
     const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
@@ -280,8 +282,8 @@ export async function renderContributorPng(
     fill.addColorStop(.63, '#231530');
     fill.addColorStop(1, '#201329');
     rect(0, 0, WIDTH, HEIGHT, fill);
-    brand();
-    right('@' + card.profile.login, 400, 28, 11, MUTED);
+    brand(brandName);
+    right('@' + card.profile.login, 400, 28, 11, MUTED, 180);
     rect(20, 45, 380, 8, '#593773', 4);
     if (card.total) {
       let x = 20;
@@ -367,7 +369,7 @@ export async function renderContributorPng(
   return png();
 }
 
-export async function renderHuggingFacePng(spark: SparkEcosystemData, text: CardLabels, title: string, locale: string) {
+export async function renderHuggingFacePng(spark: SparkEcosystemData, text: CardLabels, title: string, brandName: string, locale: string) {
   const hf = sparkText(locale);
   const artUrl = huggingFaceCardArt(spark);
   const [art, avatar] = await Promise.all([
@@ -381,7 +383,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
 
   panel(MARGIN, () => {
     rect(0, 0, WIDTH, height, '#1d122b');
-    drawCardHero(ctx, painter, art, avatar, title, locale, {
+    drawCardHero(ctx, painter, art, avatar, title, brandName, locale, {
       login: spark.login, name: spark.name || spark.login, prefix: 'Hugging Face ',
     });
     line(text.time(spark.from, spark.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
@@ -410,8 +412,8 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
 
   panel(MARGIN + WIDTH + GAP, () => {
     rect(0, 0, WIDTH, height, '#21162e');
-    brand();
-    right('@' + spark.login, 397, 28, 11, MUTED);
+    brand(brandName);
+    right('@' + spark.login, 397, 28, 11, MUTED, 180);
     const end = drawSparkProjects(painter, spark, locale, 70);
     const threads = spark.discussion.highlights;
     if (threads.length > 0) {

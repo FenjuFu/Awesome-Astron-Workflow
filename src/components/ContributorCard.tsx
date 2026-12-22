@@ -21,6 +21,7 @@ export type CardData = {
   to: string;
   complete: boolean;
   scopeCount: number;
+  ecosystems: { astron: boolean; spark: boolean };
   total: number;
   counts: Counts;
   activeDays: number;
@@ -129,8 +130,8 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
   );
 }
 
-function CardFaces({ card, period, locale, text, spark, projects }: {
-  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null; projects: VerifiedSparkProject[];
+function CardFaces({ card, period, locale, text, spark, projects, brand }: {
+  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null; projects: VerifiedSparkProject[]; brand: string;
 }) {
   const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
@@ -147,7 +148,7 @@ function CardFaces({ card, period, locale, text, spark, projects }: {
             if (image.getAttribute('src') !== defaultRecapArt) image.src = defaultRecapArt;
           }} />
           <div className="cc-hero-text">
-            <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> Astron DevStats</div>
+            <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
             <div className="cc-edition">{title}</div>
           </div>
           <div className="cc-identity">
@@ -194,7 +195,7 @@ function CardFaces({ card, period, locale, text, spark, projects }: {
 
       <article className="cc-face cc-back" aria-label={text.highlights}>
         <div className="cc-back-heading">
-          <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> Astron DevStats</div>
+          <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
           <span>@{card.profile.login}</span>
         </div>
         <section className="cc-breakdown">
@@ -270,8 +271,8 @@ function CardFaces({ card, period, locale, text, spark, projects }: {
   );
 }
 
-function HuggingFaceCardFaces({ spark, title, locale, text }: {
-  spark: SparkEcosystemData; title: string; locale: string; text: CardLabels;
+function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
+  spark: SparkEcosystemData; title: string; locale: string; text: CardLabels; brand: string;
 }) {
   const hf = sparkText(locale);
   const [badAvatar, setBadAvatar] = useState<string | null>(null);
@@ -288,7 +289,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text }: {
           if (event.currentTarget.getAttribute('src') !== defaultRecapArt) event.currentTarget.src = defaultRecapArt;
         }} />
         <div className="cc-hero-text">
-          <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> Astron DevStats</div>
+          <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
           <div className="cc-edition">{title}</div>
         </div>
         <div className="cc-identity">
@@ -316,7 +317,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text }: {
     </article>
     <article className="cc-face cc-back" aria-label={hf.title}>
       <div className="cc-back-heading">
-        <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> {hf.title}</div>
+        <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
         <span>@{spark.login}</span>
       </div>
       <SparkEcosystemProjects data={spark} locale={locale} openDiscussions />
@@ -325,11 +326,12 @@ function HuggingFaceCardFaces({ spark, title, locale, text }: {
   </>;
 }
 
-function downloadCard(blob: Blob, login: string, period: Period, from: string, to: string) {
+function downloadCard(blob: Blob, brand: string, login: string, period: Period, from: string, to: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'astron-devstats-' + login + '-' + (period === 'custom' ? from + '_' + to : period) + '.png';
+  const prefix = brand.toLowerCase().replace(' & ', '-').replace(' ', '-');
+  link.download = prefix + '-' + login + '-' + (period === 'custom' ? from + '_' + to : period) + '.png';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
@@ -372,10 +374,12 @@ function CardDialog({ login }: { login: string }) {
     cardQuery.set('from', from);
     cardQuery.set('to', to);
   }
-  const query = cardQuery.toString();
-  const sparkQueryParams = new URLSearchParams(query);
+  const sparkQueryParams = new URLSearchParams(cardQuery);
   sparkQueryParams.set('login', hfLogin);
   const sparkQuery = sparkQueryParams.toString();
+  // Cached cards from before the ecosystem breakdown have a different response shape.
+  cardQuery.set('v', '2');
+  const query = cardQuery.toString();
   const sparkKey = sparkQuery + '&attempt=' + sparkAttempt;
   const key = query + '&attempt=' + attempt;
   const current = state?.key === key ? state : null;
@@ -385,6 +389,12 @@ function CardDialog({ login }: { login: string }) {
   const spark = currentSpark && 'data' in currentSpark ? currentSpark.data : null;
   const sparkError = currentSpark && 'error' in currentSpark ? currentSpark.error : null;
   const hfOnly = !login;
+  const hasAstron = card?.ecosystems.astron;
+  const hasSpark = hfOnly || card?.ecosystems.spark || projects.length > 0
+    || [spark?.likes.count, spark?.discussion.count, spark?.projects.count].some((count) => (count ?? 0) > 0);
+  const brand = hasAstron
+    ? (hasSpark ? 'Astron & Spark DevStats' : 'Astron DevStats')
+    : (hasSpark ? 'Spark DevStats' : 'DevStats');
   const canSave = hfOnly ? Boolean(spark) : Boolean(card && projectsReady && (!hfLogin || spark));
   const title = period === '2026' ? text.year : period === 'all' ? text.all : hfOnly ? hfText.cardTitle : text.summary;
   const validDraft = draftFrom && draftTo && draftFrom <= draftTo && draftTo <= utcToday();
@@ -511,9 +521,9 @@ function CardDialog({ login }: { login: string }) {
     try {
       const { renderContributorPng, renderHuggingFacePng } = await import('./contributorCardPng');
       if (card) {
-        downloadCard(await renderContributorPng(card, text, title, locale, spark, projects), login, period, from, to);
+        downloadCard(await renderContributorPng(card, text, title, brand, locale, spark, projects), brand, login, period, from, to);
       } else if (spark) {
-        downloadCard(await renderHuggingFacePng(spark, text, title, locale), 'hf-' + spark.login, period, from, to);
+        downloadCard(await renderHuggingFacePng(spark, text, title, brand, locale), brand, 'hf-' + spark.login, period, from, to);
       }
       setNotice(text.saved);
     } catch (error) {
@@ -584,9 +594,9 @@ function CardDialog({ login }: { login: string }) {
         </div>}
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
-          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects} /></div>
+          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects} brand={brand} /></div>
         </>}
-        {hfOnly && spark && <div className="cc-faces"><HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} /></div>}
+        {hfOnly && spark && <div className="cc-faces"><HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} brand={brand} /></div>}
       </div>
     </dialog>
   );

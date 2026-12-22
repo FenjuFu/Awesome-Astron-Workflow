@@ -5,6 +5,7 @@ import { rankGalaxyCollaborators } from './_lib/galaxy-collaborators.js';
 
 const now = new Date('2026-12-22T12:00:00Z');
 const scope = ['XHToken/spark-ace-harness'];
+const sparkRepos = new Set(scope.map((repo) => repo.toLowerCase()));
 
 test('validates public card ranges and defaults to the 2026 UTC calendar', () => {
   assert.deepEqual(parseContributorCardRequest({ login: ' @octocat ' }, now),
@@ -48,9 +49,10 @@ test('card uses public in-scope authored actions, UTC buckets and Galaxy collabo
     assert.deepEqual([repos, selectedRange, login, active], [scope, range, 'octocat', scope]);
     return { top: [], coveredRepos: 1 };
   };
-  const card = await buildContributorCard({ range, repos: scope, profile: { login: 'Octocat' }, fetchJson, getCollaborators });
+  const card = await buildContributorCard({ range, repos: scope, sparkRepos, profile: { login: 'Octocat' }, fetchJson, getCollaborators });
   assert.equal(card.complete, true);
   assert.deepEqual(card.counts, { commit: 1, pr: 1, issue: 1 });
+  assert.deepEqual(card.ecosystems, { astron: false, spark: true });
   assert.equal(card.activeDays, 3);
   assert.equal(card.longestStreak, 3);
   assert.deepEqual(card.chart.buckets, [
@@ -66,7 +68,7 @@ test('card uses public in-scope authored actions, UTC buckets and Galaxy collabo
 test('partial GitHub searches preserve available records and mark incomplete coverage', async () => {
   const range = parseContributorCardRequest({ login: 'octocat', period: 'all' }, now);
   const card = await buildContributorCard({
-    range, repos: scope, profile: { login: 'octocat' },
+    range, repos: scope, sparkRepos, profile: { login: 'octocat' },
     fetchJson: async (path) => {
       if (path.startsWith('/search/issues')) return { total_count: 120, items: [thread(1, 'issue', '2024-01-01T10:00:00Z')] };
       throw new Error('Rate limited');
@@ -76,6 +78,32 @@ test('partial GitHub searches preserve available records and mark incomplete cov
   assert.equal(card.complete, false);
   assert.equal(card.total, 1);
   assert.equal(card.collaborators.coveredRepos, 0);
+});
+
+test('ecosystems include active repositories outside the top three and respect the selected range', async () => {
+  const astronRepos = ['iflytek/astron-agent', 'iflytek/astron-rpa', 'iflytek/website'];
+  const repos = [...astronRepos, ...scope];
+  const range = parseContributorCardRequest({ login: 'octocat' }, now);
+  const issues = [
+    ...astronRepos.flatMap((repo) => [1, 2].map((number) => ({
+      ...thread(number, 'issue', '2026-06-01T10:00:00Z'),
+      repository_url: 'https://api.github.com/repos/' + repo,
+    }))),
+    thread(3, 'issue', '2026-07-01T10:00:00Z'),
+  ];
+  const options = {
+    repos, sparkRepos, profile: { login: 'octocat' },
+    fetchJson: async (path) => {
+      const items = path.startsWith('/search/issues') ? issues : [];
+      return { total_count: items.length, items };
+    },
+    getCollaborators: () => ({ top: [] }),
+  };
+  const mixed = await buildContributorCard({ ...options, range });
+  assert.deepEqual(mixed.topRepos.map(({ repo }) => repo), astronRepos);
+  assert.deepEqual(mixed.ecosystems, { astron: true, spark: true });
+  const june = await buildContributorCard({ ...options, range: { ...range, to: '2026-06-30' } });
+  assert.deepEqual(june.ecosystems, { astron: true, spark: false });
 });
 
 test('direct Galaxy ranking covers older work in both directions and uses the selected event date', () => {
