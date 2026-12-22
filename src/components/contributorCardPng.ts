@@ -1,6 +1,7 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
+import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
 
 const WIDTH = 420;
 const MARGIN = 17;
@@ -88,7 +89,9 @@ function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: str
   return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(value + '-01T00:00:00Z'));
 }
 
-export async function renderContributorPng(card: CardData, text: CardLabels, title: string, locale: string, spark: SparkEcosystemData | null = null) {
+export async function renderContributorPng(
+  card: CardData, text: CardLabels, title: string, locale: string, spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [],
+) {
   const recap = buildContributorRecap(card, spark, locale);
   const [art, avatar] = await Promise.all([
     loadImage(recap.art).then((image) => image ?? (recap.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
@@ -98,7 +101,9 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
   const canvas = document.createElement('canvas');
   const recapHeight = recap.persona || recap.traits.length > 0 ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
-  const HEIGHT = (spark ? 846 : 654) + Math.max(recapHeight, keywordHeight);
+  const coreHeight = (spark ? 846 : 654) + Math.max(recapHeight, keywordHeight);
+  const selectedProjects = projects.slice(0, 4);
+  const HEIGHT = coreHeight + (selectedProjects.length ? 42 + selectedProjects.length * 48 : 0);
   canvas.width = (2 * WIDTH + 2 * MARGIN + GAP) * SCALE;
   canvas.height = (HEIGHT + 2 * MARGIN) * SCALE;
   const ctx = canvas.getContext('2d');
@@ -305,6 +310,21 @@ export async function renderContributorPng(card: CardData, text: CardLabels, tit
       if (projects.some((project) => project.type === 'model')) {
         line(hfText.downloadsDate(spark.observedAt.slice(0, 10)), 20, titleY + 20 + projects.length * 58, 10, 500, MUTED);
       }
+    }
+    if (selectedProjects.length) {
+      const zh = locale === 'zh-CN';
+      const projectText = sparkProjectLabels(zh);
+      const titleY = coreHeight - 33;
+      rule(titleY - 17);
+      const suffix = projects.length > selectedProjects.length ? ' · ' + selectedProjects.length + '/' + projects.length : '';
+      line(projectText.title + suffix, 20, titleY, 15, 750);
+      selectedProjects.forEach((item, i) => {
+        const y = titleY + 13 + 48 * i;
+        rect(20, y, 380, 43, '#3d2850', 7);
+        line(item.repository, 29, y + 16, 11, 700, WHITE, 252);
+        right(item.model, 391, y + 16, 9, '#e4caff');
+        wrapped(item.context?.[zh ? 'zh' : 'en'] || projectText.on(item.verifiedOn), 29, y + 30, 358, 9);
+      });
     }
     rule(HEIGHT - (card.complete ? 42 : 55));
     line(text.source, 20, HEIGHT - (card.complete ? 22 : 38), 10, 500, MUTED);

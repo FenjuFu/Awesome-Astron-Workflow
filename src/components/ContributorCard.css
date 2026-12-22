@@ -201,6 +201,19 @@
 .cc-keywords ul { display: flex; flex-wrap: wrap; gap: 5px; }
 .cc-keywords li { padding: 4px 8px; border: 1px solid #7f5ba5; border-radius: 999px; color: #f1d4ff; background: #422a58; font-size: 10px; font-weight: 650; overflow-wrap: anywhere; }
 .cc-keywords li:nth-child(3n + 2) { border-color: #9d6c9c; color: #f7d7ed; background: #52334f; }
+.cc-verified-projects h4 { display: flex; align-items: center; gap: 6px; }
+.cc-verified-projects h4 svg { color: #91dbc9; }
+.cc-project-submission { margin-top: 12px; padding: 9px 11px; border: 1px solid #533a70; border-radius: 9px; background: #251a36; font-size: 12px; color: #e1cbed; }
+.cc-project-submission summary { display: inline-flex; align-items: center; gap: 6px; color: #f0dbff; cursor: pointer; font-weight: 700; }
+.cc-project-submission[open] summary { margin-bottom: 7px; }
+.cc-project-submission form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+.cc-project-submission label { display: grid; min-width: 0; gap: 3px; }
+.cc-project-submission label:first-child { grid-column: 1 / -1; }
+.cc-project-submission input { min-width: 0; border-radius: 6px; border: 1px solid #684b89; padding: 6px; background: #1d122c; color: #f4e8ff; }
+.cc-project-action { justify-self: start; border-radius: 7px; padding: 6px 10px; border: 1px solid #9469c1; background: #46276b; color: #f4eaff; font-weight: 650; }
+.cc-project-result { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; color: #e4cee9; }
+.cc-project-result.is-verified { color: #b3ecd9; }
+.cc-project-result button, .cc-project-result a { text-decoration: underline; }
 @media (max-width: 680px) {
   .cc-dialog { border-radius: 16px; }
   .cc-dialog-content { padding: 14px; }
