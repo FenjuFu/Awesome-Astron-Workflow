@@ -181,6 +181,26 @@
 .cc-spark-project-title span { flex-shrink: 0; color: #f3c982; font-size: 10px; }
 .cc-spark-source { color: #dcc5ec; font-size: 10px; overflow-wrap: anywhere; }
 .cc-spark-downloads { color: #f5daae; font-size: 11px; }
+.cc-recap {
+  display: grid;
+  gap: 5px;
+  padding: 12px 13px;
+  border: 1px solid #805d9e;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 100% 1%, #5c356d, #302041 61%, #291b38);
+}
+.cc-recap h4 { display: flex; align-items: center; gap: 6px; margin: 0; color: #f2c8fe; font-size: 11px; letter-spacing: .03em; }
+.cc-persona-name { color: #fff0fe; font-size: clamp(18px, 2.7vw, 27px); font-weight: 830; line-height: 1.13; letter-spacing: -.025em; }
+.cc-persona-proof { color: #e6ccee; font-size: 11px; overflow-wrap: anywhere; }
+.cc-recap h5 { margin: 2px 0 0; color: #eacdf7; font-size: 11px; font-weight: 700; }
+.cc-traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 5px; }
+.cc-traits > div { min-width: 0; padding: 5px 6px; border: 1px solid #77518e; border-radius: 7px; background: #211431a8; }
+.cc-traits dt { color: #f9dbfc; font-size: 11px; font-weight: 720; }
+.cc-traits dd { color: #d9bfec; font-size: 10px; overflow-wrap: anywhere; }
+.cc-keywords { border-top: 1px solid #63447e; padding-top: 10px; }
+.cc-keywords ul { display: flex; flex-wrap: wrap; gap: 5px; }
+.cc-keywords li { padding: 4px 8px; border: 1px solid #7f5ba5; border-radius: 999px; color: #f1d4ff; background: #422a58; font-size: 10px; font-weight: 650; overflow-wrap: anywhere; }
+.cc-keywords li:nth-child(3n + 2) { border-color: #9d6c9c; color: #f7d7ed; background: #52334f; }
 @media (max-width: 680px) {
   .cc-dialog { border-radius: 16px; }
   .cc-dialog-content { padding: 14px; }

@@ -5,6 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
+import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 import './ContributorCard.css';
 
 type Period = '2026' | 'all' | 'custom';
@@ -28,7 +29,7 @@ export type CardData = {
   latest: Activity | null;
   topRepos: { repo: string; count: number }[];
   collaborators: {
-    top: { login: string; threads: number; score: number; evidence: { repo: string; number: string; url: string }[] }[];
+    top: { login: string; threads: number; score: number; repoCount: number; evidence: { repo: string; number: string; url: string }[] }[];
     coveredRepos: number;
     scopeRepos: number;
     coveredActiveRepos: number;
@@ -132,13 +133,17 @@ function CardFaces({ card, period, locale, text, spark }: {
   const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
   const format = new Intl.NumberFormat(locale);
+  const recap = buildContributorRecap(card, spark, locale);
   const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
   const milestones = [card.first, card.latest].filter((item): item is Activity => Boolean(item));
   return (
     <>
       <article className="cc-face cc-front" aria-label={text.summary}>
         <div className="cc-front-hero">
-          <img className="cc-art" src="/devstats-spark-journey.webp" alt="" />
+          <img className="cc-art" src={recap.art} alt="" onError={(event) => {
+            const image = event.currentTarget;
+            if (image.getAttribute('src') !== defaultRecapArt) image.src = defaultRecapArt;
+          }} />
           <div className="cc-hero-text">
             <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> Astron DevStats</div>
             <div className="cc-edition">{title}</div>
@@ -157,6 +162,21 @@ function CardFaces({ card, period, locale, text, spark }: {
         </div>
         <div className="cc-front-body">
           <p className="cc-period-caption">{text.time(card.from, card.to)} · {text.dates}</p>
+          {(recap.persona || recap.traits.length > 0) && <section className="cc-recap" aria-label={recap.labels.persona}>
+            {recap.persona && <>
+              <h4><Sparkles size={14} aria-hidden="true" />{recap.labels.persona}</h4>
+              <div className="cc-persona-name">{recap.persona.name}</div>
+              <p className="cc-persona-proof">{recap.persona.evidence}</p>
+            </>}
+            {recap.traits.length > 0 && <>
+              <h5>{recap.labels.traits}</h5>
+              <dl className="cc-traits">
+                {recap.traits.map((trait) => <div key={trait.name}>
+                  <dt>{trait.name}</dt><dd>{trait.evidence}</dd>
+                </div>)}
+              </dl>
+            </>}
+          </section>}
           <dl className="cc-metrics">
             {metrics.map(([label, count]) => (
               <div key={label}><dt>{label}</dt><dd>{format.format(count)}</dd></div>
@@ -231,6 +251,12 @@ function CardFaces({ card, period, locale, text, spark }: {
             </div>)}
           </details>}
         </section>
+        {recap.keywords.length > 0 && <section className="cc-section cc-keywords">
+          <h4>{period === '2026' ? recap.labels.yearKeywords : recap.labels.keywords}</h4>
+          <ul>
+            {recap.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
+          </ul>
+        </section>}
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
         <footer className="cc-footer">
           {text.source}
