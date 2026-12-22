@@ -6,6 +6,8 @@ import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
+import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
+import { sparkProjectEndpoint, type VerifiedSparkProject } from '../utils/sparkProjects';
 import './ContributorCard.css';
 
 type Period = '2026' | 'all' | 'custom';
@@ -127,8 +129,8 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
   );
 }
 
-function CardFaces({ card, period, locale, text, spark }: {
-  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null;
+function CardFaces({ card, period, locale, text, spark, projects }: {
+  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null; projects: VerifiedSparkProject[];
 }) {
   const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
@@ -258,6 +260,7 @@ function CardFaces({ card, period, locale, text, spark }: {
           </ul>
         </section>}
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
+        <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} />
         <footer className="cc-footer">
           {text.source}
           {!card.complete && <><br />{text.partial}</>}
@@ -297,6 +300,9 @@ function CardDialog({ login }: { login: string }) {
   const [draftHf, setDraftHf] = useState(hfLogin);
   const [sparkState, setSparkState] = useState<SparkState | null>(null);
   const [sparkAttempt, setSparkAttempt] = useState(0);
+  const [projects, setProjects] = useState<VerifiedSparkProject[]>([]);
+  const [projectRevision, setProjectRevision] = useState(0);
+  const [projectsReady, setProjectsReady] = useState(false);
   const [draftFrom, setDraftFrom] = useState(from || '2026-01-01');
   const [draftTo, setDraftTo] = useState(to || utcToday());
   const [state, setState] = useState<CardState | null>(null);
@@ -375,12 +381,31 @@ function CardDialog({ login }: { login: string }) {
   }, [hfLogin, sparkKey, sparkQuery]);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort('timeout'), 10_000);
+    fetch(sparkProjectEndpoint + '?' + new URLSearchParams({ login }), { signal: controller.signal })
+      .then(async (response) => {
+        const data = response.ok ? await response.json() : null;
+        if (!controller.signal.aborted && Array.isArray(data?.projects)) setProjects(data.projects);
+      })
+      .catch(() => {})
+      .finally(() => {
+        window.clearTimeout(timer);
+        if (controller.signal.reason !== 'closed') setProjectsReady(true);
+      });
+    return () => {
+      controller.abort('closed');
+      window.clearTimeout(timer);
+    };
+  }, [login, projectRevision]);
+
+  useEffect(() => {
     if (showShare) shareRef.current?.select();
   }, [showShare]);
 
   function close() {
     const next = new URLSearchParams(params);
-    for (const field of ['contributor', 'period', 'from', 'to', 'hf']) next.delete(field);
+    for (const field of ['contributor', 'period', 'from', 'to', 'hf', 'addSpark']) next.delete(field);
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
@@ -426,7 +451,7 @@ function CardDialog({ login }: { login: string }) {
     try {
       const { renderContributorPng } = await import('./contributorCardPng');
       const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
-      downloadCard(await renderContributorPng(card, text, title, locale, spark), login, period, from, to);
+      downloadCard(await renderContributorPng(card, text, title, locale, spark, projects), login, period, from, to);
       setNotice(text.saved);
     } catch (error) {
       console.warn('Could not export the contribution card', error);
@@ -452,7 +477,7 @@ function CardDialog({ login }: { login: string }) {
           </div>
           <div className="cc-actions">
             <button type="button" onClick={copyLink} disabled={!card}><Link2 size={16} />{text.copy}</button>
-            <button type="button" className="cc-save" onClick={save} disabled={!card || saving || Boolean(hfLogin && !spark)}>
+            <button type="button" className="cc-save" onClick={save} disabled={!card || !projectsReady || saving || Boolean(hfLogin && !spark)}>
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving ? text.saving : text.save}
             </button>
           </div>
@@ -486,6 +511,8 @@ function CardDialog({ login }: { login: string }) {
             {sparkError === 'unavailable' && <button type="button" onClick={() => setSparkAttempt((value) => value + 1)}>{hfText.retry}</button>}
           </div>
         )}
+        <SparkProjectSubmission login={login} zh={locale === 'zh-CN'} initiallyOpen={params.get('addSpark') === '1'}
+          onVerified={() => setProjectRevision((value) => value + 1)} />
         {showShare && <input ref={shareRef} aria-label={text.copy} className="cc-share-input" value={window.location.href} readOnly />}
         {notice && <p className="cc-notice" role="status">{notice}</p>}
         {!card && !error && <div className="cc-feedback" role="status"><Loader2 size={20} className="animate-spin" />{text.loading}</div>}
@@ -494,7 +521,7 @@ function CardDialog({ login }: { login: string }) {
         </div>}
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
-          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} /></div>
+          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects} /></div>
         </>}
       </div>
     </dialog>

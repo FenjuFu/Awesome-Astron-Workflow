@@ -2,6 +2,8 @@ import cookie from 'cookie';
 import crypto from 'crypto';
 import { buildContributorCard, parseContributorCardRequest, parseContributorPeriod } from './_lib/contributor-card.js';
 import { createSparkEcosystemReader, isHuggingFaceHandle } from './_lib/spark-ecosystem.js';
+import { createSparkProjectHandler } from './_lib/spark-projects.js';
+import { verifiedSparkProjects } from './_lib/verified-spark-projects.js';
 
 export default async function handler(req, res) {
   const action = req.query.action;
@@ -34,6 +36,8 @@ export default async function handler(req, res) {
         return await handleContributorCard(req, res);
       case 'spark-ecosystem':
         return await handleSparkEcosystem(req, res);
+      case 'spark-projects':
+        return await handleSparkProjects(req, res);
       default:
         return res.status(404).json({ error: 'Not Found' });
     }
@@ -2275,6 +2279,34 @@ function buildPublicGitHubHeaders() {
   }
   return headers;
 }
+
+async function readSparkProjectGitHub(path, headers = buildPublicGitHubHeaders()) {
+  const response = await fetch('https://api.github.com' + path, {
+    headers, signal: AbortSignal.timeout(10_000), redirect: 'error',
+  });
+  if (!response.ok) {
+    const error = new Error('GitHub returned ' + response.status);
+    error.statusCode = response.status;
+    throw error;
+  }
+  return response.json();
+}
+
+const handleSparkProjects = createSparkProjectHandler({
+  getDatabase,
+  github: readSparkProjectGitHub,
+  seeds: verifiedSparkProjects,
+  getViewer: async (request) => {
+    const { gh_token: token } = cookie.parse(request.headers.cookie || '');
+    if (!token) return null;
+    try {
+      return await readSparkProjectGitHub('/user', buildGitHubHeaders(token));
+    } catch (error) {
+      if (error.statusCode === 401 || error.statusCode === 403) return null;
+      throw error;
+    }
+  },
+});
 
 let publicScopePromise;
 let publicScopeExpiresAt = 0;
