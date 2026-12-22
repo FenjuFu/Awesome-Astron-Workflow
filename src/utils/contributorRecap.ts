@@ -3,6 +3,9 @@ import type { SparkEcosystemData } from './sparkEcosystem';
 
 type RecapInputs = Pick<CardData, 'counts' | 'total' | 'activeDays' | 'longestStreak' | 'repoCount' | 'topRepos' | 'collaborators' | 'complete'>;
 type Label = { name: string; evidence: string };
+type PersonaKind = 'collab' | 'streak' | 'builder' | 'issues' | 'explorer' | 'modding';
+type Persona = Label & { kind: PersonaKind };
+export const defaultRecapArt = '/devstats-spark-journey.webp';
 const projectThemes: Record<string, readonly [english: string, chinese: string]> = {
   'iflytek/astron-agent': ['Agent orchestration', '智能体编排'],
   'iflytek/astron-rpa': ['Workflow automation', '流程自动化'],
@@ -24,6 +27,7 @@ export function buildContributorRecap(card: RecapInputs, spark: SparkEcosystemDa
   const number = (value: number) => counts.format(value);
   const { commit, pr, issue } = card.counts;
   const modelCount = spark?.projects.items.filter((item) => item.type === 'model').length ?? 0;
+  const discussionCount = spark?.discussion.count ?? 0;
   const formatTags = [...new Set((spark?.projects.items ?? []).flatMap((item) => item.format ? [item.format.toUpperCase()] : []))];
   const shared = Math.max(0, ...card.collaborators.top.map((person) => person.repoCount));
   const topics = card.topRepos.map(({ repo }) => {
@@ -35,44 +39,54 @@ export function buildContributorRecap(card: RecapInputs, spark: SparkEcosystemDa
     ...(issue > 0 ? [text('Issue reporting', '议题反馈')] : []),
     ...(commit > 0 ? [text('Code commits', '代码提交')] : []),
   ];
-  const keywords = [...new Set([...topics, ...formatTags, ...actionTags])].slice(0, 5);
+  const hfTags = [...formatTags, ...(discussionCount > 0 ? [text('Model discussions', '模型讨论')] : [])];
+  const keywords = [...new Set([...topics, ...hfTags, ...actionTags])].slice(0, 5);
   const traits: Label[] = [];
 
   if (card.repoCount >= 3) {
     traits.push({
-      name: text('Cross-project', '跨项目参与'),
+      name: text('Cross-Repo Collabs', '跨仓组队'),
       evidence: text(number(card.repoCount) + ' repositories', '参与 ' + number(card.repoCount) + ' 个仓库'),
     });
   }
   if (card.longestStreak >= 3) {
     traits.push({
-      name: text('Consistent', '持续活跃'),
+      name: text('Locked-In Streak', '连更打卡'),
       evidence: text(number(card.longestStreak) + '-day streak', '连续 ' + number(card.longestStreak) + ' 天'),
     });
   }
   if (commit + pr >= 3) {
     traits.push({
-      name: text('Hands-on', '动手构建'),
+      name: text('Build Mode', '手搓进行时'),
       evidence: text(number(commit) + ' commits · ' + number(pr) + ' PRs', number(commit) + ' 次提交 · ' + number(pr) + ' 个 PR'),
     });
   }
   if (issue >= 3) {
     traits.push({
-      name: text('Issue raiser', '主动提议'),
+      name: text('Issue Radar', '开题反馈'),
       evidence: text(number(issue) + ' issues opened', '发起 ' + number(issue) + ' 个 Issue'),
     });
   }
 
-  const sparkTrait = spark && modelCount > 0 ? {
-    name: text('Model derivatives', '模型衍生'),
-    evidence: text('HF @' + spark.login + ' · ' + number(modelCount) + ' models', 'HF @' + spark.login + ' · ' + number(modelCount) + ' 个模型'),
-  } : null;
+  let sparkTrait: Label | null = null;
+  if (spark && modelCount > 0) {
+    sparkTrait = {
+      name: text('Model Mods', '模型改装'),
+      evidence: text('HF @' + spark.login + ' · ' + number(modelCount) + ' models', 'HF @' + spark.login + ' · ' + number(modelCount) + ' 个模型'),
+    };
+  } else if (spark && discussionCount > 0) {
+    sparkTrait = {
+      name: text('In the Model Threads', '模型讨论搭子'),
+      evidence: text('HF @' + spark.login + ' · ' + number(discussionCount) + ' threads', 'HF @' + spark.login + ' · ' + number(discussionCount) + ' 个主题'),
+    };
+  }
   const displayedTraits = [...traits.slice(0, sparkTrait ? 2 : 3), ...(sparkTrait ? [sparkTrait] : [])];
 
-  let persona: Label | null = null;
+  let persona: Persona | null = null;
   if (card.repoCount >= 5 && shared >= 2) {
     persona = {
-      name: text('Cross-project collaborator', '跨项目协作者'),
+      kind: 'collab',
+      name: text('In My Collab Era', '跨仓搭子本人'),
       evidence: text(
         'Contributed to ' + number(card.repoCount) + ' repositories. One peer collaborated with you in ' + number(shared) + '.',
         '参与 ' + number(card.repoCount) + ' 个仓库，与同一位协作者在 ' + number(shared) + ' 个仓库直接互动。',
@@ -80,27 +94,32 @@ export function buildContributorRecap(card: RecapInputs, spark: SparkEcosystemDa
     };
   } else if (card.longestStreak >= 10) {
     persona = {
-      name: text('Steady contributor', '持续贡献者'),
+      kind: 'streak',
+      name: text('Locked In', '打卡连更派'),
       evidence: text(number(card.activeDays) + ' active days, with a ' + number(card.longestStreak) + '-day streak.', '活跃 ' + number(card.activeDays) + ' 天，最长连续贡献 ' + number(card.longestStreak) + ' 天。'),
     };
   } else if (card.complete && commit + pr >= 5 && (commit + pr) >= issue) {
     persona = {
-      name: text('Code builder', '代码构建者'),
+      kind: 'builder',
+      name: text('Ship It Mode', '代码手搓派'),
       evidence: text('Authored ' + number(commit) + ' commits and opened ' + number(pr) + ' PRs.', number(commit) + ' 次提交，发起 ' + number(pr) + ' 个 PR。'),
     };
   } else if (card.complete && issue >= 3) {
     persona = {
-      name: text('Issue starter', '议题发起者'),
+      kind: 'issues',
+      name: text('Issue? Opened.', '有事先开单'),
       evidence: text('Opened ' + number(issue) + ' public issues during the selected period.', '在所选期间发起 ' + number(issue) + ' 个公开 Issue。'),
     };
   } else if (card.repoCount >= 3) {
     persona = {
-      name: text('Project explorer', '多项目探索者'),
+      kind: 'explorer',
+      name: text('Side Quest Main', '支线全开派'),
       evidence: text(number(card.total) + ' public contributions across ' + number(card.repoCount) + ' repositories.', '在 ' + number(card.repoCount) + ' 个仓库留下 ' + number(card.total) + ' 条公开贡献。'),
     };
   } else if (spark && modelCount > 0) {
     persona = {
-      name: text('Spark derivative creator', 'Spark 衍生创作者'),
+      kind: 'modding',
+      name: text('Model Modding Arc', '模型改装局'),
       evidence: text('Hugging Face @' + spark.login + ' published ' + number(modelCount) + ' related model repositories.', 'Hugging Face @' + spark.login + ' 创建了 ' + number(modelCount) + ' 个相关模型仓库。'),
     };
   }
@@ -113,6 +132,7 @@ export function buildContributorRecap(card: RecapInputs, spark: SparkEcosystemDa
       yearKeywords: text('2026 keywords', '年度关键词'),
     },
     persona,
+    art: persona ? '/recap-personas/' + persona.kind + '.webp' : defaultRecapArt,
     traits: displayedTraits,
     keywords,
   };

@@ -1,6 +1,6 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
-import { buildContributorRecap } from '../utils/contributorRecap';
+import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 
 const WIDTH = 420;
 const MARGIN = 17;
@@ -89,13 +89,13 @@ function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: str
 }
 
 export async function renderContributorPng(card: CardData, text: CardLabels, title: string, locale: string, spark: SparkEcosystemData | null = null) {
+  const recap = buildContributorRecap(card, spark, locale);
   const [art, avatar] = await Promise.all([
-    loadImage('/devstats-spark-journey.webp'),
+    loadImage(recap.art).then((image) => image ?? (recap.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
     loadImage(card.profile.avatar),
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const canvas = document.createElement('canvas');
-  const recap = buildContributorRecap(card, spark, locale);
   const recapHeight = recap.persona || recap.traits.length > 0 ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
   const HEIGHT = (spark ? 846 : 654) + Math.max(recapHeight, keywordHeight);

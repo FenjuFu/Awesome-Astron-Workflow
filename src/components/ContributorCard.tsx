@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
-import { buildContributorRecap } from '../utils/contributorRecap';
+import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 import './ContributorCard.css';
 
 type Period = '2026' | 'all' | 'custom';
@@ -140,7 +140,10 @@ function CardFaces({ card, period, locale, text, spark }: {
     <>
       <article className="cc-face cc-front" aria-label={text.summary}>
         <div className="cc-front-hero">
-          <img className="cc-art" src="/devstats-spark-journey.webp" alt="" />
+          <img className="cc-art" src={recap.art} alt="" onError={(event) => {
+            const image = event.currentTarget;
+            if (image.getAttribute('src') !== defaultRecapArt) image.src = defaultRecapArt;
+          }} />
           <div className="cc-hero-text">
             <div className="cc-brand"><Sparkles size={16} aria-hidden="true" /> Astron DevStats</div>
             <div className="cc-edition">{title}</div>
