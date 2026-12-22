@@ -96,6 +96,7 @@
 }
 .cc-hero-text { padding: 18px 20px; }
 .cc-brand { display: flex; align-items: center; gap: 7px; color: #dbc2fc; font-size: 11px; font-weight: 750; letter-spacing: .075em; }
+.cc-brand svg { flex-shrink: 0; }
 .cc-edition { margin-top: 11px; width: min(54%, 200px); color: #f8eaff; font-size: clamp(24px, 4vw, 37px); font-weight: 800; line-height: 1.04; text-wrap: balance; }
 .cc-identity { position: absolute; bottom: 4px; left: 20px; right: 20px; display: flex; align-items: center; gap: 10px; }
 .cc-avatar { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border: 2px solid #d9adfa; border-radius: 13px; background: #36224f; overflow: hidden; font-weight: 800; }
