@@ -1,6 +1,7 @@
 import cookie from 'cookie';
 import crypto from 'crypto';
-import { buildContributorCard, parseContributorCardRequest } from './_lib/contributor-card.js';
+import { buildContributorCard, parseContributorCardRequest, parseContributorPeriod } from './_lib/contributor-card.js';
+import { createSparkEcosystemReader, isHuggingFaceHandle } from './_lib/spark-ecosystem.js';
 
 export default async function handler(req, res) {
   const action = req.query.action;
@@ -31,6 +32,8 @@ export default async function handler(req, res) {
         return await handleScope(req, res);
       case 'contributor-card':
         return await handleContributorCard(req, res);
+      case 'spark-ecosystem':
+        return await handleSparkEcosystem(req, res);
       default:
         return res.status(404).json({ error: 'Not Found' });
     }
@@ -2308,15 +2311,14 @@ async function handleContributorCard(request, response) {
   const headers = buildPublicGitHubHeaders();
   const searchGate = createConcurrencyGate(6);
   const signal = AbortSignal.timeout(30_000);
-  const fetchJson = (path, includePagination = false) => searchGate(async () => {
+  const fetchJson = (path) => searchGate(async () => {
     const res = await fetch('https://api.github.com' + path, { headers, signal, redirect: 'error' });
     if (!res.ok) {
       const error = new Error('GitHub public request returned ' + res.status);
       error.statusCode = res.status;
       throw error;
     }
-    const data = await res.json();
-    return includePagination ? { data, hasNext: hasNextPage(res.headers.get('link')) } : data;
+    return res.json();
   });
 
   try {
@@ -2326,13 +2328,36 @@ async function handleContributorCard(request, response) {
     if (!scope.complete) return response.status(503).json({ error: 'public_github_unavailable' });
 
     const card = await buildContributorCard({ fetchJson, repos: scope.repos, range, profile });
-    const ttl = card.complete && card.collaborators.complete ? 900 : 60;
+    const ttl = card.complete ? 900 : 60;
     response.setHeader('Cache-Control', 'public, s-maxage=' + ttl);
     return response.status(200).json(card);
   } catch (error) {
     if (error.statusCode === 404) return response.status(404).json({ error: 'github_user_not_found' });
     console.warn('Public contributor card unavailable:', error.message);
     return response.status(503).json({ error: 'public_github_unavailable' });
+  }
+}
+
+const readSparkEcosystem = createSparkEcosystemReader();
+
+async function handleSparkEcosystem(request, response) {
+  if (request.method !== 'GET') return response.status(405).json({ error: 'method_not_allowed' });
+  const login = request.query.login;
+  const range = parseContributorPeriod(request.query);
+  if (!isHuggingFaceHandle(login) || !range) return response.status(400).json({ error: 'invalid_huggingface_request' });
+  try {
+    const result = await readSparkEcosystem(login, range);
+    const available = [result.likes, result.discussion, result.projects];
+    if (available.every((signal) => signal.count === null)) {
+      return response.status(503).json({ error: 'huggingface_unavailable' });
+    }
+    const ttl = available.every((signal) => signal.complete) ? 600 : 30;
+    response.setHeader('Cache-Control', 'public, s-maxage=' + ttl);
+    return response.status(200).json(result);
+  } catch (error) {
+    if (error.statusCode === 404) return response.status(404).json({ error: 'huggingface_user_not_found' });
+    console.warn('Spark ecosystem card unavailable:', error.message);
+    return response.status(503).json({ error: 'huggingface_unavailable' });
   }
 }
 

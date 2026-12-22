@@ -5,7 +5,8 @@
       "includeFiles": "dist/index.html"
     },
     "api/github.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "public/galaxy-data/*-calculation.json"
     }
   },
   "crons": [
