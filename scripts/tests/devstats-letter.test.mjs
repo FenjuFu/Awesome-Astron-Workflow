@@ -24,6 +24,14 @@ test('language punctuation stays attached to the preceding word on exported lett
   assert.deepEqual(letterLineSegments('shape, and 花开。'), ['shape,', ' ', 'and', ' ', '花', '开。']);
 });
 
+test('the presentation uses community pronouns without changing quotations, code or repository names', () => {
+  assert.equal(formatLetterBody(
+    'I am glad we read your work. Looking back, I noticed owner/my-tools, and I’ve read “I tested it myself.” It reminded me of `my_setting`.\n\nThe Spark & Astron Community', 'en',
+  ), 'We are glad we read your work. Looking back, we noticed owner/my-tools, and we’ve read “I tested it myself.” It reminded us of my_setting.');
+  assert.equal(formatLetterBody('我第一反应是，你让我们看到一个办法。你说「我喜欢端侧推理」，这也提醒我留意自我验证。', 'zh-CN'),
+    '我们第一反应是，你让我们看到一个办法。你说「我喜欢端侧推理」，这也提醒我们留意自我验证。');
+});
+
 test('the Chinese letter prompt retains the requested tone and treats contributions as reference data', () => {
   const [system, user] = devStatsLetterMessages(evidence, 'zh-CN');
   assert.equal(system.role, 'system');
