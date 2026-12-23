@@ -49,6 +49,8 @@ const sum = (point: Counts) => point.commit + point.pr + point.issue;
 const labels = {
   en: {
     title: 'Contribution card', year: '2026 in review', all: 'ALL TIME', custom: 'Custom', period: 'Time range',
+    switchAccounts: 'Switch card accounts', githubAccount: 'GitHub username',
+    openGitHub: 'View GitHub card', openHf: 'View HF card', openCombined: 'View combined card',
     from: 'From', to: 'To', apply: 'Apply', close: 'Close', save: 'Save image', copy: 'Copy link',
     saving: 'Creating PNG…', saved: 'PNG downloaded', copied: 'Link copied', exportError: 'The image could not be saved. Try again.',
     copyError: 'Copy the selected link', loading: 'Gathering public GitHub activity…',
@@ -72,6 +74,8 @@ const labels = {
   },
   zh: {
     title: '贡献卡片', year: '2026 年度回顾', all: 'ALL TIME', custom: '自定义', period: '统计时间',
+    switchAccounts: '切换卡片账号', githubAccount: 'GitHub 用户名',
+    openGitHub: '查看 GitHub 卡片', openHf: '查看 HF 卡片', openCombined: '合并查看',
     from: '开始日期', to: '结束日期', apply: '应用', close: '关闭', save: '保存图片', copy: '复制链接',
     saving: '正在生成 PNG…', saved: 'PNG 已下载', copied: '链接已复制', exportError: '未能保存图片，请重试。',
     copyError: '请复制已选中的链接', loading: '正在读取 GitHub 公开贡献…',
@@ -356,6 +360,47 @@ type CardState =
 
 type SparkState = { key: string; data: SparkEcosystemData } | { key: string; error: 'missing' | 'unavailable' | 'invalid' };
 
+function CardAccountControls({ login, hfLogin, text, hfLabel, onSwitch }: {
+  login: string; hfLogin: string; text: CardLabels; hfLabel: string; onSwitch: (github: string, hf: string) => void;
+}) {
+  const [draftGitHub, setDraftGitHub] = useState(login);
+  const [draftHf, setDraftHf] = useState(hfLogin);
+  const nextGitHub = contributorLogin(draftGitHub);
+  const nextHf = normalizeHfLogin(draftHf);
+  const validGitHub = isContributorLogin(nextGitHub);
+  const validHf = validHfLogin(nextHf);
+
+  return <fieldset className="cc-card-accounts">
+    <legend>{text.switchAccounts}</legend>
+    <div className="cc-account-options">
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        if (validGitHub) onSwitch(nextGitHub, '');
+      }}>
+        <label>
+          {text.githubAccount}
+          <input name="github" type="text" value={draftGitHub} onChange={(event) => setDraftGitHub(event.target.value)}
+            placeholder="@username" spellCheck={false} autoCapitalize="none" maxLength={40} />
+        </label>
+        <button type="submit" disabled={!validGitHub}>{text.openGitHub}</button>
+      </form>
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        if (validHf) onSwitch('', nextHf);
+      }}>
+        <label>
+          {hfLabel}
+          <input name="hf" type="text" value={draftHf} onChange={(event) => setDraftHf(event.target.value)}
+            placeholder="@username" spellCheck={false} autoCapitalize="none" maxLength={65} />
+        </label>
+        <button type="submit" disabled={!validHf}>{text.openHf}</button>
+      </form>
+      <button className="cc-open-combined" type="button" disabled={!validGitHub || !validHf}
+        onClick={() => onSwitch(nextGitHub, nextHf)}>{text.openCombined}</button>
+    </div>
+  </fieldset>;
+}
+
 function CardDialog({ login }: { login: string }) {
   const { language } = useLanguage();
   const locale = language === 'zh-CN' ? 'zh-CN' : 'en-US';
@@ -368,7 +413,6 @@ function CardDialog({ login }: { login: string }) {
   const to = params.get('to') || '';
   const rawHf = normalizeHfLogin(params.get('hf') || '');
   const hfLogin = validHfLogin(rawHf) ? rawHf : '';
-  const [draftHf, setDraftHf] = useState(hfLogin);
   const [sparkState, setSparkState] = useState<SparkState | null>(null);
   const [sparkAttempt, setSparkAttempt] = useState(0);
   const [projectState, setProjectState] = useState<{ key: string; items: VerifiedSparkProject[]; partial: boolean } | null>(null);
@@ -499,14 +543,17 @@ function CardDialog({ login }: { login: string }) {
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
-  function changeHf(nextLogin: string) {
-    setDraftHf(nextLogin);
+  function changeAccounts(nextGitHub: string, nextHf: string) {
+    if (nextGitHub === login && nextHf === hfLogin) return;
     setNotice('');
     setShowShare(false);
     const next = new URLSearchParams(params);
-    if (nextLogin) next.set('hf', nextLogin);
+    if (nextGitHub) next.set('contributor', nextGitHub);
+    else next.delete('contributor');
+    if (nextHf) next.set('hf', nextHf);
     else next.delete('hf');
-    setParams(next, { replace: true, preventScrollReset: true });
+    if (nextGitHub !== login) next.delete('addSpark');
+    setParams(next, { preventScrollReset: true });
   }
 
   function changePeriod(nextPeriod: Period) {
@@ -584,19 +631,8 @@ function CardDialog({ login }: { login: string }) {
           <label>{text.to}<input aria-label={text.to} type="date" required value={draftTo} min={draftFrom || undefined} max={utcToday()} onChange={(event) => setDraftTo(event.target.value)} /></label>
           <button type="submit" disabled={!validDraft}>{text.apply}</button>
         </form>}
-        {!hfOnly && <form className="cc-hf-controls" onSubmit={(event) => {
-          event.preventDefault();
-          const next = normalizeHfLogin(draftHf);
-          if (validHfLogin(next)) changeHf(next);
-        }}>
-          <label>
-            <span>{hfText.account}</span>
-            <input type="text" value={draftHf} onChange={(event) => setDraftHf(event.target.value)} placeholder="@username"
-              spellCheck={false} autoCapitalize="none" maxLength={65} />
-          </label>
-          <button type="submit" disabled={!validHfLogin(normalizeHfLogin(draftHf))}>{hfLogin ? hfText.updateAccount : hfText.setAccount}</button>
-          {hfLogin && <button type="button" onClick={() => changeHf('')}>{hfText.remove}</button>}
-        </form>}
+        <CardAccountControls key={login + ':' + hfLogin} login={login} hfLogin={hfLogin}
+          text={text} hfLabel={hfText.account} onSwitch={changeAccounts} />
         {hfLogin && !spark && (
           <div className="cc-hf-status" role={sparkError ? 'alert' : 'status'}>
             {!sparkError && <Loader2 size={15} className="animate-spin" aria-hidden="true" />}
