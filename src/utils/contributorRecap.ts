@@ -1,5 +1,6 @@
 import type { CardData } from '../components/ContributorCard';
 import type { SparkEcosystemData } from './sparkEcosystem';
+import type { VerifiedSparkProject } from './sparkProjects';
 
 type RecapInputs = Pick<CardData, 'counts' | 'total' | 'activeDays' | 'longestStreak' | 'repoCount' | 'topRepos' | 'collaborators' | 'complete'>;
 type Label = { name: string; evidence: string };
@@ -20,7 +21,13 @@ const projectThemes: Record<string, readonly [english: string, chinese: string]>
   'xhtoken/spark-ace-harness': ['On-device agents', '端侧智能体'],
 };
 
-export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcosystemData | null, locale: string) {
+export function sparkProjectProgress(projects: VerifiedSparkProject[]) {
+  const records = [...new Map(projects.flatMap(({ contributions = [] }) => contributions.map((item) => [item.url, item] as const))).values()]
+    .sort((a, b) => a.date.localeCompare(b.date) || a.number - b.number);
+  return { records, repositoryCount: new Set(projects.map(({ repository }) => repository.toLowerCase())).size };
+}
+
+export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcosystemData | null, locale: string, projects: VerifiedSparkProject[] = []) {
   const zh = locale === 'zh-CN';
   const text = (english: string, chinese: string) => zh ? chinese : english;
   const counts = new Intl.NumberFormat(locale);
@@ -29,8 +36,24 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
   const modelCount = spark?.projects.items.filter((item) => item.type === 'model').length ?? 0;
   const projectCount = spark?.projects.items.length ?? 0;
   const discussionCount = spark?.discussion.count ?? 0;
-  const repositoryCommitCount = spark?.repositoryActivity.count ?? 0;
-  const likeCount = spark?.likes.count ?? 0;
+  const repositoryCommitCount = spark?.repositoryActivity?.count ?? 0;
+  const likeCount = spark?.likes?.count ?? 0;
+  const { records, repositoryCount } = sparkProjectProgress(projects);
+  const modes = new Set([...projects.map(({ mode }) => mode), ...records.map(({ mode }) => mode)]);
+  const deviceRules = modes.has('device_rules');
+  const runtime = modes.has('runtime') || modes.has('compatibility') || modes.has('gguf');
+  const projectEvidence = records.length
+    ? text(number(records.length) + (records.length === 1 ? ' merged Spark PR across ' : ' merged Spark PRs across ') + number(repositoryCount) +
+      (repositoryCount === 1 ? ' verified project.' : ' verified projects.'),
+    '在 ' + number(repositoryCount) + ' 个已核验项目留下 ' + number(records.length) + ' 个已合并的 Spark PR。')
+    : text(number(repositoryCount) + (repositoryCount === 1 ? ' verified Spark integration.' : ' verified Spark integrations.'),
+      number(repositoryCount) + ' 个通过核验的 Spark 接入项目。');
+  const projectTrait = repositoryCount ? {
+    name: deviceRules ? text('Device Recommendations', '设备推荐规则') :
+      runtime ? text('Runtime Support', '运行时适配') : text('Spark Integrations', 'Spark 接入'),
+    evidence: records.length ? text(number(records.length) + ' merged PRs', number(records.length) + ' 个已合并 PR') :
+      text(number(repositoryCount) + (repositoryCount === 1 ? ' project' : ' projects'), number(repositoryCount) + ' 个项目'),
+  } : null;
   const formatTags = [...new Set((spark?.projects.items ?? []).flatMap((item) => item.format ? [item.format.toUpperCase()] : []))];
   const shared = Math.max(0, ...(card?.collaborators.top ?? []).map((person) => person.repoCount));
   const topics = (card?.topRepos ?? []).map(({ repo }) => {
@@ -49,7 +72,8 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
     ...(discussionCount > 0 ? [text('Model discussions', '模型讨论')] : []),
     ...(likeCount > 0 ? [text('Model likes', '模型点赞')] : []),
   ];
-  const keywords = [...new Set([...topics, ...hfTags, ...actionTags])].slice(0, 5);
+  const projectTags = projectTrait ? [projectTrait.name, ...new Set(projects.flatMap(({ models, model }) => models ?? [model]))] : [];
+  const keywords = [...new Set([...topics.slice(0, projectTags.length ? 2 : 3), ...projectTags, ...hfTags, ...actionTags])].slice(0, 5);
   const traits: Label[] = [];
 
   if (card && card.repoCount >= 3) {
@@ -94,7 +118,8 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       evidence: text(number(repositoryCommitCount) + ' repository commits', number(repositoryCommitCount) + ' 次仓库提交'),
     };
   }
-  const displayedTraits = [...traits.slice(0, sparkTrait ? 2 : 3), ...(sparkTrait ? [sparkTrait] : [])];
+  const sparkTraits = [projectTrait, sparkTrait].filter((trait): trait is Label => trait !== null);
+  const displayedTraits = [...traits.slice(0, 3 - sparkTraits.length), ...sparkTraits];
 
   let persona: Persona | null = null;
   if (card && card.repoCount >= 5 && shared >= 2) {
@@ -154,11 +179,23 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       name: text('Thread Main Character', '模型评论区常驻'),
       evidence: text('Participated in ' + number(discussionCount) + ' model ecosystem threads.', '参与了 ' + number(discussionCount) + ' 个模型生态讨论主题。'),
     };
-  } else if (likeCount > 0) {
+  } else if (likeCount > 0 && !repositoryCount) {
     persona = {
       kind: 'explorer',
       name: text('In My Bookmark Era', '收藏夹有点东西'),
       evidence: text('Left ' + number(likeCount) + ' public likes in the XHToken ecosystem.', '在 XHToken 生态留下了 ' + number(likeCount) + ' 个公开点赞。'),
+    };
+  } else if (repositoryCount > 0) {
+    persona = deviceRules
+      ? { kind: 'modding', name: text('On-Device Matchmaker', '端侧配机主理人'), evidence: projectEvidence }
+      : { kind: 'builder', name: runtime ? text('Runtime Whisperer', '运行时调校派') : text('In My Integration Era', '接入手搓派'), evidence: projectEvidence };
+  } else if (card?.complete && card.total > 0) {
+    persona = {
+      kind: commit + pr > 0 ? 'builder' : 'issues',
+      name: commit + pr > 0 ? text('Small PR, Big Energy', '开源行动派') : text('Issue Radar', '议题雷达'),
+      evidence: text(number(card.total) + (card.total === 1 ? ' contribution across ' : ' contributions across ') +
+        number(card.repoCount) + (card.repoCount === 1 ? ' tracked repository.' : ' tracked repositories.'),
+      '在 ' + number(card.repoCount) + ' 个追踪仓库留下 ' + number(card.total) + ' 条公开贡献。'),
     };
   }
 
@@ -168,10 +205,27 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       traits: text('Contribution traits', '人格特质'),
       keywords: text('Contribution keywords', '贡献关键词'),
       yearKeywords: text('2026 keywords', '年度关键词'),
+      sparkProjects: text('Verified Spark projects', '已核验 Spark 项目'),
+      mergedSparkPrs: text('Merged Spark PRs', '已合并 Spark PR'),
+      sparkActivity: text('Spark PRs by active month', 'Spark PR 月度分布'),
     },
     persona,
     art: persona ? '/recap-personas/' + persona.kind + '.webp' : defaultRecapArt,
     traits: displayedTraits,
     keywords,
+    projectProgress: { records, repositoryCount },
   };
+}
+
+export function sparkProjectMonths(records: ReturnType<typeof sparkProjectProgress>['records']) {
+  const months = new Map<string, number>();
+  for (const { date } of records) {
+    const month = date.slice(0, 7);
+    months.set(month, (months.get(month) ?? 0) + 1);
+  }
+  return [...months].map(([month, count]) => ({ month, count }));
+}
+
+export function recapEdition(title: string, year: boolean, locale: string) {
+  return year ? (locale === 'zh-CN' ? ['2026', '年度回顾'] : ['2026 in', 'review']) : [title];
 }

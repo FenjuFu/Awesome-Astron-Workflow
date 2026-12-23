@@ -1,6 +1,6 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
-import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
+import { buildContributorRecap, defaultRecapArt, recapEdition, sparkProjectMonths } from '../utils/contributorRecap';
 import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
 
 const WIDTH = 420;
@@ -128,12 +128,9 @@ function drawCardHero(
   shade.addColorStop(0, '#1d122b00'); shade.addColorStop(.7, '#1d122bbc'); shade.addColorStop(1, '#1d122b');
   rect(0, 100, WIDTH, 149, shade);
   brand(brandName);
-  if (title === '2026 in review') {
-    line('2026 in', 20, 73, 35, 830, WHITE);
-    line('review', 20, 111, 35, 830, WHITE);
-  } else {
-    line(title, 20, 78, locale === 'zh-CN' ? 27 : 32, 810, WHITE, 210);
-  }
+  const edition = recapEdition(title, title === '2026 in review' || title === '2026 年度回顾', locale);
+  edition.forEach((value, index) =>
+    line(value, 20, 74 + index * 38, edition.length > 1 ? 35 : locale === 'zh-CN' ? 27 : 32, 830, WHITE, 210));
   rect(20, 191, 46, 46, '#d9adfa', 12);
   ctx.save();
   ctx.beginPath(); ctx.roundRect(22, 193, 42, 42, 10); ctx.clip();
@@ -246,172 +243,212 @@ export async function renderContributorPng(
   card: CardData, text: CardLabels, title: string, brandName: string, locale: string,
   spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [],
 ) {
-  const recap = buildContributorRecap(card, spark, locale);
+  const recap = buildContributorRecap(card, spark, locale, projects);
   const [art, avatar] = await Promise.all([
     loadImage(recap.art).then((image) => image ?? (recap.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
     loadImage(card.profile.avatar),
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
-  const recapHeight = recap.persona || recap.traits.length > 0 ? 146 : 0;
+  const recapHeight = recap.persona || recap.traits.length ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
-  const coreHeight = (spark ? 846 + repositoryActivityHeight(spark) : 654) + Math.max(recapHeight, keywordHeight);
+  const tracked = card.total > 0;
+  const collaborators = card.collaborators.top;
+  const showCollaboration = tracked || collaborators.length > 0;
+  const { repositoryCount, records } = recap.projectProgress;
+  const months = tracked ? [] : sparkProjectMonths(records);
   const selectedProjects = projects.slice(0, 4);
-  const HEIGHT = coreHeight + (selectedProjects.length ? 42 + selectedProjects.length * 48 : 0);
-  const { ctx, painter, panel, png } = createCardCanvas(HEIGHT);
+  const projectText = sparkProjectLabels(locale === 'zh-CN');
+  const recentByProject = selectedProjects.map((project) => project.contributions?.slice(0, 3) ?? []);
+  const projectHeight = recentByProject.reduce((height, recent) => height + (recent.length ? 29 + 29 * recent.length : 49), 0);
   const format = new Intl.NumberFormat(locale);
   const hfText = sparkText(locale);
+
+  const collaborationY = tracked ? (card.topRepos.length ? 351 : 252) : 56;
+  const notesY = collaborationY + Math.max(1, collaborators.length) * 31 + 28;
+  const backContentY = showCollaboration ? notesY + 43 : 58;
+  const hfBackY = backContentY + keywordHeight;
+  const hfProjectEnd = spark ? Math.max(24, 23 + 58 * Math.min(3, spark.projects.items.length)) : 0;
+  const hfCommits = spark ? Math.min(3, spark.repositoryActivity.items.length) : 0;
+  const verifiedY = hfBackY + (spark ? hfProjectEnd + 38 + 42 * hfCommits + (hfCommits ? 22 : 0) : 0);
+  const backEnd = verifiedY + (selectedProjects.length ? projectHeight + 27 : 0);
+  const frontEnd = 282 + recapHeight + (tracked ? 327 : 0) + (repositoryCount ? 70 : 0) + (months.length ? 110 : 0) + (spark ? 250 : 0);
+  const height = Math.max(460, frontEnd, backEnd) + 42;
+  const { ctx, painter, panel, png } = createCardCanvas(height);
   const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
 
+  function drawMetrics(metrics: readonly (readonly [string, number])[], y: number) {
+    metrics.forEach(([label, value], index) => {
+      const x = 20 + (index % 2) * 194;
+      const top = y + Math.floor(index / 2) * 66;
+      rect(x, top, 186, 58, '#583977', 9);
+      rect(x + 1, top + 1, 184, 56, '#302042', 8);
+      line(format.format(value), x + 10, top + 27, 24, 810, '#f1d8ff');
+      line(label, x + 10, top + 45, 11, 600, MUTED, 166);
+    });
+  }
+
   panel(MARGIN, () => {
-    rect(0, 0, WIDTH, HEIGHT, '#1d122b');
+    rect(0, 0, WIDTH, height, '#1d122b');
     drawCardHero(ctx, painter, art, avatar, title, brandName, locale, card.profile);
     line(text.time(card.from, card.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
+    if (recapHeight) drawRecapSummary(ctx, painter, recap, 280);
+    let y = 282 + recapHeight;
 
-    const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
-    metrics.forEach(([label, value], i) => {
-      const x = 20 + (i % 2) * 194;
-      const y = 282 + recapHeight + Math.floor(i / 2) * 66;
-      rect(x, y, 186, 58, '#583977', 9);
-      rect(x + 1, y + 1, 184, 56, '#302042', 8);
-      line(format.format(value), x + 10, y + 27, 24, 810, '#f1d8ff');
-      line(label, x + 10, y + 45, 11, 600, MUTED);
-    });
-
-    section(text.journey, 438 + recapHeight);
-    if (card.total === 0) line(text.empty, 20, 465 + recapHeight, 12, 500, MUTED);
-    else {
+    if (tracked) {
+      drawMetrics([[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]], y);
+      section(text.journey, y + 156);
       const { buckets, unit } = card.chart;
-      const max = Math.max(1, ...buckets.map((p) => p.commit + p.pr + p.issue));
+      const max = Math.max(1, ...buckets.map((point) => point.commit + point.pr + point.issue));
       const every = Math.ceil(buckets.length / 12);
       const step = 380 / buckets.length;
-      const bottom = 554 + recapHeight;
-      for (let y = 454 + recapHeight; y <= bottom; y += 25) rect(20, y, 380, 1, '#4b365f');
-      buckets.forEach((point, i) => {
-        const x = 20 + step * i;
-        let y = bottom;
+      const bottom = y + 272;
+      for (let row = y + 172; row <= bottom; row += 25) rect(20, row, 380, 1, '#4b365f');
+      buckets.forEach((point, index) => {
+        const x = 20 + step * index;
+        let barY = bottom;
         for (const kind of KINDS) {
-          const height = 98 * point[kind] / max;
-          y -= height;
-          rect(x, y, Math.max(1, step - 3), height, COLORS[kind], 1);
+          const barHeight = 98 * point[kind] / max;
+          barY -= barHeight;
+          rect(x, barY, Math.max(1, step - 3), barHeight, COLORS[kind], 1);
         }
-        if (i % every === 0) line(bucketLabel(point.key, unit, locale), x, 570 + recapHeight, 9, 550, MUTED, Math.max(15, step * every - 1));
+        if (index % every === 0) line(bucketLabel(point.key, unit, locale), x, bottom + 16, 9, 550, MUTED, Math.max(15, step * every - 1));
       });
-      legend(text, 590 + recapHeight);
+      legend(text, bottom + 36);
+      y += 327;
     }
-    if (recapHeight) drawRecapSummary(ctx, painter, recap, 280);
+    if (repositoryCount) {
+      const metrics: [string, number][] = records.length ? [[recap.labels.mergedSparkPrs, records.length]] : [];
+      metrics.push([recap.labels.sparkProjects, repositoryCount]);
+      drawMetrics(metrics, y);
+      y += 70;
+    }
+    if (months.length) {
+      section(recap.labels.sparkActivity, y + 18);
+      const max = Math.max(...months.map(({ count }) => count));
+      const step = 380 / months.length;
+      const every = Math.ceil(months.length / 7);
+      const date = new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit', timeZone: 'UTC' });
+      months.forEach(({ month, count }, index) => {
+        const x = 20 + step * index;
+        const w = Math.min(53, step - 6);
+        const barHeight = 45 * count / max;
+        rect(x, y + 75 - barHeight, w, barHeight, '#c99bfa', 3);
+        if (index % every === 0) {
+          line(format.format(count), x, y + 70 - barHeight, 9, 740, WHITE);
+          line(date.format(new Date(month + '-01T00:00:00Z')), x, y + 94, 9, 550, MUTED, step * every - 4);
+        }
+      });
+      y += 110;
+    }
     if (spark) {
-      const offset = recapHeight;
-      rule(613 + offset);
-      line(hfText.title, 20, 637 + offset, 15, 770, '#f2d5ff');
-      right('@' + spark.login, 400, 637 + offset, 11, MUTED);
+      rule(y);
+      line(hfText.title, 20, y + 24, 15, 770, '#f2d5ff');
+      right('@' + spark.login, 400, y + 24, 11, MUTED, 125);
       const metrics = [[hfText.like, spark.likes, '#f3c982'], [hfText.discussion, spark.discussion, '#91dbc9'], [hfText.projects, spark.projects, '#d0a3f9']] as const;
-      metrics.forEach(([label, value, tint], i) => {
-        const x = 20 + 129 * i;
-        rect(x, 650 + offset, 121, 56, '#3c2a50', 8);
-        line(countLabel(value, locale), x + 10, 677 + offset, 22, 810, tint);
-        line(label, x + 10, 694 + offset, 10, 600, MUTED, 105);
+      metrics.forEach(([label, value, tint], index) => {
+        const x = 20 + 129 * index;
+        rect(x, y + 34, 121, 56, '#3c2a50', 8);
+        line(countLabel(value, locale), x + 10, y + 61, 22, 810, tint);
+        line(label, x + 10, y + 78, 10, 600, MUTED, 105);
       });
-      line(hfText.coverage(spark.scopeCount), 20, 726 + offset, 10, 600, MUTED);
-      wrapped(hfText.method, 20, 742 + offset, 380, 10);
-      if (sparkHasGaps(spark)) line(hfText.partial, 20, 773 + offset, 10, 600, '#efd0bf');
-      drawRepositoryActivityCounts(painter, spark, locale, 801 + offset);
+      line(hfText.coverage(spark.scopeCount), 20, y + 107, 10, 600, MUTED);
+      wrapped(hfText.method, 20, y + 123, 380, 10);
+      if (sparkHasGaps(spark)) line(hfText.partial, 20, y + 151, 10, 600, '#efd0bf');
+      drawRepositoryActivityCounts(painter, spark, locale, y + 173);
     }
-    rule(HEIGHT - 42);
-    line(text.scope(card.scopeCount) + ' · awesome-astron-workflow.dev', 20, HEIGHT - 22, 10, 520, MUTED);
+    if (!tracked && !repositoryCount && !spark && !showCollaboration && card.complete) line(text.empty, 20, y + 25, 12, 550, MUTED);
+    rule(height - 38);
+    line((tracked ? text.scope(card.scopeCount) + ' · ' : '') + 'awesome-astron-workflow.dev', 20, height - 17, 10, 520, MUTED);
   });
 
   panel(MARGIN + WIDTH + GAP, () => {
-    const fill = ctx.createLinearGradient(0, 0, 370, HEIGHT);
+    const fill = ctx.createLinearGradient(0, 0, 370, height);
     fill.addColorStop(0, '#3b2254');
     fill.addColorStop(.63, '#231530');
     fill.addColorStop(1, '#201329');
-    rect(0, 0, WIDTH, HEIGHT, fill);
+    rect(0, 0, WIDTH, height, fill);
     brand(brandName);
-    right('@' + card.profile.login, 400, 28, 11, MUTED, 180);
-    rect(20, 45, 380, 8, '#593773', 4);
-    if (card.total) {
+    right('@' + card.profile.login, 400, 28, 11, MUTED, 170);
+    if (tracked) {
+      rect(20, 45, 380, 8, '#593773', 4);
       let x = 20;
       for (const kind of KINDS) {
-        const w = 380 * card.counts[kind] / card.total;
-        rect(x, 45, w, 8, COLORS[kind], 2);
-        x += w;
+        const width = 380 * card.counts[kind] / card.total;
+        rect(x, 45, width, 8, COLORS[kind], 2);
+        x += width;
       }
-    }
-    legend(text, 76, card.counts);
-    rule(94);
-
-    section(text.highlights, 121);
-    const milestones = [card.first, card.latest].filter((item) => item !== null);
-    if (milestones.length === 0) line(text.empty, 20, 149, 12, 500, MUTED);
-    milestones.forEach((item, i) => {
-      const y = 133 + 47 * i;
-      rect(20, y, 380, 40, '#3d2850', 7);
-      rect(20, y, 3, 40, '#c382f6', 1);
-      line(item.date + ' · ' + item.repo, 29, y + 15, 10, 530, MUTED, 356);
-      line(item.title || text[item.kind], 29, y + 31, 12, 650, WHITE, 356);
-    });
-
-    let collaboratorsY = 266;
-    if (card.topRepos.length > 0) {
-      section(text.projects, 247);
-      card.topRepos.forEach(({ repo, count }, i) => {
-        const y = 270 + 24 * i;
+      legend(text, 76, card.counts);
+      rule(94);
+      const milestones = [card.first, card.latest].filter((item) => item !== null);
+      if (milestones.length) section(text.highlights, 121);
+      milestones.forEach((item, index) => {
+        const y = 133 + 47 * index;
+        rect(20, y, 380, 40, '#3d2850', 7);
+        rect(20, y, 3, 40, '#c382f6', 1);
+        line(item.date + ' · ' + item.repo, 29, y + 15, 10, 530, MUTED, 356);
+        line(item.title || text[item.kind], 29, y + 31, 12, 650, WHITE, 356);
+      });
+      if (card.topRepos.length) section(text.projects, 247);
+      card.topRepos.forEach(({ repo, count }, index) => {
+        const y = 270 + 24 * index;
         line(repo, 20, y, 12, 600, WHITE, 232);
         rect(253, y - 7, 105, 5, '#503568', 2);
         rect(253, y - 7, 105 * count / card.topRepos[0].count, 5, '#d297f6', 2);
         right(format.format(count), 400, y);
       });
-      collaboratorsY = 351;
     }
-
-    section(text.collaborators, collaboratorsY);
-    if (!card.collaborators.top.length) line(text.emptyCollaborators, 20, collaboratorsY + 26, 11, 500, MUTED);
-    card.collaborators.top.forEach(({ login, threads, score }, i) => {
-      const y = collaboratorsY + 13 + 31 * i;
-      rect(20, y, 380, 25, '#42275b', 6);
-      rect(26, y + 3, 20, 19, '#d0a3f9', 5);
-      line(String(i + 1), 33, y + 17, 11, 830, '#241136');
-      line('@' + login, 53, y + 17, 12, 660, WHITE, 201);
-      right(text.threads(threads) + ' · ' + text.points(score), 393, y + 17, 10, MUTED);
-    });
-    const noteY = collaboratorsY + Math.max(1, card.collaborators.top.length) * 31 + 28;
-    line(text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? ''), 20, noteY, 10, 500, MUTED);
-    wrapped(text.methods, 20, noteY + 15, 380, 10);
-    if (keywordHeight) drawRecapKeywords(painter, recap, noteY + 42, title === text.year);
+    if (showCollaboration) {
+      section(text.collaborators, collaborationY);
+      if (!collaborators.length) line(text.emptyCollaborators, 20, collaborationY + 26, 11, 500, MUTED);
+      collaborators.forEach(({ login, threads, score }, index) => {
+        const y = collaborationY + 13 + 31 * index;
+        rect(20, y, 380, 25, '#42275b', 6);
+        rect(26, y + 3, 20, 19, '#d0a3f9', 5);
+        line(String(index + 1), 33, y + 17, 11, 830, '#241136');
+        line('@' + login, 53, y + 17, 12, 660, WHITE, 201);
+        right(text.threads(threads) + ' · ' + text.points(score), 393, y + 17, 10, MUTED, 160);
+      });
+      line(text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? ''), 20, notesY, 10, 500, MUTED);
+      wrapped(text.methods, 20, notesY + 15, 380, 10);
+    }
+    if (keywordHeight) drawRecapKeywords(painter, recap, backContentY, title === text.year);
     if (spark) {
-      const end = drawSparkProjects(painter, spark, locale, noteY + 42 + keywordHeight);
+      const end = drawSparkProjects(painter, spark, locale, hfBackY);
       drawRepositoryCommitHistory(painter, spark, locale, end + 32);
     }
     if (selectedProjects.length) {
-      const zh = locale === 'zh-CN';
-      const projectText = sparkProjectLabels(zh);
-      const titleY = coreHeight - 33;
-      rule(titleY - 17);
       const suffix = projects.length > selectedProjects.length ? ' · ' + selectedProjects.length + '/' + projects.length : '';
-      line(projectText.title + suffix, 20, titleY, 15, 750);
-      selectedProjects.forEach((item, i) => {
-        const y = titleY + 13 + 48 * i;
-        rect(20, y, 380, 43, '#3d2850', 7);
-        line(item.repository, 29, y + 16, 11, 700, WHITE, 252);
+      section(projectText.title + suffix, verifiedY);
+      let y = verifiedY + 12;
+      selectedProjects.forEach((item, index) => {
+        const recent = recentByProject[index];
+        const tileHeight = recent.length ? 23 + recent.length * 29 : 43;
+        rect(20, y, 380, tileHeight, '#3d2850', 7);
+        line(item.repository, 29, y + 16, 11, 700, WHITE, 232);
         const badge = item.mode === 'device_rules' ? projectText.deviceRules : item.mode === 'runtime' ? projectText.runtime :
           item.mode === 'compatibility' ? projectText.compatibility : item.model;
-        right(badge, 391, y + 16, 9, '#e4caff', 116);
-        const latest = item.contributions?.[0];
-        if (latest && item.contributions) {
-          line(projectText.records(item.contributions.length) + ' · ' + latest.date + ' · #' + latest.number + ' ' + latest.title,
-            29, y + 31, 9, 550, MUTED, 356);
+        right(badge, 391, y + 16, 9, '#e4caff', 120);
+        if (recent.length) {
+          recent.forEach((record, index) => {
+            const top = y + 24 + index * 29;
+            line(record.date + ' · #' + record.number, 29, top + 6, 9, 620, MUTED);
+            line(record.title, 29, top + 19, 10, 580, WHITE, 356);
+          });
         } else {
-          wrapped(item.context?.[zh ? 'zh' : 'en'] || projectText.on(item.verifiedOn), 29, y + 30, 358, 9);
+          wrapped(item.context?.[locale === 'zh-CN' ? 'zh' : 'en'] || projectText.on(item.verifiedOn), 29, y + 30, 358, 9);
         }
+        y += tileHeight + 6;
       });
     }
-    rule(HEIGHT - (card.complete ? 42 : 55));
-    line(text.source, 20, HEIGHT - (card.complete ? 22 : 38), 10, 500, MUTED);
-    if (!card.complete) line(text.partial, 20, HEIGHT - 20, 10, 600, '#ecd0fe');
+    rule(height - (card.complete ? 38 : 50));
+    line(repositoryCount > 0 && !tracked ? text.sparkSource : text.source, 20, height - (card.complete ? 17 : 33), 10, 500, MUTED);
+    if (!card.complete) line(text.partial, 20, height - 16, 10, 600, '#ecd0fe');
   });
 
   return png();
 }
+
+
 
 export async function renderHuggingFacePng(spark: SparkEcosystemData, text: CardLabels, title: string, brandName: string, locale: string) {
   const hf = sparkText(locale);

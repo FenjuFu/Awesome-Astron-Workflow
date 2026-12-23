@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildContributorRecap, defaultRecapArt } from '../../src/utils/contributorRecap.ts';
+import { buildContributorRecap, defaultRecapArt, recapEdition, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
+import { contributorLogin, isContributorLogin, profileHandle } from '../../src/utils/githubUsername.ts';
 
 const empty = {
   counts: { commit: 0, pr: 0, issue: 0 }, total: 0, activeDays: 0, longestStreak: 0, repoCount: 0,
@@ -59,4 +60,53 @@ test('each of the six contribution styles resolves to its own Spark illustration
     assert.equal(recap.persona.kind, kind);
     assert.equal(recap.art, '/recap-personas/' + kind + '.webp');
   }
+});
+
+const tracked = {
+  counts: { commit: 0, pr: 0, issue: 0 }, total: 0, activeDays: 0, longestStreak: 0,
+  repoCount: 0, topRepos: [], collaborators: { top: [] }, complete: true,
+};
+
+const repo = 'a-ghorbani/pocketpal-device-rules';
+const projectUrl = 'https://github.com/' + repo;
+const record = (number, date) => ({
+  number, title: 'Spark device rule update', url: projectUrl + '/pull/' + number,
+  date, models: ['Spark-X2.5-4B'], mode: 'device_rules',
+});
+const deviceProject = {
+  repository: repo, url: projectUrl, model: 'Spark-X2.5-4B', mode: 'device_rules',
+  verifiedOn: '2026-12-23', evidence: projectUrl + '/pull/9', kind: 'owner',
+  contributions: [record(12, '2026-11-24'), record(10, '2026-11-04'), record(9, '2026-09-24')],
+};
+
+test('verified device PRs drive the project-only persona, evidence and monthly counts', () => {
+  const recap = buildContributorRecap(tracked, null, 'en-US', [deviceProject]);
+  assert.equal(recap.persona.name, 'On-Device Matchmaker');
+  assert.match(recap.persona.evidence, /3 merged Spark PRs/);
+  assert.ok(recap.keywords.includes('Device Recommendations'));
+  assert.equal(recap.projectProgress.repositoryCount, 1);
+  assert.deepEqual(sparkProjectMonths(recap.projectProgress.records), [
+    { month: '2026-09', count: 1 }, { month: '2026-11', count: 2 },
+  ]);
+  assert.equal(buildContributorRecap(tracked, null, 'zh-CN', [deviceProject]).persona.name, '端侧配机主理人');
+});
+
+test('manually verified projects and small contributions are recognized without inventing PR counts', () => {
+  const project = { ...deviceProject, mode: 'cloud', contributions: undefined };
+  const recap = buildContributorRecap(tracked, null, 'en-US', [project]);
+  assert.equal(recap.persona.name, 'In My Integration Era');
+  assert.equal(recap.projectProgress.records.length, 0);
+  assert.match(recap.persona.evidence, /1 verified Spark integration/);
+  assert.equal(buildContributorRecap(tracked, null, 'en-US').persona, null);
+
+  const onePr = { ...tracked, counts: { commit: 0, pr: 1, issue: 0 }, total: 1, repoCount: 1 };
+  assert.match(buildContributorRecap(onePr, null, 'en-US').persona.evidence, /1 contribution across 1 tracked repository/);
+});
+
+test('profile URLs resolve to platform usernames and year captions wrap consistently', () => {
+  assert.equal(contributorLogin('https://github.com/A-Ghorbani/'), 'a-ghorbani');
+  assert.equal(profileHandle('https://huggingface.co/AlekseyCalvin', 'huggingface.co'), 'AlekseyCalvin');
+  assert.equal(isContributorLogin(contributorLogin('https://github.com/owner/repo')), false);
+  assert.equal(isContributorLogin(contributorLogin('https://huggingface.co/a-ghorbani')), false);
+  assert.deepEqual(recapEdition('2026 年度回顾', true, 'zh-CN'), ['2026', '年度回顾']);
 });

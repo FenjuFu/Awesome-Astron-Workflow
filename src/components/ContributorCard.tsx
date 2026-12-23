@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
-import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
+import { buildContributorRecap, defaultRecapArt, recapEdition, sparkProjectMonths } from '../utils/contributorRecap';
 import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { sparkProjectEndpoint, type VerifiedSparkProject } from '../utils/sparkProjects';
 import './ContributorCard.css';
@@ -56,10 +56,12 @@ const labels = {
     copyError: 'Copy the selected link', loading: 'Gathering public GitHub activity…',
     missing: 'GitHub user not found.', unavailable: 'GitHub data is temporarily unavailable. Try again.',
     retry: 'Retry', invalid: 'Choose a valid start and end date.', summary: 'Contribution journey',
-    total: 'Public contributions', active: 'Active days', streak: 'Best streak', repos: 'Repositories',
+    total: 'Tracked GitHub contributions', active: 'Active days', streak: 'Best streak', repos: 'Tracked repositories',
     journey: 'Activity over time', highlights: 'First & latest contributions', projects: 'Top repositories',
-    collaborators: 'Top 3 collaborators', empty: 'No public contributions in this period.',
+    collaborators: 'Top 3 collaborators', empty: 'No contributions found for this recap period.',
     emptyCollaborators: 'No direct collaborators found in the available Galaxy records.',
+    sparkSource: 'Source: verified Spark projects and public contributions.',
+    tryAll: 'Try All Time for a wider view.',
     partial: 'GitHub returned partial results. These figures cover the records retrieved.',
     source: 'Source: public GitHub activity in the DevStats repository set.',
     dates: 'Dates in UTC', scope: (count: number) => count + ' repositories tracked',
@@ -81,10 +83,12 @@ const labels = {
     copyError: '请复制已选中的链接', loading: '正在读取 GitHub 公开贡献…',
     missing: '未找到该 GitHub 用户。', unavailable: '暂时无法获取 GitHub 数据，请重试。',
     retry: '重试', invalid: '请选择有效的起止日期。', summary: '贡献旅程',
-    total: '公开贡献', active: '活跃天数', streak: '最长连续天数', repos: '参与仓库',
+    total: '追踪仓库 GitHub 贡献', active: '活跃天数', streak: '最长连续天数', repos: '参与追踪仓库',
     journey: '贡献节奏', highlights: '首条与最近贡献', projects: '贡献最多的仓库',
-    collaborators: 'Top 3 协作者', empty: '这个时间段没有公开贡献。',
+    collaborators: 'Top 3 协作者', empty: '这段时间暂无可展示的回顾记录。',
     emptyCollaborators: '现有 Galaxy 公开账本中未找到直接协作者。',
+    sparkSource: '数据来自已核验的 Spark 项目和公开贡献记录。',
+    tryAll: '可切换到 ALL TIME 查看更早的记录。',
     partial: 'GitHub 返回的数据不完整，图表仅统计已取得的记录。',
     source: '数据来自 DevStats 统计范围内的 GitHub 公开贡献。',
     dates: '日期按 UTC', scope: (count: number) => '统计范围 ' + count + ' 个仓库',
@@ -163,6 +167,31 @@ function RecapKeywords({ recap, year }: { recap: Recap; year: boolean }) {
   </section>;
 }
 
+function SparkProgress({ recap, locale, showChart }: { recap: Recap; locale: string; showChart: boolean }) {
+  const { records, repositoryCount } = recap.projectProgress;
+  if (!repositoryCount) return null;
+  const months = showChart ? sparkProjectMonths(records) : [];
+  const peak = Math.max(1, ...months.map(({ count }) => count));
+  const date = new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit', timeZone: 'UTC' });
+  const number = new Intl.NumberFormat(locale);
+  return <section className="cc-spark-progress" aria-label={recap.labels.sparkProjects}>
+    <dl className="cc-metrics">
+      {records.length > 0 && <div><dt>{recap.labels.mergedSparkPrs}</dt><dd>{number.format(records.length)}</dd></div>}
+      <div><dt>{recap.labels.sparkProjects}</dt><dd>{number.format(repositoryCount)}</dd></div>
+    </dl>
+    {months.length > 0 && <div className="cc-project-rhythm">
+      <h4>{recap.labels.sparkActivity}</h4>
+      <ul>
+        {months.map(({ month, count }) => <li key={month}>
+          <time dateTime={month}>{date.format(new Date(month + '-01T00:00:00Z'))}</time>
+          <span className="cc-project-bar" aria-hidden="true"><i style={{ width: (100 * count / peak) + '%' }} /></span>
+          <strong>{number.format(count)}</strong>
+        </li>)}
+      </ul>
+    </div>}
+  </section>;
+}
+
 function CardFaces({ card, period, locale, text, spark, projects, projectsPartial, projectsLoading, brand }: {
   card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null;
   projects: VerifiedSparkProject[]; projectsPartial: boolean; projectsLoading: boolean; brand: string;
@@ -170,7 +199,10 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
   const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
   const format = new Intl.NumberFormat(locale);
-  const recap = buildContributorRecap(card, spark, locale);
+  const recap = buildContributorRecap(card, spark, locale, projects);
+  const tracked = card.total > 0;
+  const projectsOnly = !tracked && projects.length > 0;
+  const verifiedProjects = <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} partial={projectsPartial} loading={projectsLoading} />;
   const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
   const milestones = [card.first, card.latest].filter((item): item is Activity => Boolean(item));
   return (
@@ -183,7 +215,7 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
           }} />
           <div className="cc-hero-text">
             <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
-            <div className="cc-edition">{title}</div>
+            <div className="cc-edition">{recapEdition(title, period === '2026', locale).map((line) => <span key={line}>{line}</span>)}</div>
           </div>
           <div className="cc-identity">
             <div className="cc-avatar" aria-hidden="true">
@@ -200,16 +232,18 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
         <div className="cc-front-body">
           <p className="cc-period-caption">{text.time(card.from, card.to)} · {text.dates}</p>
           <RecapSummary recap={recap} />
-          <dl className="cc-metrics">
+          {projectsOnly && <SparkProgress recap={recap} locale={locale} showChart />}
+          {tracked && <dl className="cc-metrics">
             {metrics.map(([label, count]) => (
               <div key={label}><dt>{label}</dt><dd>{format.format(count)}</dd></div>
             ))}
-          </dl>
-          {card.total > 0
-            ? <JourneyChart chart={card.chart} text={text} locale={locale} />
-            : <p className="cc-empty">{text.empty}</p>}
+          </dl>}
+          {tracked && <JourneyChart chart={card.chart} text={text} locale={locale} />}
+          {tracked && <SparkProgress recap={recap} locale={locale} showChart={false} />}
+          {!tracked && !projects.length && !spark && !recap.persona && !projectsLoading && !projectsPartial && card.complete &&
+            <p className="cc-empty cc-empty-summary">{text.empty} {period !== 'all' && text.tryAll}</p>}
           {spark && <SparkEcosystemSignals data={spark} locale={locale} />}
-          <footer className="cc-footer">{text.scope(card.scopeCount)} · awesome-astron-workflow.dev</footer>
+          <footer className="cc-footer">{tracked ? text.scope(card.scopeCount) + ' · ' : ''}awesome-astron-workflow.dev</footer>
         </div>
       </article>
 
@@ -218,25 +252,25 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
           <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
           <span>@{card.profile.login}</span>
         </div>
-        <section className="cc-breakdown">
+        {tracked && <section className="cc-breakdown">
           <div className="cc-mix" aria-hidden="true">
             {kinds.map((kind) => card.counts[kind] > 0 && <i data-kind={kind} style={{ flexGrow: card.counts[kind] }} key={kind} />)}
           </div>
           <div className="cc-legend">
             {kinds.map((kind) => <div key={kind}><i data-kind={kind} /><span>{text[kind]}</span><strong>{format.format(card.counts[kind])}</strong></div>)}
           </div>
-        </section>
-        <section className="cc-section">
+        </section>}
+        {milestones.length > 0 && <section className="cc-section">
           <h4>{text.highlights}</h4>
-          {milestones.length ? <ul className="cc-timeline">
+          <ul className="cc-timeline">
             {milestones.map((item) => <li key={item.url}>
               <a href={item.url} target="_blank" rel="noreferrer">
                 <span className="cc-row-sub"><time>{item.date}</time> · {item.repo}</span>
                 <span className="cc-row-title">{item.title || text[item.kind]} <ArrowUpRight size={11} /></span>
               </a>
             </li>)}
-          </ul> : <p className="cc-empty">{text.empty}</p>}
-        </section>
+          </ul>
+        </section>}
         {card.topRepos.length > 0 && <section className="cc-section">
           <h4>{text.projects}</h4>
           <ul className="cc-repos">
@@ -249,7 +283,7 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
             ))}
           </ul>
         </section>}
-        <section className="cc-section cc-collaborators">
+        {(tracked || card.collaborators.top.length > 0) && <section className="cc-section cc-collaborators">
           <h4>{text.collaborators}</h4>
           {card.collaborators.top.length ? <ol>
             {card.collaborators.top.map(({ login, threads, score }, index) => (
@@ -273,12 +307,13 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
               </a>)}
             </div>)}
           </details>}
-        </section>
+        </section>}
+        {projectsOnly && verifiedProjects}
         <RecapKeywords recap={recap} year={period === '2026'} />
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
-        <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} partial={projectsPartial} loading={projectsLoading} />
+        {!projectsOnly && verifiedProjects}
         <footer className="cc-footer">
-          {text.source}
+          {projectsOnly ? text.sparkSource : text.source}
           {!card.complete && <><br />{text.partial}</>}
         </footer>
       </article>
@@ -306,7 +341,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
         }} />
         <div className="cc-hero-text">
           <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
-          <div className="cc-edition">{title}</div>
+          <div className="cc-edition">{recapEdition(title, title === text.year, locale).map((line) => <span key={line}>{line}</span>)}</div>
         </div>
         <div className="cc-identity">
           <div className="cc-avatar" aria-hidden="true">
@@ -459,6 +494,7 @@ function CardDialog({ login }: { login: string }) {
     ? (hasSpark ? 'Astron & Spark DevStats' : 'Astron DevStats')
     : (hasSpark ? 'Spark DevStats' : 'DevStats');
   const canSave = hfOnly ? Boolean(spark) : Boolean(card && projectsReady && (!hfLogin || spark));
+  const canShare = Boolean((hfOnly ? spark : card) && (!hfLogin || spark));
   const title = period === '2026' ? text.year : period === 'all' ? text.all : hfOnly ? hfText.cardTitle : text.summary;
   const validDraft = draftFrom && draftTo && draftFrom <= draftTo && draftTo <= utcToday();
   const [choosingCustom, setChoosingCustom] = useState(period === 'custom');
@@ -571,9 +607,22 @@ function CardDialog({ login }: { login: string }) {
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
+  function shareLink() {
+    const address = new URL(window.location.pathname, window.location.origin);
+    if (login) address.searchParams.set('contributor', login);
+    if (hfLogin) address.searchParams.set('hf', spark?.login || hfLogin);
+    if (period !== '2026') address.searchParams.set('period', period);
+    if (period === 'custom') {
+      address.searchParams.set('from', from);
+      address.searchParams.set('to', to);
+    }
+    return address.href;
+  }
+
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareLink());
+      setShowShare(false);
       setNotice(text.copied);
     } catch {
       setShowShare(true);
@@ -616,7 +665,7 @@ function CardDialog({ login }: { login: string }) {
             <button type="button" aria-pressed={choosingCustom} onClick={() => setChoosingCustom(true)}><CalendarDays size={14} />{text.custom}</button>
           </div>
           <div className="cc-actions">
-            <button type="button" onClick={copyLink} disabled={hfOnly ? !spark : !card}><Link2 size={16} />{text.copy}</button>
+            <button type="button" onClick={copyLink} disabled={!canShare}><Link2 size={16} />{text.copy}</button>
             <button type="button" className="cc-save" onClick={save} disabled={!canSave || saving}>
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving ? text.saving : text.save}
             </button>
@@ -642,7 +691,7 @@ function CardDialog({ login }: { login: string }) {
         )}
         {!hfOnly && <SparkProjectSubmission login={login} zh={locale === 'zh-CN'} initiallyOpen={params.get('addSpark') === '1'}
           onVerified={() => setProjectRevision((value) => value + 1)} />}
-        {showShare && <input ref={shareRef} aria-label={text.copy} className="cc-share-input" value={window.location.href} readOnly />}
+        {showShare && <input ref={shareRef} aria-label={text.copy} className="cc-share-input" value={shareLink()} readOnly />}
         {notice && <p className="cc-notice" role="status">{notice}</p>}
         {!hfOnly && !card && !error && <div className="cc-feedback" role="status"><Loader2 size={20} className="animate-spin" />{text.loading}</div>}
         {error && <div className="cc-feedback" role="alert">{text[error]}
