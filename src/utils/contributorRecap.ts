@@ -229,3 +229,10 @@ export function sparkProjectMonths(records: ReturnType<typeof sparkProjectProgre
 export function recapEdition(title: string, year: boolean, locale: string) {
   return year ? (locale === 'zh-CN' ? ['2026', '年度回顾'] : ['2026 in', 'review']) : [title];
 }
+
+export function recapInitials(name: string, login: string) {
+  const words = (name.trim() || login).split(/[\s._-]+/).filter(Boolean);
+  const first = Array.from(words[0] ?? login);
+  const initials = words.length > 1 ? first[0] + Array.from(words.at(-1)!)[0] : first.slice(0, 2).join('');
+  return initials.toUpperCase();
+}

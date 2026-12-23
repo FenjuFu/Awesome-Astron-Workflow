@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
-import { buildContributorRecap, defaultRecapArt, recapEdition, sparkProjectMonths } from '../utils/contributorRecap';
+import { buildContributorRecap, recapEdition, recapInitials, sparkProjectMonths } from '../utils/contributorRecap';
 import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { sparkProjectEndpoint, type VerifiedSparkProject } from '../utils/sparkProjects';
 import './ContributorCard.css';
@@ -140,6 +140,20 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
 
 type Recap = ReturnType<typeof buildContributorRecap>;
 
+function CardArtwork({ src }: { src: string }) {
+  const [failed, setFailed] = useState('');
+  return failed === src ? null : <img className="cc-art" src={src} alt="" decoding="async" fetchPriority="high"
+    onError={() => setFailed(src)} />;
+}
+
+function CardAvatar({ login, name, src, crossOrigin }: { login: string; name: string; src?: string | null; crossOrigin?: 'anonymous' }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  return <div className="cc-avatar" aria-hidden="true">
+    <strong>{recapInitials(name, login)}</strong>
+    {src && failed !== src && <img src={src} crossOrigin={crossOrigin} alt="" decoding="async" onError={() => setFailed(src)} />}
+  </div>;
+}
+
 function RecapSummary({ recap }: { recap: Recap }) {
   if (!recap.persona && !recap.traits.length) return null;
   return <section className="cc-recap" aria-label={recap.labels.persona}>
@@ -196,7 +210,6 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
   card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null;
   projects: VerifiedSparkProject[]; projectsPartial: boolean; projectsLoading: boolean; brand: string;
 }) {
-  const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
   const format = new Intl.NumberFormat(locale);
   const recap = buildContributorRecap(card, spark, locale, projects);
@@ -209,20 +222,13 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
     <>
       <article className="cc-face cc-front" aria-label={text.summary}>
         <div className="cc-front-hero">
-          <img className="cc-art" src={recap.art} alt="" onError={(event) => {
-            const image = event.currentTarget;
-            if (image.getAttribute('src') !== defaultRecapArt) image.src = defaultRecapArt;
-          }} />
+          <CardArtwork src={recap.art} />
           <div className="cc-hero-text">
             <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
             <div className="cc-edition">{recapEdition(title, period === '2026', locale).map((line) => <span key={line}>{line}</span>)}</div>
           </div>
           <div className="cc-identity">
-            <div className="cc-avatar" aria-hidden="true">
-              {card.profile.avatar && badAvatar !== card.profile.avatar
-                ? <img src={card.profile.avatar} crossOrigin="anonymous" alt="" onError={() => setBadAvatar(card.profile.avatar)} />
-                : card.profile.login.slice(0, 2).toUpperCase()}
-            </div>
+            <CardAvatar login={card.profile.login} name={card.profile.name} src={card.profile.avatar} crossOrigin="anonymous" />
             <div>
               <h3 title={card.profile.name}>{card.profile.name}</h3>
               <span>@{card.profile.login}</span>
@@ -326,7 +332,6 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
 }) {
   const hf = sparkText(locale);
   const recap = buildContributorRecap(null, spark, locale);
-  const [badAvatar, setBadAvatar] = useState<string | null>(null);
   const profile = 'https://huggingface.co/' + encodeURIComponent(spark.login);
   const available = spark.discussion.count !== null;
   const discussionBreakdown = [
@@ -336,19 +341,13 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
   return <>
     <article className="cc-face cc-front" aria-label={hf.cardTitle}>
       <div className="cc-front-hero">
-        <img className="cc-art" src={recap.art} alt="" onError={(event) => {
-          if (event.currentTarget.getAttribute('src') !== defaultRecapArt) event.currentTarget.src = defaultRecapArt;
-        }} />
+        <CardArtwork src={recap.art} />
         <div className="cc-hero-text">
           <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
           <div className="cc-edition">{recapEdition(title, title === text.year, locale).map((line) => <span key={line}>{line}</span>)}</div>
         </div>
         <div className="cc-identity">
-          <div className="cc-avatar" aria-hidden="true">
-            {spark.avatar && spark.avatar !== badAvatar
-              ? <img src={spark.avatar} alt="" onError={() => setBadAvatar(spark.avatar)} />
-              : spark.login.slice(0, 2).toUpperCase()}
-          </div>
+          <CardAvatar login={spark.login} name={spark.name || spark.login} src={spark.avatar} />
           <div>
             <h3>{spark.name || spark.login}</h3>
             <span><a href={profile} target="_blank" rel="noreferrer">Hugging Face @{spark.login}</a></span>

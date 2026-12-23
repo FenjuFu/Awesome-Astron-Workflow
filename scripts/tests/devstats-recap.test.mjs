@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildContributorRecap, defaultRecapArt, recapEdition, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
+import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
 import { contributorLogin, isContributorLogin, profileHandle } from '../../src/utils/githubUsername.ts';
 
 const empty = {
@@ -109,4 +109,10 @@ test('profile URLs resolve to platform usernames and year captions wrap consiste
   assert.equal(isContributorLogin(contributorLogin('https://github.com/owner/repo')), false);
   assert.equal(isContributorLogin(contributorLogin('https://huggingface.co/a-ghorbani')), false);
   assert.deepEqual(recapEdition('2026 年度回顾', true, 'zh-CN'), ['2026', '年度回顾']);
+});
+
+test('profile placeholders use display name initials or the username while photos load', () => {
+  assert.equal(recapInitials('Asghar Ghorbani', 'a-ghorbani'), 'AG');
+  assert.equal(recapInitials('', 'a-ghorbani'), 'AG');
+  assert.equal(recapInitials('小火苗', 'spark'), '小火');
 });
