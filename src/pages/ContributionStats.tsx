@@ -87,20 +87,18 @@ const ContributionStats: React.FC = () => {
               {t('nav.devStats')}
             </h1>
           </div>
-          <section ref={entry} aria-labelledby="contribution-card-entry" className="relative isolate mb-6 scroll-mt-24 overflow-hidden rounded-2xl border border-violet-300 bg-[#271540] p-5 text-white shadow-sm sm:p-7">
-            <img src="/devstats-spark-journey.webp" alt="" aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 -z-20 hidden h-full w-1/2 select-none object-cover object-right md:block" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#271540] via-[#271540]/95 to-[#271540]/45" />
+          <section ref={entry} aria-labelledby="contribution-card-entry" className="cc-card-entry relative isolate mb-6 scroll-mt-24 overflow-hidden p-5 sm:p-7">
+            <div className="cc-entry-art" aria-hidden="true"><img src="/devstats-spark-journey.webp" alt="" /></div>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-300/20 text-violet-100">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[#bfa4c8] bg-[#e9d9ee] text-[#654780] shadow-sm">
                   <IdCard size={23} aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 id="contribution-card-entry" className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                  <h2 id="contribution-card-entry" className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
                     {zh ? '2026 开源贡献回顾' : '2026 Open Source Recap'}
                   </h2>
-                  <p className="mt-1 max-w-xl text-sm text-violet-100">
+                  <p className="mt-1 max-w-xl text-sm text-[#654e62]">
                     {zh ? '填写一个账号即可查看回顾，也可同时填写 GitHub 和 Hugging Face，生成双平台卡片。' : 'Use one account for a personal recap, or enter both for a combined GitHub and Hugging Face card.'}
                   </p>
                 </div>
@@ -121,7 +119,7 @@ const ContributionStats: React.FC = () => {
               const matchesRecent = login === recentGitHub && hfLogin.toLowerCase() === recentHf.toLowerCase();
               openCard(matchesRecent ? recent : next.toString());
             }}>
-              <label className="block min-w-0 flex-1 text-sm font-medium text-violet-100">
+              <label className="block min-w-0 flex-1 text-sm font-medium text-[#654e62]">
                 GitHub <span className="sr-only">{zh ? '用户名' : 'username'}</span>
                 <span className="relative mt-1 block">
                   <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-500" aria-hidden="true" />
@@ -130,7 +128,7 @@ const ContributionStats: React.FC = () => {
                     className="w-full rounded-lg border border-violet-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-100" />
                 </span>
               </label>
-              <label className="block min-w-0 flex-1 text-sm font-medium text-violet-100">
+              <label className="block min-w-0 flex-1 text-sm font-medium text-[#654e62]">
                 Hugging Face <span className="sr-only">{zh ? '用户名' : 'username'}</span>
                 <span className="relative mt-1 block">
                   <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-500" aria-hidden="true" />
@@ -140,12 +138,12 @@ const ContributionStats: React.FC = () => {
                 </span>
               </label>
               <button type="submit" disabled={!canOpen}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-violet-200 px-4 py-2.5 text-sm font-bold text-violet-950 transition hover:bg-violet-100 disabled:opacity-60">
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#654780] px-4 py-2.5 text-sm font-bold text-[#fff6e8] shadow-sm transition hover:bg-[#52366b] disabled:opacity-60">
                 {zh ? '查看贡献回顾' : 'View contribution recap'} <ArrowUpRight size={16} aria-hidden="true" />
               </button>
             </form>
             {((search.trim() && !validGitHub) || (hfSearch.trim() && !validHf)) &&
-              <p className="mt-2 text-sm text-violet-100" role="status">
+              <p className="mt-2 text-sm text-[#654e62]" role="status">
                 {zh ? '请输入有效的用户名，或粘贴对应平台的个人主页链接。' : 'Enter a valid username or paste a profile link for the selected platform.'}
               </p>}
           </section>
