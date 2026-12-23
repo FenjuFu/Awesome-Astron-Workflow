@@ -55,8 +55,8 @@ export function devStatsLetterMessages(evidence, language) {
   const zh = language !== 'en';
   return [
     { role: 'system', content: zh
-      ? `${chineseInstructions} 用一封短笺讲清最值得说的话。有一项具体案例时，通常 150–220 字就够。`
-      : `${englishInstructions} Keep the note compact. When there is one concrete case, about 80–130 words is usually enough.` },
+      ? `${chineseInstructions} 页面会加上称呼与落款，你只写这两者之间的正文。用一封短笺讲清最值得说的话。有一项具体案例时，通常 150–220 字就够。`
+      : `${englishInstructions} The page adds the greeting and signature. Write only the body between them. Keep the note compact. When there is one concrete case, about 80–130 words is usually enough.` },
     { role: 'user', content: (zh ? chineseRequest : englishRequest) + '\n\n' +
       (zh ? '2026 年公开贡献记录（JSON）：\n' : 'Public 2026 contribution evidence (JSON):\n') + facts },
   ];

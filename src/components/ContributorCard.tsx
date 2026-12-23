@@ -151,8 +151,12 @@ type Recap = ReturnType<typeof buildContributorRecap>;
 
 function CardArtwork({ src }: { src: string }) {
   const [failed, setFailed] = useState('');
-  return failed === src ? null : <img className="cc-art" src={src} alt="" decoding="async" fetchPriority="high"
-    onError={() => setFailed(src)} />;
+  return <div className="cc-artwork" aria-hidden="true">
+    <div className="cc-art-frame">
+      {failed !== src && <img className="cc-art" src={src} alt="" decoding="async" fetchPriority="high" onError={() => setFailed(src)} />}
+    </div>
+    <span className="cc-paper-spark" />
+  </div>;
 }
 
 function CardAvatar({ login, name, src, crossOrigin }: { login: string; name: string; src?: string | null; crossOrigin?: 'anonymous' }) {
