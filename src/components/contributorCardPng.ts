@@ -1,6 +1,6 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
-import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths } from '../utils/contributorRecap';
+import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
 
 const WIDTH = 420;
@@ -12,6 +12,12 @@ const COLORS = { commit: '#a591ff', pr: '#dd8eef', issue: '#91dbc9' };
 const WHITE = '#fbf3ff';
 const MUTED = '#d0bae8';
 const FONT = 'system-ui, "Microsoft YaHei", sans-serif';
+
+function canvasPng(canvas: HTMLCanvasElement) {
+  return new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png');
+  });
+}
 
 function loadImage(url: string, timeout = 4500): Promise<HTMLImageElement | null> {
   if (!url) return Promise.resolve(null);
@@ -106,10 +112,82 @@ function createCardCanvas(height: number) {
     ctx.restore();
   }
 
-  const png = () => new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png');
+  return { ctx, painter, panel, png: () => canvasPng(canvas) };
+}
+
+export async function renderRecapPoster(poster: RecapPoster, locale: string) {
+  const [art, avatar] = await Promise.all([
+    loadImage(poster.art).then((image) => image ?? (poster.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
+    loadImage(poster.avatar || ''),
+  ]);
+  const width = 540;
+  const height = 720;
+  const canvas = document.createElement('canvas');
+  canvas.width = width * 2;
+  canvas.height = height * 2;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+  ctx.scale(2, 2);
+
+  const { rect, line, right, wrapped, cover } = makePainter(ctx);
+  const rim = ctx.createLinearGradient(0, 0, width, height);
+  rim.addColorStop(0, '#e6bcff');
+  rim.addColorStop(.26, '#7550af');
+  rim.addColorStop(.61, '#483068');
+  rim.addColorStop(1, '#be88df');
+  rect(0, 0, width, height, '#100b1c');
+  rect(11, 11, width - 22, height - 22, rim, 24);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(13, 13, width - 26, height - 26, 22);
+  ctx.clip();
+  rect(13, 13, width - 26, height - 26, '#211233');
+  if (art) cover(art, 13, 34, width - 26, 422, .18);
+  const shade = ctx.createLinearGradient(0, 268, 0, 468);
+  shade.addColorStop(0, '#21123300');
+  shade.addColorStop(.54, '#211233cc');
+  shade.addColorStop(1, '#211233');
+  rect(13, 268, width - 26, 200, shade);
+  const header = ctx.createLinearGradient(0, 13, 0, 87);
+  header.addColorStop(0, '#160d27eb');
+  header.addColorStop(1, '#160d2700');
+  rect(13, 13, width - 26, 74, header);
+  line('✦  ' + poster.brand, 37, 51, 15, 780, WHITE, 305);
+  right(poster.label, 503, 51, 12, '#e9c8fa', 173);
+
+  rect(36, 400, 44, 44, '#d7a9f5', 12);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(38, 402, 40, 40, 10);
+  ctx.clip();
+  if (avatar) cover(avatar, 38, 402, 40, 40, .5);
+  else {
+    rect(38, 402, 40, 40, '#3c2855');
+    ctx.textAlign = 'center';
+    line(recapInitials(poster.name, poster.login), 58, 428, 13, 820, WHITE, 30);
+    ctx.textAlign = 'left';
+  }
+  ctx.restore();
+  line(poster.name, 91, 419, 18, 770, WHITE, 400);
+  line('@' + poster.login, 91, 438, 12, 580, MUTED, 400);
+  line(poster.role, 36, 493, 36, 880, '#fcf0ff', 468);
+  wrapped(poster.evidence, 37, 522, 465, 14, '#e0c9ed');
+
+  const gap = 8;
+  const tile = (468 - gap * (poster.metrics.length - 1)) / Math.max(1, poster.metrics.length);
+  const format = new Intl.NumberFormat(locale);
+  poster.metrics.forEach(({ label, value }, index) => {
+    const x = 36 + index * (tile + gap);
+    rect(x, 573, tile, 73, '#674988', 11);
+    rect(x + 1, 574, tile - 2, 71, '#34214c', 10);
+    line(format.format(value), x + 10, 606, 25, 840, '#f2c6ff', tile - 20);
+    wrapped(label, x + 10, 626, tile - 20, 9, '#ebd6f7');
   });
-  return { ctx, painter, panel, png };
+  rect(36, 668, 468, 1, '#6a4a88');
+  line(poster.date, 37, 689, 10, 550, MUTED, 299);
+  right('awesome-astron-workflow.dev', 503, 689, 10, MUTED, 163);
+  ctx.restore();
+  return canvasPng(canvas);
 }
 
 function drawCardHero(

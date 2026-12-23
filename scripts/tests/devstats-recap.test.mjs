@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
+import { buildContributorRecap, defaultRecapArt, recapEdition, recapHighlights, recapInitials, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
 import { contributorLogin, isContributorLogin, profileHandle } from '../../src/utils/githubUsername.ts';
 
 const empty = {
@@ -115,4 +115,21 @@ test('profile placeholders use display name initials or the username while photo
   assert.equal(recapInitials('Asghar Ghorbani', 'a-ghorbani'), 'AG');
   assert.equal(recapInitials('', 'a-ghorbani'), 'AG');
   assert.equal(recapInitials('小火苗', 'spark'), '小火');
+});
+
+test('portrait highlights show measured contributions from each active source', () => {
+  const external = buildContributorRecap(empty, null, 'en-US', [deviceProject]);
+  assert.deepEqual(recapHighlights(empty, null, external, 'en-US'), [
+    { label: 'Merged Spark PRs', value: 3 }, { label: 'Verified Spark projects', value: 1 },
+  ]);
+  const spark = {
+    login: 'Example', projects: { count: 15, items: [] }, discussion: { count: 0 },
+    likes: { count: null }, repositoryActivity: { count: 0 },
+  };
+  const combined = buildContributorRecap(annual, spark, 'en-US', [deviceProject]);
+  assert.deepEqual(recapHighlights(annual, spark, combined, 'en-US'), [
+    { label: 'Tracked GitHub contributions', value: 931 },
+    { label: 'Merged Spark PRs', value: 3 },
+    { label: 'HF derivative projects', value: 15 },
+  ]);
 });

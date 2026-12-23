@@ -18,7 +18,7 @@
 .cc-dialog-head { position: sticky; z-index: 2; top: 0; margin-bottom: 12px; padding: 7px 0 10px; background: #181124; }
 .cc-dialog-login { color: #c6aaff; font-size: 12px; font-weight: 650; }
 .cc-dialog-head h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; font-weight: 750; }
-.cc-close, .cc-controls button, .cc-dates button, .cc-feedback button, .cc-card-accounts button, .cc-hf-status button {
+.cc-close, .cc-controls button, .cc-dates button, .cc-feedback button, .cc-card-accounts button, .cc-hf-status button, .cc-story-actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -62,7 +62,44 @@
 .cc-hf-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; color: #e3c8ed; font-size: 12px; }
 .cc-notice { margin: 12px 0 0; color: #ead2fe; font-size: 13px; }
 .cc-feedback { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 190px; color: #d9c9ec; text-align: center; }
-.cc-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 17px; }
+.cc-story {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 15px;
+  padding: 23px;
+  overflow: hidden;
+  border: 1px solid #9a70c8;
+  border-radius: 21px;
+  background: url('/devstats-spark-journey.webp') right 30% / 66% auto no-repeat, radial-gradient(ellipse at 76% 35%, #603584, #1d132d 79%);
+}
+.cc-story .cc-art { inset: 0 0 0 34%; width: 66%; object-position: 57% 35%; }
+.cc-story::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #221433 6%, #24153be8 37%, #24143b16 76%), linear-gradient(0deg, #20132f 0%, transparent 58%);
+}
+.cc-story-main { display: flex; flex-direction: column; gap: 17px; min-width: 0; }
+.cc-story-identity { display: flex; gap: 9px; align-items: center; }
+.cc-story-identity strong, .cc-story-identity span { display: block; overflow-wrap: anywhere; }
+.cc-story-identity strong { font-size: 14px; font-weight: 770; }
+.cc-story-identity span, .cc-story-role > span { color: #e1bcfa; font-size: 11px; font-weight: 660; }
+.cc-story-identity small { display: block; color: #cdb8e2; font-size: 10px; }
+.cc-story-role h3 { margin: 3px 0 6px; font-size: clamp(25px, 4vw, 39px); line-height: 1.07; font-weight: 850; color: #fff4ff; text-wrap: balance; }
+.cc-story-role p { color: #f1def6; font-size: 13px; line-height: 1.45; }
+.cc-story-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); gap: 6px; }
+.cc-story-stats div { display: flex; flex-direction: column-reverse; padding: 7px 8px; border: 1px solid #9061a4; border-radius: 9px; background: #29183be8; }
+.cc-story-stats dt { color: #e4ceef; font-size: 10px; line-height: 1.15; }
+.cc-story-stats dd { color: #f1c8ff; font-size: 21px; line-height: 1.1; font-weight: 850; font-variant-numeric: tabular-nums; }
+.cc-story-actions { display: flex; flex-wrap: wrap; align-self: end; justify-content: flex-end; gap: 7px; }
+.cc-story-actions button { min-height: 42px; }
+.cc-story-actions .cc-save-poster { border-color: #dab2fa; background: #e8c5fb; color: #210f32; }
+.cc-story-actions p { flex-basis: 100%; color: #f0d9f8; font-size: 11px; text-align: right; }
+.cc-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 17px; scroll-margin-top: 78px; }
 .cc-face {
   --commit: #a591ff;
   --pr: #dd8eef;
@@ -253,4 +290,12 @@
   .cc-faces { grid-template-columns: minmax(0, 1fr); }
   .cc-edition { font-size: 27px; }
   .cc-front-hero { min-height: 232px; }
+  .cc-story { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 12px; background-position: center top, center; background-size: 100% auto, auto; }
+  .cc-story .cc-art { inset: 0 0 auto; width: 100%; height: 380px; object-position: 59% top; }
+  .cc-story::after { background: linear-gradient(180deg, #251638a8 0%, transparent 23%, #26183b24 43%, #211430 72%); }
+  .cc-story-main { min-height: 346px; gap: 12px; }
+  .cc-story-identity { margin-bottom: auto; }
+  .cc-story-role h3 { font-size: 29px; }
+  .cc-story-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cc-story-actions p { grid-column: 1 / -1; text-align: left; }
 }
