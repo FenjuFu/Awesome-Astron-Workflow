@@ -18,7 +18,7 @@
 .cc-dialog-head { margin-bottom: 17px; }
 .cc-dialog-login { color: #c6aaff; font-size: 12px; font-weight: 650; }
 .cc-dialog-head h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; font-weight: 750; }
-.cc-close, .cc-controls button, .cc-dates button, .cc-feedback button, .cc-hf-controls button, .cc-hf-status button {
+.cc-close, .cc-controls button, .cc-dates button, .cc-feedback button, .cc-card-accounts button, .cc-hf-status button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -41,7 +41,7 @@
 .cc-actions .cc-save { border-color: #c692fc; background: #c18efb; color: #160b25; }
 .cc-dates { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
 .cc-dates label { display: grid; gap: 4px; color: #d0bfe6; font-size: 12px; }
-.cc-dates input, .cc-share-input, .cc-hf-controls input {
+.cc-dates input, .cc-share-input, .cc-card-accounts input {
   min-width: 0;
   border: 1px solid #523d71;
   border-radius: 8px;
@@ -51,10 +51,14 @@
   font-size: 13px;
 }
 .cc-share-input { width: 100%; margin-top: 10px; }
-.cc-hf-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.cc-hf-controls label { display: grid; min-width: 0; gap: 4px; color: #d0bfe6; font-size: 12px; }
-.cc-hf-controls input { min-width: 110px; width: min(180px, 48vw); }
-.cc-hf-controls button { min-height: 36px; }
+.cc-card-accounts { min-width: 0; margin-top: 12px; }
+.cc-card-accounts legend { margin: 0 0 6px; color: #e8d9fa; font-size: 13px; font-weight: 700; }
+.cc-account-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 10px; }
+.cc-account-options form { display: flex; align-items: flex-end; gap: 6px; }
+.cc-account-options label { display: grid; flex: 1; min-width: 0; gap: 4px; color: #d0bfe6; font-size: 12px; }
+.cc-account-options input { width: 100%; min-height: 36px; }
+.cc-account-options button { min-height: 36px; padding-inline: 9px; }
+.cc-open-combined { justify-self: start; }
 .cc-hf-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; color: #e3c8ed; font-size: 12px; }
 .cc-notice { margin: 12px 0 0; color: #ead2fe; font-size: 13px; }
 .cc-feedback { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 190px; color: #d9c9ec; text-align: center; }
@@ -229,6 +233,7 @@
 @media (max-width: 680px) {
   .cc-dialog { border-radius: 16px; }
   .cc-dialog-content { padding: 14px; }
+  .cc-account-options { grid-template-columns: minmax(0, 1fr); }
   .cc-faces { grid-template-columns: minmax(0, 1fr); }
   .cc-edition { font-size: 27px; }
   .cc-front-hero { min-height: 232px; }
