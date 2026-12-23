@@ -55,8 +55,8 @@ export function devStatsLetterMessages(evidence, language) {
   const zh = language !== 'en';
   return [
     { role: 'system', content: zh
-      ? `${chineseInstructions} 介绍了社区衍生作品，只写整理或介绍，不写成亲自创建。页面会加上称呼与落款，你只写这两者之间的正文。最后一行是正文最后一句话。用一封短笺讲清最值得说的话。有一项具体案例时，通常 150–220 字就够。`
-      : `${englishInstructions} When someone features community derivatives, describe their coverage of the projects. Attribute creation only to the creator. The page adds the greeting and signature. End on the final sentence of the body. Keep the note compact. When there is one concrete case, about 80–130 words is usually enough.` },
+      ? `${chineseInstructions} 寄信人是 Spark & Astron Community。称读者为「你」，需要称呼寄信人时用「我们」或省略主语。聚焦读者做过的事，避免每段都以「我们」开头，也不要用单数「我」代表寄信人。介绍了社区衍生作品，只写整理或介绍，不写成亲自创建。页面会加上称呼与落款，你只写这两者之间的正文。最后一行是正文最后一句话。用一封短笺讲清最值得说的话。有一项具体案例时，通常 150–220 字就够。`
+      : `${englishInstructions} The sender is Spark & Astron Community. Address the reader as “you”. When referring to the sender, use “we”, “us”, or “our”, never a singular “I”, “me”, or “my” as the narrator. Keep most sentences centered on the reader’s choices so it feels like a personal letter. When someone features community derivatives, describe their coverage of the projects. Attribute creation only to the creator. The page adds the greeting and signature. End on the final sentence of the body. Keep the note compact. When there is one concrete case, about 80–130 words is usually enough.` },
     { role: 'user', content: (zh ? chineseRequest : englishRequest) + '\n\n' +
       (zh ? '2026 年公开贡献记录（JSON）：\n' : 'Public 2026 contribution evidence (JSON):\n') + facts },
   ];

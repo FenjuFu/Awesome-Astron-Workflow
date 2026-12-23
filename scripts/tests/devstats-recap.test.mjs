@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import test from 'node:test';
 import { buildContributorRecap, defaultRecapArt, recapEdition, recapHighlights, recapInitials, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
 import { contributorLogin, isContributorLogin, profileHandle } from '../../src/utils/githubUsername.ts';
@@ -46,20 +47,37 @@ test('public HF discussion gives a conversation trait without inventing derivati
   assert.match(recap.traits[2].evidence, /HF @OtherAuthor.*24/);
 });
 
-test('each of the six contribution styles resolves to its own Spark illustration', () => {
+test('all 16 contributor titles resolve to different, available papercraft illustrations in both languages', () => {
+  const hf = { login: 'Example', discussion: { count: 0 }, projects: { items: [] } };
+  const project = { repository: 'example/spark', model: 'Spark-X2.6-4B' };
+  const wiki = { category: { en: 'Agents and workflows', zh: '智能体与工作流' }, models: ['Spark-X2.6'] };
   const cases = [
-    [annual, null, 'collab'],
-    [{ ...empty, longestStreak: 14, activeDays: 27 }, null, 'streak'],
-    [{ ...empty, counts: { commit: 5, pr: 1, issue: 0 } }, null, 'builder'],
-    [{ ...empty, counts: { commit: 0, pr: 0, issue: 3 } }, null, 'issues'],
-    [{ ...empty, repoCount: 4, total: 4 }, null, 'explorer'],
-    [empty, { login: 'Example', discussion: { count: 0 }, projects: { items: [{ type: 'model' }] } }, 'modding'],
+    ['collab', annual, null],
+    ['streak', { ...empty, longestStreak: 14, activeDays: 27 }, null],
+    ['builder', { ...empty, counts: { commit: 5, pr: 1, issue: 0 } }, null],
+    ['issues', { ...empty, counts: { commit: 0, pr: 0, issue: 3 } }, null],
+    ['explorer', { ...empty, repoCount: 4, total: 4 }, null],
+    ['modding', empty, { ...hf, projects: { items: [{ type: 'model' }] } }],
+    ['side-project', empty, { ...hf, projects: { items: [{ type: 'space' }] } }],
+    ['hub-maintainer', empty, { ...hf, repositoryActivity: { count: 2 } }],
+    ['threads', empty, { ...hf, discussion: { count: 2 } }],
+    ['bookmark', empty, { ...hf, likes: { count: 1 } }],
+    ['on-device', empty, null, [{ ...project, mode: 'device_rules' }]],
+    ['runtime', empty, null, [{ ...project, mode: 'runtime' }]],
+    ['integration', empty, null, [{ ...project, mode: 'cloud' }]],
+    ['wiki-case', empty, null, [], [wiki]],
+    ['small-pr', { ...empty, counts: { commit: 0, pr: 1, issue: 0 }, total: 1, repoCount: 1 }, null],
+    ['radar', { ...empty, counts: { commit: 0, pr: 0, issue: 1 }, total: 1, repoCount: 1 }, null],
   ];
-  for (const [card, spark, kind] of cases) {
-    const recap = buildContributorRecap(card, spark, 'zh-CN');
-    assert.equal(recap.persona.kind, kind);
-    assert.equal(recap.art, '/recap-personas/' + kind + '.webp');
+  for (const [key, card, spark, projects, wikiCases] of cases) {
+    const chinese = buildContributorRecap(card, spark, 'zh-CN', projects, wikiCases);
+    const english = buildContributorRecap(card, spark, 'en-US', projects, wikiCases);
+    assert.ok(chinese.persona?.name && english.persona?.name, key);
+    assert.equal(chinese.art, '/recap-personas/papercraft/' + key + '.webp');
+    assert.equal(english.art, chinese.art);
   }
+  const assets = readdirSync(new URL('../../public/recap-personas/papercraft/', import.meta.url));
+  assert.deepEqual(assets.sort(), cases.map(([key]) => key + '.webp').sort());
 });
 
 const tracked = {

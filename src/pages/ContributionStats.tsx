@@ -8,6 +8,7 @@ import ContributorCard from '../components/ContributorCard';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { normalizeHfLogin, validHfLogin } from '../utils/sparkEcosystem';
+import { defaultRecapArt } from '../utils/contributorRecap';
 
 const recentCardKey = 'devstats.recent-card';
 const cardFields = ['contributor', 'period', 'from', 'to', 'hf'] as const;
@@ -88,7 +89,7 @@ const ContributionStats: React.FC = () => {
             </h1>
           </div>
           <section ref={entry} aria-labelledby="contribution-card-entry" className="cc-card-entry relative isolate mb-6 scroll-mt-24 overflow-hidden p-5 sm:p-7">
-            <div className="cc-entry-art" aria-hidden="true"><img src="/devstats-spark-journey.webp" alt="" /></div>
+            <div className="cc-entry-art" aria-hidden="true"><img src={defaultRecapArt} alt="" /></div>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[#bfa4c8] bg-[#e9d9ee] text-[#654780] shadow-sm">

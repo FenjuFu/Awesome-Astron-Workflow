@@ -5,7 +5,9 @@ import type { SparkWikiCase, VerifiedSparkProject } from './sparkProjects';
 type RecapInputs = Pick<CardData, 'counts' | 'total' | 'activeDays' | 'longestStreak' | 'repoCount' | 'topRepos' | 'collaborators' | 'complete'>;
 type Label = { name: string; evidence: string };
 type PersonaKind = 'collab' | 'streak' | 'builder' | 'issues' | 'explorer' | 'modding';
-type Persona = Label & { kind: PersonaKind };
+type PersonaArtwork = 'side-project' | 'hub-maintainer' | 'threads' | 'bookmark' | 'on-device'
+  | 'runtime' | 'integration' | 'wiki-case' | 'small-pr' | 'radar';
+type Persona = Label & { kind: PersonaKind; artwork?: PersonaArtwork };
 export type RecapPoster = {
   brand: string;
   label: string;
@@ -18,7 +20,8 @@ export type RecapPoster = {
   date: string;
   metrics: { label: string; value: number }[];
 };
-export const defaultRecapArt = '/devstats-spark-journey.webp';
+const recapArtwork = '/recap-personas/papercraft/';
+export const defaultRecapArt = recapArtwork + 'explorer.webp';
 const projectThemes: Record<string, readonly [english: string, chinese: string]> = {
   'iflytek/astron-agent': ['Agent orchestration', '智能体编排'],
   'iflytek/astron-rpa': ['Workflow automation', '流程自动化'],
@@ -185,34 +188,39 @@ export function buildContributorRecap(
   } else if (projectCount > 0) {
     persona = {
       kind: 'builder',
+      artwork: 'side-project',
       name: text('Side Quest Builder', '支线手搓派'),
       evidence: text('Published ' + number(projectCount) + ' Spark ecosystem projects.', '发布了 ' + number(projectCount) + ' 个 Spark 生态项目。'),
     };
   } else if (repositoryCommitCount > 0) {
     persona = {
       kind: 'streak',
+      artwork: 'hub-maintainer',
       name: text('Hub Maintainer Mode', '仓库维护进行时'),
       evidence: text('Contributed ' + number(repositoryCommitCount) + ' repository commits to XHToken.', '为 XHToken 提交了 ' + number(repositoryCommitCount) + ' 次仓库变更。'),
     };
   } else if (discussionCount > 0) {
     persona = {
       kind: 'issues',
+      artwork: 'threads',
       name: text('Thread Main Character', '模型评论区常驻'),
       evidence: text('Participated in ' + number(discussionCount) + ' model ecosystem threads.', '参与了 ' + number(discussionCount) + ' 个模型生态讨论主题。'),
     };
   } else if (likeCount > 0 && !repositoryCount && !wikiCaseCount) {
     persona = {
       kind: 'explorer',
+      artwork: 'bookmark',
       name: text('In My Bookmark Era', '收藏夹有点东西'),
       evidence: text('Left ' + number(likeCount) + ' public likes in the XHToken ecosystem.', '在 XHToken 生态留下了 ' + number(likeCount) + ' 个公开点赞。'),
     };
   } else if (repositoryCount > 0) {
     persona = deviceRules
-      ? { kind: 'modding', name: text('On-Device Matchmaker', '端侧配机主理人'), evidence: projectEvidence }
-      : { kind: 'builder', name: runtime ? text('Runtime Whisperer', '运行时调校派') : text('In My Integration Era', '接入手搓派'), evidence: projectEvidence };
+      ? { kind: 'modding', artwork: 'on-device', name: text('On-Device Matchmaker', '端侧配机主理人'), evidence: projectEvidence }
+      : { kind: 'builder', artwork: runtime ? 'runtime' : 'integration', name: runtime ? text('Runtime Whisperer', '运行时调校派') : text('In My Integration Era', '接入手搓派'), evidence: projectEvidence };
   } else if (wikiCaseCount > 0) {
     persona = {
       kind: 'builder',
+      artwork: 'wiki-case',
       name: text('Spark in the Wild', '星火实践派'),
       evidence: text(number(wikiCaseCount) + (wikiCaseCount === 1 ? ' application case in the Spark Wiki.' : ' application cases in the Spark Wiki.'),
         'Spark Wiki 收录了 ' + number(wikiCaseCount) + ' 项应用案例。'),
@@ -220,6 +228,7 @@ export function buildContributorRecap(
   } else if (card?.complete && card.total > 0) {
     persona = {
       kind: commit + pr > 0 ? 'builder' : 'issues',
+      artwork: commit + pr > 0 ? 'small-pr' : 'radar',
       name: commit + pr > 0 ? text('Small PR, Big Energy', '开源行动派') : text('Issue Radar', '议题雷达'),
       evidence: text(number(card.total) + (card.total === 1 ? ' contribution across ' : ' contributions across ') +
         number(card.repoCount) + (card.repoCount === 1 ? ' tracked repository.' : ' tracked repositories.'),
@@ -239,7 +248,7 @@ export function buildContributorRecap(
       wikiCases: text('Spark Wiki cases', 'Spark Wiki 案例'),
     },
     persona,
-    art: persona ? '/recap-personas/' + persona.kind + '.webp' : defaultRecapArt,
+    art: persona ? recapArtwork + (persona.artwork ?? persona.kind) + '.webp' : defaultRecapArt,
     traits: displayedTraits,
     keywords,
     projectProgress: { records, repositoryCount },
