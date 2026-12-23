@@ -29,7 +29,7 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
   const modelCount = spark?.projects.items.filter((item) => item.type === 'model').length ?? 0;
   const projectCount = spark?.projects.items.length ?? 0;
   const discussionCount = spark?.discussion.count ?? 0;
-  const modelCardCount = spark?.modelCards.count ?? 0;
+  const repositoryCommitCount = spark?.repositoryActivity.count ?? 0;
   const likeCount = spark?.likes.count ?? 0;
   const formatTags = [...new Set((spark?.projects.items ?? []).flatMap((item) => item.format ? [item.format.toUpperCase()] : []))];
   const shared = Math.max(0, ...(card?.collaborators.top ?? []).map((person) => person.repoCount));
@@ -45,7 +45,7 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
   const hfTags = [
     ...formatTags,
     ...(modelCount > 0 ? [text('Model derivatives', '模型衍生')] : projectCount > 0 ? [text('Spark integrations', 'Spark 接入')] : []),
-    ...(modelCardCount > 0 ? [text('Model cards', '模型卡片')] : []),
+    ...(repositoryCommitCount > 0 ? [text('Hub repository commits', 'HF 仓库提交')] : []),
     ...(discussionCount > 0 ? [text('Model discussions', '模型讨论')] : []),
     ...(likeCount > 0 ? [text('Model likes', '模型点赞')] : []),
   ];
@@ -88,10 +88,10 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       name: text('In the Model Threads', '模型讨论搭子'),
       evidence: text('HF @' + spark.login + ' · ' + number(discussionCount) + ' threads', 'HF @' + spark.login + ' · ' + number(discussionCount) + ' 个主题'),
     };
-  } else if (modelCardCount > 0) {
+  } else if (repositoryCommitCount > 0) {
     sparkTrait = {
-      name: text('README Regular', '模型卡维护'),
-      evidence: text(number(modelCardCount) + ' model card commits', number(modelCardCount) + ' 次模型卡片提交'),
+      name: text('Hub Commits', '仓库维护'),
+      evidence: text(number(repositoryCommitCount) + ' repository commits', number(repositoryCommitCount) + ' 次仓库提交'),
     };
   }
   const displayedTraits = [...traits.slice(0, sparkTrait ? 2 : 3), ...(sparkTrait ? [sparkTrait] : [])];
@@ -142,11 +142,11 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       name: text('Side Quest Builder', '支线手搓派'),
       evidence: text('Published ' + number(projectCount) + ' Spark ecosystem projects.', '发布了 ' + number(projectCount) + ' 个 Spark 生态项目。'),
     };
-  } else if (modelCardCount > 0) {
+  } else if (repositoryCommitCount > 0) {
     persona = {
       kind: 'streak',
-      name: text('Docs That Ship', '模型卡装修队'),
-      evidence: text('Contributed ' + number(modelCardCount) + ' model card commits to XHToken.', '为 XHToken 提交了 ' + number(modelCardCount) + ' 次模型卡片变更。'),
+      name: text('Hub Maintainer Mode', '仓库维护进行时'),
+      evidence: text('Contributed ' + number(repositoryCommitCount) + ' repository commits to XHToken.', '为 XHToken 提交了 ' + number(repositoryCommitCount) + ' 次仓库变更。'),
     };
   } else if (discussionCount > 0) {
     persona = {

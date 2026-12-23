@@ -1,5 +1,5 @@
 import { ArrowUpRight, Flame } from 'lucide-react';
-import { countLabel, modelCardCounts, modelDownloads, sparkHasGaps, sparkText, type ModelCardChange, type SparkEcosystemData, type SparkProject } from '../utils/sparkEcosystem';
+import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type RepositoryCommit, type SparkEcosystemData, type SparkProject } from '../utils/sparkEcosystem';
 
 type Props = { data: SparkEcosystemData; locale: string };
 
@@ -22,14 +22,14 @@ export function SparkEcosystemSignals({ data, locale, showIdentity = true }: Pro
         ))}
       </dl>
       <p className="cc-method">{text.coverage(data.scopeCount)} · {text.method}</p>
-      <section className="cc-model-card-summary">
-        <h4>{text.modelCards}</h4>
+      <section className="cc-hf-repo-summary">
+        <h4>{text.repositoryActivity}</h4>
         <dl className="cc-metrics">
-          {modelCardCounts(data, locale).map((signal) => <div key={signal.label}>
+          {repositoryCommitCounts(data, locale).map((signal) => <div key={signal.label}>
             <dt>{signal.label}</dt><dd>{countLabel(signal, locale)}</dd>
           </div>)}
         </dl>
-        <p className="cc-method">{text.cardCoverage(data.modelCards.covered, data.modelCards.scope)}</p>
+        <p className="cc-method">{text.repositoryCoverage(data.repositoryActivity.covered, data.repositoryActivity.scope)}</p>
       </section>
       {sparkHasGaps(data) && <p className="cc-method">{text.partial}</p>}
     </section>
@@ -54,7 +54,7 @@ function ProjectRows({ items, locale }: { items: SparkProject[]; locale: string 
   );
 }
 
-function ModelCardRows({ items, locale }: { items: ModelCardChange[]; locale: string }) {
+function RepositoryCommitRows({ items, locale }: { items: RepositoryCommit[]; locale: string }) {
   const text = sparkText(locale);
   return <ul className="cc-spark-rows">
     {items.map((item) => <li key={item.url}>
@@ -89,12 +89,12 @@ export function SparkEcosystemProjects({ data, locale, openDiscussions = false }
           </li>)}
         </ul>
       </details>}
-      {data.modelCards.items.length > 0 && <section className="cc-model-card-history">
-        <h4>{text.modelCardRecords}</h4>
-        <ModelCardRows items={data.modelCards.items.slice(0, 3)} locale={locale} />
-        {data.modelCards.items.length > 3 && <details>
-          <summary>{text.moreModelCards} ({data.modelCards.items.length})</summary>
-          <ModelCardRows items={data.modelCards.items.slice(3)} locale={locale} />
+      {data.repositoryActivity.items.length > 0 && <section className="cc-hf-repo-history">
+        <h4>{text.repositoryCommits}</h4>
+        <RepositoryCommitRows items={data.repositoryActivity.items.slice(0, 3)} locale={locale} />
+        {data.repositoryActivity.items.length > 3 && <details>
+          <summary>{text.moreRepositoryCommits} ({data.repositoryActivity.items.length})</summary>
+          <RepositoryCommitRows items={data.repositoryActivity.items.slice(3)} locale={locale} />
         </details>}
       </section>}
     </section>

@@ -69,10 +69,10 @@ export async function readModelCardHistory(fetcher, repo, signal) {
   };
 }
 
-export function summarizeModelCards(index, user, { from, to }) {
+export function summarizeHubCommits(index, user, { from, to }) {
   const items = index.items.filter(({ authors, date }) => authors.includes(user) && (!from || date >= from) && date <= to)
-    .map(({ repo, date, title, url, kind }) => ({ repo, date, title, url, kind }))
-    .sort((a, b) => b.date.localeCompare(a.date) || a.repo.localeCompare(b.repo));
+    .sort((a, b) => (b.timestamp ?? b.date).localeCompare(a.timestamp ?? a.date) || a.repo.localeCompare(b.repo))
+    .map(({ repo, date, title, url, kind }) => ({ repo, date, title, url, kind }));
   const uploads = items.filter(({ kind }) => kind === 'upload').length;
   return {
     count: index.available ? items.length : null,

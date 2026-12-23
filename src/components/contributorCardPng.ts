@@ -1,5 +1,5 @@
 import type { CardData, CardLabels } from './ContributorCard';
-import { countLabel, modelCardCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
 
@@ -173,26 +173,26 @@ function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: Spark
 type Painter = ReturnType<typeof makePainter>;
 type Recap = ReturnType<typeof buildContributorRecap>;
 const modelHistoryLimit = 3;
-const modelCardHeight = (spark: SparkEcosystemData) => 108 + 42 * Math.min(modelHistoryLimit, spark.modelCards.items.length);
+const repositoryActivityHeight = (spark: SparkEcosystemData) => 108 + 42 * Math.min(modelHistoryLimit, spark.repositoryActivity.items.length);
 
-function drawModelCardCounts({ rect, line, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
+function drawRepositoryActivityCounts({ rect, line, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
   const hf = sparkText(locale);
-  section(hf.modelCards, y);
-  modelCardCounts(spark, locale).forEach((signal, index) => {
+  section(hf.repositoryActivity, y);
+  repositoryCommitCounts(spark, locale).forEach((signal, index) => {
     const x = 20 + 194 * index;
     rect(x, y + 11, 186, 48, '#302042', 8);
     line(countLabel(signal, locale), x + 10, y + 34, 20, 810, '#f1d8ff');
     line(signal.label, x + 10, y + 50, 10, 600, MUTED);
   });
-  line(hf.cardCoverage(spark.modelCards.covered, spark.modelCards.scope), 20, y + 76, 10, 520, MUTED);
+  line(hf.repositoryCoverage(spark.repositoryActivity.covered, spark.repositoryActivity.scope), 20, y + 76, 10, 520, MUTED);
 }
 
-function drawModelCardHistory({ rect, line, right, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
+function drawRepositoryCommitHistory({ rect, line, right, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
   const hf = sparkText(locale);
-  const cards = spark.modelCards.items.slice(0, modelHistoryLimit);
+  const cards = spark.repositoryActivity.items.slice(0, modelHistoryLimit);
   if (!cards.length) return;
-  const suffix = cards.length < spark.modelCards.items.length ? ' · ' + cards.length + '/' + spark.modelCards.items.length : '';
-  section(hf.modelCardRecords + suffix, y);
+  const suffix = cards.length < spark.repositoryActivity.items.length ? ' · ' + cards.length + '/' + spark.repositoryActivity.items.length : '';
+  section(hf.repositoryCommits + suffix, y);
   cards.forEach((card, index) => {
     const top = y + 12 + index * 42;
     rect(20, top, 380, 37, '#3d2850', 7);
@@ -254,7 +254,7 @@ export async function renderContributorPng(
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const recapHeight = recap.persona || recap.traits.length > 0 ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
-  const coreHeight = (spark ? 846 + modelCardHeight(spark) : 654) + Math.max(recapHeight, keywordHeight);
+  const coreHeight = (spark ? 846 + repositoryActivityHeight(spark) : 654) + Math.max(recapHeight, keywordHeight);
   const selectedProjects = projects.slice(0, 4);
   const HEIGHT = coreHeight + (selectedProjects.length ? 42 + selectedProjects.length * 48 : 0);
   const { ctx, painter, panel, png } = createCardCanvas(HEIGHT);
@@ -314,7 +314,7 @@ export async function renderContributorPng(
       line(hfText.coverage(spark.scopeCount), 20, 726 + offset, 10, 600, MUTED);
       wrapped(hfText.method, 20, 742 + offset, 380, 10);
       if (sparkHasGaps(spark)) line(hfText.partial, 20, 773 + offset, 10, 600, '#efd0bf');
-      drawModelCardCounts(painter, spark, locale, 801 + offset);
+      drawRepositoryActivityCounts(painter, spark, locale, 801 + offset);
     }
     rule(HEIGHT - 42);
     line(text.scope(card.scopeCount) + ' · awesome-astron-workflow.dev', 20, HEIGHT - 22, 10, 520, MUTED);
@@ -380,7 +380,7 @@ export async function renderContributorPng(
     if (keywordHeight) drawRecapKeywords(painter, recap, noteY + 42, title === text.year);
     if (spark) {
       const end = drawSparkProjects(painter, spark, locale, noteY + 42 + keywordHeight);
-      drawModelCardHistory(painter, spark, locale, end + 32);
+      drawRepositoryCommitHistory(painter, spark, locale, end + 32);
     }
     if (selectedProjects.length) {
       const zh = locale === 'zh-CN';
@@ -416,7 +416,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const offset = recap.persona || recap.traits.length ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
-  const height = 585 + Math.max(offset, keywordHeight) + modelCardHeight(spark);
+  const height = 585 + Math.max(offset, keywordHeight) + repositoryActivityHeight(spark);
   const { ctx, painter, panel, png } = createCardCanvas(height);
   const { rect, line, right, rule, brand, section, wrapped } = painter;
 
@@ -446,7 +446,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
     });
     wrapped(hf.method, 20, 482 + offset, 380, 10);
     if (sparkHasGaps(spark)) line(hf.partial, 20, 516 + offset, 10, 600, '#efd0bf');
-    drawModelCardCounts(painter, spark, locale, 542 + offset);
+    drawRepositoryActivityCounts(painter, spark, locale, 542 + offset);
     rule(height - 42);
     line(hf.coverage(spark.scopeCount), 20, height - 22, 10, 520, MUTED);
   });
@@ -468,7 +468,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
         line(thread.date, 28, y + 40, 9, 500, MUTED);
       });
     }
-    drawModelCardHistory(painter, spark, locale, end + (threads.length ? 73 + 55 * threads.length : 32));
+    drawRepositoryCommitHistory(painter, spark, locale, end + (threads.length ? 73 + 55 * threads.length : 32));
     rule(height - 42);
     line('huggingface.co/' + spark.login, 20, height - 22, 10, 520, MUTED);
   });

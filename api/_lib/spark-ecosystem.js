@@ -1,4 +1,5 @@
-import { readModelCardHistory, summarizeModelCards } from './spark-model-cards.js';
+import { readModelCardHistory, summarizeHubCommits } from './spark-model-cards.js';
+import { classifyRepositoryCommits } from './spark-repository-activity.js';
 
 const ORIGIN = 'https://huggingface.co';
 const OWNER = 'XHToken';
@@ -258,22 +259,6 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       const entry = { expiresAt: Date.now() + CACHE_MS };
       const get = makeGet(AbortSignal.timeout(32_000));
       entry.catalog = readOfficialCatalog(get);
-      entry.modelCards = entry.catalog.then(async (catalog) => {
-        const models = catalog.items.filter(({ type }) => type === 'model');
-        const signal = AbortSignal.timeout(25_000);
-        const results = await settleInBatches(models, ({ id }) => readModelCardHistory(fetcher, id, signal), 6);
-        const histories = collect(results);
-        const covered = results.filter((result) => result.status === 'fulfilled' && result.value.complete).length;
-        const complete = catalog.modelsComplete && histories.complete;
-        if (!complete) entry.expiresAt = Math.min(entry.expiresAt, Date.now() + 30_000);
-        return {
-          ...histories,
-          available: catalog.modelsAvailable && (!models.length || histories.available),
-          complete,
-          covered,
-          scope: models.length,
-        };
-      });
       entry.discussions = entry.catalog.then((catalog) => readDiscussions(get, catalog)).then((discussions) => {
         if (!discussions.complete) entry.expiresAt = Date.now() + 30_000;
         return discussions;
@@ -283,7 +268,42 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
     return cache;
   }
 
-  return async (login, range) => {
+  function getCommitIndex(entry, legacyModelCards) {
+    const field = legacyModelCards ? 'modelCards' : 'repositoryActivity';
+    if (!entry[field]) {
+      entry[field] = entry.catalog.then(async (catalog) => {
+        const repos = legacyModelCards ? catalog.items.filter(({ type }) => type === 'model') : catalog.items;
+        const signal = AbortSignal.timeout(28_000);
+        const get = makeGet(signal);
+        const readReadme = async (path) => {
+          const response = await fetcher(new URL(path, ORIGIN), { signal, redirect: 'error' });
+          if (!response.ok) throw new Error('Hugging Face README unavailable');
+          return response.text();
+        };
+        const results = await settleInBatches(repos, async ({ type, id }) => {
+          if (legacyModelCards) return readModelCardHistory(fetcher, id, signal);
+          const apiPath = '/api/' + TYPES[type] + '/' + encodedID(id);
+          const history = await readPages(get, apiPath + '/commits/main');
+          return classifyRepositoryCommits({ get, readReadme, history, apiPath, webPath: ORIGIN + webPath(type, id), repo: id });
+        }, 8);
+        const histories = collect(results);
+        const catalogAvailable = legacyModelCards ? catalog.modelsAvailable : catalog.available;
+        const catalogComplete = legacyModelCards ? catalog.modelsComplete : catalog.complete;
+        const complete = catalogComplete && histories.complete;
+        if (!complete) entry.expiresAt = Math.min(entry.expiresAt, Date.now() + 30_000);
+        return {
+          ...histories,
+          available: catalogAvailable && (!repos.length || histories.available),
+          complete,
+          covered: results.filter((result) => result.status === 'fulfilled' && result.value.complete).length,
+          scope: repos.length,
+        };
+      });
+    }
+    return entry[field];
+  }
+
+  return async (login, range, { legacyModelCards = false } = {}) => {
     const get = makeGet(AbortSignal.timeout(18_000));
     const userPath = '/api/users/' + encodeURIComponent(login) + '/overview';
     const { data: profile } = await get(userPath, { resolveUserCase: true });
@@ -294,7 +314,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
     }
     const user = lower(profile.user);
     const index = getIndex();
-    const [likeResults, resources, catalog, discussions, modelCards] = await Promise.all([
+    const [likeResults, resources, catalog, discussions, commitIndex] = await Promise.all([
       Promise.allSettled([readPages(get, '/api/users/' + encodeURIComponent(profile.user) + '/likes')]),
       Promise.allSettled(KINDS.map(async (type) => {
         const fields = type === 'model' ? ['cardData', 'tags', 'createdAt', 'downloads', 'downloadsAllTime'] :
@@ -304,7 +324,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       })).then(collect),
       index.catalog,
       index.discussions,
-      index.modelCards,
+      getCommitIndex(index, legacyModelCards),
     ]);
     return {
       login: profile.user,
@@ -318,7 +338,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       likes: summarizeLikes(likeResults[0], catalog, range),
       discussion: summarizeDiscussions(discussions, user, range),
       projects: findOwnProjects(resources, catalog, user, range),
-      modelCards: summarizeModelCards(modelCards, user, range),
+      [legacyModelCards ? 'modelCards' : 'repositoryActivity']: summarizeHubCommits(commitIndex, user, range),
     };
   };
 }

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createSparkEcosystemReader, isHuggingFaceHandle } from './_lib/spark-ecosystem.js';
-import { readModelCardHistory, summarizeModelCards } from './_lib/spark-model-cards.js';
+import { readModelCardHistory, summarizeHubCommits } from './_lib/spark-model-cards.js';
+import { classifyRepositoryCommits } from './_lib/spark-repository-activity.js';
 
 const range = { from: '2026-10-01', to: '2026-10-31' };
 const base = 'XHToken/Spark-X2.6-4B';
@@ -17,6 +18,10 @@ function modelHistoryPage(repo, commits, next) {
 
 function modelChange(letter, user, date = stamp, subject = 'Update guidance & examples') {
   return { commit: { id: letter.repeat(40) }, authors: [{ user, _id: 'hub-account-' + user.toLowerCase() }], date, subject };
+}
+
+function repoChange(letter, user, title, date = stamp) {
+  return { id: letter.repeat(40), title, authors: [{ user, avatar: '/avatars/example.svg' }], date };
 }
 
 function fixtures({ makeLikesUnavailable = false, avatarUrl = '/avatars/example.svg' } = {}) {
@@ -47,6 +52,21 @@ function fixtures({ makeLikesUnavailable = false, avatarUrl = '/avatars/example.
     if (pathname === '/XHToken/Future/commits/main/README.md') {
       return modelHistoryPage('XHToken/Future', [modelChange('c', 'Example', '2026-11-01T00:00:00Z')]);
     }
+    if (pathname === '/api/models/' + base + '/commits/main') {
+      return payload([
+        repoChange('d', 'Example', 'Update tokenizer and configuration', '2026-10-08T00:00:00Z'),
+        repoChange('c', 'Other', 'Upload model weights and README', '2026-10-07T00:00:00Z'),
+        repoChange('b', 'Example', 'Initial commit'),
+      ]);
+    }
+    if (pathname === '/api/datasets/XHToken/example-data/commits/main') {
+      return payload([repoChange('a', 'EXAMPLE', 'Upload dataset')]);
+    }
+    if (pathname === '/api/models/XHToken/Future/commits/main') return payload([]);
+    if (pathname.endsWith('/tree/' + 'b'.repeat(40))) return payload([{ path: '.gitattributes' }, { path: 'README.md' }]);
+    if (pathname.endsWith('/raw/' + 'b'.repeat(40) + '/README.md')) return new Response('---\nlicense: apache-2.0\n---\n');
+    if (pathname.endsWith('/tree/' + 'c'.repeat(40))) return payload([{ path: 'model.safetensors' }, { path: 'README.md' }]);
+    if (pathname.endsWith('/tree/' + 'a'.repeat(40))) return payload([{ path: 'records.parquet' }]);
     if (searchParams.get('author') === 'XHToken') {
       if (pathname === '/api/models') return payload([{ id: base }, { id: 'XHToken/Future' }]);
       if (pathname === '/api/datasets') return payload([{ id: 'XHToken/example-data' }]);
@@ -91,7 +111,7 @@ function fixtures({ makeLikesUnavailable = false, avatarUrl = '/avatars/example.
 
 test('Spark ecosystem counts dated public likes and discussion threads and shows per-model downloads', async () => {
   const read = createSparkEcosystemReader(fixtures());
-  const data = await read('Example', range);
+  const data = await read('Example', range, { legacyModelCards: true });
   assert.equal(data.scopeCount, 3);
   assert.deepEqual([data.name, data.avatar, data.from, data.to],
     ['Example Author', 'https://huggingface.co/avatars/example.svg', range.from, range.to]);
@@ -126,10 +146,50 @@ test('README history reads older pages before assigning an initial upload and no
   const history = await readModelCardHistory(lookup, base);
   const index = { ...history, scope: 1, covered: 1, available: true };
   assert.deepEqual(pages, [null, '1']);
-  assert.deepEqual([summarizeModelCards(index, 'example', range).uploads, summarizeModelCards(index, 'example', range).updates], [0, 1]);
-  const all = summarizeModelCards(index, 'example', { ...range, from: null });
+  assert.deepEqual([summarizeHubCommits(index, 'example', range).uploads, summarizeHubCommits(index, 'example', range).updates], [0, 1]);
+  const all = summarizeHubCommits(index, 'example', { ...range, from: null });
   assert.deepEqual(all.items.map(({ kind }) => kind), ['update', 'upload']);
   assert.match(all.items[0].url, /\/commit\/c{40}$/);
+});
+
+test('repository recaps include weight, tokenizer, configuration and dataset commits beyond README edits', async () => {
+  const read = createSparkEcosystemReader(fixtures());
+  const result = await read('Example', range);
+  assert.deepEqual(
+    [result.repositoryActivity.uploads, result.repositoryActivity.updates, result.repositoryActivity.covered, result.repositoryActivity.scope, result.repositoryActivity.complete],
+    [1, 1, 3, 3, true],
+  );
+  assert.deepEqual(result.repositoryActivity.items.map(({ title, url }) => [title, url]), [
+    ['Update tokenizer and configuration', 'https://huggingface.co/' + base + '/commit/' + 'd'.repeat(40)],
+    ['Upload dataset', 'https://huggingface.co/datasets/XHToken/example-data/commit/' + 'a'.repeat(40)],
+  ]);
+  const other = await read('Example', { from: '2026-10-08', to: range.to });
+  assert.deepEqual([other.repositoryActivity.uploads, other.repositoryActivity.updates], [0, 1]);
+});
+
+test('repository seed commits with only a license template do not count as uploads', async () => {
+  const apiPath = '/api/models/' + base;
+  const webPath = 'https://huggingface.co/' + base;
+  const seed = repoChange('a', 'Example', 'initial commit');
+  const weights = repoChange('b', 'Example', 'Upload model weights');
+  const raw = { ...repoChange('c', 'Example', 'Update configuration'), authors: [{ user: 'Example' }] };
+  const get = async (path) => {
+    if (path.endsWith(seed.id)) return { data: [{ path: '.gitattributes' }, { path: 'README.md' }] };
+    if (path.endsWith(weights.id)) return { data: [{ path: 'model.safetensors' }] };
+    throw new Error('Unexpected tree lookup');
+  };
+  const readReadme = async (url) => {
+    assert.equal(url, webPath + '/raw/' + seed.id + '/README.md');
+    return '---\nlicense: apache-2.0\n---\n';
+  };
+  const args = { get, readReadme, apiPath, webPath, repo: base };
+  const index = await classifyRepositoryCommits({ ...args, history: { items: [raw, weights, seed], complete: true } });
+  assert.equal(index.complete, true);
+  const data = summarizeHubCommits({ ...index, available: true }, 'example', range);
+  assert.deepEqual(data.items.map(({ kind, title }) => [kind, title]), [['upload', 'Upload model weights']]);
+  const partial = await classifyRepositoryCommits({ ...args, history: { items: [raw, weights], complete: false } });
+  assert.equal(partial.complete, false);
+  assert.deepEqual(partial.items.map(({ kind }) => kind), ['update']);
 });
 
 test('an unavailable older history page never makes the newest visible commit look like an initial upload', async () => {

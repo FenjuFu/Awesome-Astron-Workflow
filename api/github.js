@@ -2381,8 +2381,9 @@ async function handleSparkEcosystem(request, response) {
   const range = parseContributorPeriod(request.query);
   if (!isHuggingFaceHandle(login) || !range) return response.status(400).json({ error: 'invalid_huggingface_request' });
   try {
-    const result = await readSparkEcosystem(login, range);
-    const available = [result.likes, result.discussion, result.projects, result.modelCards];
+    const legacyModelCards = request.query.v === '2';
+    const result = await readSparkEcosystem(login, range, { legacyModelCards });
+    const available = [result.likes, result.discussion, result.projects, result.repositoryActivity ?? result.modelCards];
     if (available.every((signal) => signal.count === null)) {
       return response.status(503).json({ error: 'huggingface_unavailable' });
     }
