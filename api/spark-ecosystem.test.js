@@ -1,11 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createSparkEcosystemReader, isHuggingFaceHandle } from './_lib/spark-ecosystem.js';
+import { readModelCardHistory, summarizeModelCards } from './_lib/spark-model-cards.js';
 
 const range = { from: '2026-10-01', to: '2026-10-31' };
 const base = 'XHToken/Spark-X2.6-4B';
 const stamp = '2026-10-04T09:00:00.000Z';
 const payload = (data, headers) => Response.json(data, { headers });
+
+function modelHistoryPage(repo, commits, next) {
+  const value = JSON.stringify({ repo: { name: repo, type: 'model' }, commits });
+  const escaped = value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return new Response('<div data-target="CommitHistoryList" data-props="' + escaped + '"></div>' +
+    (next ? '<a href="?p=' + next + '">Next</a>' : ''));
+}
+
+function modelChange(letter, user, date = stamp, subject = 'Update guidance & examples') {
+  return { commit: { id: letter.repeat(40) }, authors: [{ user, _id: 'hub-account-' + user.toLowerCase() }], date, subject };
+}
 
 function fixtures({ makeLikesUnavailable = false, avatarUrl = '/avatars/example.svg' } = {}) {
   return async (url) => {
@@ -25,6 +37,15 @@ function fixtures({ makeLikesUnavailable = false, avatarUrl = '/avatars/example.
         { repo: { type: 'model', name: 'thirdparty/model' }, createdAt: stamp },
         { repo: { type: 'model', name: 'XHToken/Future' }, createdAt: '2026-11-01T00:00:00.000Z' },
       ], { Link: '<https://huggingface.co/api/users/Example/likes?cursor=next>; rel="next"' });
+    }
+    if (pathname === '/' + base + '/commits/main/README.md') {
+      return modelHistoryPage(base, [
+        modelChange('b', 'Example', '2026-10-05T01:00:00Z'),
+        modelChange('a', 'example'),
+      ]);
+    }
+    if (pathname === '/XHToken/Future/commits/main/README.md') {
+      return modelHistoryPage('XHToken/Future', [modelChange('c', 'Example', '2026-11-01T00:00:00Z')]);
     }
     if (searchParams.get('author') === 'XHToken') {
       if (pathname === '/api/models') return payload([{ id: base }, { id: 'XHToken/Future' }]);
@@ -79,10 +100,45 @@ test('Spark ecosystem counts dated public likes and discussion threads and shows
   assert.equal(data.discussion.opened, 1);
   assert.equal(data.discussion.replies, 2);
   assert.equal(data.projects.count, 2);
+  assert.deepEqual(
+    [data.modelCards.uploads, data.modelCards.updates, data.modelCards.covered, data.modelCards.scope, data.modelCards.complete],
+    [1, 1, 2, 2, true],
+  );
+  assert.deepEqual(data.modelCards.items.map(({ kind, title }) => [kind, title]),
+    [['update', 'Update guidance & examples'], ['upload', 'Update guidance & examples']]);
   const child = data.projects.items.find((item) => item.id === 'Example/gguf');
   assert.deepEqual([child.base, child.format, child.downloadsAllTime, child.downloads30d], [base, 'gguf', 17, 0]);
   const demo = data.projects.items.find((item) => item.id === 'Example/demo');
   assert.deepEqual([demo.type, demo.downloadsAllTime], ['space', null]);
+});
+
+test('README history reads older pages before assigning an initial upload and normalizes authors', async () => {
+  const pages = [];
+  const lookup = (url) => {
+    assert.equal(url.pathname, '/' + base + '/commits/main/README.md');
+    const page = url.searchParams.get('p');
+    pages.push(page);
+    const rawGitAuthor = { ...modelChange('d', 'Example'), authors: [{ user: 'Example' }] };
+    return page
+      ? modelHistoryPage(base, [modelChange('a', 'Example', '2026-09-01T10:00:00Z')])
+      : modelHistoryPage(base, [rawGitAuthor, modelChange('c', 'EXAMPLE'), modelChange('b', 'Other')], 1);
+  };
+  const history = await readModelCardHistory(lookup, base);
+  const index = { ...history, scope: 1, covered: 1, available: true };
+  assert.deepEqual(pages, [null, '1']);
+  assert.deepEqual([summarizeModelCards(index, 'example', range).uploads, summarizeModelCards(index, 'example', range).updates], [0, 1]);
+  const all = summarizeModelCards(index, 'example', { ...range, from: null });
+  assert.deepEqual(all.items.map(({ kind }) => kind), ['update', 'upload']);
+  assert.match(all.items[0].url, /\/commit\/c{40}$/);
+});
+
+test('an unavailable older history page never makes the newest visible commit look like an initial upload', async () => {
+  const read = (url) => url.searchParams.has('p')
+    ? new Response(null, { status: 429 })
+    : modelHistoryPage(base, [modelChange('b', 'Example'), modelChange('a', 'Example')], 1);
+  const history = await readModelCardHistory(read, base);
+  assert.equal(history.complete, false);
+  assert.deepEqual(history.items.map(({ kind }) => kind), ['update']);
 });
 
 test('unavailable data stays distinct from zero and off-platform avatars are excluded', async () => {

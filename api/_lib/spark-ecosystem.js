@@ -1,3 +1,5 @@
+import { readModelCardHistory, summarizeModelCards } from './spark-model-cards.js';
+
 const ORIGIN = 'https://huggingface.co';
 const OWNER = 'XHToken';
 const TYPES = { model: 'models', dataset: 'datasets', space: 'spaces' };
@@ -69,7 +71,12 @@ async function readOfficialCatalog(get) {
       idPattern.test(item.id) && lower(item.id).startsWith(lower(OWNER) + '/') && item.private !== true && item.disabled !== true
         ? [{ type, id: item.id }] : []) };
   }));
-  return collect(results);
+  const models = results[KINDS.indexOf('model')];
+  return {
+    ...collect(results),
+    modelsAvailable: models.status === 'fulfilled',
+    modelsComplete: models.status === 'fulfilled' && models.value.complete,
+  };
 }
 
 async function readDiscussionList(get, repo) {
@@ -251,6 +258,22 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       const entry = { expiresAt: Date.now() + CACHE_MS };
       const get = makeGet(AbortSignal.timeout(32_000));
       entry.catalog = readOfficialCatalog(get);
+      entry.modelCards = entry.catalog.then(async (catalog) => {
+        const models = catalog.items.filter(({ type }) => type === 'model');
+        const signal = AbortSignal.timeout(25_000);
+        const results = await settleInBatches(models, ({ id }) => readModelCardHistory(fetcher, id, signal), 6);
+        const histories = collect(results);
+        const covered = results.filter((result) => result.status === 'fulfilled' && result.value.complete).length;
+        const complete = catalog.modelsComplete && histories.complete;
+        if (!complete) entry.expiresAt = Math.min(entry.expiresAt, Date.now() + 30_000);
+        return {
+          ...histories,
+          available: catalog.modelsAvailable && (!models.length || histories.available),
+          complete,
+          covered,
+          scope: models.length,
+        };
+      });
       entry.discussions = entry.catalog.then((catalog) => readDiscussions(get, catalog)).then((discussions) => {
         if (!discussions.complete) entry.expiresAt = Date.now() + 30_000;
         return discussions;
@@ -271,7 +294,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
     }
     const user = lower(profile.user);
     const index = getIndex();
-    const [likeResults, resources, catalog, discussions] = await Promise.all([
+    const [likeResults, resources, catalog, discussions, modelCards] = await Promise.all([
       Promise.allSettled([readPages(get, '/api/users/' + encodeURIComponent(profile.user) + '/likes')]),
       Promise.allSettled(KINDS.map(async (type) => {
         const fields = type === 'model' ? ['cardData', 'tags', 'createdAt', 'downloads', 'downloadsAllTime'] :
@@ -281,6 +304,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       })).then(collect),
       index.catalog,
       index.discussions,
+      index.modelCards,
     ]);
     return {
       login: profile.user,
@@ -294,6 +318,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       likes: summarizeLikes(likeResults[0], catalog, range),
       discussion: summarizeDiscussions(discussions, user, range),
       projects: findOwnProjects(resources, catalog, user, range),
+      modelCards: summarizeModelCards(modelCards, user, range),
     };
   };
 }
