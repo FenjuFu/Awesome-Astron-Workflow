@@ -1,5 +1,20 @@
 type SparkProjectMode = 'cloud' | 'gguf' | 'device_rules' | 'runtime' | 'compatibility';
 
+export type SparkWikiCase = {
+  id: string;
+  title: { en: string; zh: string };
+  category: { en: string; zh: string };
+  models: string[];
+  listedOn: string;
+  source: { en: string; zh: string };
+  evidence: string;
+  historical?: boolean;
+};
+
+export function mergeSparkWikiCases(github: SparkWikiCase[], hf: SparkWikiCase[] = []) {
+  return [...new Map([...github, ...hf].map((entry) => [entry.id, entry])).values()];
+}
+
 export type VerifiedSparkProject = {
   repository: string;
   url: string;
@@ -25,6 +40,10 @@ export const sparkProjectEndpoint = '/api/github/spark-projects';
 export function sparkProjectLabels(zh: boolean) {
   return zh ? {
     title: '已核验的 Spark 接入',
+    wikiCases: 'Spark Wiki 应用案例',
+    wikiListing: 'Wiki 收录于',
+    wikiHistory: '历史案例',
+    wikiEvidence: '案例证据',
     add: '补充 Spark 项目链接',
     description: '卡片会按 GitHub 用户名自动查找可核验的已合并 PR。还可以粘贴仓库链接，核验后登录补录其他项目。',
     rulesTitle: '核验与补录规则',
@@ -63,6 +82,10 @@ export function sparkProjectLabels(zh: boolean) {
     on: (date: string) => '核验于 ' + date + ' UTC',
   } : {
     title: 'Verified Spark integrations',
+    wikiCases: 'Spark Wiki application cases',
+    wikiListing: 'Wiki listing',
+    wikiHistory: 'Historical case',
+    wikiEvidence: 'Case evidence',
     add: 'Submit a Spark project',
     description: 'The card finds verifiable merged PRs for your GitHub username. You can also verify a repository link and sign in to add another project.',
     rulesTitle: 'Verification and submission rules',

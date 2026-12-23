@@ -1,7 +1,7 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
-import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
+import { sparkProjectLabels, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
 
 const WIDTH = 420;
 const MARGIN = 17;
@@ -317,11 +317,28 @@ function bucketLabel(value: string, unit: CardData['chart']['unit'], locale: str
   return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(value + '-01T00:00:00Z'));
 }
 
+const wikiCaseHeight = (items: SparkWikiCase[]) => items.length ? 22 + 43 * Math.min(items.length, 4) : 0;
+
+function drawWikiCases(painter: ReturnType<typeof makePainter>, items: SparkWikiCase[], locale: string, y: number) {
+  if (!items.length) return;
+  const lang = locale === 'zh-CN' ? 'zh' : 'en';
+  const text = sparkProjectLabels(lang === 'zh');
+  const shown = items.slice(0, 4);
+  painter.section(text.wikiCases + (items.length > shown.length ? ' · ' + shown.length + '/' + items.length : ''), y);
+  shown.forEach((item, index) => {
+    const top = y + 12 + 43 * index;
+    painter.rect(20, top, 380, 38, '#3d2850', 7);
+    painter.line(item.title[lang], 29, top + 15, 11, 730, WHITE, 359);
+    const label = item.historical ? text.wikiHistory : item.category[lang];
+    painter.line(label + ' · ' + text.wikiListing + ' ' + item.listedOn, 29, top + 29, 9, 560, MUTED, 359);
+  });
+}
+
 export async function renderContributorPng(
   card: CardData, text: CardLabels, title: string, brandName: string, locale: string,
-  spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [],
+  spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [], wikiCases: SparkWikiCase[] = [],
 ) {
-  const recap = buildContributorRecap(card, spark, locale, projects);
+  const recap = buildContributorRecap(card, spark, locale, projects, wikiCases);
   const [art, avatar] = await Promise.all([
     loadImage(recap.art).then((image) => image ?? (recap.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
     loadImage(card.profile.avatar),
@@ -333,6 +350,11 @@ export async function renderContributorPng(
   const collaborators = card.collaborators.top;
   const showCollaboration = tracked || collaborators.length > 0;
   const { repositoryCount, records } = recap.projectProgress;
+  const supplementary: [string, number][] = [];
+  if (records.length) supplementary.push([recap.labels.mergedSparkPrs, records.length]);
+  if (repositoryCount) supplementary.push([recap.labels.sparkProjects, repositoryCount]);
+  if (wikiCases.length) supplementary.push([recap.labels.wikiCases, wikiCases.length]);
+  const supplementaryHeight = Math.ceil(supplementary.length / 2) * 70;
   const months = tracked ? [] : sparkProjectMonths(records);
   const selectedProjects = projects.slice(0, 4);
   const projectText = sparkProjectLabels(locale === 'zh-CN');
@@ -348,8 +370,9 @@ export async function renderContributorPng(
   const hfProjectEnd = spark ? Math.max(24, 23 + 58 * Math.min(3, spark.projects.items.length)) : 0;
   const hfCommits = spark ? Math.min(3, spark.repositoryActivity.items.length) : 0;
   const verifiedY = hfBackY + (spark ? hfProjectEnd + 38 + 42 * hfCommits + (hfCommits ? 22 : 0) : 0);
-  const backEnd = verifiedY + (selectedProjects.length ? projectHeight + 27 : 0);
-  const frontEnd = 282 + recapHeight + (tracked ? 327 : 0) + (repositoryCount ? 70 : 0) + (months.length ? 110 : 0) + (spark ? 250 : 0);
+  const wikiY = verifiedY + (selectedProjects.length ? projectHeight + 27 : 0);
+  const backEnd = wikiY + wikiCaseHeight(wikiCases);
+  const frontEnd = 282 + recapHeight + (tracked ? 327 : 0) + supplementaryHeight + (months.length ? 110 : 0) + (spark ? 250 : 0);
   const height = Math.max(460, frontEnd, backEnd) + 42;
   const { ctx, painter, panel, png } = createCardCanvas(height);
   const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
@@ -394,11 +417,9 @@ export async function renderContributorPng(
       legend(text, bottom + 36);
       y += 327;
     }
-    if (repositoryCount) {
-      const metrics: [string, number][] = records.length ? [[recap.labels.mergedSparkPrs, records.length]] : [];
-      metrics.push([recap.labels.sparkProjects, repositoryCount]);
-      drawMetrics(metrics, y);
-      y += 70;
+    if (supplementary.length) {
+      drawMetrics(supplementary, y);
+      y += supplementaryHeight;
     }
     if (months.length) {
       section(recap.labels.sparkActivity, y + 18);
@@ -434,7 +455,7 @@ export async function renderContributorPng(
       if (sparkHasGaps(spark)) line(hfText.partial, 20, y + 151, 10, 600, '#efd0bf');
       drawRepositoryActivityCounts(painter, spark, locale, y + 173);
     }
-    if (!tracked && !repositoryCount && !spark && !showCollaboration && card.complete) line(text.empty, 20, y + 25, 12, 550, MUTED);
+    if (!tracked && !supplementary.length && !spark && !showCollaboration && card.complete) line(text.empty, 20, y + 25, 12, 550, MUTED);
     rule(height - 38);
     line((tracked ? text.scope(card.scopeCount) + ' · ' : '') + 'awesome-astron-workflow.dev', 20, height - 17, 10, 520, MUTED);
   });
@@ -518,8 +539,9 @@ export async function renderContributorPng(
         y += tileHeight + 6;
       });
     }
+    drawWikiCases(painter, wikiCases, locale, wikiY);
     rule(height - (card.complete ? 38 : 50));
-    line(repositoryCount > 0 && !tracked ? text.sparkSource : text.source, 20, height - (card.complete ? 17 : 33), 10, 500, MUTED);
+    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, height - (card.complete ? 17 : 33), 10, 500, MUTED);
     if (!card.complete) line(text.partial, 20, height - 16, 10, 600, '#ecd0fe');
   });
 
@@ -539,7 +561,9 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const offset = recap.persona || recap.traits.length ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
-  const height = 585 + Math.max(offset, keywordHeight) + repositoryActivityHeight(spark);
+  const wikiCases = spark.wikiCases ?? [];
+  const baseHeight = 585 + Math.max(offset, keywordHeight) + repositoryActivityHeight(spark);
+  const height = baseHeight + wikiCaseHeight(wikiCases);
   const { ctx, painter, panel, png } = createCardCanvas(height);
   const { rect, line, right, rule, brand, section, wrapped } = painter;
 
@@ -592,6 +616,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
       });
     }
     drawRepositoryCommitHistory(painter, spark, locale, end + (threads.length ? 73 + 55 * threads.length : 32));
+    drawWikiCases(painter, wikiCases, locale, baseHeight - 30);
     rule(height - 42);
     line('huggingface.co/' + spark.login, 20, height - 22, 10, 520, MUTED);
   });

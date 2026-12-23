@@ -1,6 +1,6 @@
 import type { CardData } from '../components/ContributorCard';
 import type { SparkEcosystemData } from './sparkEcosystem';
-import type { VerifiedSparkProject } from './sparkProjects';
+import type { SparkWikiCase, VerifiedSparkProject } from './sparkProjects';
 
 type RecapInputs = Pick<CardData, 'counts' | 'total' | 'activeDays' | 'longestStreak' | 'repoCount' | 'topRepos' | 'collaborators' | 'complete'>;
 type Label = { name: string; evidence: string };
@@ -39,7 +39,10 @@ export function sparkProjectProgress(projects: VerifiedSparkProject[]) {
   return { records, repositoryCount: new Set(projects.map(({ repository }) => repository.toLowerCase())).size };
 }
 
-export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcosystemData | null, locale: string, projects: VerifiedSparkProject[] = []) {
+export function buildContributorRecap(
+  card: RecapInputs | null, spark: SparkEcosystemData | null, locale: string,
+  projects: VerifiedSparkProject[] = [], wikiCases: SparkWikiCase[] = spark?.wikiCases ?? [],
+) {
   const zh = locale === 'zh-CN';
   const text = (english: string, chinese: string) => zh ? chinese : english;
   const counts = new Intl.NumberFormat(locale);
@@ -51,6 +54,11 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
   const repositoryCommitCount = spark?.repositoryActivity?.count ?? 0;
   const likeCount = spark?.likes?.count ?? 0;
   const { records, repositoryCount } = sparkProjectProgress(projects);
+  const wikiCaseCount = wikiCases.length;
+  const caseTrait = wikiCaseCount ? {
+    name: text('Spark Application Cases', 'Spark 应用实践'),
+    evidence: text(number(wikiCaseCount) + (wikiCaseCount === 1 ? ' Wiki case' : ' Wiki cases'), number(wikiCaseCount) + ' 项 Wiki 案例'),
+  } : null;
   const modes = new Set([...projects.map(({ mode }) => mode), ...records.map(({ mode }) => mode)]);
   const deviceRules = modes.has('device_rules');
   const runtime = modes.has('runtime') || modes.has('compatibility') || modes.has('gguf');
@@ -85,7 +93,8 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
     ...(likeCount > 0 ? [text('Model likes', '模型点赞')] : []),
   ];
   const projectTags = projectTrait ? [projectTrait.name, ...new Set(projects.flatMap(({ models, model }) => models ?? [model]))] : [];
-  const keywords = [...new Set([...topics.slice(0, projectTags.length ? 2 : 3), ...projectTags, ...hfTags, ...actionTags])].slice(0, 5);
+  const caseTags = wikiCases.flatMap(({ category, models }) => [category[zh ? 'zh' : 'en'], ...models]);
+  const keywords = [...new Set([...topics.slice(0, projectTags.length || caseTags.length ? 2 : 3), ...projectTags, ...caseTags, ...hfTags, ...actionTags])].slice(0, 5);
   const traits: Label[] = [];
 
   if (card && card.repoCount >= 3) {
@@ -130,7 +139,7 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       evidence: text(number(repositoryCommitCount) + ' repository commits', number(repositoryCommitCount) + ' 次仓库提交'),
     };
   }
-  const sparkTraits = [projectTrait, sparkTrait].filter((trait): trait is Label => trait !== null);
+  const sparkTraits = [projectTrait, caseTrait, sparkTrait].filter((trait): trait is Label => trait !== null);
   const displayedTraits = [...traits.slice(0, 3 - sparkTraits.length), ...sparkTraits];
 
   let persona: Persona | null = null;
@@ -191,7 +200,7 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       name: text('Thread Main Character', '模型评论区常驻'),
       evidence: text('Participated in ' + number(discussionCount) + ' model ecosystem threads.', '参与了 ' + number(discussionCount) + ' 个模型生态讨论主题。'),
     };
-  } else if (likeCount > 0 && !repositoryCount) {
+  } else if (likeCount > 0 && !repositoryCount && !wikiCaseCount) {
     persona = {
       kind: 'explorer',
       name: text('In My Bookmark Era', '收藏夹有点东西'),
@@ -201,6 +210,13 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
     persona = deviceRules
       ? { kind: 'modding', name: text('On-Device Matchmaker', '端侧配机主理人'), evidence: projectEvidence }
       : { kind: 'builder', name: runtime ? text('Runtime Whisperer', '运行时调校派') : text('In My Integration Era', '接入手搓派'), evidence: projectEvidence };
+  } else if (wikiCaseCount > 0) {
+    persona = {
+      kind: 'builder',
+      name: text('Spark in the Wild', '星火实践派'),
+      evidence: text(number(wikiCaseCount) + (wikiCaseCount === 1 ? ' application case in the Spark Wiki.' : ' application cases in the Spark Wiki.'),
+        'Spark Wiki 收录了 ' + number(wikiCaseCount) + ' 项应用案例。'),
+    };
   } else if (card?.complete && card.total > 0) {
     persona = {
       kind: commit + pr > 0 ? 'builder' : 'issues',
@@ -220,12 +236,14 @@ export function buildContributorRecap(card: RecapInputs | null, spark: SparkEcos
       sparkProjects: text('Verified Spark projects', '已核验 Spark 项目'),
       mergedSparkPrs: text('Merged Spark PRs', '已合并 Spark PR'),
       sparkActivity: text('Spark PRs by active month', 'Spark PR 月度分布'),
+      wikiCases: text('Spark Wiki cases', 'Spark Wiki 案例'),
     },
     persona,
     art: persona ? '/recap-personas/' + persona.kind + '.webp' : defaultRecapArt,
     traits: displayedTraits,
     keywords,
     projectProgress: { records, repositoryCount },
+    wikiCaseCount,
   };
 }
 
@@ -244,6 +262,7 @@ export function recapHighlights(card: RecapInputs | null, spark: SparkEcosystemD
   const values = [
     { label: zh ? '追踪仓库 GitHub 贡献' : 'Tracked GitHub contributions', value: card?.total },
     { label: recap.labels.mergedSparkPrs, value: records.length },
+    { label: recap.labels.wikiCases, value: recap.wikiCaseCount },
     { label: zh ? 'HF 创建衍生' : 'HF derivative projects', value: spark?.projects.count },
     { label: zh ? 'HF 仓库提交' : 'HF repository commits', value: spark?.repositoryActivity?.count },
     { label: zh ? 'HF 讨论主题' : 'HF discussion threads', value: spark?.discussion.count },

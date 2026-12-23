@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, BadgeCheck, Link2 } from 'lucide-react';
 import {
   sparkProjectEndpoint, sparkProjectError, sparkProjectLabels, sparkProjectSignIn,
-  type SparkProjectAnalysis, type VerifiedSparkProject,
+  type SparkProjectAnalysis, type SparkWikiCase, type VerifiedSparkProject,
 } from '../utils/sparkProjects';
 
 const empty = { repository: '', sourceUrl: '', sourcePull: '' };
@@ -60,6 +60,30 @@ export function VerifiedSparkProjectList({ projects, zh, partial, loading }: {
     {rows(projects.slice(0, 4))}
     {projects.length > 4 && <details><summary>{text.found(projects.length)}</summary>{rows(projects.slice(4))}</details>}
     {partial && <p className="cc-method">{text.partial}</p>}
+  </section>;
+}
+
+export function SparkWikiCaseList({ cases, zh }: { cases: SparkWikiCase[]; zh: boolean }) {
+  if (!cases.length) return null;
+  const text = sparkProjectLabels(zh);
+  const lang = zh ? 'zh' : 'en';
+  const rows = (items: SparkWikiCase[]) => <ul className="cc-spark-rows">
+    {items.map((item) => <li key={item.id}>
+      <div className="cc-spark-project-title">
+        <a href={item.evidence} target="_blank" rel="noreferrer">{item.title[lang]} <ArrowUpRight size={11} /></a>
+        <span>{item.historical ? text.wikiHistory : item.category[lang]}</span>
+      </div>
+      {item.models.length > 0 && <span className="cc-spark-source">{item.models.join(' · ')}</span>}
+      <div className="cc-spark-source">
+        <a href={item.source[lang]} target="_blank" rel="noreferrer">{text.wikiListing} {item.listedOn} ↗</a>
+        {' · '}<a href={item.evidence} target="_blank" rel="noreferrer">{text.wikiEvidence} ↗</a>
+      </div>
+    </li>)}
+  </ul>;
+  return <section className="cc-section cc-spark-projects cc-wiki-cases">
+    <h4>{text.wikiCases}</h4>
+    {rows(cases.slice(0, 4))}
+    {cases.length > 4 && <details><summary>{text.wikiCases} ({cases.length})</summary>{rows(cases.slice(4))}</details>}
   </section>;
 }
 

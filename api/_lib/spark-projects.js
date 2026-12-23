@@ -2,6 +2,7 @@ import { readRuntimeProof, scanSparkIntegration } from './spark-project-verifier
 import { deviceRuleFiles, readDeviceRulesProof } from './spark-device-rules.js';
 import { attachSparkContributions, createSparkPublicContributionReader } from './spark-public-contributions.js';
 import { parseContributorPeriod } from './contributor-card.js';
+import { sparkWikiCatalog, wikiCasesForAccount } from './spark-wiki-cases.js';
 
 const ID = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
 const REPO = /^[a-z\d_.-]{1,100}$/i;
@@ -201,7 +202,11 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
       storagePartial = true;
     }
     const { contributions, partial } = await auto;
-    return { projects: attachSparkContributions([...known.values()], contributions, owner, range), partial: storagePartial || partial };
+    return {
+      projects: attachSparkContributions([...known.values()], contributions, owner, range),
+      wikiCases: wikiCasesForAccount('github', owner, range),
+      partial: storagePartial || partial,
+    };
   }
 
   async function submit(request) {
@@ -259,6 +264,7 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
         const { result } = await analyze(request.query.repository, request.query.source ?? '');
         return response.status(200).json(result);
       }
+      if (request.method === 'GET' && request.query.catalog === 'wiki') return response.status(200).json(sparkWikiCatalog);
       if (request.method === 'GET') return response.status(200).json(await readPublic(request.query.login, request.query));
       if (request.method === 'POST') {
         if (!(request.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
