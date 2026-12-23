@@ -133,3 +133,15 @@ test('portrait highlights show measured contributions from each active source', 
     { label: 'HF derivative projects', value: 15 },
   ]);
 });
+
+test('a Wiki-only contributor receives a case-based role without any invented PRs', () => {
+  const wiki = {
+    id: 'repo:47thtechcorner/raycodes_spark-x2.6-4b', category: { en: 'Agents and workflows', zh: '智能体与工作流' },
+    models: ['Spark-X2.6'],
+  };
+  const recap = buildContributorRecap(empty, null, 'en-US', [], [wiki]);
+  assert.equal(recap.persona.name, 'Spark in the Wild');
+  assert.equal(recap.wikiCaseCount, 1);
+  assert.deepEqual(recap.projectProgress.records, []);
+  assert.deepEqual(recapHighlights(empty, null, recap, 'en-US'), [{ label: 'Spark Wiki cases', value: 1 }]);
+});

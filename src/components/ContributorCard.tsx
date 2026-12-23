@@ -6,8 +6,8 @@ import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import { buildContributorRecap, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
-import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
-import { sparkProjectEndpoint, type VerifiedSparkProject } from '../utils/sparkProjects';
+import { SparkProjectSubmission, SparkWikiCaseList, VerifiedSparkProjectList } from './SparkProjectSubmission';
+import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
 import './ContributorCard.css';
 
 type Period = '2026' | 'all' | 'custom';
@@ -20,6 +20,7 @@ export type CardData = {
   from: string | null;
   to: string;
   complete: boolean;
+  wikiCases?: SparkWikiCase[];
   observedAt?: string;
   scopeCount: number;
   ecosystems: { astron: boolean; spark: boolean };
@@ -64,7 +65,7 @@ const labels = {
     journey: 'Activity over time', highlights: 'First & latest contributions', projects: 'Top repositories',
     collaborators: 'Top 3 collaborators', empty: 'No contributions found for this recap period.',
     emptyCollaborators: 'No direct collaborators found in the available Galaxy records.',
-    sparkSource: 'Source: verified Spark projects and public contributions.',
+    sparkSource: 'Source: verified Spark projects, public contributions and recorded Wiki cases.',
     tryAll: 'Try All Time for a wider view.',
     partial: 'GitHub returned partial results. These figures cover the records retrieved.',
     source: 'Source: public GitHub activity in the DevStats repository set.',
@@ -94,7 +95,7 @@ const labels = {
     journey: '贡献节奏', highlights: '首条与最近贡献', projects: '贡献最多的仓库',
     collaborators: 'Top 3 协作者', empty: '这段时间暂无可展示的回顾记录。',
     emptyCollaborators: '现有 Galaxy 公开账本中未找到直接协作者。',
-    sparkSource: '数据来自已核验的 Spark 项目和公开贡献记录。',
+    sparkSource: '数据来自已核验的 Spark 项目、公开贡献和 Wiki 收录案例。',
     tryAll: '可切换到 ALL TIME 查看更早的记录。',
     partial: 'GitHub 返回的数据不完整，图表仅统计已取得的记录。',
     source: '数据来自 DevStats 统计范围内的 GitHub 公开贡献。',
@@ -228,15 +229,16 @@ function RecapKeywords({ recap, year }: { recap: Recap; year: boolean }) {
 
 function SparkProgress({ recap, locale, showChart }: { recap: Recap; locale: string; showChart: boolean }) {
   const { records, repositoryCount } = recap.projectProgress;
-  if (!repositoryCount) return null;
+  if (!repositoryCount && !recap.wikiCaseCount) return null;
   const months = showChart ? sparkProjectMonths(records) : [];
   const peak = Math.max(1, ...months.map(({ count }) => count));
   const date = new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit', timeZone: 'UTC' });
   const number = new Intl.NumberFormat(locale);
-  return <section className="cc-spark-progress" aria-label={recap.labels.sparkProjects}>
+  return <section className="cc-spark-progress" aria-label={repositoryCount ? recap.labels.sparkProjects : recap.labels.wikiCases}>
     <dl className="cc-metrics">
       {records.length > 0 && <div><dt>{recap.labels.mergedSparkPrs}</dt><dd>{number.format(records.length)}</dd></div>}
-      <div><dt>{recap.labels.sparkProjects}</dt><dd>{number.format(repositoryCount)}</dd></div>
+      {repositoryCount > 0 && <div><dt>{recap.labels.sparkProjects}</dt><dd>{number.format(repositoryCount)}</dd></div>}
+      {recap.wikiCaseCount > 0 && <div><dt>{recap.labels.wikiCases}</dt><dd>{number.format(recap.wikiCaseCount)}</dd></div>}
     </dl>
     {months.length > 0 && <div className="cc-project-rhythm">
       <h4>{recap.labels.sparkActivity}</h4>
@@ -251,16 +253,18 @@ function SparkProgress({ recap, locale, showChart }: { recap: Recap; locale: str
   </section>;
 }
 
-function CardFaces({ card, period, locale, text, spark, projects, projectsPartial, projectsLoading, brand }: {
+function CardFaces({ card, period, locale, text, spark, projects, wikiCases, projectsPartial, projectsLoading, brand }: {
   card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null;
-  projects: VerifiedSparkProject[]; projectsPartial: boolean; projectsLoading: boolean; brand: string;
+  projects: VerifiedSparkProject[]; wikiCases: SparkWikiCase[]; projectsPartial: boolean; projectsLoading: boolean; brand: string;
 }) {
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
   const format = new Intl.NumberFormat(locale);
-  const recap = buildContributorRecap(card, spark, locale, projects);
+  const recap = buildContributorRecap(card, spark, locale, projects, wikiCases);
   const tracked = card.total > 0;
-  const projectsOnly = !tracked && projects.length > 0;
+  const hasSparkCases = projects.length > 0 || wikiCases.length > 0;
+  const projectsOnly = !tracked && hasSparkCases;
   const verifiedProjects = <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} partial={projectsPartial} loading={projectsLoading} />;
+  const caseList = <SparkWikiCaseList cases={wikiCases} zh={locale === 'zh-CN'} />;
   const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
   const milestones = [card.first, card.latest].filter((item): item is Activity => Boolean(item));
   return (
@@ -291,7 +295,7 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
           </dl>}
           {tracked && <JourneyChart chart={card.chart} text={text} locale={locale} />}
           {tracked && <SparkProgress recap={recap} locale={locale} showChart={false} />}
-          {!tracked && !projects.length && !spark && !recap.persona && !projectsLoading && !projectsPartial && card.complete &&
+          {!tracked && !hasSparkCases && !spark && !recap.persona && !projectsLoading && !projectsPartial && card.complete &&
             <p className="cc-empty cc-empty-summary">{text.empty} {period !== 'all' && text.tryAll}</p>}
           {spark && <SparkEcosystemSignals data={spark} locale={locale} />}
           <footer className="cc-footer">{tracked ? text.scope(card.scopeCount) + ' · ' : ''}awesome-astron-workflow.dev</footer>
@@ -359,10 +363,10 @@ function CardFaces({ card, period, locale, text, spark, projects, projectsPartia
             </div>)}
           </details>}
         </section>}
-        {projectsOnly && verifiedProjects}
+        {projectsOnly && <>{caseList}{verifiedProjects}</>}
         <RecapKeywords recap={recap} year={period === '2026'} />
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
-        {!projectsOnly && verifiedProjects}
+        {!projectsOnly && <>{verifiedProjects}{caseList}</>}
         <footer className="cc-footer">
           {projectsOnly ? text.sparkSource : text.source}
           {!card.complete && <><br />{text.partial}</>}
@@ -402,6 +406,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
       <div className="cc-front-body">
         <p className="cc-period-caption">{text.time(spark.from, spark.to)} · {text.dates}</p>
         <RecapSummary recap={recap} />
+        {recap.wikiCaseCount > 0 && <SparkProgress recap={recap} locale={locale} showChart={false} />}
         <SparkEcosystemSignals data={spark} locale={locale} showIdentity={false} />
         <dl className="cc-metrics">
           {discussionBreakdown.map(({ label, count }) => <div key={label}>
@@ -418,6 +423,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
       </div>
       <RecapKeywords recap={recap} year={title === text.year} />
       <SparkEcosystemProjects data={spark} locale={locale} openDiscussions />
+      <SparkWikiCaseList cases={spark.wikiCases ?? []} zh={locale === 'zh-CN'} />
       <footer className="cc-footer">{hf.coverage(spark.scopeCount)} · {text.dates}</footer>
     </article>
   </>;
@@ -494,7 +500,7 @@ function CardDialog({ login }: { login: string }) {
   const hfLogin = validHfLogin(rawHf) ? rawHf : '';
   const [sparkState, setSparkState] = useState<SparkState | null>(null);
   const [sparkAttempt, setSparkAttempt] = useState(0);
-  const [projectState, setProjectState] = useState<{ key: string; items: VerifiedSparkProject[]; partial: boolean } | null>(null);
+  const [projectState, setProjectState] = useState<{ key: string; items: VerifiedSparkProject[]; cases: SparkWikiCase[]; partial: boolean } | null>(null);
   const [projectRevision, setProjectRevision] = useState(0);
   const [refreshRevision, setRefreshRevision] = useState(0);
   const [draftFrom, setDraftFrom] = useState(from || '2026-01-01');
@@ -537,12 +543,13 @@ function CardDialog({ login }: { login: string }) {
   const error = current && 'error' in current ? current.error : null;
   const currentSpark = hfLogin && sparkState?.key === sparkKey ? sparkState : null;
   const spark = currentSpark && 'data' in currentSpark ? currentSpark.data : null;
+  const wikiCases = mergeSparkWikiCases(card?.wikiCases ?? currentProjects?.cases ?? [], spark?.wikiCases);
   const sparkError = currentSpark && 'error' in currentSpark ? currentSpark.error : null;
   const hfOnly = !login;
   const refreshing = refreshRevision > 0 && ((!hfOnly && (!current || !projectsReady)) || Boolean(hfLogin && !currentSpark));
   const checkedAt = [card?.observedAt, spark?.observedAt].filter((value): value is string => Boolean(value)).sort().at(-1);
   const hasAstron = card?.ecosystems.astron;
-  const hasSpark = hfOnly || card?.ecosystems.spark || projects.length > 0
+  const hasSpark = hfOnly || card?.ecosystems.spark || projects.length > 0 || wikiCases.length > 0
     || [spark?.likes.count, spark?.discussion.count, spark?.projects.count, spark?.repositoryActivity.count].some((count) => (count ?? 0) > 0);
   const brand = hasAstron
     ? (hasSpark ? 'Astron & Spark DevStats' : 'Astron DevStats')
@@ -550,7 +557,7 @@ function CardDialog({ login }: { login: string }) {
   const canSave = hfOnly ? Boolean(spark) : Boolean(card && projectsReady && (!hfLogin || spark));
   const canShare = Boolean((hfOnly ? spark : card) && (!hfLogin || spark));
   const title = period === '2026' ? text.year : period === 'all' ? text.all : hfOnly ? hfText.cardTitle : text.summary;
-  const recap = canSave ? buildContributorRecap(card, spark, locale, projects) : null;
+  const recap = canSave ? buildContributorRecap(card, spark, locale, projects, wikiCases) : null;
   const profile = card?.profile ?? (hfOnly && spark ? { name: spark.name || spark.login, login: spark.login, avatar: spark.avatar } : null);
   const poster: RecapPoster | null = profile && recap?.persona ? {
     ...profile,
@@ -620,11 +627,12 @@ function CardDialog({ login }: { login: string }) {
         if (!response.ok) throw new Error('Spark projects unavailable');
         const data = await response.json();
         if (!controller.signal.aborted) setProjectState({
-          key: projectKey, items: Array.isArray(data?.projects) ? data.projects : [], partial: Boolean(data?.partial),
+          key: projectKey, items: Array.isArray(data?.projects) ? data.projects : [],
+          cases: Array.isArray(data?.wikiCases) ? data.wikiCases : [], partial: Boolean(data?.partial),
         });
       })
       .catch(() => {
-        if (controller.signal.reason !== 'closed') setProjectState({ key: projectKey, items: [], partial: true });
+        if (controller.signal.reason !== 'closed') setProjectState({ key: projectKey, items: [], cases: [], partial: true });
       }).finally(() => window.clearTimeout(timer));
     return () => {
       controller.abort('closed');
@@ -722,7 +730,7 @@ function CardDialog({ login }: { login: string }) {
       if (format === 'poster' && poster) {
         downloadCard(await renderRecapPoster(poster, locale), brand, login || 'hf-' + poster.login, period, from, to, true);
       } else if (card) {
-        downloadCard(await renderContributorPng(card, text, title, brand, locale, spark, projects), brand, login, period, from, to);
+        downloadCard(await renderContributorPng(card, text, title, brand, locale, spark, projects, wikiCases), brand, login, period, from, to);
       } else if (spark) {
         downloadCard(await renderHuggingFacePng(spark, text, title, brand, locale), brand, 'hf-' + spark.login, period, from, to);
       }
@@ -797,7 +805,7 @@ function CardDialog({ login }: { login: string }) {
         </div>}
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
-          <div className="cc-faces" ref={detailsRef} tabIndex={-1} role="region" aria-label={text.details}><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects}
+          <div className="cc-faces" ref={detailsRef} tabIndex={-1} role="region" aria-label={text.details}><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects} wikiCases={wikiCases}
             projectsPartial={currentProjects?.partial ?? false} projectsLoading={!projectsReady} brand={brand} /></div>
         </>}
         {hfOnly && spark && <div className="cc-faces" ref={detailsRef} tabIndex={-1} role="region" aria-label={text.details}>

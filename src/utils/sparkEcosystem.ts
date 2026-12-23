@@ -1,4 +1,5 @@
 import { profileHandle } from './githubUsername';
+import type { SparkWikiCase } from './sparkProjects';
 
 type Count = { count: number | null; complete: boolean };
 
@@ -25,6 +26,7 @@ export type SparkEcosystemData = {
   login: string;
   name: string;
   avatar: string | null;
+  wikiCases?: SparkWikiCase[];
   from: string | null;
   to: string;
   scopeCount: number;

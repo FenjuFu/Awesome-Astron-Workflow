@@ -199,3 +199,26 @@ test('refresh reads the public PR search again instead of reusing the saved look
   assert.deepEqual(fresh.map((result) => result.contributions[0].title), ['Spark support pull 2', 'Spark support pull 2']);
   assert.deepEqual([searches, files], [2, 2]);
 });
+
+test('the bilingual Wiki catalog is complete and attributes cases independently of public PR search', async () => {
+  const { call } = fixture();
+  const catalog = await call({ query: { catalog: 'wiki' } });
+  assert.equal(catalog.code, 200);
+  const { revision, entries } = catalog.body;
+  assert.match(revision, /^[a-f0-9]{40}$/);
+  assert.equal(entries.length, 68);
+  assert.equal(new Set(entries.map(({ id }) => id)).size, entries.length);
+  assert.equal(entries.filter(({ historical }) => historical).length, 2);
+  const publicRepos = new Set(entries.filter(({ historical }) => !historical)
+    .flatMap(({ repositories }) => repositories.map((name) => name.toLowerCase())));
+  assert.equal(publicRepos.size, 57);
+  assert.ok(entries.every((item) => item.source.zh && item.source.en && item.evidence));
+  const listed = await call({ query: { login: '47thTechCorner', period: '2026' } });
+  assert.equal(listed.body.projects.length, 0);
+  assert.equal(listed.body.wikiCases.length, 1);
+  assert.match(listed.body.wikiCases[0].evidence, /\/47thtechcorner\/RayCodes_Spark-X2\.6-4B\/blob\//);
+  const before = await call({ query: { login: '47thtechcorner', period: 'custom', from: '2026-12-01', to: '2026-12-22' } });
+  assert.deepEqual(before.body.wikiCases, []);
+  const mirrored = await call({ query: { login: 'cantkow', period: 'all' } });
+  assert.ok(mirrored.body.wikiCases.every((item) => !item.id.startsWith('repo:bobclawblaw/')));
+});

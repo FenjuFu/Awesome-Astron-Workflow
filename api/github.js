@@ -4,6 +4,7 @@ import { buildContributorCard, parseContributorCardRequest, parseContributorPeri
 import { createSparkEcosystemReader, isHuggingFaceHandle } from './_lib/spark-ecosystem.js';
 import { createSparkProjectHandler } from './_lib/spark-projects.js';
 import { verifiedSparkProjects } from './_lib/verified-spark-projects.js';
+import { wikiCasesForAccount } from './_lib/spark-wiki-cases.js';
 
 export default async function handler(req, res) {
   const action = req.query.action;
@@ -2368,7 +2369,9 @@ async function handleContributorCard(request, response) {
     if (!scope.complete) return response.status(503).json({ error: 'public_github_unavailable' });
 
     const card = await buildContributorCard({ fetchJson, repos: scope.repos, sparkRepos: scope.sparkRepos, range, profile });
-    return response.status(200).json({ ...card, observedAt: new Date().toISOString() });
+    return response.status(200).json({
+      ...card, wikiCases: wikiCasesForAccount('github', profile.login, range), observedAt: new Date().toISOString(),
+    });
   } catch (error) {
     if (error.statusCode === 404) return response.status(404).json({ error: 'github_user_not_found' });
     console.warn('Public contributor card unavailable:', error.message);
@@ -2387,11 +2390,12 @@ async function handleSparkEcosystem(request, response) {
   try {
     const legacyModelCards = request.query.v === '2';
     const result = await readSparkEcosystem(login, range, { legacyModelCards, refresh: request.query.refresh === '1' });
+    const wikiCases = wikiCasesForAccount('hf', result.login, range);
     const available = [result.likes, result.discussion, result.projects, result.repositoryActivity ?? result.modelCards];
-    if (available.every((signal) => signal.count === null)) {
+    if (wikiCases.length === 0 && available.every((signal) => signal.count === null)) {
       return response.status(503).json({ error: 'huggingface_unavailable' });
     }
-    return response.status(200).json(result);
+    return response.status(200).json({ ...result, wikiCases });
   } catch (error) {
     if (error.statusCode === 404) return response.status(404).json({ error: 'huggingface_user_not_found' });
     console.warn('Spark ecosystem card unavailable:', error.message);
