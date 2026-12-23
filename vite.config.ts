@@ -54,12 +54,8 @@ function devChatApi(env: Record<string, string>): Plugin {
           try {
             const body = raw ? JSON.parse(raw) : {};
             const coreUrl = pathToFileURL(path.resolve(process.cwd(), 'api/_lib/chat-core.js')).href;
-            const { runChat } = await import(coreUrl);
-            const { status, json } = await runChat(body, env);
-            res.statusCode = status;
-            res.setHeader('Content-Type', 'application/json');
-            res.setHeader('Cache-Control', 'no-store');
-            res.end(JSON.stringify(json));
+            const { runChat, writeChatResponse } = await import(coreUrl);
+            await writeChatResponse(res, await runChat(body, env));
           } catch (e) {
             res.statusCode = 500;
             res.setHeader('Content-Type', 'application/json');
