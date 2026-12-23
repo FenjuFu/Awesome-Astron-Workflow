@@ -67,11 +67,11 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
       if (!response.ok) throw new Error('Letter unavailable');
       const answer = await readLetterResponse(response, (content) => {
         controller.signal.throwIfAborted();
-        if (content.trim()) setState({ kind: 'writing', content: formatLetterBody(content), greeting });
+        if (content.trim()) setState({ kind: 'writing', content: formatLetterBody(content, language), greeting });
       });
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('Empty letter');
       controller.signal.throwIfAborted();
-      const content = formatLetterBody(answer);
+      const content = formatLetterBody(answer, language);
       if (!content.trim()) throw new Error('Empty letter');
       setState({ kind: 'letter', content, greeting });
     } catch {
