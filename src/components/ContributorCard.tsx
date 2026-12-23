@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, Download, Link2, Loader2, Sparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, CalendarDays, Download, Link2, Loader2, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
-import { buildContributorRecap, recapEdition, recapInitials, sparkProjectMonths } from '../utils/contributorRecap';
+import { buildContributorRecap, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { sparkProjectEndpoint, type VerifiedSparkProject } from '../utils/sparkProjects';
 import './ContributorCard.css';
@@ -51,7 +51,9 @@ const labels = {
     title: 'Contribution card', year: '2026 in review', all: 'ALL TIME', custom: 'Custom', period: 'Time range',
     switchAccounts: 'Switch card accounts', githubAccount: 'GitHub username',
     openGitHub: 'View GitHub card', openHf: 'View HF card', openCombined: 'View combined card',
-    from: 'From', to: 'To', apply: 'Apply', close: 'Close', save: 'Save image', copy: 'Copy link',
+    from: 'From', to: 'To', apply: 'Apply', close: 'Close', save: 'Save two-sided card', copy: 'Copy link',
+    annualRole: '2026 open-source role', periodRole: 'Open-source role', details: 'View contribution details',
+    savePoster: 'Save portrait PNG', posterSaved: 'Portrait downloaded',
     saving: 'Creating PNG…', saved: 'PNG downloaded', copied: 'Link copied', exportError: 'The image could not be saved. Try again.',
     copyError: 'Copy the selected link', loading: 'Gathering public GitHub activity…',
     missing: 'GitHub user not found.', unavailable: 'GitHub data is temporarily unavailable. Try again.',
@@ -78,7 +80,9 @@ const labels = {
     title: '贡献卡片', year: '2026 年度回顾', all: 'ALL TIME', custom: '自定义', period: '统计时间',
     switchAccounts: '切换卡片账号', githubAccount: 'GitHub 用户名',
     openGitHub: '查看 GitHub 卡片', openHf: '查看 HF 卡片', openCombined: '合并查看',
-    from: '开始日期', to: '结束日期', apply: '应用', close: '关闭', save: '保存图片', copy: '复制链接',
+    from: '开始日期', to: '结束日期', apply: '应用', close: '关闭', save: '保存双面卡片', copy: '复制链接',
+    annualRole: '2026 开源年度角色', periodRole: '开源角色', details: '查看贡献详情',
+    savePoster: '保存竖版海报', posterSaved: '海报已下载',
     saving: '正在生成 PNG…', saved: 'PNG 已下载', copied: '链接已复制', exportError: '未能保存图片，请重试。',
     copyError: '请复制已选中的链接', loading: '正在读取 GitHub 公开贡献…',
     missing: '未找到该 GitHub 用户。', unavailable: '暂时无法获取 GitHub 数据，请重试。',
@@ -152,6 +156,44 @@ function CardAvatar({ login, name, src, crossOrigin }: { login: string; name: st
     <strong>{recapInitials(name, login)}</strong>
     {src && failed !== src && <img src={src} crossOrigin={crossOrigin} alt="" decoding="async" onError={() => setFailed(src)} />}
   </div>;
+}
+
+function CardStory({ poster, locale, text, saving, posterBusy, notice, onDetails, onSave }: {
+  poster: RecapPoster; locale: string; text: CardLabels; saving: boolean; posterBusy: boolean;
+  notice: string; onDetails: () => void; onSave: () => void;
+}) {
+  const format = new Intl.NumberFormat(locale);
+  return <section className="cc-story" aria-label={poster.label}>
+    <CardArtwork src={poster.art} />
+    <div className="cc-story-main">
+      <div className="cc-story-identity">
+        <CardAvatar login={poster.login} name={poster.name} src={poster.avatar} />
+        <div>
+          <strong>{poster.name}</strong>
+          <span>{poster.brand} · @{poster.login}</span>
+          <small>{poster.date}</small>
+        </div>
+      </div>
+      <div className="cc-story-role">
+        <span>{poster.label}</span>
+        <h3>{poster.role}</h3>
+        <p>{poster.evidence}</p>
+      </div>
+      {poster.metrics.length > 0 && <dl className="cc-story-stats">
+        {poster.metrics.map(({ label, value }) => <div key={label}>
+          <dt>{label}</dt><dd>{format.format(value)}</dd>
+        </div>)}
+      </dl>}
+    </div>
+    <div className="cc-story-actions">
+      <button className="cc-save-poster" type="button" onClick={onSave} disabled={saving}>
+        {posterBusy ? <Loader2 size={17} className="animate-spin" aria-hidden="true" /> : <Download size={17} aria-hidden="true" />}
+        {posterBusy ? text.saving : text.savePoster}
+      </button>
+      <button type="button" onClick={onDetails}>{text.details}<ArrowDown size={16} aria-hidden="true" /></button>
+      {notice && <p role="status">{notice}</p>}
+    </div>
+  </section>;
 }
 
 function RecapSummary({ recap }: { recap: Recap }) {
@@ -378,12 +420,12 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
   </>;
 }
 
-function downloadCard(blob: Blob, brand: string, login: string, period: Period, from: string, to: string) {
+function downloadCard(blob: Blob, brand: string, login: string, period: Period, from: string, to: string, poster = false) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   const prefix = brand.toLowerCase().replace(' & ', '-').replace(' ', '-');
-  link.download = prefix + '-' + login + '-' + (period === 'custom' ? from + '_' + to : period) + '.png';
+  link.download = prefix + '-' + login + '-' + (period === 'custom' ? from + '_' + to : period) + (poster ? '-poster' : '') + '.png';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
@@ -457,9 +499,11 @@ function CardDialog({ login }: { login: string }) {
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState('');
   const [showShare, setShowShare] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const [saving, setSaving] = useState<'card' | 'poster' | null>(null);
+  const [posterNotice, setPosterNotice] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const shareRef = useRef<HTMLInputElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
   const cardQuery = new URLSearchParams({ login, period });
   if (period === 'custom') {
     cardQuery.set('from', from);
@@ -495,6 +539,15 @@ function CardDialog({ login }: { login: string }) {
   const canSave = hfOnly ? Boolean(spark) : Boolean(card && projectsReady && (!hfLogin || spark));
   const canShare = Boolean((hfOnly ? spark : card) && (!hfLogin || spark));
   const title = period === '2026' ? text.year : period === 'all' ? text.all : hfOnly ? hfText.cardTitle : text.summary;
+  const recap = canSave ? buildContributorRecap(card, spark, locale, projects) : null;
+  const profile = card?.profile ?? (hfOnly && spark ? { name: spark.name || spark.login, login: spark.login, avatar: spark.avatar } : null);
+  const poster: RecapPoster | null = profile && recap?.persona ? {
+    ...profile,
+    brand, label: period === '2026' ? text.annualRole : text.periodRole,
+    role: recap.persona.name, evidence: recap.persona.evidence, art: recap.art,
+    date: text.time(card ? card.from : spark?.from ?? null, card?.to ?? spark?.to ?? utcToday()) + ' · ' + text.dates,
+    metrics: recapHighlights(card, spark, recap, locale),
+  } : null;
   const validDraft = draftFrom && draftTo && draftFrom <= draftTo && draftTo <= utcToday();
   const [choosingCustom, setChoosingCustom] = useState(period === 'custom');
 
@@ -581,6 +634,7 @@ function CardDialog({ login }: { login: string }) {
   function changeAccounts(nextGitHub: string, nextHf: string) {
     if (nextGitHub === login && nextHf === hfLogin) return;
     setNotice('');
+    setPosterNotice('');
     setShowShare(false);
     const next = new URLSearchParams(params);
     if (nextGitHub) next.set('contributor', nextGitHub);
@@ -593,6 +647,7 @@ function CardDialog({ login }: { login: string }) {
 
   function changePeriod(nextPeriod: Period) {
     setNotice('');
+    setPosterNotice('');
     setShowShare(false);
     setChoosingCustom(nextPeriod === 'custom');
     const next = new URLSearchParams(params);
@@ -629,23 +684,26 @@ function CardDialog({ login }: { login: string }) {
     }
   }
 
-  async function save() {
-    if (!canSave) return;
-    setSaving(true);
-    setNotice('');
+  async function save(format: 'card' | 'poster') {
+    if (!canSave || saving || (format === 'poster' && !poster)) return;
+    const setResult = format === 'poster' ? setPosterNotice : setNotice;
+    setSaving(format);
+    setResult('');
     try {
-      const { renderContributorPng, renderHuggingFacePng } = await import('./contributorCardPng');
-      if (card) {
+      const { renderContributorPng, renderHuggingFacePng, renderRecapPoster } = await import('./contributorCardPng');
+      if (format === 'poster' && poster) {
+        downloadCard(await renderRecapPoster(poster, locale), brand, login || 'hf-' + poster.login, period, from, to, true);
+      } else if (card) {
         downloadCard(await renderContributorPng(card, text, title, brand, locale, spark, projects), brand, login, period, from, to);
       } else if (spark) {
         downloadCard(await renderHuggingFacePng(spark, text, title, brand, locale), brand, 'hf-' + spark.login, period, from, to);
       }
-      setNotice(text.saved);
+      setResult(format === 'poster' ? text.posterSaved : text.saved);
     } catch (error) {
       console.warn('Could not export the contribution card', error);
-      setNotice(text.exportError);
+      setResult(text.exportError);
     } finally {
-      setSaving(false);
+      setSaving(null);
     }
   }
 
@@ -665,8 +723,8 @@ function CardDialog({ login }: { login: string }) {
           </div>
           <div className="cc-actions">
             <button type="button" onClick={copyLink} disabled={!canShare}><Link2 size={16} />{text.copy}</button>
-            <button type="button" className="cc-save" onClick={save} disabled={!canSave || saving}>
-              {saving ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving ? text.saving : text.save}
+            <button type="button" className="cc-save" onClick={() => void save('card')} disabled={!canSave || Boolean(saving)}>
+              {saving === 'card' ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving === 'card' ? text.saving : text.save}
             </button>
           </div>
         </div>
@@ -679,6 +737,12 @@ function CardDialog({ login }: { login: string }) {
           <label>{text.to}<input aria-label={text.to} type="date" required value={draftTo} min={draftFrom || undefined} max={utcToday()} onChange={(event) => setDraftTo(event.target.value)} /></label>
           <button type="submit" disabled={!validDraft}>{text.apply}</button>
         </form>}
+        {poster && <CardStory poster={poster} locale={locale} text={text} saving={Boolean(saving)} posterBusy={saving === 'poster'}
+          notice={posterNotice} onSave={() => void save('poster')} onDetails={() => {
+            const target = detailsRef.current;
+            target?.focus({ preventScroll: true });
+            target?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          }} />}
         <CardAccountControls key={login + ':' + hfLogin} login={login} hfLogin={hfLogin}
           text={text} hfLabel={hfText.account} onSwitch={changeAccounts} />
         {hfLogin && !spark && (
@@ -698,10 +762,12 @@ function CardDialog({ login }: { login: string }) {
         </div>}
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
-          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects}
+          <div className="cc-faces" ref={detailsRef} tabIndex={-1} role="region" aria-label={text.details}><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects}
             projectsPartial={currentProjects?.partial ?? false} projectsLoading={!projectsReady} brand={brand} /></div>
         </>}
-        {hfOnly && spark && <div className="cc-faces"><HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} brand={brand} /></div>}
+        {hfOnly && spark && <div className="cc-faces" ref={detailsRef} tabIndex={-1} role="region" aria-label={text.details}>
+          <HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} brand={brand} />
+        </div>}
       </div>
     </dialog>
   );

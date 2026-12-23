@@ -6,6 +6,18 @@ type RecapInputs = Pick<CardData, 'counts' | 'total' | 'activeDays' | 'longestSt
 type Label = { name: string; evidence: string };
 type PersonaKind = 'collab' | 'streak' | 'builder' | 'issues' | 'explorer' | 'modding';
 type Persona = Label & { kind: PersonaKind };
+export type RecapPoster = {
+  brand: string;
+  label: string;
+  role: string;
+  evidence: string;
+  art: string;
+  name: string;
+  login: string;
+  avatar?: string | null;
+  date: string;
+  metrics: { label: string; value: number }[];
+};
 export const defaultRecapArt = '/devstats-spark-journey.webp';
 const projectThemes: Record<string, readonly [english: string, chinese: string]> = {
   'iflytek/astron-agent': ['Agent orchestration', '智能体编排'],
@@ -224,6 +236,22 @@ export function sparkProjectMonths(records: ReturnType<typeof sparkProjectProgre
     months.set(month, (months.get(month) ?? 0) + 1);
   }
   return [...months].map(([month, count]) => ({ month, count }));
+}
+
+export function recapHighlights(card: RecapInputs | null, spark: SparkEcosystemData | null, recap: ReturnType<typeof buildContributorRecap>, locale: string) {
+  const zh = locale === 'zh-CN';
+  const { records, repositoryCount } = recap.projectProgress;
+  const values = [
+    { label: zh ? '追踪仓库 GitHub 贡献' : 'Tracked GitHub contributions', value: card?.total },
+    { label: recap.labels.mergedSparkPrs, value: records.length },
+    { label: zh ? 'HF 创建衍生' : 'HF derivative projects', value: spark?.projects.count },
+    { label: zh ? 'HF 仓库提交' : 'HF repository commits', value: spark?.repositoryActivity?.count },
+    { label: zh ? 'HF 讨论主题' : 'HF discussion threads', value: spark?.discussion.count },
+    { label: recap.labels.sparkProjects, value: repositoryCount },
+    { label: zh ? '活跃天数' : 'Active days', value: card?.activeDays },
+    { label: zh ? 'HF 点赞' : 'HF likes', value: spark?.likes.count },
+  ];
+  return values.flatMap(({ label, value }) => typeof value === 'number' && value > 0 ? [{ label, value }] : []).slice(0, 3);
 }
 
 export function recapEdition(title: string, year: boolean, locale: string) {
