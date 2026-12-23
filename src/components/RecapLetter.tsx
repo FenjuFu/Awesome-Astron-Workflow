@@ -59,7 +59,12 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
       const answer = data.choices?.[0]?.message?.content;
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('Empty letter');
       controller.signal.throwIfAborted();
-      setState({ kind: 'letter', content: answer.trim() });
+      const content = answer.trim()
+        .replace(/^#{1,6}\s+/gm, '')
+        .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+        .replace(/\x60([^\x60\n]+)\x60/g, '$1');
+      if (!content.trim()) throw new Error('Empty letter');
+      setState({ kind: 'letter', content });
     } catch {
       if (controller.signal.reason !== 'card closed') setState({ kind: 'error' });
     } finally {
