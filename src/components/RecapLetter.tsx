@@ -4,6 +4,7 @@ import '@fontsource/long-cang/400.css';
 import '@fontsource/caveat/latin-400.css';
 import '@fontsource/caveat/latin-ext-400.css';
 import { buildLetterEvidence, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
+import { formatLetterBody } from '../utils/letterText';
 
 type LetterState =
   | { kind: 'idle' | 'loading' | 'empty' | 'error' }
@@ -27,14 +28,6 @@ const labels = {
     save: 'Save letter as PNG', saving: 'Creating image…', saved: 'Letter PNG downloaded.', saveFailed: 'The image could not be saved. Try again.',
   },
 };
-
-const formatLetter = (answer: string) => answer.trim()
-  .replace(/^#{1,6}\s+/gm, '')
-  .replace(/\*\*([^*\n]+)\*\*/g, '$1')
-  .replace(/\x60([^\x60\n]+)\x60/g, '$1')
-  .replace(/^(?:亲爱的|尊敬的|Dear\s)[^\n：:,，]{1,160}[：:,，][ \t]*\n+/i, '')
-  .replace(/\n+(?:[—–-]\s*)?Spark & Astron Community[.!。！]?$/i, '')
-  .trim();
 
 export default function RecapLetter({ login, hfLogin, language, annualSources, ready }: {
   login: string; hfLogin: string; language: 'en' | 'zh-CN'; annualSources: LetterSources | null; ready: boolean;
@@ -74,11 +67,11 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
       if (!response.ok) throw new Error('Letter unavailable');
       const answer = await readLetterResponse(response, (content) => {
         controller.signal.throwIfAborted();
-        if (content.trim()) setState({ kind: 'writing', content: formatLetter(content), greeting });
+        if (content.trim()) setState({ kind: 'writing', content: formatLetterBody(content), greeting });
       });
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('Empty letter');
       controller.signal.throwIfAborted();
-      const content = formatLetter(answer);
+      const content = formatLetterBody(answer);
       if (!content.trim()) throw new Error('Empty letter');
       setState({ kind: 'letter', content, greeting });
     } catch {

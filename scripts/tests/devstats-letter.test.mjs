@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runChat } from '../../api/_lib/chat-core.js';
 import { devStatsLetterMessages } from '../../api/_lib/devstats-letter.js';
+import { formatLetterBody, letterLineSegments } from '../../src/utils/letterText.js';
 
 const evidence = {
   year: 2026,
@@ -11,6 +12,17 @@ const evidence = {
     evidence: 'https://github.com/47thtechcorner/RayCodes_Spark-X2.6-4B',
   }],
 };
+
+test('the page owns the greeting and sign-off even if the model includes both', () => {
+  assert.equal(formatLetterBody('Dear FenjuFu,\n\nA note about your work.\n\nWarmly,\n\nThe DevStats team'), 'A note about your work.');
+  assert.equal(formatLetterBody('亲爱的 FenjuFu：\n\n感谢你留下的公开记录。\n\n此致\n敬礼！\n星火社区'), '感谢你留下的公开记录。');
+  assert.equal(formatLetterBody('A note about your work.\n\nWarmly, I hope you will find more kind collaborators.'),
+    'A note about your work.\n\nWarmly, I hope you will find more kind collaborators.');
+});
+
+test('language punctuation stays attached to the preceding word on exported letters', () => {
+  assert.deepEqual(letterLineSegments('shape, and 花开。'), ['shape,', ' ', 'and', ' ', '花', '开。']);
+});
 
 test('the Chinese letter prompt retains the requested tone and treats contributions as reference data', () => {
   const [system, user] = devStatsLetterMessages(evidence, 'zh-CN');
