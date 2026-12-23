@@ -2,6 +2,8 @@
 // Used by both the Vercel function (api/chat.js) and the Vite dev middleware,
 // so /chat behaves identically in development and production.
 
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { retrieve } from './kb-retriever.js';
 import { replyLanguage, hasChineseProse, ENGLISH_REPAIR_PROMPT, combinedUsage } from './chat-language.js';
 import { devStatsLetterMessages } from './devstats-letter.js';
@@ -11,6 +13,22 @@ const DEFAULT_MODEL = 'spark-x2.6-4b';
 const REASONING_EFFORTS = new Set(['none', 'low', 'high']);
 const DEFAULT_REASONING_EFFORT = 'low';
 const TOP_K = 4;
+
+export async function writeChatResponse(res, { status, json, stream }) {
+  res.statusCode = status;
+  res.setHeader('Cache-Control', 'no-store');
+  if (!stream) {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify(json));
+    return;
+  }
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  try {
+    await pipeline(Readable.fromWeb(stream), res);
+  } catch (error) {
+    if (!res.destroyed) throw error;
+  }
+}
 
 function lastUserMessage(messages) {
   for (let i = messages.length - 1; i >= 0; i--) {
@@ -83,7 +101,7 @@ function systemPrompt(knowledgeBlock, language) {
  * Run a chat completion with KB augmentation.
  * @param {object} body  request body ({ messages, language?: 'en' | 'zh-CN', reasoning_effort?: 'none' | 'low' | 'high', max_tokens?, temperature? })
  * @param {object} env   process.env
- * @returns {Promise<{status:number, json:object}>}
+ * @returns {Promise<{status:number, json?:object, stream?:ReadableStream}>}
  */
 export async function runChat(body = {}, env = {}) {
   const isLetter = body.purpose === 'devstats-letter';
@@ -95,7 +113,7 @@ export async function runChat(body = {}, env = {}) {
     return { status: 400, json: { error: 'Invalid request: messages must be a non-empty array' } };
   }
 
-  const reasoningEffort = body.reasoning_effort === undefined ? (isLetter ? 'none' : DEFAULT_REASONING_EFFORT) : body.reasoning_effort;
+  const reasoningEffort = isLetter ? 'none' : (body.reasoning_effort === undefined ? DEFAULT_REASONING_EFFORT : body.reasoning_effort);
   if (!REASONING_EFFORTS.has(reasoningEffort)) {
     return { status: 400, json: { error: 'Invalid request: reasoning_effort must be none, low, or high' } };
   }
@@ -107,7 +125,7 @@ export async function runChat(body = {}, env = {}) {
   const upstreamUrl = env.ASTRON_MAAS_BASE_URL || DEFAULT_UPSTREAM;
   // Keep model selection server-side, including for cached clients that still
   // send the previous model in their request body.
-  const model = env.ASTRON_MAAS_MODEL || DEFAULT_MODEL;
+  const model = isLetter ? DEFAULT_MODEL : (env.ASTRON_MAAS_MODEL || DEFAULT_MODEL);
 
   const maxTokensEnv = Number.parseInt(env.ASTRON_MAAS_MAX_TOKENS || '', 10);
   const tempEnv = Number.parseFloat(env.ASTRON_MAAS_TEMPERATURE || '');
@@ -132,19 +150,22 @@ export async function runChat(body = {}, env = {}) {
     // enabled reasoning. Do not truncate the answer to simulate a lower level.
     thinking: { type: reasoningEffort === 'none' ? 'disabled' : 'enabled' },
     ...(reasoningEffort === 'none' ? {} : { reasoning_effort: reasoningEffort }),
-    max_tokens: isLetter ? 4096 : typeof body.max_tokens === 'number' ? body.max_tokens : (Number.isFinite(maxTokensEnv) ? maxTokensEnv : 32768),
+    max_tokens: isLetter ? 1024 : typeof body.max_tokens === 'number' ? body.max_tokens : (Number.isFinite(maxTokensEnv) ? maxTokensEnv : 32768),
     temperature: typeof body.temperature === 'number' ? body.temperature : (Number.isFinite(tempEnv) ? tempEnv : 0.7),
+    ...(isLetter && body.stream === true ? { stream: true } : {}),
   };
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 90_000);
+  const signal = AbortSignal.timeout(isLetter ? 45_000 : 90_000);
   try {
     const upstreamRes = await fetch(upstreamUrl, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-      signal: controller.signal,
+      signal,
     });
+    if (payload.stream && upstreamRes.ok && upstreamRes.body && upstreamRes.headers.get('content-type')?.includes('text/event-stream')) {
+      return { status: 200, stream: upstreamRes.body };
+    }
     const text = await upstreamRes.text();
     if (!upstreamRes.ok) {
       return {
@@ -171,7 +192,7 @@ export async function runChat(body = {}, env = {}) {
             { role: 'user', content: originalAnswer },
           ],
         }),
-        signal: controller.signal,
+        signal,
       });
       if (!repairRes.ok) throw new Error('Could not produce an English response. Please try again.');
       const repair = await repairRes.json();
@@ -198,9 +219,7 @@ export async function runChat(body = {}, env = {}) {
     });
     return { status: 200, json };
   } catch (error) {
-    const message = error?.name === 'AbortError' ? 'Upstream request timed out' : (error?.message || 'AI request failed');
-    return { status: 502, json: { error: message } };
-  } finally {
-    clearTimeout(timeout);
+    const message = signal.aborted ? 'Upstream request timed out' : (error?.message || 'AI request failed');
+    return { status: isLetter && signal.aborted ? 504 : 502, json: { error: message } };
   }
 }

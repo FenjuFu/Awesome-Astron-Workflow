@@ -12,6 +12,43 @@ export type LetterSources = {
 
 type ProjectResponse = { projects: VerifiedSparkProject[]; wikiCases: SparkWikiCase[]; partial: boolean };
 
+export async function readLetterResponse(response: Response, onProgress: (text: string) => void): Promise<string> {
+  if (!response.body || !response.headers.get('content-type')?.includes('text/event-stream')) {
+    const data = await response.json();
+    return data.choices?.[0]?.message?.content;
+  }
+
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffered = '';
+  let text = '';
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      const frames = (buffered + (done ? '\n\n' : value)).split(/\r?\n\r?\n/);
+      buffered = frames.pop() ?? '';
+      for (const frame of frames) {
+        const data = frame.split(/\r?\n/).filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).trimStart()).join('\n');
+        if (!data) continue;
+        if (data === '[DONE]') return text;
+        const event = JSON.parse(data);
+        if (event.error) throw new Error('Letter stream failed');
+        const choice = event.choices?.[0];
+        const content = choice?.delta?.content ?? choice?.message?.content;
+        if (typeof content === 'string' && content) {
+          text += content;
+          onProgress(text);
+        }
+        if (choice?.finish_reason === 'stop') return text;
+        if (choice?.finish_reason) throw new Error('Letter stream ended early');
+      }
+      if (done) throw new Error('Letter stream interrupted');
+    }
+  } finally {
+    await reader.cancel().catch(() => undefined);
+  }
+}
+
 export async function read2026LetterSources(login: string, hfLogin: string, signal: AbortSignal): Promise<LetterSources> {
   async function read<T>(url: string, username: string, version?: string) {
     const params = new URLSearchParams({ login: username, period: '2026', live: '1' });

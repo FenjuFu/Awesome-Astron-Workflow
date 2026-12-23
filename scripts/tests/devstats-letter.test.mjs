@@ -23,12 +23,13 @@ test('the Chinese letter prompt retains the requested tone and treats contributi
   assert.match(user.content, /RayCodes Spark-X2\.6-4B/);
 });
 
-test('the existing chat route sends one grounded letter request through its existing model', async (t) => {
+test('the existing chat route sends one grounded letter request through Spark X2.6 4B', async (t) => {
   const upstream = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, 'https://model.example.test/completions');
     const payload = JSON.parse(options.body);
-    assert.equal(payload.model, 'configured-chat-model');
+    assert.equal(payload.model, 'spark-x2.6-4b');
     assert.equal(payload.thinking.type, 'disabled');
+    assert.equal(payload.max_tokens, 1024);
     assert.equal(payload.messages.length, 2);
     assert.match(payload.messages[0].content, /Write the DevStats year-end letter/);
     assert.doesNotMatch(payload.messages[0].content, /technical support assistant|Knowledge-base excerpts/);
@@ -45,6 +46,28 @@ test('the existing chat route sends one grounded letter request through its exis
   assert.equal(result.status, 200);
   assert.equal(upstream.mock.callCount(), 1);
   assert.match(result.json.choices[0].message.content, /Dear 47thtechcorner/);
+});
+
+test('Wiki-only letters relay the first model chunk while the upstream response remains open', async (t) => {
+  let source;
+  const stream = new ReadableStream({ start(controller) { source = controller; } });
+  const frame = 'data: {"choices":[{"delta":{"content":"你的 RayCodes 案例"}}]}\n\n';
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    const payload = JSON.parse(options.body);
+    assert.equal(payload.stream, true);
+    assert.equal(payload.model, 'spark-x2.6-4b');
+    assert.equal(payload.thinking.type, 'disabled');
+    return new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } });
+  });
+  const result = await runChat({ purpose: 'devstats-letter', evidence, stream: true, reasoning_effort: 'high' }, {
+    ASTRON_MAAS_API_KEY: 'fixture',
+  });
+  assert.equal(result.status, 200);
+  const reader = result.stream.getReader();
+  source.enqueue(new TextEncoder().encode(frame));
+  assert.equal(new TextDecoder().decode((await reader.read()).value), frame);
+  source.close();
+  assert.equal((await reader.read()).done, true);
 });
 
 test('the letter mode requires public 2026 activity or documented cases', async () => {

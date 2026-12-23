@@ -54,7 +54,9 @@ export function devStatsLetterMessages(evidence, language) {
   if (facts.length > 16_000) return null;
   const zh = language !== 'en';
   return [
-    { role: 'system', content: zh ? chineseInstructions : englishInstructions },
+    { role: 'system', content: zh
+      ? `${chineseInstructions} 用一封短笺讲清最值得说的话。有一项具体案例时，通常 150–220 字就够。`
+      : `${englishInstructions} Keep the note compact. When there is one concrete case, about 80–130 words is usually enough.` },
     { role: 'user', content: (zh ? chineseRequest : englishRequest) + '\n\n' +
       (zh ? '2026 年公开贡献记录（JSON）：\n' : 'Public 2026 contribution evidence (JSON):\n') + facts },
   ];
