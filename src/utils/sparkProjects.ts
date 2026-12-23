@@ -22,7 +22,14 @@ export function sparkProjectLabels(zh: boolean) {
   return zh ? {
     title: '已核验的 Spark 接入',
     add: '补充 Spark 项目链接',
-    description: '粘贴公开 GitHub 仓库链接，自动核验 Spark 模型和运行时调用。通过后可补录到你的卡片。',
+    description: '粘贴仓库链接后自动核验。通过后，用对应的 GitHub 账号登录并补录到你的卡片。',
+    rulesTitle: '核验与补录规则',
+    rules: [
+      '仓库须公开且未归档。支持 Spark-X2.5、Spark-X2.6 的 1.7B 或 4B 云端调用，以及加载 XHToken GGUF 的端侧接入。',
+      '源码须能看出所用模型和实际调用。若模型只在 README 或注释中提到，请补充调用源码链接。',
+      '系统核验默认分支。可用同仓库默认分支或固定提交的源码链接指明文件位置。Fork 需提供区别于上游的 Spark 接入证据。',
+      '非本人仓库须附上你发起且已合并的 PR。PR 需在核验到的调用文件中加入该 Spark 模型。',
+    ],
     repo: 'GitHub 项目链接',
     source: '模型调用源码链接（选填）',
     pull: '你的已合并 PR（非本人仓库）',
@@ -44,7 +51,14 @@ export function sparkProjectLabels(zh: boolean) {
   } : {
     title: 'Verified Spark integrations',
     add: 'Submit a Spark project',
-    description: 'Paste a public GitHub repository link to check the Spark model and runtime automatically. Add verified integrations to your card.',
+    description: 'Paste a repository link to start verification. Once it passes, sign in with the GitHub account on your card to add it.',
+    rulesTitle: 'Verification and submission rules',
+    rules: [
+      'Use a public, unarchived GitHub repository. Supported integrations include cloud calls to Spark-X2.5 or Spark-X2.6 (1.7B or 4B), or on-device code that loads the XHToken GGUF.',
+      'Show the model and the call in source code. If the model only appears in a README or comment, link to the code that calls it.',
+      'DevStats verifies the default branch. Point to a file in the same repository on its default branch or at a pinned commit. For forks, show a Spark integration that differs from upstream.',
+      'For a repository you do not own, include a merged PR you authored. It must add the Spark model to the source file used as evidence.',
+    ],
     repo: 'GitHub repository URL',
     source: 'Model invocation source link (optional)',
     pull: 'Your merged PR (for repositories you do not own)',
