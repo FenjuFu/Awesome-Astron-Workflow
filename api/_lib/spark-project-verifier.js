@@ -1,3 +1,5 @@
+import { deviceRuleFiles, pocketPalRulesConsumer, readDeviceRulesProof } from './spark-device-rules.js';
+
 const MODEL = /\bspark[-_ ]?x?2[._]([56])[-_. ]?(1[._]7b|4b)(?=[-_\s@'"\x60./:),}\]]|$)/gi;
 const JS_SOURCE = /\.(?:[cm]?[jt]sx?|py|html|swift|kt|cpp|c|go|rs)$/i;
 const ENV_SAMPLE = /(?:^|\/)\.env\.(?:example|sample|template)$/i;
@@ -167,10 +169,12 @@ const encoded = (path) => path.split('/').map(encodeURIComponent).join('/');
 
 export async function scanSparkIntegration(github, repository, sha, preferredPath = '', treeSha = sha) {
   const tree = await github('/repos/' + repository.full_name + '/git/trees/' + treeSha + '?recursive=1');
+  const knownRuleFiles = deviceRuleFiles(repository.full_name);
   const candidates = (Array.isArray(tree.tree) ? tree.tree : [])
-    .filter((item) => item.type === 'blob' && typeof item.path === 'string' && item.size > 0 && item.size <= MAX_SIZE && sourceIsEligible(item.path))
+    .filter((item) => item.type === 'blob' && typeof item.path === 'string' && item.size > 0 && item.size <= MAX_SIZE &&
+      (sourceIsEligible(item.path) || knownRuleFiles.includes(item.path)))
     .map((item) => item.path)
-    .sort((a, b) => priority(b) - priority(a) || a.localeCompare(b));
+    .sort((a, b) => Number(knownRuleFiles.includes(b)) - Number(knownRuleFiles.includes(a)) || priority(b) - priority(a) || a.localeCompare(b));
   const paths = [...new Set([...(preferredPath ? [preferredPath] : []), ...candidates])].slice(0, MAX_FILES);
 
   const sources = [];
@@ -186,6 +190,13 @@ export async function scanSparkIntegration(github, repository, sha, preferredPat
       if (result.status !== 'fulfilled' || !result.value) continue;
       const file = result.value;
       sources.push(file);
+      if (knownRuleFiles.includes(file.path)) {
+        const match = readDeviceRulesProof(file.content, file.path);
+        if (match) return {
+          proof: { ...match, evidencePath: file.path, fileSha: file.sha, evidence: url(file.path, match.line), supportingEvidence: pocketPalRulesConsumer },
+          checkedFiles: sources.length,
+        };
+      }
       if (!sourceIsEligible(file.path) || ENV_SAMPLE.test(file.path)) continue;
       const match = readRuntimeProof(file.content);
       if (match) {

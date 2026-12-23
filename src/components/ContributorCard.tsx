@@ -159,8 +159,9 @@ function RecapKeywords({ recap, year }: { recap: Recap; year: boolean }) {
   </section>;
 }
 
-function CardFaces({ card, period, locale, text, spark, projects, brand }: {
-  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null; projects: VerifiedSparkProject[]; brand: string;
+function CardFaces({ card, period, locale, text, spark, projects, projectsPartial, projectsLoading, brand }: {
+  card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null;
+  projects: VerifiedSparkProject[]; projectsPartial: boolean; projectsLoading: boolean; brand: string;
 }) {
   const [badAvatar, setBadAvatar] = useState('');
   const title = period === '2026' ? text.year : period === 'all' ? text.all : text.summary;
@@ -271,7 +272,7 @@ function CardFaces({ card, period, locale, text, spark, projects, brand }: {
         </section>
         <RecapKeywords recap={recap} year={period === '2026'} />
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
-        <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} />
+        <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} partial={projectsPartial} loading={projectsLoading} />
         <footer className="cc-footer">
           {text.source}
           {!card.complete && <><br />{text.partial}</>}
@@ -370,9 +371,8 @@ function CardDialog({ login }: { login: string }) {
   const [draftHf, setDraftHf] = useState(hfLogin);
   const [sparkState, setSparkState] = useState<SparkState | null>(null);
   const [sparkAttempt, setSparkAttempt] = useState(0);
-  const [projects, setProjects] = useState<VerifiedSparkProject[]>([]);
+  const [projectState, setProjectState] = useState<{ key: string; items: VerifiedSparkProject[]; partial: boolean } | null>(null);
   const [projectRevision, setProjectRevision] = useState(0);
-  const [projectsReady, setProjectsReady] = useState(false);
   const [draftFrom, setDraftFrom] = useState(from || '2026-01-01');
   const [draftTo, setDraftTo] = useState(to || utcToday());
   const [state, setState] = useState<CardState | null>(null);
@@ -387,6 +387,11 @@ function CardDialog({ login }: { login: string }) {
     cardQuery.set('from', from);
     cardQuery.set('to', to);
   }
+  const projectQuery = cardQuery.toString();
+  const projectKey = projectQuery + '&revision=' + projectRevision;
+  const currentProjects = projectState?.key === projectKey ? projectState : null;
+  const projects = currentProjects?.items ?? [];
+  const projectsReady = Boolean(currentProjects);
   const sparkQueryParams = new URLSearchParams(cardQuery);
   sparkQueryParams.set('login', hfLogin);
   sparkQueryParams.set('v', '3');
@@ -466,22 +471,23 @@ function CardDialog({ login }: { login: string }) {
   useEffect(() => {
     if (!login) return;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort('timeout'), 10_000);
-    fetch(sparkProjectEndpoint + '?' + new URLSearchParams({ login }), { signal: controller.signal })
+    const timer = window.setTimeout(() => controller.abort('timeout'), 24_000);
+    fetch(sparkProjectEndpoint + '?' + projectQuery, { signal: controller.signal })
       .then(async (response) => {
-        const data = response.ok ? await response.json() : null;
-        if (!controller.signal.aborted && Array.isArray(data?.projects)) setProjects(data.projects);
+        if (!response.ok) throw new Error('Spark projects unavailable');
+        const data = await response.json();
+        if (!controller.signal.aborted) setProjectState({
+          key: projectKey, items: Array.isArray(data?.projects) ? data.projects : [], partial: Boolean(data?.partial),
+        });
       })
-      .catch(() => {})
-      .finally(() => {
-        window.clearTimeout(timer);
-        if (controller.signal.reason !== 'closed') setProjectsReady(true);
-      });
+      .catch(() => {
+        if (controller.signal.reason !== 'closed') setProjectState({ key: projectKey, items: [], partial: true });
+      }).finally(() => window.clearTimeout(timer));
     return () => {
       controller.abort('closed');
       window.clearTimeout(timer);
     };
-  }, [login, projectRevision]);
+  }, [login, projectKey, projectQuery]);
 
   useEffect(() => {
     if (showShare) shareRef.current?.select();
@@ -608,7 +614,8 @@ function CardDialog({ login }: { login: string }) {
         </div>}
         {card && <>
           {!card.complete && <p className="cc-notice" role="status">{text.partial}</p>}
-          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects} brand={brand} /></div>
+          <div className="cc-faces"><CardFaces card={card} period={period} locale={locale} text={text} spark={spark} projects={projects}
+            projectsPartial={currentProjects?.partial ?? false} projectsLoading={!projectsReady} brand={brand} /></div>
         </>}
         {hfOnly && spark && <div className="cc-faces"><HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} brand={brand} /></div>}
       </div>
