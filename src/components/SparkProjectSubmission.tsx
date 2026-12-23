@@ -125,6 +125,10 @@ export function SparkProjectSubmission({ login, zh, initiallyOpen, onVerified }:
   return <details open={opened} className="cc-project-submission" onToggle={(event) => setOpened(event.currentTarget.open)}>
     <summary><Link2 size={15} aria-hidden="true" />{text.add}</summary>
     <p>{text.description}</p>
+    <div className="cc-project-rules">
+      <h3>{text.rulesTitle}</h3>
+      <ul>{text.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+    </div>
     <form onSubmit={(event) => { event.preventDefault(); void submit(); }}>
       <label>{text.repo}<input type="url" required placeholder="https://github.com/owner/project"
         value={draft.repository} onChange={(event) => setDraft((value) => ({ ...value, repository: event.target.value }))} maxLength={350} /></label>
