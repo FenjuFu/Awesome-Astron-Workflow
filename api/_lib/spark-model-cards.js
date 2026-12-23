@@ -25,7 +25,7 @@ export async function readModelCardHistory(fetcher, repo, signal) {
   for (let page = 0; page < PAGE_LIMIT; page += 1) {
     try {
       const response = await fetcher(new URL(path + (page ? '?p=' + page : '')), {
-        signal, redirect: 'error', headers: { Accept: 'text/html' },
+        signal, redirect: 'error', cache: 'no-store', headers: { Accept: 'text/html' },
       });
       if (!response.ok) throw new Error('Hugging Face file history returned ' + response.status);
       const html = await response.text();

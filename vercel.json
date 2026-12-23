@@ -23,6 +23,15 @@
     { "source": "/stats", "destination": "/DevStats", "permanent": true },
     { "source": "/stats/admin", "destination": "/DevStats/admin", "permanent": true }
   ],
+  "headers": [
+    {
+      "source": "/DevStats",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "CDN-Cache-Control", "value": "no-store" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/activities/quiz", "destination": "/index.html" },
     {

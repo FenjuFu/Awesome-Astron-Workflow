@@ -230,7 +230,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
     return async (path, { resolveUserCase = false } = {}) => {
       const url = new URL(path, ORIGIN);
       if (url.origin !== ORIGIN || !url.pathname.startsWith('/api/')) throw new Error('Invalid Hugging Face API URL');
-      const options = { signal, headers: { Accept: 'application/json' }, redirect: 'error' };
+      const options = { signal, headers: { Accept: 'application/json' }, redirect: 'error', cache: 'no-store' };
       let response = await fetcher(url, resolveUserCase ? { ...options, redirect: 'manual' } : options);
       if (resolveUserCase && [301, 302, 303, 307, 308].includes(response.status)) {
         const location = response.headers.get('location');
@@ -254,14 +254,16 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
     };
   }
 
-  function getIndex() {
-    if (!cache || cache.expiresAt < Date.now()) {
-      const entry = { expiresAt: Date.now() + CACHE_MS };
+  function getIndex(refresh) {
+    if (!cache || (!cache.pending && (refresh || cache.expiresAt < Date.now()))) {
+      const entry = { expiresAt: Date.now() + CACHE_MS, pending: 1 };
       const get = makeGet(AbortSignal.timeout(32_000));
       entry.catalog = readOfficialCatalog(get);
       entry.discussions = entry.catalog.then((catalog) => readDiscussions(get, catalog)).then((discussions) => {
         if (!discussions.complete) entry.expiresAt = Date.now() + 30_000;
         return discussions;
+      }).finally(() => {
+        entry.pending -= 1;
       });
       cache = entry;
     }
@@ -271,12 +273,13 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
   function getCommitIndex(entry, legacyModelCards) {
     const field = legacyModelCards ? 'modelCards' : 'repositoryActivity';
     if (!entry[field]) {
+      entry.pending += 1;
       entry[field] = entry.catalog.then(async (catalog) => {
         const repos = legacyModelCards ? catalog.items.filter(({ type }) => type === 'model') : catalog.items;
         const signal = AbortSignal.timeout(28_000);
         const get = makeGet(signal);
         const readReadme = async (path) => {
-          const response = await fetcher(new URL(path, ORIGIN), { signal, redirect: 'error' });
+          const response = await fetcher(new URL(path, ORIGIN), { signal, redirect: 'error', cache: 'no-store' });
           if (!response.ok) throw new Error('Hugging Face README unavailable');
           return response.text();
         };
@@ -298,12 +301,14 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
           covered: results.filter((result) => result.status === 'fulfilled' && result.value.complete).length,
           scope: repos.length,
         };
+      }).finally(() => {
+        entry.pending -= 1;
       });
     }
     return entry[field];
   }
 
-  return async (login, range, { legacyModelCards = false } = {}) => {
+  return async (login, range, { legacyModelCards = false, refresh = false } = {}) => {
     const get = makeGet(AbortSignal.timeout(18_000));
     const userPath = '/api/users/' + encodeURIComponent(login) + '/overview';
     const { data: profile } = await get(userPath, { resolveUserCase: true });
@@ -313,7 +318,7 @@ export function createSparkEcosystemReader(fetcher = (...args) => fetch(...args)
       throw error;
     }
     const user = lower(profile.user);
-    const index = getIndex();
+    const index = getIndex(refresh);
     const [likeResults, resources, catalog, discussions, commitIndex] = await Promise.all([
       Promise.allSettled([readPages(get, '/api/users/' + encodeURIComponent(profile.user) + '/likes')]),
       Promise.allSettled(KINDS.map(async (type) => {
