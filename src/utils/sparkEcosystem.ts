@@ -1,3 +1,5 @@
+import { profileHandle } from './githubUsername';
+
 type Count = { count: number | null; complete: boolean };
 
 export type SparkProject = {
@@ -38,7 +40,7 @@ export type SparkEcosystemData = {
 };
 
 export const validHfLogin = (value: string) => /^[a-z\d](?:[a-z\d._-]{0,62}[a-z\d])?$/i.test(value);
-export const normalizeHfLogin = (value: string) => value.trim().replace(/^@/, '');
+export const normalizeHfLogin = (value: string) => profileHandle(value, 'huggingface.co');
 
 const translations = {
   en: {

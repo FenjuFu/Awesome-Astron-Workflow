@@ -15,7 +15,7 @@
 .cc-dialog::backdrop { background: #130d20bc; backdrop-filter: blur(5px); }
 .cc-dialog-content { padding: 24px; }
 .cc-dialog-head, .cc-controls, .cc-back-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.cc-dialog-head { margin-bottom: 17px; }
+.cc-dialog-head { position: sticky; z-index: 2; top: 0; margin-bottom: 12px; padding: 7px 0 10px; background: #181124; }
 .cc-dialog-login { color: #c6aaff; font-size: 12px; font-weight: 650; }
 .cc-dialog-head h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; font-weight: 750; }
 .cc-close, .cc-controls button, .cc-dates button, .cc-feedback button, .cc-card-accounts button, .cc-hf-status button {
@@ -102,6 +102,7 @@
 .cc-brand { display: flex; align-items: center; gap: 7px; color: #dbc2fc; font-size: 11px; font-weight: 750; letter-spacing: .075em; }
 .cc-brand svg { flex-shrink: 0; }
 .cc-edition { margin-top: 11px; width: min(54%, 200px); color: #f8eaff; font-size: clamp(24px, 4vw, 37px); font-weight: 800; line-height: 1.04; text-wrap: balance; }
+.cc-edition span { display: block; }
 .cc-identity { position: absolute; bottom: 4px; left: 20px; right: 20px; display: flex; align-items: center; gap: 10px; }
 .cc-avatar { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border: 2px solid #d9adfa; border-radius: 13px; background: #36224f; overflow: hidden; font-weight: 800; }
 .cc-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -114,6 +115,15 @@
 .cc-metrics div { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border: 1px solid #54386f; border-radius: 10px; background: #302042; }
 .cc-metrics dt { color: #cfb9e5; font-size: 11px; font-weight: 600; }
 .cc-metrics dd { order: -1; color: #f1d8ff; font-size: 24px; font-weight: 800; line-height: 1.13; }
+.cc-spark-progress .cc-metrics div { border-color: #7757a3; background: linear-gradient(125deg, #382553, #281d3b); }
+.cc-spark-progress .cc-metrics dd { color: #e9baff; }
+.cc-project-rhythm { margin-top: 15px; }
+.cc-project-rhythm ul { display: grid; gap: 7px; }
+.cc-project-rhythm li { display: grid; grid-template-columns: 58px 1fr 24px; align-items: center; gap: 8px; color: #ddcaef; font-size: 11px; }
+.cc-project-rhythm strong { text-align: right; }
+.cc-project-bar { display: block; height: 6px; overflow: hidden; border-radius: 8px; background: #4c3568; }
+.cc-project-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a87af7, #f1b0df); }
+.cc-empty-summary { padding: 14px 0; }
 .cc-face h4 { margin: 0 0 8px; font-size: 14px; font-weight: 740; color: #f3e8ff; }
 .cc-journey { padding-top: 3px; }
 .cc-chart { display: flex; gap: clamp(2px, .6vw, 7px); padding: 0 0 5px; }
