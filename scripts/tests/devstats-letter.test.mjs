@@ -54,7 +54,7 @@ test('the letter mode requires public 2026 activity or documented cases', async 
   })).status, 400);
 });
 
-test('the model sees a dated opened PR as such and no ambiguous opened PR or monthly totals', () => {
+test('the model sees selected contributions without cadence or discussion-frequency cues', () => {
   const [system, user] = devStatsLetterMessages({
     ...evidence,
     github: {
@@ -62,9 +62,16 @@ test('the model sees a dated opened PR as such and no ambiguous opened PR or mon
       activePeriods: [{ period: '2026-12', prsOpened: 40 }],
       milestones: [{ kind: 'pr', date: '2026-12-23', title: 'Document a trace path' }],
     },
+    huggingFace: {
+      discussionThreads: { count: 26, complete: true },
+      discussionExamples: [{ title: 'Report a linker issue', date: '2026-12-23' }],
+    },
+    wikiCases: [],
   }, 'zh-CN');
   assert.match(system.content, /opened pull request 只表示发起/);
   assert.match(user.content, /"action":"opened pull request"/);
   assert.match(user.content, /Document a trace path/);
-  assert.doesNotMatch(user.content, /prsOpened|issuesOpened|activePeriods/);
+  assert.match(user.content, /Report a linker issue/);
+  assert.doesNotMatch(user.content, /2026-12|prsOpened|issuesOpened|activePeriods|discussionThreads/);
+  assert.doesNotMatch(user.content, /我们已经认识了很久/);
 });
