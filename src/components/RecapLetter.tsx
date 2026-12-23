@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Copy, Loader2, Mail } from 'lucide-react';
-import { buildLetterEvidence, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
+import { Copy, Download, Loader2, Mail } from 'lucide-react';
+import '@fontsource/long-cang/400.css';
+import '@fontsource/caveat/latin-400.css';
+import '@fontsource/caveat/latin-ext-400.css';
+import { buildLetterEvidence, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
 
 type LetterState =
   | { kind: 'idle' | 'loading' | 'empty' | 'error' }
-  | { kind: 'writing' | 'letter'; content: string };
+  | { kind: 'writing' | 'letter'; content: string; greeting: string };
 
 const labels = {
   'zh-CN': {
@@ -13,6 +16,7 @@ const labels = {
     write: '请星火写信', rewrite: '再写一封', retry: '重试生成', loading: '正在准备来信…', writing: '正在写信…',
     empty: '暂无可用于这封信的 2026 年公开贡献记录。',
     error: '来信暂未生成，请重试。', copy: '复制来信', copied: '来信已复制。', copyFailed: '可选中正文手动复制。',
+    save: '保存来信图片', saving: '正在生成图片…', saved: '来信 PNG 已下载。', saveFailed: '图片保存失败，请重试。',
   },
   en: {
     title: 'A letter to you for 2026',
@@ -20,13 +24,17 @@ const labels = {
     write: 'Write my letter', rewrite: 'Write another letter', retry: 'Try again', loading: 'Preparing your letter…', writing: 'Writing your letter…',
     empty: 'There are no public 2026 contribution records available for this letter yet.',
     error: 'Your letter could not be generated. Try again.', copy: 'Copy letter', copied: 'Letter copied.', copyFailed: 'Select the text to copy it manually.',
+    save: 'Save letter as PNG', saving: 'Creating image…', saved: 'Letter PNG downloaded.', saveFailed: 'The image could not be saved. Try again.',
   },
 };
 
 const formatLetter = (answer: string) => answer.trim()
   .replace(/^#{1,6}\s+/gm, '')
   .replace(/\*\*([^*\n]+)\*\*/g, '$1')
-  .replace(/\x60([^\x60\n]+)\x60/g, '$1');
+  .replace(/\x60([^\x60\n]+)\x60/g, '$1')
+  .replace(/^(?:亲爱的|尊敬的|Dear\s)[^\n：:,，]{1,160}[：:,，][ \t]*\n+/i, '')
+  .replace(/\n+(?:[—–-]\s*)?Spark & Astron Community[.!。！]?$/i, '')
+  .trim();
 
 export default function RecapLetter({ login, hfLogin, language, annualSources, ready }: {
   login: string; hfLogin: string; language: 'en' | 'zh-CN'; annualSources: LetterSources | null; ready: boolean;
@@ -34,16 +42,17 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
   const text = labels[language];
   const [state, setState] = useState<LetterState>({ kind: 'idle' });
   const busy = state.kind === 'loading' || state.kind === 'writing';
-  const [copyNotice, setCopyNotice] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort('card closed'), []);
 
   async function writeLetter() {
-    if (request.current || !ready) return;
+    if (request.current || !ready || saving) return;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort('timeout'), 65_000);
     request.current = controller;
-    setCopyNotice('');
+    setNotice('');
     setState({ kind: 'loading' });
     try {
       const sources = annualSources ?? await read2026LetterSources(login, hfLogin, controller.signal);
@@ -53,6 +62,8 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
         setState({ kind: 'empty' });
         return;
       }
+      const name = evidence.github?.displayName.trim() || evidence.huggingFace?.displayName.trim() || login || hfLogin;
+      const greeting = language === 'zh-CN' ? `亲爱的 ${name}：` : `Dear ${name},`;
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -63,13 +74,13 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
       if (!response.ok) throw new Error('Letter unavailable');
       const answer = await readLetterResponse(response, (content) => {
         controller.signal.throwIfAborted();
-        if (content.trim()) setState({ kind: 'writing', content: formatLetter(content) });
+        if (content.trim()) setState({ kind: 'writing', content: formatLetter(content), greeting });
       });
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('Empty letter');
       controller.signal.throwIfAborted();
       const content = formatLetter(answer);
       if (!content.trim()) throw new Error('Empty letter');
-      setState({ kind: 'letter', content });
+      setState({ kind: 'letter', content, greeting });
     } catch {
       if (controller.signal.reason !== 'card closed') setState({ kind: 'error' });
     } finally {
@@ -78,12 +89,34 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
     }
   }
 
-  async function copyLetter(content: string) {
+  async function copyLetter(greeting: string, content: string) {
     try {
-      await navigator.clipboard.writeText(content);
-      setCopyNotice(text.copied);
+      await navigator.clipboard.writeText([greeting, content, LETTER_SIGNATURE].join('\n\n'));
+      setNotice(text.copied);
     } catch {
-      setCopyNotice(text.copyFailed);
+      setNotice(text.copyFailed);
+    }
+  }
+
+  async function saveLetter(greeting: string, content: string) {
+    if (saving) return;
+    setSaving(true);
+    setNotice('');
+    try {
+      const { renderLetterPng } = await import('../utils/devstatsLetterPng');
+      const url = URL.createObjectURL(await renderLetterPng(greeting, content, language));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `devstats-2026-letter-${login || hfLogin}.png`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      setNotice(text.saved);
+    } catch {
+      setNotice(text.saveFailed);
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -93,7 +126,7 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
         <h3 id="cc-letter-title"><Mail size={17} aria-hidden="true" />{text.title}</h3>
         <p>{text.description}</p>
       </div>
-      <button className="cc-write-letter" type="button" onClick={() => void writeLetter()} disabled={!ready || busy}>
+      <button className="cc-write-letter" type="button" onClick={() => void writeLetter()} disabled={!ready || busy || saving}>
         {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
         {state.kind === 'loading' ? text.loading : state.kind === 'writing' ? text.writing : state.kind === 'letter' ? text.rewrite : state.kind === 'error' ? text.retry : text.write}
       </button>
@@ -101,11 +134,20 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
     {state.kind === 'empty' && <p className="cc-letter-status" role="status">{text.empty}</p>}
     {state.kind === 'error' && <p className="cc-letter-status" role="alert">{text.error}</p>}
     {(state.kind === 'writing' || state.kind === 'letter') &&
-      <article className="cc-letter-paper" aria-busy={state.kind === 'writing'}>{state.content}</article>}
+      <article className="cc-letter-paper" lang={language} aria-busy={state.kind === 'writing'}>
+        <p className="cc-letter-letterhead">{LETTER_PAPER_LABEL}</p>
+        <p className="cc-letter-greeting">{state.greeting}</p>
+        <div className="cc-letter-body">{state.content.split(/\n+/).filter((line) => line.trim()).map((line, index) => <p key={index}>{line.trim()}</p>)}</div>
+        {state.kind === 'letter' && <footer className="cc-letter-signature">{LETTER_SIGNATURE}</footer>}
+      </article>}
     {state.kind === 'letter' &&
       <div className="cc-letter-copy">
-        <button type="button" onClick={() => void copyLetter(state.content)}><Copy size={14} aria-hidden="true" />{text.copy}</button>
-        {copyNotice && <span role="status">{copyNotice}</span>}
+        <button className="cc-copy-letter" type="button" onClick={() => void copyLetter(state.greeting, state.content)}><Copy size={14} aria-hidden="true" />{text.copy}</button>
+        <button className="cc-save-letter" type="button" disabled={saving} onClick={() => void saveLetter(state.greeting, state.content)}>
+          {saving ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
+          {saving ? text.saving : text.save}
+        </button>
+        {notice && <span role="status">{notice}</span>}
       </div>
     }
   </section>;

@@ -2,6 +2,9 @@ import type { CardData } from '../components/ContributorCard';
 import type { SparkEcosystemData } from './sparkEcosystem';
 import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from './sparkProjects';
 
+export const LETTER_SIGNATURE = 'Spark & Astron Community';
+export const LETTER_PAPER_LABEL = '2026 · DevStats';
+
 export type LetterSources = {
   card: CardData | null;
   spark: SparkEcosystemData | null;

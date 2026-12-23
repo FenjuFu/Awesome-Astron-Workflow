@@ -107,8 +107,18 @@
 .cc-letter-heading p, .cc-letter-status { margin-top: 4px; color: #d8c3e9; font-size: 12px; }
 .cc-letter button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid #8257aa; border-radius: 8px; color: #f4ddff; font-size: 12px; font-weight: 700; }
 .cc-letter .cc-write-letter { background: #583879; min-height: 38px; }
-.cc-letter-paper { max-width: 72ch; margin: 13px auto 0; border-radius: 10px; padding: clamp(14px, 3vw, 26px); background: linear-gradient(135deg, #faf0ff, #efe4f8); color: #30223f; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cc-letter-paper { position: relative; max-width: 700px; margin: 16px auto 0; border: 1px solid #b79079; border-radius: 3px; padding: clamp(22px, 5vw, 54px); background: linear-gradient(#fcf4e4ab, #fcf4e4ab), url('/devstats-letter/paper.jpg') center / cover #fcf4e4; color: #392738; font: 400 clamp(20px, 2.2vw, 25px) / 1.56 "Long Cang", "Caveat", "Kaiti SC", KaiTi, serif; overflow-wrap: anywhere; box-shadow: 0 6px 24px #12091f55; }
+.cc-letter-paper::before { position: absolute; inset: 9px; border: 1px solid #a7867777; content: ''; pointer-events: none; }
+.cc-letter-paper:lang(en) { font-family: "Caveat", "Long Cang", cursive; font-size: clamp(22px, 2.5vw, 28px); }
+.cc-letter-letterhead { margin: 0 0 20px; color: #674667; font: 600 12px / 1.3 system-ui, sans-serif; letter-spacing: .11em; }
+.cc-letter-letterhead::after { display: block; width: 34px; height: 1px; margin-top: 10px; background: #674667; content: ''; }
+.cc-letter-greeting { margin: 0 0 12px; color: #674667; font-size: 1.3em; }
+.cc-letter-body p { margin: 0 0 .6em; }
+.cc-letter-body p:last-child { margin-bottom: 0; }
+.cc-letter-signature { margin-top: 20px; color: #674667; font: 400 clamp(23px, 3vw, 32px) / 1.2 "Caveat", cursive; text-align: right; }
 .cc-letter-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 9px; color: #d8c3e9; font-size: 12px; }
+.cc-letter .cc-save-letter { min-height: 38px; background: #e7c2fb; color: #2d143d; border-color: transparent; }
+.cc-letter-copy [role='status'] { flex-basis: 100%; text-align: right; }
 .cc-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 17px; scroll-margin-top: 78px; }
 .cc-face {
   --commit: #a591ff;
