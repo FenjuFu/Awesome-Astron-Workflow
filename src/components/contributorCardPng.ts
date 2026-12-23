@@ -1,6 +1,6 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
-import { buildContributorRecap, defaultRecapArt, recapEdition, sparkProjectMonths } from '../utils/contributorRecap';
+import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths } from '../utils/contributorRecap';
 import { sparkProjectLabels, type VerifiedSparkProject } from '../utils/sparkProjects';
 
 const WIDTH = 420;
@@ -137,7 +137,7 @@ function drawCardHero(
   if (avatar) cover(avatar, 22, 193, 42, 42, .5);
   else {
     rect(22, 193, 42, 42, '#36224f');
-    line(identity.login.slice(0, 2).toUpperCase(), 33, 219, 14, 800);
+    line(recapInitials(identity.name, identity.login), 33, 219, 14, 800);
   }
   ctx.restore();
   line(identity.name, 76, 213, 23, 800, WHITE, 321);

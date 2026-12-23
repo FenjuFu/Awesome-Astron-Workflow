@@ -81,7 +81,12 @@
 .cc-face a { color: inherit; text-decoration: none; }
 .cc-face a:hover { color: #f0b9ff; text-decoration: underline; }
 .cc-front { display: flex; flex-direction: column; }
-.cc-front-hero { position: relative; min-height: 248px; background: #1a0e2c; isolation: isolate; }
+.cc-front-hero {
+  position: relative;
+  min-height: 248px;
+  isolation: isolate;
+  background: url('/devstats-spark-journey.webp') 59% top / cover no-repeat, radial-gradient(ellipse at 75% 24%, #553681, #1a0e2c 71%);
+}
 .cc-art {
   position: absolute;
   inset: 0;
@@ -105,6 +110,7 @@
 .cc-edition span { display: block; }
 .cc-identity { position: absolute; bottom: 4px; left: 20px; right: 20px; display: flex; align-items: center; gap: 10px; }
 .cc-avatar { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border: 2px solid #d9adfa; border-radius: 13px; background: #36224f; overflow: hidden; font-weight: 800; }
+.cc-avatar > * { grid-area: 1 / 1; }
 .cc-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .cc-identity > div { min-width: 0; }
 .cc-identity h3 { overflow: hidden; color: #fbf4ff; font-size: 23px; line-height: 1.12; font-weight: 800; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
