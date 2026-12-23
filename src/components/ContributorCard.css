@@ -96,7 +96,7 @@
   box-shadow: 0 3px 0 #d9c5bc, 0 9px 19px var(--cc-shadow);
 }
 .cc-story-main { grid-area: story; display: flex; align-self: center; flex-direction: column; gap: 17px; min-width: 0; }
-.cc-story .cc-artwork { grid-area: artwork; min-height: 170px; margin: 3px 9px 4px 2px; }
+.cc-story .cc-artwork { grid-area: artwork; aspect-ratio: 3 / 2; margin: 3px 9px 4px 2px; }
 .cc-story-actions { grid-area: actions; }
 .cc-story::before {
   position: absolute; content: ''; inset: 7px; border: 1px solid #9b718e38;
@@ -183,7 +183,7 @@
   box-shadow: 0 3px 6px #57395244, inset 0 1px #fff2d9;
   padding: 4px 4px 6px; background: #f9ebd6;
 }
-.cc-art { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 61% 38%; filter: saturate(.85) contrast(.95); }
+.cc-art { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 35%; }
 .cc-paper-spark {
   position: absolute; z-index: 1; right: -12px; bottom: -12px; width: 45px; height: 45px;
   background: #8c693e; clip-path: polygon(50% 0, 63% 35%, 100% 50%, 64% 64%, 50% 100%, 37% 65%, 0 50%, 36% 35%);
@@ -351,7 +351,7 @@
   .cc-edition { font-size: 27px; }
   .cc-front-hero { min-height: 232px; }
   .cc-story { grid-template-columns: minmax(0, 1fr); grid-template-areas: "story" "artwork" "actions"; padding: 16px; gap: 14px; }
-  .cc-story .cc-artwork { height: min(58vw, 230px); margin: 0 7px 10px; }
+  .cc-story .cc-artwork { margin: 0 7px 10px; }
   .cc-story-main { gap: 11px; }
   .cc-story-role h3 { font-size: 29px; }
   .cc-story-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -371,5 +371,5 @@
     background: #f1e1ca; box-shadow: 6px 5px 0 #bc9ccd, -6px 6px 0 #ead0d9, 0 7px 15px var(--cc-shadow);
     transform: rotate(4deg); z-index: -1; pointer-events: none;
   }
-  .cc-entry-art img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 34%; filter: saturate(.85); }
+  .cc-entry-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 }

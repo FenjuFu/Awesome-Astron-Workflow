@@ -111,9 +111,7 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     rect(-w / 2, -h / 2, w, h, '#8b697f', 4);
     ctx.shadowColor = 'transparent';
     rect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, '#f9ebd6', 3);
-    ctx.filter = 'saturate(.85) contrast(.95)';
     cover(art, -w / 2 + 5, -h / 2 + 5, w - 10, h - 12, .32);
-    ctx.filter = 'none';
     ctx.restore();
 
     ctx.save();
