@@ -4,6 +4,7 @@
 
 import { retrieve } from './kb-retriever.js';
 import { replyLanguage, hasChineseProse, ENGLISH_REPAIR_PROMPT, combinedUsage } from './chat-language.js';
+import { devStatsLetterMessages } from './devstats-letter.js';
 
 const DEFAULT_UPSTREAM = 'https://maas-api.cn-huabei-1.xf-yun.com/v2/chat/completions';
 const DEFAULT_MODEL = 'spark-x2.6-4b';
@@ -85,12 +86,16 @@ function systemPrompt(knowledgeBlock, language) {
  * @returns {Promise<{status:number, json:object}>}
  */
 export async function runChat(body = {}, env = {}) {
-  const messages = body.messages;
+  const isLetter = body.purpose === 'devstats-letter';
+  const messages = isLetter ? devStatsLetterMessages(body.evidence, body.language) : body.messages;
+  if (isLetter && !messages) {
+    return { status: 400, json: { error: 'A public contribution recap for 2026 is required' } };
+  }
   if (!Array.isArray(messages) || messages.length === 0) {
     return { status: 400, json: { error: 'Invalid request: messages must be a non-empty array' } };
   }
 
-  const reasoningEffort = body.reasoning_effort === undefined ? DEFAULT_REASONING_EFFORT : body.reasoning_effort;
+  const reasoningEffort = body.reasoning_effort === undefined ? (isLetter ? 'none' : DEFAULT_REASONING_EFFORT) : body.reasoning_effort;
   if (!REASONING_EFFORTS.has(reasoningEffort)) {
     return { status: 400, json: { error: 'Invalid request: reasoning_effort must be none, low, or high' } };
   }
@@ -108,17 +113,17 @@ export async function runChat(body = {}, env = {}) {
   const tempEnv = Number.parseFloat(env.ASTRON_MAAS_TEMPERATURE || '');
   const language = replyLanguage(body.language, lastUserMessage(messages));
 
-  // Retrieve KB context for the latest user turn and prepend as a system message.
-  let hits = [];
-  try {
-    hits = selectHits(lastUserMessage(messages));
-  } catch {
-    hits = [];
+  let augmented = messages;
+  if (!isLetter) {
+    // Retrieve technical support context for the latest user turn.
+    let hits = [];
+    try {
+      hits = selectHits(lastUserMessage(messages));
+    } catch {
+      hits = [];
+    }
+    augmented = [{ role: 'system', content: systemPrompt(buildKnowledgeBlock(hits), language) }, ...messages];
   }
-  const augmented = [
-    { role: 'system', content: systemPrompt(buildKnowledgeBlock(hits), language) },
-    ...messages,
-  ];
 
   const payload = {
     model,
@@ -127,7 +132,7 @@ export async function runChat(body = {}, env = {}) {
     // enabled reasoning. Do not truncate the answer to simulate a lower level.
     thinking: { type: reasoningEffort === 'none' ? 'disabled' : 'enabled' },
     ...(reasoningEffort === 'none' ? {} : { reasoning_effort: reasoningEffort }),
-    max_tokens: typeof body.max_tokens === 'number' ? body.max_tokens : (Number.isFinite(maxTokensEnv) ? maxTokensEnv : 32768),
+    max_tokens: isLetter ? 4096 : typeof body.max_tokens === 'number' ? body.max_tokens : (Number.isFinite(maxTokensEnv) ? maxTokensEnv : 32768),
     temperature: typeof body.temperature === 'number' ? body.temperature : (Number.isFinite(tempEnv) ? tempEnv : 0.7),
   };
 
@@ -186,7 +191,7 @@ export async function runChat(body = {}, env = {}) {
       };
     }
     await logChatTurn(env, {
-      consent: body.logConsent === true,
+      consent: !isLetter && body.logConsent === true,
       question: lastUserMessage(messages),
       answer: json?.choices?.[0]?.message?.content || '',
       model,
