@@ -100,6 +100,15 @@
 .cc-story-actions button { min-height: 42px; }
 .cc-story-actions .cc-save-poster { border-color: #dab2fa; background: #e8c5fb; color: #210f32; }
 .cc-story-actions p { flex-basis: 100%; color: #f0d9f8; font-size: 11px; text-align: right; }
+.cc-letter { margin-top: 14px; border: 1px solid #664889; border-radius: 14px; padding: 13px 15px; background: #251836; }
+.cc-letter-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 14px; }
+.cc-letter-heading h3 { display: flex; align-items: center; gap: 7px; margin: 0; color: #f6e8ff; font-size: 15px; font-weight: 760; }
+.cc-letter-heading h3 svg { color: #e4b6f9; }
+.cc-letter-heading p, .cc-letter-status { margin-top: 4px; color: #d8c3e9; font-size: 12px; }
+.cc-letter button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid #8257aa; border-radius: 8px; color: #f4ddff; font-size: 12px; font-weight: 700; }
+.cc-letter .cc-write-letter { background: #583879; min-height: 38px; }
+.cc-letter-paper { max-width: 72ch; margin: 13px auto 0; border-radius: 10px; padding: clamp(14px, 3vw, 26px); background: linear-gradient(135deg, #faf0ff, #efe4f8); color: #30223f; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cc-letter-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 9px; color: #d8c3e9; font-size: 12px; }
 .cc-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 17px; scroll-margin-top: 78px; }
 .cc-face {
   --commit: #a591ff;

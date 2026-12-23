@@ -5,6 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
+import RecapLetter from './RecapLetter';
 import { buildContributorRecap, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { SparkProjectSubmission, SparkWikiCaseList, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
@@ -786,6 +787,9 @@ function CardDialog({ login }: { login: string }) {
             target?.focus({ preventScroll: true });
             target?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
           }} />}
+        <RecapLetter key={[login, hfLogin, language].join(':')} login={login} hfLogin={hfLogin} language={language}
+          ready={canSave} annualSources={period === '2026' && canSave
+            ? { card, spark, projects, wikiCases, projectsPartial: currentProjects?.partial ?? false } : null} />
         <CardAccountControls key={login + ':' + hfLogin} login={login} hfLogin={hfLogin}
           text={text} hfLabel={hfText.account} onSwitch={changeAccounts} />
         {hfLogin && !spark && (
