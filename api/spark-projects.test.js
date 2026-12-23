@@ -176,3 +176,26 @@ test('PR evidence distinguishes device rule changes and runtime work from mentio
   const unreadable = createSparkPublicContributionReader(async () => { throw new Error('rate limited'); });
   assert.deepEqual(await unreadable('bob'), { contributions: [], partial: true });
 });
+
+test('refresh reads the public PR search again instead of reusing the saved lookup', async () => {
+  let searches = 0;
+  let files = 0;
+  const read = createSparkPublicContributionReader(async (path) => {
+    if (path.startsWith('/search/issues?')) {
+      searches += 1;
+      return { total_count: 1, items: [{
+        number: 8, title: 'Spark support pull ' + searches, repository_url: 'https://api.github.com/repos/acme/runtime',
+        user: { login: 'bob' }, pull_request: { merged_at: '2026-06-12T01:00:00Z' },
+      }] };
+    }
+    assert.match(path, /\/pulls\/8\/files/);
+    files += 1;
+    return [{ filename: 'config/models.yaml', patch: '+model: hf://XHToken/Spark-X2.6-4B' }];
+  });
+  const range = { from: '2026-01-01', to: '2026-12-31' };
+  assert.equal((await read('bob', range)).contributions[0].title, 'Spark support pull 1');
+  assert.equal((await read('bob', range)).contributions[0].title, 'Spark support pull 1');
+  const fresh = await Promise.all([read('bob', range, { refresh: true }), read('bob', range, { refresh: true })]);
+  assert.deepEqual(fresh.map((result) => result.contributions[0].title), ['Spark support pull 2', 'Spark support pull 2']);
+  assert.deepEqual([searches, files], [2, 2]);
+});

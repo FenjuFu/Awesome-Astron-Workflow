@@ -252,3 +252,27 @@ test('only canonical casing redirects for the same Hub profile are followed', as
     assert.equal(requests, 1);
   }
 });
+
+test('Hub reads accounts on every view and rebuilds the shared index on refresh', async () => {
+  let profiles = 0;
+  let catalogs = 0;
+  let discussions = 0;
+  let commits = 0;
+  const upstream = fixtures();
+  const read = createSparkEcosystemReader(async (url, options) => {
+    assert.equal(options.cache, 'no-store');
+    if (url.pathname === '/api/users/Example/overview') {
+      return payload({ type: 'user', user: 'Example', fullname: 'Profile pull ' + ++profiles });
+    }
+    if (url.pathname === '/api/models' && url.searchParams.get('author') === 'XHToken') catalogs += 1;
+    if (url.pathname === '/api/models/' + base + '/discussions/3') discussions += 1;
+    if (url.pathname === '/api/models/' + base + '/commits/main') commits += 1;
+    return upstream(url);
+  });
+  assert.equal((await read('Example', range)).name, 'Profile pull 1');
+  assert.equal((await read('Example', range)).name, 'Profile pull 2');
+  assert.deepEqual([catalogs, discussions, commits], [1, 1, 1]);
+  const refreshed = await Promise.all([read('Example', range, { refresh: true }), read('Example', range, { refresh: true })]);
+  assert.deepEqual(refreshed.map(({ name }) => name), ['Profile pull 3', 'Profile pull 4']);
+  assert.deepEqual([catalogs, discussions, commits], [2, 2, 2]);
+});

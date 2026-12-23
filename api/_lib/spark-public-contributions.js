@@ -119,15 +119,17 @@ export function createSparkPublicContributionReader(github) {
     return { contributions, partial };
   }
 
-  return async (login, range) => {
+  return async (login, range, { refresh = false } = {}) => {
     const key = [login, range?.from, range?.to].join(':');
     let entry = cache.get(key);
-    if (!entry || entry.until <= Date.now()) {
+    if (!entry || (!entry.pending && (refresh || entry.until <= Date.now()))) {
       if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value);
-      entry = { until: Date.now() + CACHE_TTL };
+      entry = { until: Date.now() + CACHE_TTL, pending: true };
       entry.promise = discover(login, range).catch(() => ({ contributions: [], partial: true })).then((result) => {
         if (result.partial) entry.until = Date.now() + 30_000;
         return result;
+      }).finally(() => {
+        entry.pending = false;
       });
       cache.set(key, entry);
     }

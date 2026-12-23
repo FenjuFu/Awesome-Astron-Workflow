@@ -174,7 +174,7 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
     const owner = lower(login);
     const range = parseContributorPeriod(query);
     if (!range) throw new ProjectError(400, 'invalid_card_range');
-    const auto = readContributions(owner, range);
+    const auto = readContributions(owner, range, { refresh: query.refresh === '1' });
     const known = new Map(seeds.filter((seed) => lower(seed.login) === owner)
       .map((seed) => [lower(seed.repository), visibleProject(seed)]));
     let storagePartial = false;

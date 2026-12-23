@@ -85,3 +85,39 @@ test('public scope retains fixed repos and the successful topic when one topic f
   assert.ok(response.body.repos.includes('community/astron-extension'));
   assert.equal(response.headers['Cache-Control'], 'public, s-maxage=60');
 });
+
+test('public contribution cards always pull the account again and refresh can rediscover the scope', async (t) => {
+  let profiles = 0;
+  let scopes = 0;
+  let activity = 0;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const { pathname } = new URL(url);
+    assert.equal(options.cache, 'no-store');
+    if (pathname === '/users/example') {
+      return Response.json({ type: 'User', login: 'example', name: 'Profile pull ' + ++profiles, avatar_url: '' });
+    }
+    if (pathname === '/search/repositories') {
+      scopes += 1;
+      return repoResults([]);
+    }
+    assert.ok(pathname === '/search/issues' || pathname === '/search/commits');
+    activity += 1;
+    return Response.json({ total_count: 0, incomplete_results: false, items: [] });
+  });
+  const read = async (query = {}) => {
+    const response = createResponse();
+    await handler({ method: 'GET', query: { action: 'contributor-card', login: 'example', ...query } }, response);
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.headers['Cache-Control'], 'no-store');
+    assert.ok(Number.isFinite(Date.parse(response.body.observedAt)));
+    return response.body.profile.name;
+  };
+  assert.equal(await read(), 'Profile pull 1');
+  const firstActivity = activity;
+  assert.equal(await read(), 'Profile pull 2');
+  assert.equal(activity, firstActivity * 2);
+  assert.equal(scopes, 2);
+  assert.equal(await read({ refresh: '1' }), 'Profile pull 3');
+  assert.equal(activity, firstActivity * 3);
+  assert.equal(scopes, 4);
+});

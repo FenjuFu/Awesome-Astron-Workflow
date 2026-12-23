@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, CalendarDays, Download, Link2, Loader2, Sparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, CalendarDays, Download, Link2, Loader2, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
@@ -20,6 +20,7 @@ export type CardData = {
   from: string | null;
   to: string;
   complete: boolean;
+  observedAt?: string;
   scopeCount: number;
   ecosystems: { astron: boolean; spark: boolean };
   total: number;
@@ -52,6 +53,7 @@ const labels = {
     switchAccounts: 'Switch card accounts', githubAccount: 'GitHub username',
     openGitHub: 'View GitHub card', openHf: 'View HF card', openCombined: 'View combined card',
     from: 'From', to: 'To', apply: 'Apply', close: 'Close', save: 'Save two-sided card', copy: 'Copy link',
+    refresh: 'Refresh data', refreshing: 'Fetching live data…', checkedAt: 'Last successful pull',
     annualRole: '2026 open-source role', periodRole: 'Open-source role', details: 'View contribution details',
     savePoster: 'Save portrait PNG', posterSaved: 'Portrait downloaded',
     saving: 'Creating PNG…', saved: 'PNG downloaded', copied: 'Link copied', exportError: 'The image could not be saved. Try again.',
@@ -81,6 +83,7 @@ const labels = {
     switchAccounts: '切换卡片账号', githubAccount: 'GitHub 用户名',
     openGitHub: '查看 GitHub 卡片', openHf: '查看 HF 卡片', openCombined: '合并查看',
     from: '开始日期', to: '结束日期', apply: '应用', close: '关闭', save: '保存双面卡片', copy: '复制链接',
+    refresh: '重新拉取数据', refreshing: '正在实时拉取…', checkedAt: '最近成功拉取',
     annualRole: '2026 开源年度角色', periodRole: '开源角色', details: '查看贡献详情',
     savePoster: '保存竖版海报', posterSaved: '海报已下载',
     saving: '正在生成 PNG…', saved: 'PNG 已下载', copied: '链接已复制', exportError: '未能保存图片，请重试。',
@@ -493,6 +496,7 @@ function CardDialog({ login }: { login: string }) {
   const [sparkAttempt, setSparkAttempt] = useState(0);
   const [projectState, setProjectState] = useState<{ key: string; items: VerifiedSparkProject[]; partial: boolean } | null>(null);
   const [projectRevision, setProjectRevision] = useState(0);
+  const [refreshRevision, setRefreshRevision] = useState(0);
   const [draftFrom, setDraftFrom] = useState(from || '2026-01-01');
   const [draftTo, setDraftTo] = useState(to || utcToday());
   const [state, setState] = useState<CardState | null>(null);
@@ -504,25 +508,30 @@ function CardDialog({ login }: { login: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const shareRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
-  const cardQuery = new URLSearchParams({ login, period });
+  // Separate uncached card requests from URLs cached by older deployments.
+  const cardQuery = new URLSearchParams({ login, period, live: '1' });
   if (period === 'custom') {
     cardQuery.set('from', from);
     cardQuery.set('to', to);
   }
-  const projectQuery = cardQuery.toString();
-  const projectKey = projectQuery + '&revision=' + projectRevision;
+  const projectParams = new URLSearchParams(cardQuery);
+  projectParams.set('refresh', '1');
+  const projectQuery = projectParams.toString();
+  const projectKey = projectQuery + '&revision=' + projectRevision + '&pull=' + refreshRevision;
   const currentProjects = projectState?.key === projectKey ? projectState : null;
   const projects = currentProjects?.items ?? [];
   const projectsReady = Boolean(currentProjects);
   const sparkQueryParams = new URLSearchParams(cardQuery);
   sparkQueryParams.set('login', hfLogin);
   sparkQueryParams.set('v', '3');
+  if (refreshRevision || sparkAttempt) sparkQueryParams.set('refresh', '1');
   const sparkQuery = sparkQueryParams.toString();
   // Cached cards from before the ecosystem breakdown have a different response shape.
   cardQuery.set('v', '2');
+  if (refreshRevision || attempt) cardQuery.set('refresh', '1');
   const query = cardQuery.toString();
-  const sparkKey = sparkQuery + '&attempt=' + sparkAttempt;
-  const key = query + '&attempt=' + attempt;
+  const sparkKey = sparkQuery + '&attempt=' + sparkAttempt + '&pull=' + refreshRevision;
+  const key = query + '&attempt=' + attempt + '&pull=' + refreshRevision;
   const current = state?.key === key ? state : null;
   const card = current && 'data' in current ? current.data : null;
   const error = current && 'error' in current ? current.error : null;
@@ -530,6 +539,8 @@ function CardDialog({ login }: { login: string }) {
   const spark = currentSpark && 'data' in currentSpark ? currentSpark.data : null;
   const sparkError = currentSpark && 'error' in currentSpark ? currentSpark.error : null;
   const hfOnly = !login;
+  const refreshing = refreshRevision > 0 && ((!hfOnly && (!current || !projectsReady)) || Boolean(hfLogin && !currentSpark));
+  const checkedAt = [card?.observedAt, spark?.observedAt].filter((value): value is string => Boolean(value)).sort().at(-1);
   const hasAstron = card?.ecosystems.astron;
   const hasSpark = hfOnly || card?.ecosystems.spark || projects.length > 0
     || [spark?.likes.count, spark?.discussion.count, spark?.projects.count, spark?.repositoryActivity.count].some((count) => (count ?? 0) > 0);
@@ -561,7 +572,7 @@ function CardDialog({ login }: { login: string }) {
     if (!login) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort('timeout'), 40_000);
-    fetch('/api/github/contributor-card?' + query, { signal: controller.signal }).then(async (response) => {
+    fetch('/api/github/contributor-card?' + query, { signal: controller.signal, cache: 'no-store' }).then(async (response) => {
       if (!response.ok) {
         const error = response.status === 404 ? 'missing' : response.status === 400 ? 'invalid' : 'unavailable';
         setState({ key, error });
@@ -582,7 +593,7 @@ function CardDialog({ login }: { login: string }) {
     if (!hfLogin) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort('timeout'), 45_000);
-    fetch('/api/github/spark-ecosystem?' + sparkQuery, { signal: controller.signal }).then(async (response) => {
+    fetch('/api/github/spark-ecosystem?' + sparkQuery, { signal: controller.signal, cache: 'no-store' }).then(async (response) => {
       if (!response.ok) {
         if (!controller.signal.aborted) {
           setSparkState({ key: sparkKey, error: response.status === 404 ? 'missing' : response.status === 400 ? 'invalid' : 'unavailable' });
@@ -604,7 +615,7 @@ function CardDialog({ login }: { login: string }) {
     if (!login) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort('timeout'), 24_000);
-    fetch(sparkProjectEndpoint + '?' + projectQuery, { signal: controller.signal })
+    fetch(sparkProjectEndpoint + '?' + projectQuery, { signal: controller.signal, cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Spark projects unavailable');
         const data = await response.json();
@@ -631,8 +642,22 @@ function CardDialog({ login }: { login: string }) {
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
+  function refreshCard() {
+    if (refreshing) return;
+    setNotice('');
+    setPosterNotice('');
+    setShowShare(false);
+    setRefreshRevision((revision) => revision + 1);
+  }
+
   function changeAccounts(nextGitHub: string, nextHf: string) {
-    if (nextGitHub === login && nextHf === hfLogin) return;
+    if (nextGitHub === login && nextHf === hfLogin) {
+      refreshCard();
+      return;
+    }
+    setRefreshRevision(0);
+    setAttempt(0);
+    setSparkAttempt(0);
     setNotice('');
     setPosterNotice('');
     setShowShare(false);
@@ -646,6 +671,9 @@ function CardDialog({ login }: { login: string }) {
   }
 
   function changePeriod(nextPeriod: Period) {
+    setRefreshRevision(0);
+    setAttempt(0);
+    setSparkAttempt(0);
     setNotice('');
     setPosterNotice('');
     setShowShare(false);
@@ -722,11 +750,18 @@ function CardDialog({ login }: { login: string }) {
             <button type="button" aria-pressed={choosingCustom} onClick={() => setChoosingCustom(true)}><CalendarDays size={14} />{text.custom}</button>
           </div>
           <div className="cc-actions">
+            <button type="button" className="cc-refresh" onClick={refreshCard} disabled={refreshing || Boolean(saving)}>
+              <RefreshCw size={15} aria-hidden="true" className={refreshing ? 'animate-spin' : undefined} />
+              {refreshing ? text.refreshing : text.refresh}
+            </button>
             <button type="button" onClick={copyLink} disabled={!canShare}><Link2 size={16} />{text.copy}</button>
             <button type="button" className="cc-save" onClick={() => void save('card')} disabled={!canSave || Boolean(saving)}>
               {saving === 'card' ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}{saving === 'card' ? text.saving : text.save}
             </button>
           </div>
+          {checkedAt && !refreshing && <p className="cc-checked-at" role="status">
+            {text.checkedAt} · <time dateTime={checkedAt}>{checkedAt.slice(0, 19).replace('T', ' ')} UTC</time>
+          </p>}
         </div>
         {choosingCustom && <form className="cc-dates" onSubmit={(event) => {
           event.preventDefault();

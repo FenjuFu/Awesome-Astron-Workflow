@@ -2285,7 +2285,7 @@ function buildPublicGitHubHeaders() {
 
 async function readSparkProjectGitHub(path, headers = buildPublicGitHubHeaders()) {
   const response = await fetch('https://api.github.com' + path, {
-    headers, signal: AbortSignal.timeout(10_000), redirect: 'error',
+    headers, signal: AbortSignal.timeout(10_000), redirect: 'error', cache: 'no-store',
   });
   if (!response.ok) {
     const error = new Error('GitHub returned ' + response.status);
@@ -2313,13 +2313,17 @@ const handleSparkProjects = createSparkProjectHandler({
 
 let publicScopePromise;
 let publicScopeExpiresAt = 0;
+let publicScopePending = false;
 
-function getPublicContributionScope() {
-  if (!publicScopePromise || Date.now() >= publicScopeExpiresAt) {
+function getPublicContributionScope(refresh) {
+  if (!publicScopePromise || (!publicScopePending && (refresh || Date.now() >= publicScopeExpiresAt))) {
+    publicScopePending = true;
     publicScopeExpiresAt = Date.now() + 10 * 60_000;
-    publicScopePromise = resolveContributionRepos(fetch, buildPublicGitHubHeaders()).then((scope) => {
+    publicScopePromise = resolveContributionRepos((url, options) => fetch(url, { ...options, cache: 'no-store' }), buildPublicGitHubHeaders()).then((scope) => {
       if (!scope.complete) publicScopeExpiresAt = Date.now() + 15_000;
       return scope;
+    }).finally(() => {
+      publicScopePending = false;
     });
   }
   return publicScopePromise;
@@ -2339,6 +2343,7 @@ async function handleScope(request, response) {
 }
 
 async function handleContributorCard(request, response) {
+  response.setHeader('Cache-Control', 'no-store');
   if (request.method !== 'GET') return response.status(405).json({ error: 'method_not_allowed' });
   const range = parseContributorCardRequest(request.query);
   if (!range) return response.status(400).json({ error: 'invalid_card_request' });
@@ -2347,7 +2352,7 @@ async function handleContributorCard(request, response) {
   const searchGate = createConcurrencyGate(6);
   const signal = AbortSignal.timeout(30_000);
   const fetchJson = (path) => searchGate(async () => {
-    const res = await fetch('https://api.github.com' + path, { headers, signal, redirect: 'error' });
+    const res = await fetch('https://api.github.com' + path, { headers, signal, redirect: 'error', cache: 'no-store' });
     if (!res.ok) {
       const error = new Error('GitHub public request returned ' + res.status);
       error.statusCode = res.status;
@@ -2359,13 +2364,11 @@ async function handleContributorCard(request, response) {
   try {
     const profile = await fetchJson('/users/' + encodeURIComponent(range.login));
     if (profile.type !== 'User') return response.status(404).json({ error: 'github_user_not_found' });
-    const scope = await getPublicContributionScope();
+    const scope = await getPublicContributionScope(request.query.refresh === '1');
     if (!scope.complete) return response.status(503).json({ error: 'public_github_unavailable' });
 
     const card = await buildContributorCard({ fetchJson, repos: scope.repos, sparkRepos: scope.sparkRepos, range, profile });
-    const ttl = card.complete ? 900 : 60;
-    response.setHeader('Cache-Control', 'public, s-maxage=' + ttl);
-    return response.status(200).json(card);
+    return response.status(200).json({ ...card, observedAt: new Date().toISOString() });
   } catch (error) {
     if (error.statusCode === 404) return response.status(404).json({ error: 'github_user_not_found' });
     console.warn('Public contributor card unavailable:', error.message);
@@ -2376,19 +2379,18 @@ async function handleContributorCard(request, response) {
 const readSparkEcosystem = createSparkEcosystemReader();
 
 async function handleSparkEcosystem(request, response) {
+  response.setHeader('Cache-Control', 'no-store');
   if (request.method !== 'GET') return response.status(405).json({ error: 'method_not_allowed' });
   const login = request.query.login;
   const range = parseContributorPeriod(request.query);
   if (!isHuggingFaceHandle(login) || !range) return response.status(400).json({ error: 'invalid_huggingface_request' });
   try {
     const legacyModelCards = request.query.v === '2';
-    const result = await readSparkEcosystem(login, range, { legacyModelCards });
+    const result = await readSparkEcosystem(login, range, { legacyModelCards, refresh: request.query.refresh === '1' });
     const available = [result.likes, result.discussion, result.projects, result.repositoryActivity ?? result.modelCards];
     if (available.every((signal) => signal.count === null)) {
       return response.status(503).json({ error: 'huggingface_unavailable' });
     }
-    const ttl = available.every((signal) => signal.complete) ? 600 : 30;
-    response.setHeader('Cache-Control', 'public, s-maxage=' + ttl);
     return response.status(200).json(result);
   } catch (error) {
     if (error.statusCode === 404) return response.status(404).json({ error: 'huggingface_user_not_found' });
