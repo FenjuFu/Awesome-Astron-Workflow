@@ -389,7 +389,7 @@ function CardDialog({ login }: { login: string }) {
   }
   const sparkQueryParams = new URLSearchParams(cardQuery);
   sparkQueryParams.set('login', hfLogin);
-  sparkQueryParams.set('v', '2');
+  sparkQueryParams.set('v', '3');
   const sparkQuery = sparkQueryParams.toString();
   // Cached cards from before the ecosystem breakdown have a different response shape.
   cardQuery.set('v', '2');
@@ -405,7 +405,7 @@ function CardDialog({ login }: { login: string }) {
   const hfOnly = !login;
   const hasAstron = card?.ecosystems.astron;
   const hasSpark = hfOnly || card?.ecosystems.spark || projects.length > 0
-    || [spark?.likes.count, spark?.discussion.count, spark?.projects.count, spark?.modelCards.count].some((count) => (count ?? 0) > 0);
+    || [spark?.likes.count, spark?.discussion.count, spark?.projects.count, spark?.repositoryActivity.count].some((count) => (count ?? 0) > 0);
   const brand = hasAstron
     ? (hasSpark ? 'Astron & Spark DevStats' : 'Astron DevStats')
     : (hasSpark ? 'Spark DevStats' : 'DevStats');

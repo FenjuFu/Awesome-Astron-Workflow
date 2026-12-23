@@ -11,7 +11,7 @@ export type SparkProject = {
   downloadsAllTime: number | null;
 };
 
-export type ModelCardChange = {
+export type RepositoryCommit = {
   repo: string;
   date: string;
   title: string;
@@ -34,7 +34,7 @@ export type SparkEcosystemData = {
     highlights: { title: string; date: string; url: string }[];
   };
   projects: Count & { items: SparkProject[] };
-  modelCards: Count & { uploads: number; updates: number; covered: number; scope: number; items: ModelCardChange[] };
+  repositoryActivity: Count & { uploads: number; updates: number; covered: number; scope: number; items: RepositoryCommit[] };
 };
 
 export const validHfLogin = (value: string) => /^[a-z\d](?:[a-z\d._-]{0,62}[a-z\d])?$/i.test(value);
@@ -48,9 +48,9 @@ const translations = {
     invalid: 'Choose a valid date range.', missing: 'Hugging Face user not found.',
     unavailable: 'Hugging Face data is temporarily unavailable.', retry: 'Retry',
     like: 'Likes', discussion: 'Discussions', projects: 'Created projects',
-    modelCards: 'XHToken model cards', upload: 'First uploads', update: 'Edits and updates',
-    modelCardRecords: 'Model card commit history', moreModelCards: 'View all model card commits',
-    cardCoverage: (covered: number, scope: number) => 'README.md history checked for ' + covered + '/' + scope + ' public models',
+    repositoryActivity: 'XHToken repository activity', upload: 'First uploads', update: 'Edits and updates',
+    repositoryCommits: 'Hugging Face repository commits', moreRepositoryCommits: 'View all repository commits',
+    repositoryCoverage: (covered: number, scope: number) => 'Commit history checked for ' + covered + '/' + scope + ' public repositories',
     projectsTitle: 'Third-party ecosystem projects', noProjects: 'No matching public projects in this period.',
     matching: 'All matching projects', threads: 'Public discussion links',
     missingDownloads: 'Downloads unavailable', allDownloads: 'All-time', recentDownloads: '30-day',
@@ -67,9 +67,9 @@ const translations = {
     invalid: '请选择有效的日期范围。', missing: '未找到该 Hugging Face 用户。',
     unavailable: '暂时无法获取 Hugging Face 数据。', retry: '重试',
     like: 'Like', discussion: 'Discussion', projects: '创建衍生',
-    modelCards: 'XHToken 模型卡片', upload: '首次上传', update: '编辑与更新',
-    modelCardRecords: '模型卡片提交记录', moreModelCards: '查看全部模型卡片提交',
-    cardCoverage: (covered: number, scope: number) => 'README.md 历史覆盖 ' + covered + '/' + scope + ' 个公开模型',
+    repositoryActivity: 'XHToken 仓库贡献', upload: '首次上传', update: '编辑与更新',
+    repositoryCommits: 'Hugging Face 仓库提交记录', moreRepositoryCommits: '查看全部仓库提交',
+    repositoryCoverage: (covered: number, scope: number) => '主分支历史覆盖 ' + covered + '/' + scope + ' 个公开仓库',
     projectsTitle: '第三方生态项目', noProjects: '这段时间未找到符合条件的公开项目。',
     matching: '查看全部匹配项目', threads: '公开讨论原帖',
     missingDownloads: '下载量未提供', allDownloads: '累计', recentDownloads: '近 30 天',
@@ -83,11 +83,11 @@ const translations = {
 
 export const sparkText = (locale: string) => translations[locale === 'zh-CN' ? 'zh' : 'en'];
 export const sparkHasGaps = (data: SparkEcosystemData) =>
-  !data.likes.complete || !data.discussion.complete || !data.projects.complete || !data.modelCards.complete;
+  !data.likes.complete || !data.discussion.complete || !data.projects.complete || !data.repositoryActivity.complete;
 
-export function modelCardCounts(data: SparkEcosystemData, locale: string) {
+export function repositoryCommitCounts(data: SparkEcosystemData, locale: string) {
   const text = sparkText(locale);
-  const { count, complete, uploads, updates } = data.modelCards;
+  const { count, complete, uploads, updates } = data.repositoryActivity;
   return [
     { label: text.upload, count: count === null ? null : uploads, complete },
     { label: text.update, count: count === null ? null : updates, complete },

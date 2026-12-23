@@ -175,7 +175,7 @@
 .cc-spark-signals [data-signal='projects'] dd { color: #dfb5ff; }
 .cc-spark-projects { border-top: 1px solid #654680; padding-top: 11px; }
 .cc-spark-projects .cc-spark-rows { display: grid; gap: 6px; }
-.cc-model-card-summary, .cc-model-card-history { margin-top: 13px; }
+.cc-hf-repo-summary, .cc-hf-repo-history { margin-top: 13px; }
 .cc-spark-rows li { display: grid; min-width: 0; gap: 2px; padding: 6px 8px; border-radius: 7px; background: #3d2850; }
 .cc-spark-project-title { display: flex; gap: 7px; align-items: flex-start; justify-content: space-between; }
 .cc-spark-project-title a { overflow-wrap: anywhere; font-size: 11px; font-weight: 700; }
