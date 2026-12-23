@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, CalendarDays, Download, Link2, Loader2, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
-import { countLabel, huggingFaceCardArt, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import { buildContributorRecap, defaultRecapArt } from '../utils/contributorRecap';
 import { SparkProjectSubmission, VerifiedSparkProjectList } from './SparkProjectSubmission';
@@ -130,6 +130,35 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
   );
 }
 
+type Recap = ReturnType<typeof buildContributorRecap>;
+
+function RecapSummary({ recap }: { recap: Recap }) {
+  if (!recap.persona && !recap.traits.length) return null;
+  return <section className="cc-recap" aria-label={recap.labels.persona}>
+    {recap.persona && <>
+      <h4><Sparkles size={14} aria-hidden="true" />{recap.labels.persona}</h4>
+      <div className="cc-persona-name">{recap.persona.name}</div>
+      <p className="cc-persona-proof">{recap.persona.evidence}</p>
+    </>}
+    {recap.traits.length > 0 && <>
+      <h5>{recap.labels.traits}</h5>
+      <dl className="cc-traits">
+        {recap.traits.map((trait) => <div key={trait.name}>
+          <dt>{trait.name}</dt><dd>{trait.evidence}</dd>
+        </div>)}
+      </dl>
+    </>}
+  </section>;
+}
+
+function RecapKeywords({ recap, year }: { recap: Recap; year: boolean }) {
+  if (!recap.keywords.length) return null;
+  return <section className="cc-section cc-keywords">
+    <h4>{year ? recap.labels.yearKeywords : recap.labels.keywords}</h4>
+    <ul>{recap.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}</ul>
+  </section>;
+}
+
 function CardFaces({ card, period, locale, text, spark, projects, brand }: {
   card: CardData; period: Period; locale: string; text: CardLabels; spark: SparkEcosystemData | null; projects: VerifiedSparkProject[]; brand: string;
 }) {
@@ -165,21 +194,7 @@ function CardFaces({ card, period, locale, text, spark, projects, brand }: {
         </div>
         <div className="cc-front-body">
           <p className="cc-period-caption">{text.time(card.from, card.to)} · {text.dates}</p>
-          {(recap.persona || recap.traits.length > 0) && <section className="cc-recap" aria-label={recap.labels.persona}>
-            {recap.persona && <>
-              <h4><Sparkles size={14} aria-hidden="true" />{recap.labels.persona}</h4>
-              <div className="cc-persona-name">{recap.persona.name}</div>
-              <p className="cc-persona-proof">{recap.persona.evidence}</p>
-            </>}
-            {recap.traits.length > 0 && <>
-              <h5>{recap.labels.traits}</h5>
-              <dl className="cc-traits">
-                {recap.traits.map((trait) => <div key={trait.name}>
-                  <dt>{trait.name}</dt><dd>{trait.evidence}</dd>
-                </div>)}
-              </dl>
-            </>}
-          </section>}
+          <RecapSummary recap={recap} />
           <dl className="cc-metrics">
             {metrics.map(([label, count]) => (
               <div key={label}><dt>{label}</dt><dd>{format.format(count)}</dd></div>
@@ -254,12 +269,7 @@ function CardFaces({ card, period, locale, text, spark, projects, brand }: {
             </div>)}
           </details>}
         </section>
-        {recap.keywords.length > 0 && <section className="cc-section cc-keywords">
-          <h4>{period === '2026' ? recap.labels.yearKeywords : recap.labels.keywords}</h4>
-          <ul>
-            {recap.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
-          </ul>
-        </section>}
+        <RecapKeywords recap={recap} year={period === '2026'} />
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
         <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} />
         <footer className="cc-footer">
@@ -275,6 +285,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
   spark: SparkEcosystemData; title: string; locale: string; text: CardLabels; brand: string;
 }) {
   const hf = sparkText(locale);
+  const recap = buildContributorRecap(null, spark, locale);
   const [badAvatar, setBadAvatar] = useState<string | null>(null);
   const profile = 'https://huggingface.co/' + encodeURIComponent(spark.login);
   const available = spark.discussion.count !== null;
@@ -285,7 +296,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
   return <>
     <article className="cc-face cc-front" aria-label={hf.cardTitle}>
       <div className="cc-front-hero">
-        <img className="cc-art" src={huggingFaceCardArt(spark)} alt="" onError={(event) => {
+        <img className="cc-art" src={recap.art} alt="" onError={(event) => {
           if (event.currentTarget.getAttribute('src') !== defaultRecapArt) event.currentTarget.src = defaultRecapArt;
         }} />
         <div className="cc-hero-text">
@@ -306,6 +317,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
       </div>
       <div className="cc-front-body">
         <p className="cc-period-caption">{text.time(spark.from, spark.to)} · {text.dates}</p>
+        <RecapSummary recap={recap} />
         <SparkEcosystemSignals data={spark} locale={locale} showIdentity={false} />
         <dl className="cc-metrics">
           {discussionBreakdown.map(({ label, count }) => <div key={label}>
@@ -320,6 +332,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
         <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
         <span>@{spark.login}</span>
       </div>
+      <RecapKeywords recap={recap} year={title === text.year} />
       <SparkEcosystemProjects data={spark} locale={locale} openDiscussions />
       <footer className="cc-footer">{hf.coverage(spark.scopeCount)} · {text.dates}</footer>
     </article>
@@ -376,6 +389,7 @@ function CardDialog({ login }: { login: string }) {
   }
   const sparkQueryParams = new URLSearchParams(cardQuery);
   sparkQueryParams.set('login', hfLogin);
+  sparkQueryParams.set('v', '2');
   const sparkQuery = sparkQueryParams.toString();
   // Cached cards from before the ecosystem breakdown have a different response shape.
   cardQuery.set('v', '2');
@@ -391,7 +405,7 @@ function CardDialog({ login }: { login: string }) {
   const hfOnly = !login;
   const hasAstron = card?.ecosystems.astron;
   const hasSpark = hfOnly || card?.ecosystems.spark || projects.length > 0
-    || [spark?.likes.count, spark?.discussion.count, spark?.projects.count].some((count) => (count ?? 0) > 0);
+    || [spark?.likes.count, spark?.discussion.count, spark?.projects.count, spark?.modelCards.count].some((count) => (count ?? 0) > 0);
   const brand = hasAstron
     ? (hasSpark ? 'Astron & Spark DevStats' : 'Astron DevStats')
     : (hasSpark ? 'Spark DevStats' : 'DevStats');

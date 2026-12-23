@@ -2382,7 +2382,7 @@ async function handleSparkEcosystem(request, response) {
   if (!isHuggingFaceHandle(login) || !range) return response.status(400).json({ error: 'invalid_huggingface_request' });
   try {
     const result = await readSparkEcosystem(login, range);
-    const available = [result.likes, result.discussion, result.projects];
+    const available = [result.likes, result.discussion, result.projects, result.modelCards];
     if (available.every((signal) => signal.count === null)) {
       return response.status(503).json({ error: 'huggingface_unavailable' });
     }

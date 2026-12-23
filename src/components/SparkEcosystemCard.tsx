@@ -1,5 +1,5 @@
 import { ArrowUpRight, Flame } from 'lucide-react';
-import { countLabel, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData, type SparkProject } from '../utils/sparkEcosystem';
+import { countLabel, modelCardCounts, modelDownloads, sparkHasGaps, sparkText, type ModelCardChange, type SparkEcosystemData, type SparkProject } from '../utils/sparkEcosystem';
 
 type Props = { data: SparkEcosystemData; locale: string };
 
@@ -22,6 +22,15 @@ export function SparkEcosystemSignals({ data, locale, showIdentity = true }: Pro
         ))}
       </dl>
       <p className="cc-method">{text.coverage(data.scopeCount)} · {text.method}</p>
+      <section className="cc-model-card-summary">
+        <h4>{text.modelCards}</h4>
+        <dl className="cc-metrics">
+          {modelCardCounts(data, locale).map((signal) => <div key={signal.label}>
+            <dt>{signal.label}</dt><dd>{countLabel(signal, locale)}</dd>
+          </div>)}
+        </dl>
+        <p className="cc-method">{text.cardCoverage(data.modelCards.covered, data.modelCards.scope)}</p>
+      </section>
       {sparkHasGaps(data) && <p className="cc-method">{text.partial}</p>}
     </section>
   );
@@ -43,6 +52,19 @@ function ProjectRows({ items, locale }: { items: SparkProject[]; locale: string 
       ))}
     </ul>
   );
+}
+
+function ModelCardRows({ items, locale }: { items: ModelCardChange[]; locale: string }) {
+  const text = sparkText(locale);
+  return <ul className="cc-spark-rows">
+    {items.map((item) => <li key={item.url}>
+      <div className="cc-spark-project-title">
+        <a href={item.url} target="_blank" rel="noreferrer">{item.title || item.repo} <ArrowUpRight size={11} /></a>
+        <span>{text[item.kind]}</span>
+      </div>
+      <span className="cc-spark-source">{item.date} · {item.repo}</span>
+    </li>)}
+  </ul>;
 }
 
 export function SparkEcosystemProjects({ data, locale, openDiscussions = false }: Props & { openDiscussions?: boolean }) {
@@ -67,6 +89,14 @@ export function SparkEcosystemProjects({ data, locale, openDiscussions = false }
           </li>)}
         </ul>
       </details>}
+      {data.modelCards.items.length > 0 && <section className="cc-model-card-history">
+        <h4>{text.modelCardRecords}</h4>
+        <ModelCardRows items={data.modelCards.items.slice(0, 3)} locale={locale} />
+        {data.modelCards.items.length > 3 && <details>
+          <summary>{text.moreModelCards} ({data.modelCards.items.length})</summary>
+          <ModelCardRows items={data.modelCards.items.slice(3)} locale={locale} />
+        </details>}
+      </section>}
     </section>
   );
 }
