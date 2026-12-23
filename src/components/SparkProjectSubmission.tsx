@@ -16,21 +16,42 @@ function savedDraft(login: string): Draft {
   } catch { return empty; }
 }
 
-export function VerifiedSparkProjectList({ projects, zh }: { projects: VerifiedSparkProject[]; zh: boolean }) {
+export function VerifiedSparkProjectList({ projects, zh, partial, loading }: {
+  projects: VerifiedSparkProject[]; zh: boolean; partial: boolean; loading: boolean;
+}) {
   const text = sparkProjectLabels(zh);
-  if (!projects.length) return null;
+  if (loading) return <p className="cc-method" role="status">{text.lookingUp}</p>;
+  if (!projects.length && !partial) return null;
+  const contributionRows = (records: NonNullable<VerifiedSparkProject['contributions']>) => (
+    <ul className="cc-project-prs">
+      {records.map((record) => <li key={record.url}>
+        <span>{record.date}</span>
+        <a href={record.url} target="_blank" rel="noreferrer">#{record.number} {record.title} <ArrowUpRight size={10} /></a>
+      </li>)}
+    </ul>
+  );
   const rows = (items: VerifiedSparkProject[]) => (
     <ul className="cc-spark-rows">
       {items.map((item) => <li key={item.repository}>
         <div className="cc-spark-project-title">
           <a href={item.url} target="_blank" rel="noreferrer">{item.repository}<ArrowUpRight size={11} /></a>
-          <span>{item.model}</span>
+          <span>{item.mode === 'device_rules' ? text.deviceRules : item.mode === 'runtime' ? text.runtime :
+            item.mode === 'compatibility' ? text.compatibility : item.model}</span>
         </div>
         {item.context && <p className="cc-spark-source">{item.context[zh ? 'zh' : 'en']}</p>}
+        {item.models && item.models.length > 0 && <p className="cc-spark-source">{item.models.join(' · ')}</p>}
         <div className="cc-spark-source">
           {text.on(item.verifiedOn)} · <a href={item.evidence} target="_blank" rel="noreferrer">{text.proof} ↗</a>
-          {item.supportingEvidence && <> · <a href={item.supportingEvidence} target="_blank" rel="noreferrer">{zh ? '补充证据' : 'Related evidence'} ↗</a></>}
+          {item.supportingEvidence && <> · <a href={item.supportingEvidence} target="_blank" rel="noreferrer">{item.mode === 'device_rules' ? text.consumer : zh ? '补充证据' : 'Related evidence'} ↗</a></>}
         </div>
+        {item.contributions && item.contributions.length > 0 && <>
+          <strong className="cc-project-pr-count">{text.records(item.contributions.length)}</strong>
+          {contributionRows(item.contributions.slice(0, 3))}
+          {item.contributions.length > 3 && <details>
+            <summary>{text.moreRecords(item.contributions.length)}</summary>
+            {contributionRows(item.contributions.slice(3))}
+          </details>}
+        </>}
       </li>)}
     </ul>
   );
@@ -38,6 +59,7 @@ export function VerifiedSparkProjectList({ projects, zh }: { projects: VerifiedS
     <h4><BadgeCheck size={15} aria-hidden="true" />{text.title}</h4>
     {rows(projects.slice(0, 4))}
     {projects.length > 4 && <details><summary>{text.found(projects.length)}</summary>{rows(projects.slice(4))}</details>}
+    {partial && <p className="cc-method">{text.partial}</p>}
   </section>;
 }
 
@@ -128,6 +150,9 @@ export function SparkProjectSubmission({ login, zh, initiallyOpen, onVerified }:
     <div className="cc-project-rules">
       <h3>{text.rulesTitle}</h3>
       <ul>{text.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+      <a className="cc-project-rule-example" href="https://github.com/a-ghorbani/pocketpal-device-rules" target="_blank" rel="noreferrer">
+        {text.example} <ArrowUpRight size={11} />
+      </a>
     </div>
     <form onSubmit={(event) => { event.preventDefault(); void submit(); }}>
       <label>{text.repo}<input type="url" required placeholder="https://github.com/owner/project"
@@ -144,7 +169,7 @@ export function SparkProjectSubmission({ login, zh, initiallyOpen, onVerified }:
     </form>
     {opened && validLink && !current && <p className="cc-project-result" role="status">{text.analyzing}</p>}
     {result?.status === 'verified' && <p className="cc-project-result is-verified" role="status">
-      <BadgeCheck size={14} aria-hidden="true" />{text.verified} · {result.model}
+      <BadgeCheck size={14} aria-hidden="true" />{text.verified} · {result.models?.join(' / ') ?? result.model}
       {result.evidence && <a href={result.evidence} target="_blank" rel="noreferrer">{text.proof} ↗</a>}
     </p>}
     {result?.status === 'needs_evidence' && <p className="cc-project-result" role="status">

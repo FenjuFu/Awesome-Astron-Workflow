@@ -1,4 +1,7 @@
 import { readRuntimeProof, scanSparkIntegration } from './spark-project-verifier.js';
+import { deviceRuleFiles, readDeviceRulesProof } from './spark-device-rules.js';
+import { attachSparkContributions, createSparkPublicContributionReader } from './spark-public-contributions.js';
+import { parseContributorPeriod } from './contributor-card.js';
 
 const ID = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
 const REPO = /^[a-z\d_.-]{1,100}$/i;
@@ -52,7 +55,7 @@ export function parseSourceURL(input, repository, branch) {
   const pathStart = SHA.test(parts[3]) ? 4 :
     branchParts.every((item, i) => parts[3 + i] === item) ? 3 + branchParts.length : 0;
   const path = pathStart ? parts.slice(pathStart).join('/') : '';
-  return path && SOURCE.test(path) ? path : null;
+  return path && (SOURCE.test(path) || deviceRuleFiles(repository).includes(path)) ? path : null;
 }
 
 async function readRepo(github, requested) {
@@ -65,8 +68,8 @@ async function readRepo(github, requested) {
   return repo;
 }
 
-function visibleProject({ repository, url, model, evidence, verifiedOn, kind, context, supportingEvidence }) {
-  return { repository, url, model, evidence, verifiedOn, kind, context, supportingEvidence };
+function visibleProject({ repository, url, model, models, mode, evidence, verifiedOn, kind, context, supportingEvidence, contributions }) {
+  return { repository, url, model, models, mode, evidence, verifiedOn, kind, context, supportingEvidence, contributions };
 }
 
 async function inheritedFromParent(github, repo, proof) {
@@ -90,7 +93,9 @@ async function inheritedFromParent(github, repo, proof) {
   }
   if (proof.fileSha && runtime.sha === proof.fileSha) return true;
   if (runtime.encoding !== 'base64' || typeof runtime.content !== 'string' || runtime.size > 240_000) return true;
-  const source = readRuntimeProof(Buffer.from(runtime.content, 'base64').toString('utf8'));
+  const content = Buffer.from(runtime.content, 'base64').toString('utf8');
+  if (proof.mode === 'device_rules') return readDeviceRulesProof(content, proof.evidencePath)?.signature === proof.signature;
+  const source = readRuntimeProof(content);
   return source?.model === proof.model && source.mode === proof.mode;
 }
 
@@ -100,14 +105,14 @@ async function provesContribution(github, repo, pullNumber, viewer, proof) {
   const pull = await github(base);
   if (!pull.merged || pull.user?.id !== viewer.id) return false;
 
-  const marker = lower(proof.model);
+  const markers = (proof.models ?? [proof.model]).map(lower);
   for (let page = 1; page <= 3; page += 1) {
     const files = await github(base + '/files?per_page=100&page=' + page);
     if (!Array.isArray(files)) return false;
     const matching = files.find((file) => file.filename === proof.evidencePath);
     if (matching) {
       return (matching.patch ?? '').split('\n').some((line) =>
-        line.startsWith('+') && !line.startsWith('+++') && lower(line).includes(marker));
+        line.startsWith('+') && !line.startsWith('+++') && markers.some((marker) => lower(line).includes(marker)));
     }
     if (files.length < 100) break;
   }
@@ -116,6 +121,7 @@ async function provesContribution(github, repo, pullNumber, viewer, proof) {
 
 export function createSparkProjectHandler({ getDatabase, getViewer, github, seeds = [], scan = scanSparkIntegration }) {
   const cache = new Map();
+  const readContributions = createSparkPublicContributionReader(github);
 
   async function runAnalysis(requested, sourceUrl) {
     const repo = await readRepo(github, requested);
@@ -124,7 +130,7 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
     if (sourceUrl && !preferred) throw new ProjectError(400, 'invalid_source_link');
 
     const seed = seeds.find((entry) => lower(entry.repository) === lower(repo.full_name));
-    if (seed && !preferred) {
+    if (seed && !preferred && seed.mode !== 'device_rules') {
       return { repo, proof: { ...seed, existingEvidence: true }, result: { ...base, status: 'verified', ...visibleProject(seed) } };
     }
     const snapshot = await github('/repos/' + repo.full_name + '/commits/' + encodeURIComponent(repo.default_branch));
@@ -163,20 +169,39 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
     return entry.result;
   }
 
-  async function readPublic(login) {
+  async function readPublic(login, query) {
     if (typeof login !== 'string' || !ID.test(login)) throw new ProjectError(400, 'invalid_login');
     const owner = lower(login);
-    const known = seeds.filter((seed) => lower(seed.login) === owner);
+    const range = parseContributorPeriod(query);
+    if (!range) throw new ProjectError(400, 'invalid_card_range');
+    const auto = readContributions(owner, range);
+    const known = new Map(seeds.filter((seed) => lower(seed.login) === owner)
+      .map((seed) => [lower(seed.repository), visibleProject(seed)]));
+    let storagePartial = false;
     try {
       const db = await getDatabase();
-      if (!db) return { projects: known.map(visibleProject), partial: true };
-      const additional = await db.collection(COLLECTION).find({ login: owner, status: 'verified' })
-        .sort({ updatedAt: -1 }).limit(80).toArray();
-      return { projects: [...new Map([...known, ...additional].map((row) => [lower(row.repository), visibleProject(row)])).values()] };
+      if (!db) storagePartial = true;
+      else {
+        const additional = await db.collection(COLLECTION).find({ login: owner, status: 'verified' })
+          .sort({ updatedAt: -1 }).limit(80).toArray();
+        for (const row of additional) {
+          const key = lower(row.repository);
+          const curated = known.get(key);
+          known.set(key, {
+            ...visibleProject(row),
+            mode: row.mode ?? curated?.mode,
+            models: row.models ?? curated?.models,
+            context: curated?.context ?? row.context,
+            contributions: curated?.contributions,
+          });
+        }
+      }
     } catch (error) {
       console.warn('Spark integration lookup unavailable:', error.message);
-      return { projects: known.map(visibleProject), partial: true };
+      storagePartial = true;
     }
+    const { contributions, partial } = await auto;
+    return { projects: attachSparkContributions([...known.values()], contributions, owner, range), partial: storagePartial || partial };
   }
 
   async function submit(request) {
@@ -194,8 +219,10 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
     const { repo, proof, result } = await analyze(input.repository, input.sourceUrl ?? '');
     if (!proof) return result;
 
-    if (proof.existingEvidence && lower(proof.login) === login) {
-      return { status: 'verified', login, project: visibleProject(proof) };
+    const existing = !input.sourceUrl && seeds.find((seed) =>
+      lower(seed.repository) === lower(repo.full_name) && lower(seed.login) === login);
+    if (existing) {
+      return { status: 'verified', login, project: visibleProject(existing) };
     }
 
     const owner = repo.owner?.id === viewer.id;
@@ -232,7 +259,7 @@ export function createSparkProjectHandler({ getDatabase, getViewer, github, seed
         const { result } = await analyze(request.query.repository, request.query.source ?? '');
         return response.status(200).json(result);
       }
-      if (request.method === 'GET') return response.status(200).json(await readPublic(request.query.login));
+      if (request.method === 'GET') return response.status(200).json(await readPublic(request.query.login, request.query));
       if (request.method === 'POST') {
         if (!(request.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
           return response.status(415).json({ error: 'json_required' });

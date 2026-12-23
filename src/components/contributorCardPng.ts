@@ -393,8 +393,16 @@ export async function renderContributorPng(
         const y = titleY + 13 + 48 * i;
         rect(20, y, 380, 43, '#3d2850', 7);
         line(item.repository, 29, y + 16, 11, 700, WHITE, 252);
-        right(item.model, 391, y + 16, 9, '#e4caff');
-        wrapped(item.context?.[zh ? 'zh' : 'en'] || projectText.on(item.verifiedOn), 29, y + 30, 358, 9);
+        const badge = item.mode === 'device_rules' ? projectText.deviceRules : item.mode === 'runtime' ? projectText.runtime :
+          item.mode === 'compatibility' ? projectText.compatibility : item.model;
+        right(badge, 391, y + 16, 9, '#e4caff', 116);
+        const latest = item.contributions?.[0];
+        if (latest && item.contributions) {
+          line(projectText.records(item.contributions.length) + ' · ' + latest.date + ' · #' + latest.number + ' ' + latest.title,
+            29, y + 31, 9, 550, MUTED, 356);
+        } else {
+          wrapped(item.context?.[zh ? 'zh' : 'en'] || projectText.on(item.verifiedOn), 29, y + 30, 358, 9);
+        }
       });
     }
     rule(HEIGHT - (card.complete ? 42 : 55));

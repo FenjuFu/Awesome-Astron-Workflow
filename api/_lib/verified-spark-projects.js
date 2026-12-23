@@ -1,4 +1,52 @@
+import { pocketPalRulesConsumer, pocketPalRulesRepository } from './spark-device-rules.js';
+
+const pocketPalRulesUrl = 'https://github.com/' + pocketPalRulesRepository;
+
+const deviceRulesPr = (number, title, date, models) => ({
+  number, title, date, models, mode: 'device_rules', url: pocketPalRulesUrl + '/pull/' + number,
+});
+const spark25 = ['Spark-X2.5-1.7B', 'Spark-X2.5-4B'];
+const spark26 = ['Spark-X2.6-1.7B', 'Spark-X2.6-4B'];
+
 export const verifiedSparkProjects = [
+  {
+    login: 'a-ghorbani',
+    repository: pocketPalRulesRepository,
+    url: pocketPalRulesUrl,
+    model: 'Spark-X2.5-1.7B',
+    models: spark25,
+    mode: 'device_rules',
+    evidence: pocketPalRulesUrl + '/pull/9',
+    supportingEvidence: pocketPalRulesConsumer,
+    verifiedOn: '2026-12-23',
+    kind: 'owner',
+    contributions: [
+      deviceRulesPr(9, 'Add gated Spark-X2.5 recommendations', '2026-09-24', spark25),
+      deviceRulesPr(10, 'Validate Spark model compatibility rules', '2026-11-04', spark25),
+      deviceRulesPr(12, 'Refresh device recommendations and retire superseded Spark-X2.5 presets', '2026-11-24', spark25),
+    ],
+    context: {
+      zh: 'PR #9 为 PocketPal 的 Android 和 iOS 设备档位加入 Spark-X2.5 1.7B 与 4B 的 GGUF 推荐。',
+      en: 'PR #9 added Spark-X2.5 1.7B and 4B GGUF recommendations to PocketPal’s Android and iOS device tiers.',
+    },
+  },
+  {
+    login: 'dongjiang1989',
+    repository: pocketPalRulesRepository,
+    url: pocketPalRulesUrl,
+    model: 'Spark-X2.6-1.7B',
+    models: spark26,
+    mode: 'device_rules',
+    evidence: pocketPalRulesUrl + '/pull/11',
+    supportingEvidence: pocketPalRulesConsumer,
+    verifiedOn: '2026-12-23',
+    kind: 'contributor',
+    contributions: [deviceRulesPr(11, 'Add Spark-X2.6 to Android and iOS device recommendations', '2026-11-05', spark26)],
+    context: {
+      zh: 'PR #11 为 Android 和 iOS 的中高档设备加入 Spark-X2.6 1.7B，为旗舰档加入 4B，要求 PocketPal 1.17.3 或更新版本。',
+      en: 'PR #11 added Spark-X2.6 1.7B to the Android and iOS mid and high tiers, and 4B to the flagship tier, gated to PocketPal 1.17.3 or newer.',
+    },
+  },
   {
     login: 'FenjuFu',
     repository: 'FenjuFu/Awesome-Astron-Workflow',

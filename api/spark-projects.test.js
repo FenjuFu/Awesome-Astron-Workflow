@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSparkProjectHandler, parseProjectURL, parseSourceURL } from './_lib/spark-projects.js';
-import { readRuntimeProof } from './_lib/spark-project-verifier.js';
+import { readRuntimeProof, scanSparkIntegration } from './_lib/spark-project-verifier.js';
+import { pocketPalRulesRepository, readDeviceRulesProof } from './_lib/spark-device-rules.js';
+import { createSparkPublicContributionReader, sparkPullEvidence } from './_lib/spark-public-contributions.js';
 import { verifiedSparkProjects } from './_lib/verified-spark-projects.js';
 
 const sha = 'a'.repeat(40);
@@ -11,7 +13,7 @@ const requestLink = 'https://maas-api.cn-huabei-1.xf-yun.com/v2/chat/completions
 const runtime = 'const MODEL = "spark-x2.6-4b";\nawait fetch("' + requestLink +
   '", { method: "POST", body: JSON.stringify({ model: MODEL, messages }) });';
 
-function fixture(code = runtime) {
+function fixture(code = runtime, discover = {}) {
   const values = new Map();
   const collection = {
     findOne: async ({ _id }) => values.get(_id),
@@ -26,6 +28,8 @@ function fixture(code = runtime) {
     getDatabase: async () => ({ collection: () => collection }),
     getViewer: async (req) => req.viewer ?? null,
     github: async (path) => {
+      if (path.startsWith('/search/issues?')) return discover.search ?? { total_count: 0, items: [] };
+      if (path.startsWith('/repos/acme/runtime/pulls/6/files?')) return discover.files;
       if (path === '/repos/' + repository) return metadata;
       if (path.endsWith('/commits/main')) return { sha };
       if (path.endsWith('/git/trees/' + sha + '?recursive=1')) {
@@ -104,4 +108,71 @@ test('unsupported code is not recorded, and non-owners need a relevant merged pu
   const viewer = { login: 'bob', id: 22 };
   assert.equal((await call({ method: 'POST', body: { repository: url }, viewer })).body.error, 'contribution_proof_required');
   assert.equal((await call({ method: 'POST', body: { repository: url, sourcePull: url + '/pull/7' }, viewer })).body.project.kind, 'contributor');
+});
+
+const deviceRuleFile = 'rules.ios.v2.json';
+const deviceRules = JSON.stringify({
+  schema_version: '2.0.0', platform: 'ios', classifier: {},
+  tiers: { mid: { candidates: [{
+    model: 'spark-x2.6-1.7b', hf_repo: 'XHToken/Spark-X2.6-1.7B-GGUF',
+    hf_filename: 'Spark-X2.6-1.7B-Q4_K_M.gguf', min_ram_gb: 2.8, min_app_version: '1.17.3',
+  }] } },
+}, null, 2);
+
+test('published device rules are verified in the client-consumed repository', async () => {
+  const github = async (path) => path.includes('/git/trees/')
+    ? { tree: [{ type: 'blob', path: deviceRuleFile, size: deviceRules.length }] }
+    : { type: 'file', encoding: 'base64', size: deviceRules.length, content: Buffer.from(deviceRules).toString('base64') };
+  assert.equal(parseSourceURL('https://github.com/' + pocketPalRulesRepository + '/blob/main/' + deviceRuleFile,
+    pocketPalRulesRepository, 'main'), deviceRuleFile);
+  assert.equal(readDeviceRulesProof(deviceRules.replace('XHToken/', 'random/'), deviceRuleFile), null);
+  const good = await scanSparkIntegration(github, { full_name: pocketPalRulesRepository, html_url: 'https://github.com/' + pocketPalRulesRepository }, sha);
+  assert.equal(good.proof.mode, 'device_rules');
+  assert.deepEqual(good.proof.models, ['Spark-X2.6-1.7B']);
+  assert.match(good.proof.supportingEvidence, /pocketpal-ai/);
+  const copy = await scanSparkIntegration(github, { full_name: repository, html_url: url }, sha);
+  assert.equal(copy.proof, null);
+});
+
+test('automatic lookup uses public merged PR diffs without a user-submitted repository', async () => {
+  const search = {
+    total_count: 2,
+    items: [6, 7].map((number) => ({
+      number, title: 'Add Spark model support', repository_url: 'https://api.github.com/repos/acme/runtime',
+      user: { login: 'Bob' }, pull_request: { merged_at: number === 6 ? '2026-06-12T01:00:00Z' : null },
+    })),
+  };
+  const files = [{ filename: 'config/models.yaml', patch: '+model: hf://XHToken/Spark-X2.6-4B' }];
+  const { call, values } = fixture(runtime, { search, files });
+  const response = await call({ query: { login: 'BOB', period: 'custom', from: '2026-06-12', to: '2026-06-12' } });
+  assert.equal(response.code, 200);
+  assert.equal(values.size, 0);
+  assert.equal(response.body.projects[0].repository, 'acme/runtime');
+  assert.deepEqual(response.body.projects[0].contributions, [{
+    number: 6, title: 'Add Spark model support', date: '2026-06-12', mode: 'runtime',
+    models: ['Spark-X2.6-4B'], url: 'https://github.com/acme/runtime/pull/6',
+  }]);
+  const known = await call({ query: { login: 'dongjiang1989', period: 'all' } });
+  assert.equal(known.body.projects[0].contributions[0].number, 11);
+  const owner = await call({ query: { login: 'a-ghorbani', period: 'custom', from: '2026-11-01', to: '2026-11-30' } });
+  assert.deepEqual(owner.body.projects[0].contributions.map(({ number }) => number), [12, 10]);
+});
+
+test('PR evidence distinguishes device rule changes and runtime work from mentions', async () => {
+  assert.deepEqual(sparkPullEvidence(pocketPalRulesRepository, [{
+    filename: deviceRuleFile, patch: '-    "model": "spark-x2.5-4b",\n+    "model": "spark-x2.6-4b",',
+  }]), { mode: 'device_rules', models: ['Spark-X2.5-4B', 'Spark-X2.6-4B'] });
+  assert.equal(sparkPullEvidence(repository, [
+    { filename: 'README.md', patch: '+Tested with XHToken/Spark-X2.6-4B.' },
+    { filename: 'tests/runtime.cpp', patch: '+const char* model = "Spark-X2.6-4B";' },
+    { filename: 'src/runtime.cpp', patch: '+// Might help Spark-X2.6-4B' },
+    { filename: 'src/debug.js', patch: '+console.log("Example: XHToken/Spark-X2.6-4B");' },
+  ]), null);
+  const regression = { filename: 'python/tests/test_downloader.py', patch: '+model_uri="XHToken/Spark-X2.5-4B",' };
+  assert.equal(sparkPullEvidence(repository, [regression]), null);
+  assert.deepEqual(sparkPullEvidence(repository, [
+    regression, { filename: 'python/downloader.py', patch: '+download_manifest(model_uri)' },
+  ]), { mode: 'compatibility', models: ['Spark-X2.5-4B'] });
+  const unreadable = createSparkPublicContributionReader(async () => { throw new Error('rate limited'); });
+  assert.deepEqual(await unreadable('bob'), { contributions: [], partial: true });
 });

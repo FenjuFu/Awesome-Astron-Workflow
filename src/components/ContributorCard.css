@@ -211,6 +211,13 @@
 .cc-project-rules { margin-top: 9px; padding: 8px 10px; border-radius: 7px; background: #302042; }
 .cc-project-rules h3 { margin: 0 0 4px; color: #f0dbff; font-size: 12px; font-weight: 750; }
 .cc-project-rules ul { display: grid; gap: 3px; padding-left: 16px; list-style: disc; line-height: 1.5; }
+.cc-project-rule-example { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; text-decoration: underline; }
+.cc-project-pr-count { color: #e6cbff; font-size: 11px; }
+.cc-project-prs { display: grid; gap: 4px; }
+.cc-project-prs > li { display: flex; flex-wrap: wrap; gap: 3px 7px; padding: 0; background: none; font-size: 11px; }
+.cc-project-prs > li > span { color: #dcc5ec; }
+.cc-project-prs a { overflow-wrap: anywhere; }
+.cc-project-prs a svg { display: inline; vertical-align: -1px; }
 .cc-project-submission form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
 .cc-project-submission label { display: grid; min-width: 0; gap: 3px; }
 .cc-project-submission label:first-child { grid-column: 1 / -1; }
