@@ -5,6 +5,13 @@ import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type Ver
 export const LETTER_SIGNATURE = 'Spark & Astron Community';
 export const LETTER_PAPER_LABEL = '2026 · DevStats';
 
+export type ChineseLetterFont = 'xiaolai' | 'yshi';
+
+export function letterFontFamily(language: 'zh-CN' | 'en', chineseFont: ChineseLetterFont) {
+  const cjk = language === 'zh-CN' && chineseFont === 'xiaolai' ? 'Xiaolai' : 'YShi Written SC';
+  return `"Caveat", "${cjk}", "Kaiti SC", KaiTi, serif`;
+}
+
 export type LetterSources = {
   card: CardData | null;
   spark: SparkEcosystemData | null;

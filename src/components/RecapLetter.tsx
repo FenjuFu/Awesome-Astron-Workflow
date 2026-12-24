@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, Loader2, Mail } from 'lucide-react';
 import '@fontsource/caveat/latin-400.css';
 import '@fontsource/caveat/latin-ext-400.css';
-import { buildLetterEvidence, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
+import { buildLetterEvidence, letterFontFamily, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type ChineseLetterFont, type LetterSources } from '../utils/devstatsLetter';
 import { formatLetterBody } from '../utils/letterText';
 
 type LetterState =
   | { kind: 'idle' | 'loading' | 'empty' | 'error' }
   | { kind: 'writing' | 'letter'; content: string; greeting: string };
+
+const CHINESE_FONT_KEY = 'devstats-chinese-letter-font';
 
 const labels = {
   'zh-CN': {
@@ -36,11 +38,31 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
   const busy = state.kind === 'loading' || state.kind === 'writing';
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
+  const [chineseFont, setChineseFont] = useState<ChineseLetterFont>(() => {
+    try {
+      if (window.localStorage.getItem(CHINESE_FONT_KEY) === 'yshi') return 'yshi';
+    } catch {
+      // Storage can be unavailable in private browsing or embedded pages.
+    }
+    return 'xiaolai';
+  });
+  const fontFamily = letterFontFamily(language, chineseFont);
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort('card closed'), []);
 
+  function changeChineseFont(value: string) {
+    const font = value === 'yshi' ? 'yshi' : 'xiaolai';
+    setChineseFont(font);
+    try {
+      window.localStorage.setItem(CHINESE_FONT_KEY, font);
+    } catch {
+      // The current choice still applies when storage is unavailable.
+    }
+  }
+
   async function writeLetter() {
     if (request.current || !ready || saving) return;
+    if (language === 'zh-CN') void document.fonts.load(`24px ${fontFamily}`, '亲爱的').catch(() => {});
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort('timeout'), 65_000);
     request.current = controller;
@@ -96,7 +118,7 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
     setNotice('');
     try {
       const { renderLetterPng } = await import('../utils/devstatsLetterPng');
-      const url = URL.createObjectURL(await renderLetterPng(greeting, content, language));
+      const url = URL.createObjectURL(await renderLetterPng(greeting, content, language, chineseFont));
       const link = document.createElement('a');
       link.href = url;
       link.download = `devstats-2026-letter-${login || hfLogin}.png`;
@@ -118,15 +140,24 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
         <h3 id="cc-letter-title"><Mail size={17} aria-hidden="true" />{text.title}</h3>
         <p>{text.description}</p>
       </div>
-      <button className="cc-write-letter" type="button" onClick={() => void writeLetter()} disabled={!ready || busy || saving}>
-        {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
-        {state.kind === 'loading' ? text.loading : state.kind === 'writing' ? text.writing : state.kind === 'letter' ? text.rewrite : state.kind === 'error' ? text.retry : text.write}
-      </button>
+      <div className="cc-letter-controls">
+        {language === 'zh-CN' && <label className="cc-letter-font">
+          中文字体
+          <select value={chineseFont} onChange={(event) => changeChineseFont(event.currentTarget.value)} disabled={saving}>
+            <option value="xiaolai">小赖</option>
+            <option value="yshi">写意体</option>
+          </select>
+        </label>}
+        <button className="cc-write-letter" type="button" onClick={() => void writeLetter()} disabled={!ready || busy || saving}>
+          {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+          {state.kind === 'loading' ? text.loading : state.kind === 'writing' ? text.writing : state.kind === 'letter' ? text.rewrite : state.kind === 'error' ? text.retry : text.write}
+        </button>
+      </div>
     </div>
     {state.kind === 'empty' && <p className="cc-letter-status" role="status">{text.empty}</p>}
     {state.kind === 'error' && <p className="cc-letter-status" role="alert">{text.error}</p>}
     {(state.kind === 'writing' || state.kind === 'letter') &&
-      <article className="cc-letter-paper" lang={language} aria-busy={state.kind === 'writing'}>
+      <article className="cc-letter-paper" lang={language} aria-busy={state.kind === 'writing'} style={{ fontFamily }}>
         <p className="cc-letter-letterhead">{LETTER_PAPER_LABEL}</p>
         <p className="cc-letter-greeting">{state.greeting}</p>
         <div className="cc-letter-body">{state.content.split(/\n+/).filter((line) => line.trim()).map((line, index) => <p key={index}>{line.trim()}</p>)}</div>
