@@ -1,4 +1,4 @@
-import { letterFontFamily, LETTER_PAPER_LABEL, LETTER_SIGNATURE, type ChineseLetterFont } from './devstatsLetter';
+import { LETTER_PAPER_LABEL, LETTER_SIGNATURE } from './devstatsLetter';
 import { letterLineSegments } from './letterText';
 
 function wrapLine(ctx: CanvasRenderingContext2D, line: string, width: number) {
@@ -27,11 +27,11 @@ function wrapLine(ctx: CanvasRenderingContext2D, line: string, width: number) {
   return lines;
 }
 
-export async function renderLetterPng(greeting: string, body: string, language: 'zh-CN' | 'en', chineseFont: ChineseLetterFont) {
+export async function renderLetterPng(greeting: string, body: string, language: 'zh-CN' | 'en') {
   const paper = new Image();
   paper.src = '/devstats-letter/paper.jpg';
   const chinese = language === 'zh-CN';
-  const family = letterFontFamily(language, chineseFont);
+  const family = '"Caveat", "YShi Written SC", "Kaiti SC", KaiTi, serif';
   const bodyFont = `${chinese ? 28 : 31}px ${family}`;
   const greetingFont = `38px ${family}`;
   const signatureFont = '35px "Caveat", cursive';
