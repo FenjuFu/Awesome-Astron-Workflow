@@ -31,7 +31,7 @@ export async function renderLetterPng(greeting: string, body: string, language: 
   const paper = new Image();
   paper.src = '/devstats-letter/paper.jpg';
   const chinese = language === 'zh-CN';
-  const family = chinese ? '"Long Cang", "Caveat", "Kaiti SC", KaiTi, serif' : '"Caveat", "Long Cang", cursive';
+  const family = '"Caveat", "YShi Written SC", "Kaiti SC", KaiTi, serif';
   const bodyFont = `${chinese ? 28 : 31}px ${family}`;
   const greetingFont = `38px ${family}`;
   const signatureFont = '35px "Caveat", cursive';

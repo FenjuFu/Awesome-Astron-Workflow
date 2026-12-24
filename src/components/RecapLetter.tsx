@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, Loader2, Mail } from 'lucide-react';
-import '@fontsource/long-cang/400.css';
 import '@fontsource/caveat/latin-400.css';
 import '@fontsource/caveat/latin-ext-400.css';
 import { buildLetterEvidence, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
