@@ -1,11 +1,11 @@
 {
   "project": "astron-agent",
-  "capturedAt": "2026-12-25T05:14:37.776193+00:00",
-  "graphSha256": "eb1fd374339016776575dae82900e0324f074c7f85f737bb206e737f8113fc43",
+  "capturedAt": "2026-12-26T01:44:47.997087+00:00",
+  "graphSha256": "ef519bd1d03cc2c9f19149ac41d21ef1976e1f9f5e78852dc29ccb695c4c8f07",
   "model": "astron-community-all-history-no-automation-v2",
   "formula": "x_i(next) = r_i * b_i + (1-r_i) * sum_j(w_ji * x_j)",
   "iterations": 36,
-  "residual": 1.1823431123048067e-11,
+  "residual": 1.9554136088117957e-11,
   "source": "/galaxy-data/astron-agent-calculation.json",
   "fullBreakdown": "/galaxy-data/astron-agent-examples.json",
   "examples": [
@@ -17,10 +17,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 3133.1758605690234,
-      "networkTerm": 2663.19948148367,
-      "score": 2663.3494814836,
-      "recomputedScore": 2663.34948148367,
+      "incomingTotal": 3133.165978326737,
+      "networkTerm": 2663.1910815777264,
+      "score": 2663.3410815777,
+      "recomputedScore": 2663.3410815777265,
       "termCount": 1084,
       "topTerms": [
         {
@@ -28,28 +28,28 @@
           "label": "PR #1837",
           "url": "https://github.com/iflytek/astron-agent/pull/1837",
           "edgeWeight": 0.9,
-          "nodeScore": 10.381133302943168,
-          "weightedInput": 9.34301997264885
+          "nodeScore": 10.381113346198296,
+          "weightedInput": 9.343002011578466
         },
         {
           "node": "item:1294",
           "label": "PR #1294",
           "url": "https://github.com/iflytek/astron-agent/pull/1294",
           "edgeWeight": 0.9,
-          "nodeScore": 9.703169254200397,
-          "weightedInput": 8.732852328780357
+          "nodeScore": 9.703151435678189,
+          "weightedInput": 8.73283629211037
         },
         {
           "node": "item:1397",
           "label": "PR #1397",
           "url": "https://github.com/iflytek/astron-agent/pull/1397",
           "edgeWeight": 0.9,
-          "nodeScore": 8.686223181086238,
-          "weightedInput": 7.817600862977614
+          "nodeScore": 8.686208569898028,
+          "weightedInput": 7.817587712908225
         }
       ],
       "otherTermCount": 1081,
-      "otherInputTotal": 3107.2823874046167
+      "otherInputTotal": 3107.27255231014
     },
     {
       "rank": 2,
@@ -59,10 +59,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 396.9487115452243,
-      "networkTerm": 337.40640481344064,
-      "score": 337.5564048134,
-      "recomputedScore": 337.5564048134406,
+      "incomingTotal": 396.9296642610658,
+      "networkTerm": 337.3902146219059,
+      "score": 337.5402146219,
+      "recomputedScore": 337.5402146219059,
       "termCount": 222,
       "topTerms": [
         {
@@ -70,28 +70,28 @@
           "label": "PR #977",
           "url": "https://github.com/iflytek/astron-agent/pull/977",
           "edgeWeight": 0.9,
-          "nodeScore": 5.002994599947176,
-          "weightedInput": 4.502695139952459
+          "nodeScore": 5.0016155182968856,
+          "weightedInput": 4.5014539664671975
         },
         {
           "node": "item:1708",
           "label": "PR #1708",
           "url": "https://github.com/iflytek/astron-agent/pull/1708",
           "edgeWeight": 0.9,
-          "nodeScore": 4.908042024753521,
-          "weightedInput": 4.417237822278169
+          "nodeScore": 4.906800851268261,
+          "weightedInput": 4.416120766141435
         },
         {
           "node": "item:1616",
           "label": "PR #1616",
           "url": "https://github.com/iflytek/astron-agent/pull/1616",
           "edgeWeight": 0.9,
-          "nodeScore": 4.813089449559866,
-          "weightedInput": 4.33178050460388
+          "nodeScore": 4.811986184239635,
+          "weightedInput": 4.330787565815672
         }
       ],
       "otherTermCount": 219,
-      "otherInputTotal": 383.69699807838975
+      "otherInputTotal": 383.6813019626415
     }
   ]
 }
