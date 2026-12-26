@@ -45,14 +45,14 @@ export default function NewYearFair({zh,onCreate}:{zh:boolean;onCreate:()=>void}
   const publicUrl=room?`${window.location.origin}/playground?fair=${room.code}`:'';
   function leave(){setCredentials(null);setRoom(null);setName('');setFeedback(null);setError('');setNotice('');setSetup(false);try{sessionStorage.removeItem(storeKey);}catch{/* Ignore unavailable storage. */}}
   function downloadCard(){if(!room||!player)return;const text=[room.title,`参与编号：${player.id}`,`昵称：${player.name}`,`累计获得：${player.earned} 分`, `可用积分：${player.points} 分`,...player.redemptions.map(r=>`已兑：${r.name}（${r.cost} 分）`),'此文件为纪念记录，兑奖以现场服务器记录与工作人员核验为准。'].join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`羊年积分卡-${player.id}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  return <section aria-label={tr('羊年新春游园会','Goat Year fair')} className="mb-6 overflow-hidden rounded-2xl border border-rose-200 bg-white shadow-sm">
-    <div className="bg-gradient-to-r from-rose-950 via-rose-800 to-orange-700 p-6 text-white">
+  return <section aria-label={tr('羊年新春游园会','Goat Year fair')} className="overflow-hidden rounded-[1.25rem] border border-rose-100 bg-white shadow-sm">
+    <div className="bg-gradient-to-br from-[#43192c] via-[#672839] to-[#894437] p-5 text-white sm:p-7">
       <p className="text-sm font-medium text-amber-200">2027 · {tr('丁未羊年','Year of the Goat')}</p>
       <h2 className="mt-1 text-2xl font-bold">🐑 {tr('新春创作与闯关','Create, play & celebrate')}</h2>
-      <p className="mt-2 text-base text-rose-50">{tr('改一改模板，把自己的作品下载带走；玩固定题库，攒积分到现场兑换礼品。','Remix a template and download your creation, or earn event points with fixed quizzes and redeem gifts on site.')}</p>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-rose-50 sm:text-base">{tr('改一改模板，把自己的作品下载带走；玩固定题库，攒积分到现场兑换礼品。','Remix a template and download your creation, or earn event points with fixed quizzes and redeem gifts on site.')}</p>
       <div className="mt-4 flex flex-wrap gap-3"><button className="rounded-xl bg-amber-200 px-4 py-2 font-semibold text-rose-950" onClick={onCreate}>{tr('创作我的作品','Create my work')}</button><a href="#new-year-games" className="rounded-xl border border-white/40 px-4 py-2 font-medium">{tr('玩游戏攒积分','Play for points')}</a></div>
     </div>
-    <div id="new-year-games" className="scroll-mt-24 p-5 sm:p-6">
+    <div id="new-year-games" className="p-5 sm:p-7">
       <p className="mb-4 text-sm leading-relaxed text-gray-600">{tr('玩法：加入现场活动 → 完成三种游戏（每种5题，每题10分，每种仅计分一次）→ 出示参与编号 → 工作人员核验后扣分发礼品。DIY作品里的分数不计入兑奖。','Join an event → play three 5-question games (10 points per correct answer, once per game) → show your participant ID → staff verify, deduct points and issue a gift. DIY scores do not count.')}</p>
       {!room ? <>
         {!setup ? <form className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]" onSubmit={e=>{e.preventDefault();act({action:'join',code,name});}}>

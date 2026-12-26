@@ -1,0 +1,169 @@
+.playground-page {
+  background: #f8f6fc;
+  color: var(--spark-ink);
+}
+
+.playground-page main :focus-visible {
+  outline: 2px solid #8651de;
+  outline-offset: 4px;
+}
+
+.playground-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 328px;
+  padding: clamp(1.5rem, 5vw, 4.25rem);
+  border: 1px solid #4e337b;
+  border-radius: 1.75rem;
+  background: radial-gradient(ellipse at 82% 45%, #583597 2%, transparent 66%), linear-gradient(115deg, #1b102e, #302052 70%, #442974);
+  color: #fff;
+}
+
+.playground-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.playground-hero-art {
+  position: absolute;
+  inset: 0 0 0 55%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background-image: radial-gradient(#f1d6ff32 1px, transparent 1px);
+  background-size: 19px 19px;
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+}
+
+.playground-hero-orbit {
+  position: absolute;
+  width: min(80%, 300px);
+  aspect-ratio: 1.6;
+  border: 1px solid #d9b6ff65;
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px #d9b6ff15, 0 0 0 48px #d9b6ff12;
+  transform: rotate(-29deg);
+}
+
+.playground-hero-spark {
+  font-size: clamp(10rem, 22vw, 18rem);
+  line-height: 1;
+  background: linear-gradient(145deg, #fff3fc 20%, #d7a8ff 52%, #9a61f4 85%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 24px #24104880);
+  transform: rotate(-13deg);
+}
+
+.playground-hero-star {
+  position: absolute;
+  color: #f3dbff;
+  line-height: 1;
+}
+
+.playground-hero-star-top { top: 15%; right: 19%; font-size: 2.75rem; }
+.playground-hero-star-bottom { bottom: 17%; left: 19%; font-size: 1.6rem; }
+
+.playground-showcase {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.playground-christmas {
+  overflow: hidden;
+  border: 1px solid #185c4f;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at top left, #165a4e, transparent 70%), #0c362f;
+  color: #fffbeb;
+}
+
+.playground-christmas-summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.625rem, 2vw, 1.25rem);
+  padding: clamp(0.875rem, 2vw, 1.5rem);
+  min-height: 100%;
+  cursor: pointer;
+  list-style: none;
+}
+
+.playground-christmas-summary::-webkit-details-marker { display: none; }
+.playground-christmas-summary:hover { background: #ffffff08; }
+.playground-page main .playground-christmas-summary:focus-visible {
+  outline-color: #fde68a;
+  outline-offset: -4px;
+}
+.playground-christmas[open] > summary { min-height: auto; }
+.playground-christmas[open] .playground-christmas-chevron { transform: rotate(180deg); }
+
+.playground-christmas-art {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 5px;
+  border-radius: 0.75rem;
+  background: #042924;
+}
+
+.playground-christmas-art > span {
+  display: grid;
+  place-items: center;
+  width: clamp(1.5rem, 3.1vw, 2.5rem);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff26;
+  border-radius: 0.4rem;
+  background: #236157;
+  font-size: clamp(0.875rem, 2vw, 1.35rem);
+}
+
+.playground-project {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #e7dfef;
+  border-radius: 1.125rem;
+  background: #fff;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.playground-project:hover {
+  border-color: #b997e7;
+  box-shadow: 0 6px 20px #3724520b;
+}
+
+.playground-project-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+}
+
+.playground-project-ocean .playground-project-icon { background: #def3f9; color: #16667f; }
+.playground-project-scent .playground-project-icon { background: #f2e8fa; color: #773d9a; }
+.playground-project > svg { color: #76569d; }
+
+@media (min-width: 800px) {
+  .playground-showcase:not(:has(> details[open])) {
+    grid-template-columns: 1.12fr 1fr;
+  }
+
+  .playground-showcase > ul { grid-auto-rows: 1fr; }
+}
+
+@media (max-width: 767px) {
+  .playground-hero-art {
+    inset: 0 0 0 40%;
+    opacity: 0.26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-project { transition: none; }
+}
