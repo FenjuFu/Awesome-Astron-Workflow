@@ -65,8 +65,8 @@ export default function Playground() {
         <header className="playground-hero">
           <div className="playground-hero-copy">
             <p className="text-xs font-bold tracking-[0.16em] text-violet-200">Spark X2.6 4B</p>
-            <h1 className="mt-3 text-[clamp(2.625rem,6vw,5.5rem)] font-extrabold leading-none tracking-[-0.055em]">
-              {zh ? 'Spark 创作游乐场' : 'Spark Playground'}
+            <h1 className="mt-3 text-[clamp(1.875rem,8vw,2.625rem)] font-extrabold leading-none tracking-[-0.055em] sm:text-[clamp(2.625rem,6vw,5.5rem)]">
+              {zh ? <>Spark <span className="whitespace-nowrap">创作游乐场</span></> : 'Spark Playground'}
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-violet-100 sm:text-lg">
               {zh ? '把一句想法变成可以试玩的网页，或从现成的小游戏和互动作品里找灵感。' : 'Turn an idea into a playable webpage, or find your next idea in the showcase.'}
@@ -130,7 +130,7 @@ export default function Playground() {
                     <span className="playground-project-icon"><Icon size={24} aria-hidden="true" /></span>
                     <span className="min-w-0">
                       <span className="block font-bold">{zh && zhName ? zhName : name}</span>
-                      <span className="mt-1 block text-sm leading-snug text-slate-600">{description[zh ? 'zh' : 'en']}</span>
+                    <span className="mt-1 block text-pretty text-sm leading-snug text-slate-600">{description[zh ? 'zh' : 'en']}</span>
                     </span>
                     <ArrowUpRight size={19} className="ml-auto shrink-0" aria-hidden="true" />
                   </a>
