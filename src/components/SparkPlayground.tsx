@@ -110,7 +110,7 @@ export default function SparkPlayground() {
     setBusy(true); setError('');
     const timeout = window.setTimeout(() => controller.abort(), 100000);
     try {
-      const res = await fetch('/api/playground', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, ...(edit && code ? { html: code } : {}) }), signal: controller.signal });
+      const res = await fetch('/api/playground', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, locale: language, ...(edit && code ? { html: code } : {}) }), signal: controller.signal });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Generation failed');
       if (typeof data.html !== 'string') throw new Error('Invalid model response');
