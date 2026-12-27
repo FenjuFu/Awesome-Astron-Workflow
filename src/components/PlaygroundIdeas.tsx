@@ -14,6 +14,7 @@ export default function PlaygroundIdeas({ zh, disabled, onUse }: Props) {
   const [feedback, setFeedback] = useState<'copied' | 'used' | 'copy-error' | null>(null);
   const idea = playgroundPrompts[index];
   const locale = zh ? 'zh' : 'en';
+  const prompt = zh ? idea.promptZh ?? idea.prompt : idea.prompt;
   function select(next: number) {
     setIndex(next);
     setExpanded(false);
@@ -21,7 +22,7 @@ export default function PlaygroundIdeas({ zh, disabled, onUse }: Props) {
   }
   async function copyPrompt() {
     try {
-      await navigator.clipboard.writeText(idea.prompt);
+      await navigator.clipboard.writeText(prompt);
       setFeedback('copied');
     } catch {
       setExpanded(true);
@@ -39,14 +40,14 @@ export default function PlaygroundIdeas({ zh, disabled, onUse }: Props) {
       <div className="min-w-0"><h4 className="font-semibold text-gray-900">{idea.title[locale]}</h4><p className="mt-2 text-sm leading-relaxed text-gray-600">{idea.description[locale]}</p></div>
     </div>
     <div className="mt-6 flex gap-3">
-      <button type="button" disabled={disabled} onClick={() => { onUse(idea.prompt); setFeedback('used'); }} className="flex-1 rounded-lg bg-white min-h-11 px-3 py-3 text-sm font-semibold text-indigo-700 shadow-sm ring-1 ring-indigo-200 hover:bg-indigo-100 disabled:opacity-40">{zh ? '使用提示词' : 'Use prompt'}</button>
+      <button type="button" disabled={disabled} onClick={() => { onUse(prompt); setFeedback('used'); }} className="flex-1 rounded-lg bg-white min-h-11 px-3 py-3 text-sm font-semibold text-indigo-700 shadow-sm ring-1 ring-indigo-200 hover:bg-indigo-100 disabled:opacity-40">{zh ? '使用提示词' : 'Use prompt'}</button>
       <button type="button" onClick={copyPrompt} className="inline-flex items-center gap-1.5 rounded-lg bg-white min-h-11 px-3 py-3 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-gray-200 hover:bg-gray-50">{feedback === 'copied' ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}{feedback === 'copied' ? (zh ? '已复制' : 'Copied') : (zh ? '复制' : 'Copy')}</button>
     </div>
     <div className="mt-5 flex items-center justify-between gap-2">
       <button type="button" aria-expanded={expanded} aria-controls="try-this-prompt" onClick={() => setExpanded(!expanded)} className="text-xs text-indigo-700 underline-offset-4 hover:underline">{expanded ? (zh ? '收起提示词' : 'Hide prompt') : (zh ? '查看完整提示词' : 'View full prompt')}</button>
       <span aria-label={zh ? `示例 ${index + 1}，共 ${playgroundPrompts.length} 个` : `Example ${index + 1} of ${playgroundPrompts.length}`} className="text-xs tabular-nums text-gray-500">{index + 1} / {playgroundPrompts.length}</span>
     </div>
-    {expanded && <textarea id="try-this-prompt" aria-label={zh ? '完整示例提示词' : 'Full example prompt'} readOnly value={idea.prompt} className="mt-3 h-48 w-full resize-y rounded-lg border border-indigo-200 bg-white p-2 text-xs leading-relaxed text-gray-700" />}
+    {expanded && <textarea id="try-this-prompt" aria-label={zh ? '完整示例提示词' : 'Full example prompt'} readOnly value={prompt} className="mt-3 h-48 w-full resize-y rounded-lg border border-indigo-200 bg-white p-2 text-xs leading-relaxed text-gray-700" />}
     <div className="mt-5 flex flex-wrap gap-3" aria-label={zh ? '选择示例' : 'Choose an example'}>{playgroundPrompts.map((item, i) => <button key={item.id} type="button" title={item.title[locale]} aria-label={item.title[locale]} aria-pressed={i === index} onClick={() => select(i)} className={`min-h-11 min-w-11 rounded-lg px-3 py-2 text-base ring-1 transition-colors ${i === index ? 'bg-white ring-indigo-400' : 'ring-transparent hover:bg-indigo-100'}`}>{item.icon}</button>)}</div>
     <p role="status" aria-live="polite" className="mt-2 text-xs text-indigo-800">{feedback === 'used' ? (zh ? '已填入下方，点击“生成网页”即可。' : 'Ready below. Click Generate webpage to try it.') : feedback === 'copy-error' ? (zh ? '无法自动复制，请选中上方提示词手动复制。' : 'Select the prompt above and copy it manually.') : feedback === 'copied' ? (zh ? '完整提示词已复制。' : 'Full prompt copied.') : ''}</p>
   </section>;

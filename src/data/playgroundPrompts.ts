@@ -1,5 +1,18 @@
 import { newYearPrompts } from './newYearPrompts';
-export const playgroundPrompts = [
+type PlaygroundPrompt = {
+  id: string;
+  icon: string;
+  title: { en: string; zh: string };
+  description: { en: string; zh: string };
+  prompt: string;
+  promptZh?: string;
+};
+
+function checklistScript(countPrefix: string) {
+  return `const boxes=[...document.querySelectorAll('input[type=checkbox]')];function update(){const n=boxes.filter(b=>b.checked).length;document.getElementById('count').textContent=${JSON.stringify(countPrefix)}+n+' / 5';document.getElementById('progress').value=n;document.getElementById('complete').hidden=n!==5;}boxes.forEach(b=>b.addEventListener('change',update));document.getElementById('reset').onclick=()=>{boxes.forEach(b=>b.checked=false);update();};update();`;
+}
+
+export const playgroundPrompts: PlaygroundPrompt[] = [
   ...newYearPrompts,
   {
     "id": "candy-match",
@@ -77,6 +90,7 @@ export const playgroundPrompts = [
       "en": "Check off small goals and watch progress grow.",
       "zh": "勾选每日小目标，进度条随完成情况变化。"
     },
-    "prompt": "Make a beautiful well-spaced daily checklist with exactly five initially unchecked items: Drink water, Stretch, Read 10 pages, Take a walk, Plan tomorrow. Include each checkbox inside its native <label> with the text, not an unrelated span; clicking either the text or checkbox must toggle it. Use the exact body structure: <main><h1>Daily checklist</h1><label><input type='checkbox'>Drink water</label><label><input type='checkbox'>Stretch</label><label><input type='checkbox'>Read 10 pages</label><label><input type='checkbox'>Take a walk</label><label><input type='checkbox'>Plan tomorrow</label><p id='count'>Completed: 0 / 5</p><progress id='progress' max='5' value='0'></progress><p id='complete' hidden>All done!</p><button id='reset' type='button'>Reset</button></main>. Preserve this exact script: const boxes=[...document.querySelectorAll('input[type=checkbox]')];function update(){const n=boxes.filter(b=>b.checked).length;document.getElementById('count').textContent='Completed: '+n+' / 5';document.getElementById('progress').value=n;document.getElementById('complete').hidden=n!==5;}boxes.forEach(b=>b.addEventListener('change',update));document.getElementById('reset').onclick=()=>{boxes.forEach(b=>b.checked=false);update();};update(); Style labels as full-width flex rows with minimum 44px height; keep checkboxes visible. Show Completed: 0 / 5 and a progress bar. On every checkbox change count the checked inputs to update both displays; unchecking must decrease progress. Show All done! only when all five are checked. Add Reset to uncheck all items and restore 0 / 5 with an empty bar. Keep data in the current page only, no persistence or storage. Use a warm cream card, green accent, readable type and subtle checked-state styling. Adapt to 350px width; use 24px section gaps and let the page scroll naturally. Return a single complete HTML document with inline CSS and JavaScript and no external dependencies or network requests."
+    "prompt": "Make a beautiful well-spaced daily checklist with exactly five initially unchecked items: Drink water, Stretch, Read 10 pages, Take a walk, Plan tomorrow. Include each checkbox inside its native <label> with the text, not an unrelated span; clicking either the text or checkbox must toggle it. Use the exact body structure: <main><h1>Daily checklist</h1><label><input type='checkbox'>Drink water</label><label><input type='checkbox'>Stretch</label><label><input type='checkbox'>Read 10 pages</label><label><input type='checkbox'>Take a walk</label><label><input type='checkbox'>Plan tomorrow</label><p id='count'>Completed: 0 / 5</p><progress id='progress' max='5' value='0'></progress><p id='complete' hidden>All done!</p><button id='reset' type='button'>Reset</button></main>. Preserve this exact script: " + checklistScript('Completed: ') + " Style labels as full-width flex rows with minimum 44px height; keep checkboxes visible. Show Completed: 0 / 5 and a progress bar. On every checkbox change count the checked inputs to update both displays; unchecking must decrease progress. Show All done! only when all five are checked. Add Reset to uncheck all items and restore 0 / 5 with an empty bar. Keep data in the current page only, no persistence or storage. Use a warm cream card, green accent, readable type and subtle checked-state styling. Adapt to 350px width; use 24px section gaps and let the page scroll naturally. Return a single complete HTML document with inline CSS and JavaScript and no external dependencies or network requests.",
+    "promptZh": "生成中文网页：制作一个间距舒适的每日清单，恰有五项且初始均未勾选。点击文字或复选框都应切换对应选项。保留以下结构和 ID：<main><h1>每日清单</h1><label><input type='checkbox'>喝水</label><label><input type='checkbox'>伸展</label><label><input type='checkbox'>读 10 页</label><label><input type='checkbox'>散步</label><label><input type='checkbox'>计划明天</label><p id='count'>已完成：0 / 5</p><progress id='progress' max='5' value='0'></progress><p id='complete' hidden>全部完成！</p><button id='reset' type='button'>重置</button></main>。复选框与文字放在同一个原生 label 内。保留这段交互逻辑：" + checklistScript('已完成：') + " 每次勾选或取消勾选都同步更新计数和进度条，仅在全部勾选时显示“全部完成！”。“重置”取消全部勾选、清空进度。每项是整行可点的 flex 布局，高度至少 44px，复选框始终可见。使用暖奶油色卡片和绿色强调色，行间留白，适配 350px 宽的手机，页面可自然滚动。只返回一份完整 HTML，根元素用 lang=\"zh-CN\"，标题、控件和状态文字用简体中文。CSS 和 JavaScript 内联，页面刷新后从头开始。"
   }
 ];

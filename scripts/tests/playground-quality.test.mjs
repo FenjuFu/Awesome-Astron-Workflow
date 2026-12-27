@@ -15,3 +15,41 @@ test('candy generation preserves explicitly supplied core including initial rese
  assert.equal(r.status,200);assert.ok(r.json.html.includes(source));assert.equal((r.json.html.match(/<script>/g)||[]).length,1);
 });
 test('repair a stray numeric token in the opening html tag',async()=>{const r=await call('<!DOCTYPE html>\n<1\nhtml lang="zh-CN"><head></head><body><h1>Hello</h1></body></html>');assert.equal(r.status,200);assert.match(r.json.html,/^<!DOCTYPE html>\n<html lang=/);assert(!r.json.html.includes('<1'));});
+
+const fakePage = '<!DOCTYPE html><html><body><h1>Demo</h1></body></html>';
+async function captureGenerationSystem(body) {
+  let system;
+  const result = await runPlayground(body, { ASTRON_MAAS_API_KEY: 'test-only' }, async (_url, options) => {
+    system = JSON.parse(options.body).messages[0].content;
+    return new Response(JSON.stringify({ choices: [{ message: { content: fakePage }, finish_reason: 'stop' }] }));
+  });
+  assert.equal(result.status, 200);
+  return system;
+}
+test('explicit Chinese page language overrides English scaffold and interface default', async () => {
+  const system = await captureGenerationSystem({
+    locale: 'en',
+    prompt: '生成中文网页：Make a checklist. Preserve this exact structure: <h1>Daily checklist</h1>',
+  });
+  assert.match(system, /directive requires Simplified Chinese \(zh-CN\)/);
+  assert.match(system, /example UI wording/);
+});
+test('a new page defaults to the interface language and accepts an English override', async () => {
+  assert.match(await captureGenerationSystem({ locale: 'zh-CN', prompt: 'Make a checklist' }), /Default to Simplified Chinese/);
+  assert.match(await captureGenerationSystem({ locale: 'en', prompt: 'Make a checklist' }), /Default to English/);
+  assert.match(await captureGenerationSystem({ locale: 'zh-CN', prompt: 'Create an English webpage: Make a checklist' }), /directive requires English/);
+});
+test('an ordinary edit retains the existing page language', async () => {
+  const system = await captureGenerationSystem({ locale: 'zh-CN', html: fakePage, prompt: 'Make the title bigger' });
+  assert.match(system, /Keep the existing webpage's language/);
+  assert.doesNotMatch(system, /Default to Simplified Chinese/);
+});
+test('Chinese candy generation retains the template logic and localizes its runtime text', async () => {
+  const source = "const icons=[];\nfunction reset(){document.getElementById('message').textContent='Game over — restart to play again';}\nreset();";
+  const prompt = '生成中文网页：Create a beautiful candy-matching game. Keep this game logic unchanged;\n' + source;
+  const generated = '<!DOCTYPE html><html lang="zh-CN"><body><p id="score"></p><p id="moves"></p><p id="message"></p><div id="board"></div><script>function reset(){}</script></body></html>';
+  const result = await runPlayground({prompt}, {ASTRON_MAAS_API_KEY:'test-only'}, async () =>
+    new Response(JSON.stringify({choices:[{message:{content:generated}}]})));
+  assert.equal(result.status, 200);
+  assert.ok(result.json.html.includes(source.replace('Game over — restart to play again', '游戏结束，点击重新开始')));
+});
