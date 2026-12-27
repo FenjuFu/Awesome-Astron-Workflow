@@ -1,11 +1,11 @@
 {
   "project": "astron-agent",
-  "capturedAt": "2026-12-26T01:44:47.997087+00:00",
-  "graphSha256": "ef519bd1d03cc2c9f19149ac41d21ef1976e1f9f5e78852dc29ccb695c4c8f07",
+  "capturedAt": "2026-12-27T01:44:40.830010+00:00",
+  "graphSha256": "6c441aa39377d3b6529c9a8323ab2f7064a456738b7938e26f96f7f7c9daae3d",
   "model": "astron-community-all-history-no-automation-v2",
   "formula": "x_i(next) = r_i * b_i + (1-r_i) * sum_j(w_ji * x_j)",
   "iterations": 36,
-  "residual": 1.9554136088117957e-11,
+  "residual": 2.4556356947869062e-11,
   "source": "/galaxy-data/astron-agent-calculation.json",
   "fullBreakdown": "/galaxy-data/astron-agent-examples.json",
   "examples": [
@@ -17,10 +17,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 3133.165978326737,
-      "networkTerm": 2663.1910815777264,
-      "score": 2663.3410815777,
-      "recomputedScore": 2663.3410815777265,
+      "incomingTotal": 3133.1650669740225,
+      "networkTerm": 2663.190306927919,
+      "score": 2663.3403069279,
+      "recomputedScore": 2663.3403069279193,
       "termCount": 1084,
       "topTerms": [
         {
@@ -28,28 +28,28 @@
           "label": "PR #1837",
           "url": "https://github.com/iflytek/astron-agent/pull/1837",
           "edgeWeight": 0.9,
-          "nodeScore": 10.381113346198296,
-          "weightedInput": 9.343002011578466
+          "nodeScore": 10.38111150576233,
+          "weightedInput": 9.343000355186097
         },
         {
           "node": "item:1294",
           "label": "PR #1294",
           "url": "https://github.com/iflytek/astron-agent/pull/1294",
           "edgeWeight": 0.9,
-          "nodeScore": 9.703151435678189,
-          "weightedInput": 8.73283629211037
+          "nodeScore": 9.703149792431791,
+          "weightedInput": 8.732834813188612
         },
         {
           "node": "item:1397",
           "label": "PR #1397",
           "url": "https://github.com/iflytek/astron-agent/pull/1397",
           "edgeWeight": 0.9,
-          "nodeScore": 8.686208569898028,
-          "weightedInput": 7.817587712908225
+          "nodeScore": 8.686207222435982,
+          "weightedInput": 7.817586500192384
         }
       ],
       "otherTermCount": 1081,
-      "otherInputTotal": 3107.27255231014
+      "otherInputTotal": 3107.2716453054554
     },
     {
       "rank": 2,
@@ -59,10 +59,10 @@
       "retention": 0.15,
       "networkFactor": 0.85,
       "baseTerm": 0.15,
-      "incomingTotal": 396.9296642610658,
-      "networkTerm": 337.3902146219059,
-      "score": 337.5402146219,
-      "recomputedScore": 337.5402146219059,
+      "incomingTotal": 396.9119660621492,
+      "networkTerm": 337.3751711528268,
+      "score": 337.5251711528,
+      "recomputedScore": 337.5251711528268,
       "termCount": 222,
       "topTerms": [
         {
@@ -70,28 +70,28 @@
           "label": "PR #977",
           "url": "https://github.com/iflytek/astron-agent/pull/977",
           "edgeWeight": 0.9,
-          "nodeScore": 5.0016155182968856,
-          "weightedInput": 4.5014539664671975
+          "nodeScore": 5.001573261361269,
+          "weightedInput": 4.501415935225142
         },
         {
           "node": "item:1708",
           "label": "PR #1708",
           "url": "https://github.com/iflytek/astron-agent/pull/1708",
           "edgeWeight": 0.9,
-          "nodeScore": 4.906800851268261,
-          "weightedInput": 4.416120766141435
+          "nodeScore": 4.906762820026206,
+          "weightedInput": 4.416086538023586
         },
         {
           "node": "item:1616",
           "label": "PR #1616",
           "url": "https://github.com/iflytek/astron-agent/pull/1616",
           "edgeWeight": 0.9,
-          "nodeScore": 4.811986184239635,
-          "weightedInput": 4.330787565815672
+          "nodeScore": 4.811952378691141,
+          "weightedInput": 4.330757140822027
         }
       ],
       "otherTermCount": 219,
-      "otherInputTotal": 383.6813019626415
+      "otherInputTotal": 383.6637064480784
     }
   ]
 }
