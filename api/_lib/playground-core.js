@@ -21,6 +21,36 @@ function pageLanguageGuidance(directive, locale, isEdit) {
   if (locale) return `Default to ${name[locale]} for the new page unless the user explicitly requests a different output language.`;
   return "If the user has not requested an output language, use the language of the request.";
 }
+const checklistCopy = [
+  ['Daily checklist', '每日清单'],
+  ['Daily Checklist', '每日清单'],
+  ['Drink water', '喝水'],
+  ['Stretch', '伸展'],
+  ['Read 10 pages', '读 10 页'],
+  ['Take a walk', '散步'],
+  ['Plan tomorrow', '计划明天'],
+  ['Completed: ', '已完成：'],
+  ['All done!', '全部完成！'],
+];
+
+function localizeChecklistPrompt(prompt) {
+  return checklistCopy.reduce((text, [en, zh]) => text.replaceAll(en, zh), prompt)
+    .replace(/\bReset\b/g, '重置');
+}
+
+function localizeChecklistResult(html) {
+  return html
+    .replace(/<html\b([^>]*)>/i, (_, attributes) => {
+      const rest = attributes.replace(/\s+lang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+      return '<html lang="zh-CN"' + rest + '>';
+    })
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>|>([^<>]+)(?=<)/gi, (block, tag, copy) => {
+      if (!tag) return '>' + localizeChecklistPrompt(copy);
+      if (tag.toLowerCase() === 'style') return block;
+      return block.replace(/(['"`])Completed:[ \t]*/g, '$1已完成：');
+    });
+}
+
 export async function runPlayground(body, env = {}, fetcher = fetch) {
   if (!body || typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 12000 || (body.html !== undefined && (typeof body.html !== 'string' || body.html.length > 100000))) {
     return { status: 400, json: { error: 'Enter a prompt (up to 12000 characters). Previous HTML must be under 100000 characters.' } };
@@ -31,13 +61,18 @@ export async function runPlayground(body, env = {}, fetcher = fetch) {
   try {
     const directive = pageLanguageDirective(body.prompt);
     const locale = body.locale === 'zh-CN' || body.locale === 'en' ? body.locale : null;
+    const originalPrompt = directive?.rest ?? body.prompt;
+    // Older copied checklist prompts include English literals in required markup and script.
+    const localizeChecklist = !body.html && (directive?.locale ?? locale) === 'zh-CN'
+      && originalPrompt.startsWith('Make a beautiful well-spaced daily checklist with exactly five initially unchecked items:')
+      && originalPrompt.includes('Use the exact body structure: <main><h1>Daily checklist</h1>');
     const messages = [{ role: 'system', content: [SYSTEM, pageLanguageGuidance(directive, locale, Boolean(body.html)), presentationGuidance].join(' ') }];
     if (body.html) messages.push({ role: 'user', content: `Previous HTML to edit:\n${body.html}` });
     const cultureMatch = !body.html && body.prompt.match(/\/\* VERIFIED_CULTURE_CORE_START \*\/([\s\S]+?)\/\* VERIFIED_CULTURE_CORE_END \*\//);
     const cultureCore = cultureMatch?.[1]?.trim();
     // Send presentation instructions to the model; keep the reviewed answer bank and runtime intact.
     const modelPrompt = cultureMatch ? body.prompt.replace(cultureMatch[0], '') : body.prompt;
-    messages.push({ role: 'user', content: modelPrompt.trim() });
+    messages.push({ role: 'user', content: (localizeChecklist ? localizeChecklistPrompt(modelPrompt) : modelPrompt).trim() });
     const response = await fetcher('https://maas-api.cn-huabei-1.xf-yun.com/v2/chat/completions', {
       method: 'POST', signal: controller.signal,
       headers: { Authorization: `Bearer ${env.ASTRON_MAAS_API_KEY}`, 'Content-Type': 'application/json' },
@@ -51,6 +86,7 @@ export async function runPlayground(body, env = {}, fetcher = fetch) {
       .replace(/^(<!doctype html>)\s*<\d+\s+html\b/i, '$1\n<html')
       .replace(/^(<!doctype html>)([\s\S]*?)(?=<html\b)/i, (all, doctype, extra) => extra.trim() ? doctype+'\n' : all);
     if (!html || html.length > 100000 || !/^<!doctype html>\s*<html(?:\s|>)/i.test(html) || !/<\/html>\s*$/i.test(html)) return { status: 422, json: { error: 'The model did not finish a complete HTML page. Please retry.' } };
+    if (localizeChecklist) html = localizeChecklistResult(html);
     if (cultureCore) {
       if (!/<main\b[^>]*\bid\s*=\s*["']app["'][^>]*>/i.test(html)) return {status:422,json:{error:'The generated culture page is missing its app container. Please retry.'}};
       html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
@@ -59,9 +95,8 @@ export async function runPlayground(body, env = {}, fetcher = fetch) {
     }
     // This template explicitly asks to keep its supplied game logic unchanged.
     // Preserve that core instead of accepting a model's accidental omissions (e.g. reset()).
-    const candyPrompt = directive?.rest ?? body.prompt;
-    const candyCore = !body.html && candyPrompt.startsWith('Create a beautiful candy-matching game') && candyPrompt.includes('Keep this game logic unchanged;')
-      ? candyPrompt.match(/\n(const icons=\[[\s\S]*\nreset\(\);)\s*$/)?.[1] : null;
+    const candyCore = !body.html && originalPrompt.startsWith('Create a beautiful candy-matching game') && originalPrompt.includes('Keep this game logic unchanged;')
+      ? originalPrompt.match(/\n(const icons=\[[\s\S]*\nreset\(\);)\s*$/)?.[1] : null;
     if (candyCore && ['board','score','moves','message'].every(id => new RegExp(`\\bid\\s*=\\s*["']${id}["']`, 'i').test(html))) {
       html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
       const closing = /<\/body\s*>/i.test(html) ? /<\/body\s*>/i : /<\/html\s*>/i;

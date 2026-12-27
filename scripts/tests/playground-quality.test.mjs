@@ -53,3 +53,24 @@ test('Chinese candy generation retains the template logic and localizes its runt
   assert.equal(result.status, 200);
   assert.ok(result.json.html.includes(source.replace('Game over — restart to play again', '游戏结束，点击重新开始')));
 });
+
+test('legacy English checklist scaffold becomes Chinese without changing controls', async () => {
+  const legacy = 'Make a beautiful well-spaced daily checklist with exactly five initially unchecked items: Drink water, Stretch, Read 10 pages, Take a walk, Plan tomorrow. Use the exact body structure: <main><h1>Daily checklist</h1>';
+  const legacyHtml = '<!DOCTYPE html><html lang="en"><head><title>Daily checklist</title></head><body><main><h1>Daily checklist</h1><label><input type="checkbox">Drink water</label><p id="count">Completed: 0 / 5</p><button id="reset">Reset</button></main><script>const Reset = 1;document.getElementById("count").textContent="Completed: "+0+" / 5";</script></body></html>';
+  const result = await runPlayground({prompt:'生成中文网页：'+legacy}, {ASTRON_MAAS_API_KEY:'test-only'}, async (_url, options) => {
+    const prompt=JSON.parse(options.body).messages.at(-1).content;
+    assert.match(prompt, /喝水、|喝水,/);
+    assert.doesNotMatch(prompt, /Drink water|Daily checklist/);
+    return new Response(JSON.stringify({choices:[{message:{content:legacyHtml},finish_reason:'stop'}]}));
+  });
+  assert.equal(result.status,200);
+  assert.match(result.json.html, /<html lang="zh-CN">/);
+  assert.match(result.json.html, /const Reset = 1;/);
+  assert.match(result.json.html, /<label><input type="checkbox">喝水<\/label>/);
+  assert.match(result.json.html, /id="reset">重置<\/button>/);
+  assert.ok(result.json.html.includes('textContent="已完成："+0'));
+  assert.doesNotMatch(result.json.html, /Daily checklist|Completed:|Drink water/);
+  const english=await runPlayground({prompt:legacy, locale:'en'}, {ASTRON_MAAS_API_KEY:'test-only'}, async ()=>
+    new Response(JSON.stringify({choices:[{message:{content:legacyHtml},finish_reason:'stop'}]})));
+  assert.match(english.json.html,/Drink water/);
+});
