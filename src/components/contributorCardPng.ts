@@ -1,5 +1,5 @@
 import type { CardData, CardLabels } from './ContributorCard';
-import { drawDevStatsShare, loadDevStatsQr } from '../utils/devstatsShare';
+import { DEVSTATS_SHARE_HEIGHT, drawDevStatsShare, loadDevStatsQr } from '../utils/devstatsShare';
 import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { sparkProjectLabels, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
@@ -178,7 +178,7 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     loadDevStatsQr(),
   ]);
   const width = 540;
-  const height = 796;
+  const height = 677 + DEVSTATS_SHARE_HEIGHT + 21;
   const canvas = document.createElement('canvas');
   canvas.width = width * 2;
   canvas.height = height * 2;
@@ -428,7 +428,8 @@ export async function renderContributorPng(
   const backEnd = wikiY + wikiCaseHeight(wikiCases);
   const frontEnd = 282 + recapHeight + (tracked ? 327 : 0) + supplementaryHeight + (months.length ? 110 : 0) + (spark ? 250 : 0);
   const frontHeight = Math.max(320, frontEnd) + 43;
-  const detailHeight = Math.max(160, backEnd) + 183;
+  const shareY = Math.max(160, backEnd) + 71;
+  const detailHeight = shareY + DEVSTATS_SHARE_HEIGHT + 14;
   const { ctx, painter, panel, png } = createCardCanvas(frontHeight, detailHeight);
   const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
 
@@ -611,10 +612,10 @@ export async function renderContributorPng(
       });
     }
     drawWikiCases(painter, wikiCases, locale, wikiY);
-    rule(detailHeight - 154);
-    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, detailHeight - 136, 10, 500, MUTED);
-    if (!card.complete) line(text.partial, 20, detailHeight - 122, 10, 600, '#835025');
-    drawDevStatsShare(ctx, qr, locale, 20, detailHeight - 112, 380);
+    rule(shareY - 42);
+    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, shareY - 24, 10, 500, MUTED);
+    if (!card.complete) line(text.partial, 20, shareY - 10, 10, 600, '#835025');
+    drawDevStatsShare(ctx, qr, locale, 20, shareY, 380);
   });
 
   return png();
@@ -641,7 +642,8 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
   const threads = spark.discussion.highlights;
   const commitY = projectsEnd + (threads.length ? 73 + 55 * threads.length : 32);
   const wikiY = commitY + (spark.repositoryActivity.items.length ? 32 + 42 * Math.min(modelHistoryLimit, spark.repositoryActivity.items.length) : 0) + 26;
-  const detailHeight = wikiY + wikiCaseHeight(wikiCases) + 161;
+  const shareY = wikiY + wikiCaseHeight(wikiCases) + 49;
+  const detailHeight = shareY + DEVSTATS_SHARE_HEIGHT + 14;
   const { ctx, painter, panel, png } = createCardCanvas(frontHeight, detailHeight);
   const { rect, line, right, rule, brand, section, wrapped } = painter;
 
@@ -694,9 +696,9 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
     }
     drawRepositoryCommitHistory(painter, spark, locale, commitY);
     drawWikiCases(painter, wikiCases, locale, wikiY);
-    rule(detailHeight - 145);
-    line('huggingface.co/' + spark.login, 20, detailHeight - 128, 10, 520, MUTED);
-    drawDevStatsShare(ctx, qr, locale, 20, detailHeight - 112, 380);
+    rule(shareY - 33);
+    line('huggingface.co/' + spark.login, 20, shareY - 16, 10, 520, MUTED);
+    drawDevStatsShare(ctx, qr, locale, 20, shareY, 380);
   });
   return png();
 }

@@ -1,5 +1,6 @@
 export const DEVSTATS_URL = 'https://www.awesome-astron-workflow.dev/DevStats';
 export const DEVSTATS_QR = '/devstats-share-qr.png';
+export const DEVSTATS_SHARE_HEIGHT = 139;
 export const DEVSTATS_DISPLAY_URL = 'awesome-astron-workflow.dev/DevStats';
 
 export function devstatsShareLabel(locale: string) {
@@ -17,8 +18,9 @@ export function drawDevStatsShare(
   ctx: CanvasRenderingContext2D, qr: HTMLImageElement, locale: string,
   x: number, y: number, width: number, scale = 1,
 ) {
-  const height = 98 * scale;
-  const qrSize = 82 * scale;
+  const height = DEVSTATS_SHARE_HEIGHT * scale;
+  const qrSize = 123 * scale;
+  const textWidth = width - qrSize - 36 * scale;
   ctx.save();
   ctx.fillStyle = '#f2e8f5';
   ctx.strokeStyle = '#c6adc9';
@@ -32,10 +34,10 @@ export function drawDevStatsShare(
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#38283e';
   ctx.font = '750 ' + 16 * scale + 'px ' + font;
-  ctx.fillText(devstatsShareLabel(locale), x + 15 * scale, y + 37 * scale, width - 118 * scale);
+  ctx.fillText(devstatsShareLabel(locale), x + 15 * scale, y + 57 * scale, textWidth);
   ctx.fillStyle = '#654780';
   ctx.font = '550 ' + 11 * scale + 'px ' + font;
-  ctx.fillText(DEVSTATS_DISPLAY_URL, x + 15 * scale, y + 60 * scale, width - 118 * scale);
+  ctx.fillText(DEVSTATS_DISPLAY_URL, x + 15 * scale, y + 80 * scale, textWidth);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(qr, x + width - qrSize - 9 * scale, y + (height - qrSize) / 2, qrSize, qrSize);
   ctx.restore();
