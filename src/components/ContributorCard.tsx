@@ -7,6 +7,8 @@ import { countLabel, discussionCounts, normalizeHfLogin, sparkText, validHfLogin
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import RecapLetter from './RecapLetter';
 import DevStatsShare from './DevStatsShare';
+import { renderContributorPng, renderHuggingFacePng, renderRecapPoster } from './contributorCardPng';
+import { downloadDevStatsPng } from '../utils/devstatsShare';
 import { activeContributionBuckets, buildContributorRecap, contributionBucketTotal, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { SparkProjectSubmission, SparkWikiCaseList, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
@@ -447,13 +449,9 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
 }
 
 function downloadCard(blob: Blob, brand: string, login: string, period: Period, from: string, to: string, poster = false) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
   const prefix = brand.toLowerCase().replace(' & ', '-').replace(' ', '-');
-  link.download = prefix + '-' + login + '-' + (period === 'custom' ? from + '_' + to : period) + (poster ? '-poster' : '') + '.png';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  const range = period === 'custom' ? from + '_' + to : period;
+  downloadDevStatsPng(blob, prefix + '-' + login + '-' + range + (poster ? '-poster' : '') + '.png');
 }
 
 type CardState =
@@ -743,7 +741,6 @@ function CardDialog({ login }: { login: string }) {
     setSaving(format);
     setResult('');
     try {
-      const { renderContributorPng, renderHuggingFacePng, renderRecapPoster } = await import('./contributorCardPng');
       if (format === 'poster' && poster) {
         downloadCard(await renderRecapPoster(poster, locale), brand, login || 'hf-' + poster.login, period, from, to, true);
       } else if (card) {
