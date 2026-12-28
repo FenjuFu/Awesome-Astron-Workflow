@@ -55,9 +55,9 @@ const translations = {
     repositoryActivity: 'XHToken repository activity', upload: 'First uploads', update: 'Edits and updates',
     repositoryCommits: 'Hugging Face repository commits', moreRepositoryCommits: 'View all repository commits',
     repositoryCoverage: (covered: number, scope: number) => 'Commit history checked for ' + covered + '/' + scope + ' public repositories',
-    projectsTitle: 'Third-party ecosystem projects', noProjects: 'No matching public projects in this period.',
+    projectsTitle: 'Third-party ecosystem projects',
     matching: 'All matching projects', threads: 'Public discussion links',
-    missingDownloads: 'Downloads unavailable', allDownloads: 'All-time', recentDownloads: '30-day',
+    allDownloads: 'All-time', recentDownloads: '30-day',
     downloadsDate: (date: string) => 'Download data as of ' + date + ' (UTC)',
     coverage: (scope: number) => scope + ' public XHToken repositories',
     method: 'Public likes still active, distinct discussion threads, and projects with declared Spark lineage or dependencies.',
@@ -74,9 +74,9 @@ const translations = {
     repositoryActivity: 'XHToken 仓库贡献', upload: '首次上传', update: '编辑与更新',
     repositoryCommits: 'Hugging Face 仓库提交记录', moreRepositoryCommits: '查看全部仓库提交',
     repositoryCoverage: (covered: number, scope: number) => '主分支历史覆盖 ' + covered + '/' + scope + ' 个公开仓库',
-    projectsTitle: '第三方生态项目', noProjects: '这段时间未找到符合条件的公开项目。',
+    projectsTitle: '第三方生态项目',
     matching: '查看全部匹配项目', threads: '公开讨论原帖',
-    missingDownloads: '下载量未提供', allDownloads: '累计', recentDownloads: '近 30 天',
+    allDownloads: '累计', recentDownloads: '近 30 天',
     downloadsDate: (date: string) => '下载数据截至 ' + date + '（UTC）',
     coverage: (scope: number) => 'XHToken 公开仓库 ' + scope + ' 个',
     method: '按仍保留的公开点赞、参与的不同讨论主题和公开声明 Spark 依赖的项目统计。',
@@ -89,13 +89,33 @@ export const sparkText = (locale: string) => translations[locale === 'zh-CN' ? '
 export const sparkHasGaps = (data: SparkEcosystemData) =>
   !data.likes.complete || !data.discussion.complete || !data.projects.complete || !data.repositoryActivity.complete;
 
+export function sparkActivityCounts(data: SparkEcosystemData, locale: string) {
+  const text = sparkText(locale);
+  return [
+    { label: text.like, kind: 'like', ...data.likes },
+    { label: text.discussion, kind: 'discussion', ...data.discussion },
+    { label: text.projects, kind: 'projects', ...data.projects },
+  ].filter((signal) => (signal.count ?? 0) > 0);
+}
+
+export function discussionCounts(data: SparkEcosystemData, locale: string) {
+  const text = sparkText(locale);
+  const { count, complete, opened, replies } = data.discussion;
+  if (count === null) return [];
+  return [
+    { label: text.opened, count: opened, complete },
+    { label: text.replies, count: replies, complete },
+  ].filter((signal) => signal.count > 0);
+}
+
 export function repositoryCommitCounts(data: SparkEcosystemData, locale: string) {
   const text = sparkText(locale);
   const { count, complete, uploads, updates } = data.repositoryActivity;
+  if (count === null) return [];
   return [
-    { label: text.upload, count: count === null ? null : uploads, complete },
-    { label: text.update, count: count === null ? null : updates, complete },
-  ];
+    { label: text.upload, count: uploads, complete },
+    { label: text.update, count: updates, complete },
+  ].filter((signal) => signal.count > 0);
 }
 
 export function countLabel(signal: Count, locale: string) {
@@ -108,7 +128,7 @@ export function modelDownloads(project: SparkProject, locale: string) {
   const text = sparkText(locale);
   const format = new Intl.NumberFormat(locale);
   const values = [];
-  if (project.downloadsAllTime !== null) values.push(text.allDownloads + ' ' + format.format(project.downloadsAllTime));
-  if (project.downloads30d !== null) values.push(text.recentDownloads + ' ' + format.format(project.downloads30d));
-  return values.join(' · ') || text.missingDownloads;
+  if (project.downloadsAllTime && project.downloadsAllTime > 0) values.push(text.allDownloads + ' ' + format.format(project.downloadsAllTime));
+  if (project.downloads30d && project.downloads30d > 0) values.push(text.recentDownloads + ' ' + format.format(project.downloads30d));
+  return values.join(' · ');
 }

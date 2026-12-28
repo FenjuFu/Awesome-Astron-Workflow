@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import test from 'node:test';
-import { buildContributorRecap, defaultRecapArt, recapEdition, recapHighlights, recapInitials, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
+import { activeContributionBuckets, buildContributorRecap, defaultRecapArt, recapEdition, recapHighlights, recapInitials, sparkProjectMonths } from '../../src/utils/contributorRecap.ts';
 import { contributorLogin, isContributorLogin, profileHandle } from '../../src/utils/githubUsername.ts';
 
 const empty = {
@@ -13,6 +13,13 @@ const annual = {
   topRepos: [{ repo: 'iflytek/skillhub' }, { repo: 'iflytek/astron-agent' }, { repo: 'iflytek/astron-harness-tutorial' }],
   collaborators: { top: [{ repoCount: 1 }, { repoCount: 6 }, { repoCount: 1 }] },
 };
+
+test('empty months are omitted from contribution charts without reordering active months', () => {
+  const january = { key: '2026-01', commit: 0, pr: 0, issue: 5 };
+  const february = { key: '2026-02', commit: 0, pr: 0, issue: 0 };
+  const march = { key: '2026-03', commit: 58, pr: 0, issue: 0 };
+  assert.deepEqual(activeContributionBuckets({ unit: 'month', buckets: [january, february, march] }), [january, march]);
+});
 
 test('collaboration persona and keywords retain the underlying public evidence', () => {
   const recap = buildContributorRecap(annual, null, 'zh-CN');

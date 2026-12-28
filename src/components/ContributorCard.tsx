@@ -3,11 +3,11 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, CalendarDays, Download, Link2, Loader2, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
-import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { countLabel, discussionCounts, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import RecapLetter from './RecapLetter';
 import DevStatsShare from './DevStatsShare';
-import { buildContributorRecap, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
+import { activeContributionBuckets, buildContributorRecap, contributionBucketTotal, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { SparkProjectSubmission, SparkWikiCaseList, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
 import './ContributorCard.css';
@@ -48,7 +48,6 @@ export type CardData = {
 
 const kinds: Kind[] = ['commit', 'pr', 'issue'];
 const utcToday = () => new Date().toISOString().slice(0, 10);
-const sum = (point: Counts) => point.commit + point.pr + point.issue;
 
 const labels = {
   en: {
@@ -66,7 +65,6 @@ const labels = {
     total: 'Tracked GitHub contributions', active: 'Active days', streak: 'Best streak', repos: 'Tracked repositories',
     journey: 'Activity over time', highlights: 'First & latest contributions', projects: 'Top repositories',
     collaborators: 'Top 3 collaborators', empty: 'No contributions found for this recap period.',
-    emptyCollaborators: 'No direct collaborators found in the available Galaxy records.',
     sparkSource: 'Source: verified Spark projects, public contributions and recorded Wiki cases.',
     tryAll: 'Try All Time for a wider view.',
     partial: 'GitHub returned partial results. These figures cover the records retrieved.',
@@ -96,7 +94,6 @@ const labels = {
     total: '追踪仓库 GitHub 贡献', active: '活跃天数', streak: '最长连续天数', repos: '参与追踪仓库',
     journey: '贡献节奏', highlights: '首条与最近贡献', projects: '贡献最多的仓库',
     collaborators: 'Top 3 协作者', empty: '这段时间暂无可展示的回顾记录。',
-    emptyCollaborators: '现有 Galaxy 公开账本中未找到直接协作者。',
     sparkSource: '数据来自已核验的 Spark 项目、公开贡献和 Wiki 收录案例。',
     tryAll: '可切换到 ALL TIME 查看更早的记录。',
     partial: 'GitHub 返回的数据不完整，图表仅统计已取得的记录。',
@@ -123,11 +120,14 @@ function chartLabel(value: string, unit: CardData['chart']['unit'], locale: stri
 }
 
 function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text: CardLabels; locale: string }) {
-  const max = Math.max(1, ...chart.buckets.map(sum));
-  const labelEvery = Math.ceil(chart.buckets.length / 12);
+  const buckets = activeContributionBuckets(chart);
+  if (!buckets.length) return null;
+  const activeKinds = kinds.filter((kind) => buckets.some((point) => point[kind] > 0));
+  const max = Math.max(...buckets.map(contributionBucketTotal));
+  const labelEvery = Math.ceil(buckets.length / 12);
   const showCounts = chart.unit === 'month' && chart.buckets.length <= 12;
   const format = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
-  const activeMonths = chart.buckets.filter((point) => sum(point) > 0).length;
+  const activeMonths = buckets.length;
   const activeMonthLabel = locale === 'zh-CN' ? '活跃 ' + activeMonths + ' 个月'
     : activeMonths + ' active ' + (activeMonths === 1 ? 'month' : 'months');
   return (
@@ -137,14 +137,15 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
         {showCounts && <span>{activeMonthLabel}</span>}
       </div>
       <div className="cc-chart" role="list" aria-label={text.journey}>
-        {chart.buckets.map((point, index) => {
-          const accessible = [chartLabel(point.key, chart.unit, locale, true), ...kinds.map((kind) => text[kind] + ' ' + point[kind])].join(' · ');
-          const count = sum(point);
+        {buckets.map((point, index) => {
+          const accessible = [chartLabel(point.key, chart.unit, locale, true), ...activeKinds.filter((kind) => point[kind] > 0)
+            .map((kind) => text[kind] + ' ' + point[kind])].join(' · ');
+          const count = contributionBucketTotal(point);
           return (
             <div className="cc-column" title={accessible} role="listitem" aria-label={accessible} key={point.key}>
               {showCounts && <span className="cc-chart-count" data-peak={count === max} aria-hidden="true">{format.format(count)}</span>}
               <div className="cc-track" aria-hidden="true">
-                {kinds.map((kind) => <i key={kind} data-kind={kind} style={{ height: (100 * point[kind] / max) + '%' }} />)}
+                {activeKinds.map((kind) => point[kind] > 0 && <i key={kind} data-kind={kind} style={{ height: (100 * point[kind] / max) + '%' }} />)}
               </div>
               <span aria-hidden="true">{index % labelEvery === 0 ? chartLabel(point.key, chart.unit, locale, false) : ''}</span>
             </div>
@@ -152,7 +153,7 @@ function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text:
         })}
       </div>
       <div className="cc-legend">
-        {kinds.map((kind) => <div key={kind}><i data-kind={kind} /><span>{text[kind]}</span></div>)}
+        {activeKinds.map((kind) => <div key={kind}><i data-kind={kind} /><span>{text[kind]}</span></div>)}
       </div>
     </section>
   );
@@ -281,7 +282,11 @@ function CardFaces({ card, period, locale, text, spark, projects, wikiCases, pro
   const projectsOnly = !tracked && hasSparkCases;
   const verifiedProjects = <VerifiedSparkProjectList projects={projects} zh={locale === 'zh-CN'} partial={projectsPartial} loading={projectsLoading} />;
   const caseList = <SparkWikiCaseList cases={wikiCases} zh={locale === 'zh-CN'} />;
-  const metrics = [[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const;
+  const metrics = ([[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const)
+    .filter(([, count]) => count > 0);
+  const activityKinds = kinds.filter((kind) => card.counts[kind] > 0);
+  const topRepos = card.topRepos.filter(({ count }) => count > 0);
+  const collaborators = card.collaborators.top.filter(({ threads, score }) => threads > 0 || score > 0);
   const milestones = [card.first, card.latest].filter((item): item is Activity => Boolean(item));
   return (
     <>
@@ -323,12 +328,12 @@ function CardFaces({ card, period, locale, text, spark, projects, wikiCases, pro
           <div className="cc-brand"><Sparkles size={16} aria-hidden="true" />{brand}</div>
           <span>@{card.profile.login}</span>
         </div>
-        {tracked && <section className="cc-breakdown">
+        {activityKinds.length > 0 && <section className="cc-breakdown">
           <div className="cc-mix" aria-hidden="true">
-            {kinds.map((kind) => card.counts[kind] > 0 && <i data-kind={kind} style={{ flexGrow: card.counts[kind] }} key={kind} />)}
+            {activityKinds.map((kind) => <i data-kind={kind} style={{ flexGrow: card.counts[kind] }} key={kind} />)}
           </div>
           <div className="cc-legend">
-            {kinds.map((kind) => <div key={kind}><i data-kind={kind} /><span>{text[kind]}</span><strong>{format.format(card.counts[kind])}</strong></div>)}
+            {activityKinds.map((kind) => <div key={kind}><i data-kind={kind} /><span>{text[kind]}</span><strong>{format.format(card.counts[kind])}</strong></div>)}
           </div>
         </section>}
         {milestones.length > 0 && <section className="cc-section">
@@ -342,37 +347,37 @@ function CardFaces({ card, period, locale, text, spark, projects, wikiCases, pro
             </li>)}
           </ul>
         </section>}
-        {card.topRepos.length > 0 && <section className="cc-section">
+        {topRepos.length > 0 && <section className="cc-section">
           <h4>{text.projects}</h4>
           <ul className="cc-repos">
-            {card.topRepos.map(({ repo, count }) => (
+            {topRepos.map(({ repo, count }) => (
               <li key={repo}>
                 <a href={'https://github.com/' + repo} target="_blank" rel="noreferrer" title={repo}>{repo}</a>
-                <div className="cc-repo-bar" aria-hidden="true"><i style={{ width: (100 * count / card.topRepos[0].count) + '%' }} /></div>
+                <div className="cc-repo-bar" aria-hidden="true"><i style={{ width: (100 * count / topRepos[0].count) + '%' }} /></div>
                 <strong>{format.format(count)}</strong>
               </li>
             ))}
           </ul>
         </section>}
-        {(tracked || card.collaborators.top.length > 0) && <section className="cc-section cc-collaborators">
+        {collaborators.length > 0 && <section className="cc-section cc-collaborators">
           <h4>{text.collaborators}</h4>
-          {card.collaborators.top.length ? <ol>
-            {card.collaborators.top.map(({ login, threads, score }, index) => (
+          <ol>
+            {collaborators.map(({ login, threads, score }, index) => (
               <li key={login}>
                 <span className="cc-rank">{index + 1}</span>
                 <a href={'https://github.com/' + login} target="_blank" rel="noreferrer">@{login}</a>
-                <span>{text.threads(threads)} · {text.points(score)}</span>
+                <span>{[threads > 0 ? text.threads(threads) : '', score > 0 ? text.points(score) : ''].filter(Boolean).join(' · ')}</span>
               </li>
             ))}
-          </ol> : <p className="cc-empty">{text.emptyCollaborators}</p>}
+          </ol>
           <p className="cc-method">
             {text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? '')}
             {card.collaborators.activeRepos > 0 && <> · {text.collaborationActive(card.collaborators.coveredActiveRepos, card.collaborators.activeRepos)}</>}
             <br />{text.methods} <a href="/galaxy#galaxy-openrank-method" target="_blank" rel="noreferrer">Galaxy OpenRank ↗</a>
           </p>
-          {card.collaborators.top.some((person) => person.evidence.length > 0) && <details className="cc-evidence">
+          {collaborators.some((person) => person.evidence.length > 0) && <details className="cc-evidence">
             <summary>{text.collaborationEvidence}</summary>
-            {card.collaborators.top.map((person) => <div key={person.login}>
+            {collaborators.filter((person) => person.evidence.length > 0).map((person) => <div key={person.login}>
               <strong>@{person.login}</strong>{person.evidence.map((item) => <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
                 {item.repo} #{item.number} ↗
               </a>)}
@@ -398,11 +403,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
   const hf = sparkText(locale);
   const recap = buildContributorRecap(null, spark, locale);
   const profile = 'https://huggingface.co/' + encodeURIComponent(spark.login);
-  const available = spark.discussion.count !== null;
-  const discussionBreakdown = [
-    { label: hf.opened, count: available ? spark.discussion.opened : null },
-    { label: hf.replies, count: available ? spark.discussion.replies : null },
-  ];
+  const discussionBreakdown = discussionCounts(spark, locale);
   return <>
     <article className="cc-face cc-front" aria-label={hf.cardTitle}>
       <div className="cc-front-hero">
@@ -424,11 +425,11 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
         <RecapSummary recap={recap} />
         {recap.wikiCaseCount > 0 && <SparkProgress recap={recap} locale={locale} showChart={false} />}
         <SparkEcosystemSignals data={spark} locale={locale} showIdentity={false} />
-        <dl className="cc-metrics">
-          {discussionBreakdown.map(({ label, count }) => <div key={label}>
-            <dt>{label}</dt><dd>{countLabel({ count, complete: spark.discussion.complete }, locale)}</dd>
+        {discussionBreakdown.length > 0 && <dl className="cc-metrics">
+          {discussionBreakdown.map((signal) => <div key={signal.label}>
+            <dt>{signal.label}</dt><dd>{countLabel(signal, locale)}</dd>
           </div>)}
-        </dl>
+        </dl>}
         <footer className="cc-footer">awesome-astron-workflow.dev · Hugging Face</footer>
       </div>
     </article>

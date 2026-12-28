@@ -764,69 +764,67 @@ const PersonalStatsView: React.FC<{
   data: ContributionsData;
 }> = ({ data }) => (
   <div className="grid md:grid-cols-2 gap-6">
-    {Object.entries(data.repos).map(([repoName, stats]) => (
-      <div key={repoName} className="bg-white rounded-xl shadow-lg border border-indigo-50 overflow-hidden hover:shadow-xl transition-shadow duration-300 col-span-1 md:col-span-2">
-        <div className="bg-gradient-to-r from-indigo-50 to-white p-4 border-b border-indigo-50 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-indigo-600" />
-            <span className="font-semibold text-gray-900">{repoName}</span>
+    {Object.entries(data.repos).map(([repoName, stats]) => {
+      const columns = [
+        { title: 'PR Created', activity: stats.pr_created, icon: <GitPullRequest className="h-4 w-4" />, colorClass: 'text-purple-600 bg-purple-50' },
+        { title: 'PR Merged', activity: stats.pr_merged, icon: <GitMerge className="h-4 w-4" />, colorClass: 'text-green-600 bg-green-50' },
+        { title: 'Issues Created', activity: stats.issues_created, icon: <AlertCircle className="h-4 w-4" />, colorClass: 'text-amber-600 bg-amber-50' },
+      ].filter(({ activity }) => (activity?.total_count ?? 0) > 0);
+      const dates = data.contribution_dates?.[repoName];
+      const behaviorGroups = Object.entries(data.contribution_fields ?? {}).flatMap(([category, fields]) => {
+        const rows = fields.flatMap((key) => {
+          const count = dates?.[key]?.length ?? 0;
+          return count > 0 ? [{ key, label: BEHAVIOR_LABELS[key] || key, count }] : [];
+        });
+        return rows.length > 0 ? [{ category, rows }] : [];
+      });
+
+      if (!columns.length && !behaviorGroups.length) return null;
+      return (
+        <div key={repoName} className="bg-white rounded-xl shadow-lg border border-indigo-50 overflow-hidden hover:shadow-xl transition-shadow duration-300 col-span-1 md:col-span-2">
+          <div className="bg-gradient-to-r from-indigo-50 to-white p-4 border-b border-indigo-50 flex justify-between items-center">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 text-indigo-600" />
+              <span className="font-semibold text-gray-900">{repoName}</span>
+            </div>
+            <a
+              href={`https://github.com/${repoName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-indigo-600 hover:text-indigo-800"
+            >
+              View Repo →
+            </a>
           </div>
-          <a
-            href={`https://github.com/${repoName}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-indigo-600 hover:text-indigo-800"
-          >
-            View Repo →
-          </a>
-        </div>
 
-        <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <ContributionColumn
-            title="PR Created"
-            count={stats.pr_created.total_count}
-            items={stats.pr_created.items}
-            icon={<GitPullRequest className="h-4 w-4" />}
-            colorClass="text-purple-600 bg-purple-50"
-          />
-          <ContributionColumn
-            title="PR Merged"
-            count={stats.pr_merged.total_count}
-            items={stats.pr_merged.items}
-            icon={<GitMerge className="h-4 w-4" />}
-            colorClass="text-green-600 bg-green-50"
-          />
-          <ContributionColumn
-            title="Issues Created"
-            count={stats.issues_created.total_count}
-            items={stats.issues_created.items}
-            icon={<AlertCircle className="h-4 w-4" />}
-            colorClass="text-amber-600 bg-amber-50"
-          />
-        </div>
+          {columns.length > 0 && <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {columns.map(({ title, activity, icon, colorClass }) => (
+              <ContributionColumn
+                key={title}
+                title={title}
+                count={activity.total_count}
+                items={activity.items ?? []}
+                icon={icon}
+                colorClass={colorClass}
+              />
+            ))}
+          </div>}
 
-        {data.contribution_fields && data.contribution_dates?.[repoName] && (
-          <div className="px-6 pb-6">
-            <div className="text-sm font-semibold text-gray-900 mb-3">详细贡献行为统计</div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {Object.entries(data.contribution_fields).map(([category, fields]) => {
-                const repoDates = data.contribution_dates?.[repoName] || {};
-                const behaviorRows = fields.map((fieldKey) => ({
-                  key: fieldKey,
-                  label: BEHAVIOR_LABELS[fieldKey] || fieldKey,
-                  count: repoDates[fieldKey]?.length || 0
-                }));
-                const total = behaviorRows.reduce((sum, row) => sum + row.count, 0);
-
-                return (
-                  <div key={`${repoName}-${category}`} className="bg-gray-50 rounded-lg p-4 border border-gray-100">
+          {behaviorGroups.length > 0 && (
+            <div className={columns.length > 0 ? 'px-6 pb-6' : 'p-6'}>
+              <div className="text-sm font-semibold text-gray-900 mb-3">详细贡献行为统计</div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {behaviorGroups.map(({ category, rows }) => (
+                  <div key={category} className="bg-gray-50 rounded-lg p-4 border border-gray-100">
                     <div className="flex items-center justify-between mb-2">
                       <h4 className="text-sm font-semibold text-gray-900">{CATEGORY_LABELS[category] || category}</h4>
-                      <span className="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">{total}</span>
+                      <span className="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">
+                        {rows.reduce((sum, row) => sum + row.count, 0)}
+                      </span>
                     </div>
                     <div className="max-h-52 overflow-y-auto pr-1">
                       <ul className="space-y-1.5">
-                        {behaviorRows.map((row) => (
+                        {rows.map((row) => (
                           <li key={row.key} className="flex items-center justify-between text-xs text-gray-700">
                             <span className="pr-2">{row.label}</span>
                             <span className="font-semibold text-gray-900">{row.count}</span>
@@ -835,13 +833,13 @@ const PersonalStatsView: React.FC<{
                       </ul>
                     </div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
-        )}
-      </div>
-    ))}
+          )}
+        </div>
+      );
+    })}
   </div>
 );
 
@@ -859,7 +857,7 @@ const ContributionColumn = ({ title, count, items, icon, colorClass }: { title: 
         </span>
       </div>
 
-      {items.length > 0 ? (
+      {items.length > 0 && (
         <div className="flex-1 bg-gray-50 rounded-lg p-3 text-xs">
           <ul className="space-y-2">
             {displayItems.map(item => (
@@ -888,10 +886,6 @@ const ContributionColumn = ({ title, count, items, icon, colorClass }: { title: 
               {showAll ? 'Show Less' : `Show ${items.length - 5} More`}
             </button>
           )}
-        </div>
-      ) : (
-        <div className="flex-1 flex items-center justify-center bg-gray-50 rounded-lg p-4 text-gray-400 text-xs italic">
-          No contributions found
         </div>
       )}
     </div>
