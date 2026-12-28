@@ -6,6 +6,7 @@ import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { countLabel, normalizeHfLogin, sparkText, validHfLogin, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { SparkEcosystemProjects, SparkEcosystemSignals } from './SparkEcosystemCard';
 import RecapLetter from './RecapLetter';
+import DevStatsShare from './DevStatsShare';
 import { buildContributorRecap, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { SparkProjectSubmission, SparkWikiCaseList, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
@@ -54,7 +55,7 @@ const labels = {
     title: 'Contribution card', year: '2026 in review', all: 'ALL TIME', custom: 'Custom', period: 'Time range',
     switchAccounts: 'Switch card accounts', githubAccount: 'GitHub username',
     openGitHub: 'View GitHub card', openHf: 'View HF card', openCombined: 'View combined card',
-    from: 'From', to: 'To', apply: 'Apply', close: 'Close', save: 'Save two-sided card', copy: 'Copy link',
+    from: 'From', to: 'To', apply: 'Apply', close: 'Close', save: 'Save recap as PNG', copy: 'Copy link',
     refresh: 'Refresh data', refreshing: 'Fetching live data…', checkedAt: 'Last successful pull',
     annualRole: '2026 open-source role', periodRole: 'Open-source role', details: 'View contribution details',
     savePoster: 'Save portrait PNG', posterSaved: 'Portrait downloaded',
@@ -84,7 +85,7 @@ const labels = {
     title: '贡献卡片', year: '2026 年度回顾', all: 'ALL TIME', custom: '自定义', period: '统计时间',
     switchAccounts: '切换卡片账号', githubAccount: 'GitHub 用户名',
     openGitHub: '查看 GitHub 卡片', openHf: '查看 HF 卡片', openCombined: '合并查看',
-    from: '开始日期', to: '结束日期', apply: '应用', close: '关闭', save: '保存双面卡片', copy: '复制链接',
+    from: '开始日期', to: '结束日期', apply: '应用', close: '关闭', save: '保存贡献长图', copy: '复制链接',
     refresh: '重新拉取数据', refreshing: '正在实时拉取…', checkedAt: '最近成功拉取',
     annualRole: '2026 开源年度角色', periodRole: '开源角色', details: '查看贡献详情',
     savePoster: '保存竖版海报', posterSaved: '海报已下载',
@@ -124,14 +125,24 @@ function chartLabel(value: string, unit: CardData['chart']['unit'], locale: stri
 function JourneyChart({ chart, text, locale }: { chart: CardData['chart']; text: CardLabels; locale: string }) {
   const max = Math.max(1, ...chart.buckets.map(sum));
   const labelEvery = Math.ceil(chart.buckets.length / 12);
+  const showCounts = chart.unit === 'month' && chart.buckets.length <= 12;
+  const format = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
+  const activeMonths = chart.buckets.filter((point) => sum(point) > 0).length;
+  const activeMonthLabel = locale === 'zh-CN' ? '活跃 ' + activeMonths + ' 个月'
+    : activeMonths + ' active ' + (activeMonths === 1 ? 'month' : 'months');
   return (
     <section className="cc-journey">
-      <h4>{text.journey}</h4>
+      <div className="cc-journey-title">
+        <h4>{text.journey}</h4>
+        {showCounts && <span>{activeMonthLabel}</span>}
+      </div>
       <div className="cc-chart" role="list" aria-label={text.journey}>
         {chart.buckets.map((point, index) => {
           const accessible = [chartLabel(point.key, chart.unit, locale, true), ...kinds.map((kind) => text[kind] + ' ' + point[kind])].join(' · ');
+          const count = sum(point);
           return (
             <div className="cc-column" title={accessible} role="listitem" aria-label={accessible} key={point.key}>
+              {showCounts && <span className="cc-chart-count" data-peak={count === max} aria-hidden="true">{format.format(count)}</span>}
               <div className="cc-track" aria-hidden="true">
                 {kinds.map((kind) => <i key={kind} data-kind={kind} style={{ height: (100 * point[kind] / max) + '%' }} />)}
               </div>
@@ -819,6 +830,7 @@ function CardDialog({ login }: { login: string }) {
         {hfOnly && spark && <div className="cc-faces" ref={detailsRef} tabIndex={-1} role="region" aria-label={text.details}>
           <HuggingFaceCardFaces spark={spark} title={title} locale={locale} text={text} brand={brand} />
         </div>}
+        {canShare && <DevStatsShare locale={locale} />}
       </div>
     </dialog>
   );
