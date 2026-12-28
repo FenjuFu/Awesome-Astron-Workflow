@@ -2,6 +2,12 @@ import type { CardData } from '../components/ContributorCard';
 import type { SparkEcosystemData } from './sparkEcosystem';
 import type { SparkWikiCase, VerifiedSparkProject } from './sparkProjects';
 
+export const contributionBucketTotal = (point: CardData['chart']['buckets'][number]) =>
+  point.commit + point.pr + point.issue;
+
+export const activeContributionBuckets = (chart: CardData['chart']) =>
+  chart.buckets.filter((point) => contributionBucketTotal(point) > 0);
+
 type RecapInputs = Pick<CardData, 'counts' | 'total' | 'activeDays' | 'longestStreak' | 'repoCount' | 'topRepos' | 'collaborators' | 'complete'>;
 type Label = { name: string; evidence: string };
 type PersonaKind = 'collab' | 'streak' | 'builder' | 'issues' | 'explorer' | 'modding';

@@ -1,7 +1,7 @@
 import type { CardData, CardLabels } from './ContributorCard';
 import { DEVSTATS_SHARE_HEIGHT, drawDevStatsShare, loadDevStatsQr } from '../utils/devstatsShare';
-import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
-import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
+import { countLabel, discussionCounts, modelDownloads, repositoryCommitCounts, sparkActivityCounts, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
+import { activeContributionBuckets, buildContributorRecap, contributionBucketTotal, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { sparkProjectLabels, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
 
 const WIDTH = 420;
@@ -73,12 +73,12 @@ function makePainter(ctx: CanvasRenderingContext2D) {
   const rule = (y: number) => rect(19, y, 382, 1, '#c9afa8');
   const brand = (name: string) => line('✦  ' + name, 20, 28, 12, 740, '#654780');
   const section = (label: string, y: number) => line(label, 20, y, 15, 750);
-  const legend = (text: CardLabels, y: number, counts?: CardData['counts']) => {
+  const legend = (text: CardLabels, y: number, counts: CardData['counts'], showCounts = false) => {
     let x = 20;
-    for (const kind of KINDS) {
-      const value = counts ? text[kind] + ' ' + counts[kind] : text[kind];
+    for (const kind of KINDS.filter((kind) => counts[kind] > 0)) {
+      const value = showCounts ? text[kind] + ' ' + counts[kind] : text[kind];
       rect(x, y - 8, 8, 8, COLORS[kind], 2);
-      line(value, x + 12, y, 11, counts ? 650 : 500, MUTED);
+      line(value, x + 12, y, 11, showCounts ? 650 : 500, MUTED);
       x += ctx.measureText(value).width + 26;
     }
   };
@@ -279,9 +279,9 @@ function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: Spark
   const { line, right, rect } = painter;
   const hf = sparkText(locale);
   const projects = spark.projects.items.slice(0, 3);
+  if (!projects.length) return titleY;
   const suffix = spark.projects.items.length > 3 ? ' · ' + projects.length + '/' + spark.projects.items.length : '';
   line(hf.projectsTitle + suffix, 20, titleY, 15, 750);
-  if (!projects.length) line(spark.projects.complete ? hf.noProjects : hf.partial, 20, titleY + 24, 11, 550, MUTED);
   projects.forEach((project, i) => {
     const y = titleY + 12 + 58 * i;
     rect(20, y, 380, 52, '#fff6e8', 7);
@@ -292,26 +292,54 @@ function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: Spark
     if (downloads) line(downloads, 28, y + 44, 10, 700, '#835025', 358);
   });
   const end = titleY + 20 + projects.length * 58;
-  if (projects.some((project) => project.type === 'model')) {
+  if (projects.some((project) => modelDownloads(project, locale))) {
     line(hf.downloadsDate(spark.observedAt.slice(0, 10)), 20, end, 10, 500, MUTED);
   }
-  return Math.max(end, titleY + 24);
+  return end;
 }
 
 type Painter = ReturnType<typeof makePainter>;
 type Recap = ReturnType<typeof buildContributorRecap>;
 const modelHistoryLimit = 3;
+const sparkProjectsHeight = (spark: SparkEcosystemData) =>
+  spark.projects.items.length > 0 ? 20 + 58 * Math.min(3, spark.projects.items.length) : 0;
 
-function drawRepositoryActivityCounts({ rect, line, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
+function sparkMetricLayout(spark: SparkEcosystemData, locale: string, showDiscussion: boolean) {
   const hf = sparkText(locale);
-  section(hf.repositoryActivity, y);
-  repositoryCommitCounts(spark, locale).forEach((signal, index) => {
-    const x = 20 + 194 * index;
-    rect(x, y + 11, 186, 48, '#fff6e8', 8);
-    line(countLabel(signal, locale), x + 10, y + 34, 20, 810, '#654780');
-    line(signal.label, x + 10, y + 50, 10, 600, MUTED);
+  const groups = [
+    { title: hf.title, metrics: sparkActivityCounts(spark, locale), notes: [hf.coverage(spark.scopeCount), hf.method], height: 131 },
+    { title: hf.discussion, metrics: showDiscussion ? discussionCounts(spark, locale) : [], notes: [], height: 87 },
+    { title: hf.repositoryActivity, metrics: repositoryCommitCounts(spark, locale), notes: [
+      hf.repositoryCoverage(spark.repositoryActivity.covered, spark.repositoryActivity.scope),
+    ], height: 104 },
+  ].filter((group) => group.metrics.length > 0);
+  const partial = sparkHasGaps(spark) ? hf.partial : '';
+  const height = groups.reduce((total, group) => total + group.height, partial ? 23 : 0);
+  return { groups, partial, height };
+}
+
+function drawSparkMetricLayout(
+  { rect, line, right, section, wrapped }: Painter, layout: ReturnType<typeof sparkMetricLayout>,
+  startY: number, locale: string, account?: string,
+) {
+  let y = startY;
+  layout.groups.forEach(({ title, metrics, notes, height }, groupIndex) => {
+    section(title, y + 15);
+    if (account && groupIndex === 0) right('@' + account, 400, y + 15, 11, MUTED, 125);
+    const gap = 8;
+    const width = (380 - (metrics.length - 1) * gap) / metrics.length;
+    metrics.forEach((signal, index) => {
+      const x = 20 + (width + gap) * index;
+      const tint = 'kind' in signal && signal.kind === 'like' ? '#835025'
+        : 'kind' in signal && signal.kind === 'discussion' ? '#335f50' : '#654780';
+      rect(x, y + 25, width, 52, '#fff6e8', 8);
+      line(countLabel(signal, locale), x + 10, y + 49, 20, 810, tint, width - 20);
+      line(signal.label, x + 10, y + 67, 10, 600, MUTED, width - 20);
+    });
+    notes.forEach((note, index) => wrapped(note, 20, y + 93 + 17 * index, 380, 10));
+    y += height;
   });
-  line(hf.repositoryCoverage(spark.repositoryActivity.covered, spark.repositoryActivity.scope), 20, y + 76, 10, 520, MUTED);
+  if (layout.partial) line(layout.partial, 20, y + 12, 10, 600, '#835025');
 }
 
 function drawRepositoryCommitHistory({ rect, line, right, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
@@ -401,8 +429,14 @@ export async function renderContributorPng(
   const recapHeight = recap.persona || recap.traits.length ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
   const tracked = card.total > 0;
-  const collaborators = card.collaborators.top;
-  const showCollaboration = tracked || collaborators.length > 0;
+  const contributorsChart = activeContributionBuckets(card.chart);
+  const metrics = ([[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]] as const)
+    .filter(([, count]) => count > 0);
+  const metricHeight = Math.ceil(metrics.length / 2) * 66;
+  const collaborators = card.collaborators.top.filter(({ threads, score }) => threads > 0 || score > 0);
+  const milestones = [card.first, card.latest].filter((item) => item !== null);
+  const topRepos = card.topRepos.filter(({ count }) => count > 0);
+  const showCollaboration = collaborators.length > 0;
   const { repositoryCount, records } = recap.projectProgress;
   const supplementary: [string, number][] = [];
   if (records.length) supplementary.push([recap.labels.mergedSparkPrs, records.length]);
@@ -415,18 +449,19 @@ export async function renderContributorPng(
   const recentByProject = selectedProjects.map((project) => project.contributions?.slice(0, 3) ?? []);
   const projectHeight = recentByProject.reduce((height, recent) => height + (recent.length ? 29 + 29 * recent.length : 49), 0);
   const format = new Intl.NumberFormat(locale);
-  const hfText = sparkText(locale);
+  const sparkMetrics = spark ? sparkMetricLayout(spark, locale, false) : null;
 
-  const collaborationY = tracked ? (card.topRepos.length ? 351 : 252) : 56;
-  const notesY = collaborationY + Math.max(1, collaborators.length) * 31 + 28;
-  const backContentY = showCollaboration ? notesY + 43 : 58;
+  const collaborationY = tracked ? (topRepos.length ? 279 + 24 * topRepos.length : 252) : 56;
+  const notesY = collaborationY + collaborators.length * 31 + 28;
+  const backContentY = showCollaboration ? notesY + 43 : collaborationY;
   const hfBackY = backContentY + keywordHeight;
-  const hfProjectEnd = spark ? Math.max(24, 23 + 58 * Math.min(3, spark.projects.items.length)) : 0;
-  const hfCommits = spark ? Math.min(3, spark.repositoryActivity.items.length) : 0;
-  const verifiedY = hfBackY + (spark ? hfProjectEnd + 38 + 42 * hfCommits + (hfCommits ? 22 : 0) : 0);
+  const projectBlockHeight = spark ? sparkProjectsHeight(spark) : 0;
+  const hfCommits = spark ? Math.min(modelHistoryLimit, spark.repositoryActivity.items.length) : 0;
+  const verifiedY = hfBackY + projectBlockHeight + (hfCommits ? 52 + 42 * hfCommits : 0);
   const wikiY = verifiedY + (selectedProjects.length ? projectHeight + 27 : 0);
   const backEnd = wikiY + wikiCaseHeight(wikiCases);
-  const frontEnd = 282 + recapHeight + (tracked ? 327 : 0) + supplementaryHeight + (months.length ? 110 : 0) + (spark ? 250 : 0);
+  const frontEnd = 282 + recapHeight + (tracked ? metricHeight + (contributorsChart.length ? 195 : 0) : 0)
+    + supplementaryHeight + (months.length ? 110 : 0) + (sparkMetrics?.height ?? 0);
   const frontHeight = Math.max(320, frontEnd) + 43;
   const shareY = Math.max(160, backEnd) + 71;
   const detailHeight = shareY + DEVSTATS_SHARE_HEIGHT + 14;
@@ -437,8 +472,9 @@ export async function renderContributorPng(
     metrics.forEach(([label, value], index) => {
       const x = 20 + (index % 2) * 194;
       const top = y + Math.floor(index / 2) * 66;
-      rect(x, top, 186, 58, '#c9afa8', 9);
-      rect(x + 1, top + 1, 184, 56, '#fff6e8', 8);
+      const width = index % 2 === 0 && index === metrics.length - 1 ? 380 : 186;
+      rect(x, top, width, 58, '#c9afa8', 9);
+      rect(x + 1, top + 1, width - 2, 56, '#fff6e8', 8);
       line(format.format(value), x + 10, top + 27, 24, 810, '#654780');
       line(label, x + 10, top + 45, 11, 600, MUTED, 166);
     });
@@ -452,25 +488,28 @@ export async function renderContributorPng(
     let y = 282 + recapHeight;
 
     if (tracked) {
-      drawMetrics([[text.total, card.total], [text.active, card.activeDays], [text.streak, card.longestStreak], [text.repos, card.repoCount]], y);
-      section(text.journey, y + 156);
-      const { buckets, unit } = card.chart;
-      const max = Math.max(1, ...buckets.map((point) => point.commit + point.pr + point.issue));
-      const every = Math.ceil(buckets.length / 12);
-      const step = 380 / buckets.length;
-      const bottom = y + 272;
-      const showCounts = unit === 'month' && buckets.length <= 12;
+      drawMetrics(metrics, y);
+      y += metricHeight;
+    }
+    if (tracked && contributorsChart.length > 0) {
+      section(text.journey, y + 24);
+      const { unit } = card.chart;
+      const max = Math.max(...contributorsChart.map(contributionBucketTotal));
+      const every = Math.ceil(contributorsChart.length / 12);
+      const step = 380 / contributorsChart.length;
+      const bottom = y + 140;
+      const showCounts = unit === 'month' && card.chart.buckets.length <= 12;
       const chartFormat = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
       if (showCounts) {
-        const activeMonths = buckets.filter((point) => point.commit + point.pr + point.issue > 0).length;
+        const activeMonths = contributorsChart.length;
         const activeMonthLabel = locale === 'zh-CN' ? '活跃 ' + activeMonths + ' 个月'
           : activeMonths + ' active ' + (activeMonths === 1 ? 'month' : 'months');
-        right(activeMonthLabel, 400, y + 156, 11, MUTED);
+        right(activeMonthLabel, 400, y + 24, 11, MUTED);
       }
-      for (let row = y + 172; row <= bottom; row += 25) rect(20, row, 380, 1, '#d9c2be');
-      buckets.forEach((point, index) => {
+      for (let row = y + 40; row <= bottom; row += 25) rect(20, row, 380, 1, '#d9c2be');
+      contributorsChart.forEach((point, index) => {
         const x = 20 + step * index;
-        const count = point.commit + point.pr + point.issue;
+        const count = contributionBucketTotal(point);
         const barWidth = Math.max(1, step - 3);
         let barY = bottom;
         for (const kind of KINDS) {
@@ -488,8 +527,8 @@ export async function renderContributorPng(
           line(bucketLabel(point.key, unit, locale), x, bottom + 16, 9, 550, MUTED, Math.max(15, step * every - 1));
         }
       });
-      legend(text, bottom + 36);
-      y += 327;
+      legend(text, bottom + 36, card.counts);
+      y += 195;
     }
     if (supplementary.length) {
       drawMetrics(supplementary, y);
@@ -513,21 +552,9 @@ export async function renderContributorPng(
       });
       y += 110;
     }
-    if (spark) {
+    if (spark && sparkMetrics?.height) {
       rule(y);
-      line(hfText.title, 20, y + 24, 15, 770, '#654780');
-      right('@' + spark.login, 400, y + 24, 11, MUTED, 125);
-      const metrics = [[hfText.like, spark.likes, '#835025'], [hfText.discussion, spark.discussion, '#335f50'], [hfText.projects, spark.projects, '#654780']] as const;
-      metrics.forEach(([label, value, tint], index) => {
-        const x = 20 + 129 * index;
-        rect(x, y + 34, 121, 56, '#fff6e8', 8);
-        line(countLabel(value, locale), x + 10, y + 61, 22, 810, tint);
-        line(label, x + 10, y + 78, 10, 600, MUTED, 105);
-      });
-      line(hfText.coverage(spark.scopeCount), 20, y + 107, 10, 600, MUTED);
-      wrapped(hfText.method, 20, y + 123, 380, 10);
-      if (sparkHasGaps(spark)) line(hfText.partial, 20, y + 151, 10, 600, '#835025');
-      drawRepositoryActivityCounts(painter, spark, locale, y + 173);
+      drawSparkMetricLayout(painter, sparkMetrics, y + 4, locale, spark.login);
     }
     if (!tracked && !supplementary.length && !spark && !showCollaboration && card.complete) line(text.empty, 20, y + 25, 12, 550, MUTED);
     if (tracked) {
@@ -548,9 +575,8 @@ export async function renderContributorPng(
         rect(x, 45, width, 8, COLORS[kind], 2);
         x += width;
       }
-      legend(text, 76, card.counts);
+      legend(text, 76, card.counts, true);
       rule(94);
-      const milestones = [card.first, card.latest].filter((item) => item !== null);
       if (milestones.length) section(text.highlights, 121);
       milestones.forEach((item, index) => {
         const y = 133 + 47 * index;
@@ -559,25 +585,24 @@ export async function renderContributorPng(
         line(item.date + ' · ' + item.repo, 29, y + 15, 10, 530, MUTED, 356);
         line(item.title || text[item.kind], 29, y + 31, 12, 650, INK, 356);
       });
-      if (card.topRepos.length) section(text.projects, 247);
-      card.topRepos.forEach(({ repo, count }, index) => {
+      if (topRepos.length) section(text.projects, 247);
+      topRepos.forEach(({ repo, count }, index) => {
         const y = 270 + 24 * index;
         line(repo, 20, y, 12, 600, INK, 232);
         rect(253, y - 7, 105, 5, '#ead9cd', 2);
-        rect(253, y - 7, 105 * count / card.topRepos[0].count, 5, '#9674aa', 2);
+        rect(253, y - 7, 105 * count / topRepos[0].count, 5, '#9674aa', 2);
         right(format.format(count), 400, y);
       });
     }
     if (showCollaboration) {
       section(text.collaborators, collaborationY);
-      if (!collaborators.length) line(text.emptyCollaborators, 20, collaborationY + 26, 11, 500, MUTED);
       collaborators.forEach(({ login, threads, score }, index) => {
         const y = collaborationY + 13 + 31 * index;
         rect(20, y, 380, 25, '#fff6e8', 6);
         rect(26, y + 3, 20, 19, '#e9d9ee', 5);
         line(String(index + 1), 33, y + 17, 11, 830, '#38283e');
         line('@' + login, 53, y + 17, 12, 660, INK, 201);
-        right(text.threads(threads) + ' · ' + text.points(score), 393, y + 17, 10, MUTED, 160);
+        right([threads > 0 ? text.threads(threads) : '', score > 0 ? text.points(score) : ''].filter(Boolean).join(' · '), 393, y + 17, 10, MUTED, 160);
       });
       line(text.collaborationScope(card.collaborators.coveredRepos, card.collaborators.scopeRepos, card.collaborators.earliestCutoff ?? ''), 20, notesY, 10, 500, MUTED);
       wrapped(text.methods, 20, notesY + 15, 380, 10);
@@ -585,7 +610,7 @@ export async function renderContributorPng(
     if (keywordHeight) drawRecapKeywords(painter, recap, backContentY, title === text.year);
     if (spark) {
       const end = drawSparkProjects(painter, spark, locale, hfBackY);
-      drawRepositoryCommitHistory(painter, spark, locale, end + 32);
+      drawRepositoryCommitHistory(painter, spark, locale, end + 20);
     }
     if (selectedProjects.length) {
       const suffix = projects.length > selectedProjects.length ? ' · ' + selectedProjects.length + '/' + projects.length : '';
@@ -637,10 +662,13 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
   const offset = recap.persona || recap.traits.length ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
   const wikiCases = spark.wikiCases ?? [];
-  const frontHeight = 664 + offset;
-  const projectsEnd = 70 + keywordHeight + Math.max(24, 20 + 58 * Math.min(3, spark.projects.items.length));
+  const sparkMetrics = sparkMetricLayout(spark, locale, true);
+  const frontHeight = 326 + offset + sparkMetrics.height;
+  const projectBlockHeight = sparkProjectsHeight(spark);
+  const projectsEnd = 70 + keywordHeight + projectBlockHeight;
   const threads = spark.discussion.highlights;
-  const commitY = projectsEnd + (threads.length ? 73 + 55 * threads.length : 32);
+  const threadsGap = projectBlockHeight > 0 ? 24 : 0;
+  const commitY = projectsEnd + (threads.length ? threadsGap + 35 + 55 * threads.length : threadsGap);
   const wikiY = commitY + (spark.repositoryActivity.items.length ? 32 + 42 * Math.min(modelHistoryLimit, spark.repositoryActivity.items.length) : 0) + 26;
   const shareY = wikiY + wikiCaseHeight(wikiCases) + 49;
   const detailHeight = shareY + DEVSTATS_SHARE_HEIGHT + 14;
@@ -654,26 +682,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
     });
     line(text.time(spark.from, spark.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
     if (offset) drawRecapSummary(ctx, painter, recap, 280);
-    section(hf.title, 294 + offset);
-    const metrics = [[hf.like, spark.likes, '#835025'], [hf.discussion, spark.discussion, '#335f50'], [hf.projects, spark.projects, '#654780']] as const;
-    metrics.forEach(([label, value, tint], index) => {
-      const x = 20 + 129 * index;
-      rect(x, 305 + offset, 121, 56, '#fff6e8', 8);
-      line(countLabel(value, locale), x + 10, 331 + offset, 22, 810, tint);
-      line(label, x + 10, 349 + offset, 10, 600, MUTED, 105);
-    });
-    section(hf.discussion, 397 + offset);
-    const available = spark.discussion.count !== null;
-    const breakdown = [[hf.opened, spark.discussion.opened], [hf.replies, spark.discussion.replies]] as const;
-    breakdown.forEach(([label, count], index) => {
-      const x = 20 + index * 194;
-      rect(x, 408 + offset, 186, 52, '#fff6e8', 9);
-      line(countLabel({ count: available ? count : null, complete: spark.discussion.complete }, locale), x + 10, 433 + offset, 20, 810, '#654780');
-      line(label, x + 10, 450 + offset, 11, 600, MUTED);
-    });
-    wrapped(hf.method, 20, 482 + offset, 380, 10);
-    if (sparkHasGaps(spark)) line(hf.partial, 20, 516 + offset, 10, 600, '#835025');
-    drawRepositoryActivityCounts(painter, spark, locale, 542 + offset);
+    drawSparkMetricLayout(painter, sparkMetrics, 289 + offset, locale);
     rule(frontHeight - 42);
     line(hf.coverage(spark.scopeCount), 20, frontHeight - 22, 10, 520, MUTED);
   });
@@ -685,7 +694,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
     if (keywordHeight) drawRecapKeywords(painter, recap, 70, title === text.year);
     const end = drawSparkProjects(painter, spark, locale, 70 + keywordHeight);
     if (threads.length > 0) {
-      const titleY = end + 43;
+      const titleY = end + threadsGap;
       section(hf.threads, titleY);
       threads.forEach((thread, i) => {
         const y = titleY + 12 + 55 * i;

@@ -224,6 +224,7 @@
 .cc-front-body { display: flex; flex: 1; flex-direction: column; gap: 13px; padding: 10px 20px 16px; }
 .cc-period-caption { color: var(--cc-muted); font-size: 11px; }
 .cc-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.cc-metrics > div:nth-child(odd):last-child { grid-column: 1 / -1; }
 .cc-metrics div { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border: 1px solid var(--cc-rule); border-radius: 10px; background: var(--cc-cream); }
 .cc-metrics dt { color: var(--cc-muted); font-size: 11px; font-weight: 600; }
 .cc-metrics dd { order: -1; color: var(--cc-plum); font-size: 24px; font-weight: 800; line-height: 1.13; }
@@ -292,7 +293,7 @@
 .cc-spark-head h4 { display: inline-flex; gap: 5px; align-items: center; }
 .cc-spark-head h4 svg, .cc-spark-head a { color: var(--cc-amber); }
 .cc-spark-head a { font-size: 11px; overflow-wrap: anywhere; text-align: right; }
-.cc-spark-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cc-spark-signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 72px), 1fr)); gap: 6px; }
 .cc-spark-signals > div { display: flex; flex-direction: column-reverse; padding: 7px 8px; border: 1px solid var(--cc-rule); border-radius: 8px; background: var(--cc-cream); }
 .cc-spark-signals dt { color: var(--cc-muted); font-size: 10px; }
 .cc-spark-signals dd { font-size: 20px; line-height: 1.1; font-weight: 800; }
