@@ -1,4 +1,5 @@
 import type { CardData, CardLabels } from './ContributorCard';
+import { drawDevStatsShare, loadDevStatsQr } from '../utils/devstatsShare';
 import { countLabel, repositoryCommitCounts, modelDownloads, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { buildContributorRecap, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { sparkProjectLabels, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
@@ -133,21 +134,27 @@ function makePainter(ctx: CanvasRenderingContext2D) {
   return { rect, line, right, rule, brand, section, legend, cover, wrapped, sheet, mountedArt };
 }
 
-function createCardCanvas(height: number) {
+function createCardCanvas(frontHeight: number, detailHeight: number) {
   const canvas = document.createElement('canvas');
-  canvas.width = (2 * WIDTH + 2 * MARGIN + GAP) * SCALE;
-  canvas.height = (height + 2 * MARGIN) * SCALE;
+  canvas.width = (WIDTH + 2 * MARGIN) * SCALE;
+  canvas.height = (frontHeight + detailHeight + 2 * MARGIN + GAP) * SCALE;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas unavailable');
   ctx.scale(SCALE, SCALE);
-  ctx.fillStyle = '#eee0d3';
+  const backdrop = ctx.createLinearGradient(0, 0, WIDTH, canvas.height / SCALE);
+  backdrop.addColorStop(0, '#e5d5ed');
+  backdrop.addColorStop(.54, '#eee0d3');
+  backdrop.addColorStop(1, '#e6d7ea');
+  ctx.fillStyle = backdrop;
   ctx.fillRect(0, 0, canvas.width / SCALE, canvas.height / SCALE);
   const painter = makePainter(ctx);
 
-  function panel(x: number, paint: () => void) {
+  function panel(face: 'summary' | 'details', paint: () => void) {
+    const height = face === 'summary' ? frontHeight : detailHeight;
+    const y = face === 'summary' ? MARGIN : MARGIN + frontHeight + GAP;
     if (!ctx) return;
     ctx.save();
-    ctx.translate(x, MARGIN);
+    ctx.translate(MARGIN, y);
     ctx.shadowColor = '#62465a44';
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 7;
@@ -164,13 +171,14 @@ function createCardCanvas(height: number) {
 }
 
 export async function renderRecapPoster(poster: RecapPoster, locale: string) {
-  const [art, avatar, paper] = await Promise.all([
+  const [art, avatar, paper, qr] = await Promise.all([
     loadImage(poster.art).then((image) => image ?? (poster.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
     loadImage(poster.avatar || ''),
     loadImage(PAPER),
+    loadDevStatsQr(),
   ]);
   const width = 540;
-  const height = 720;
+  const height = 796;
   const canvas = document.createElement('canvas');
   canvas.width = width * 2;
   canvas.height = height * 2;
@@ -188,6 +196,10 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
   sheet(paper, 13, 13, width - 26, height - 28);
   ctx.strokeStyle = '#ad87996b';
   ctx.strokeRect(21.5, 21.5, width - 43, height - 45);
+  const coverTint = ctx.createLinearGradient(25, 30, width - 25, 385);
+  coverTint.addColorStop(0, '#e9d9ee');
+  coverTint.addColorStop(1, '#fcf0de');
+  rect(23, 23, width - 46, 359, coverTint, 4);
   if (art) mountedArt(art, 49, 75, width - 98, 292);
   line('✦  ' + poster.brand, 37, 51, 15, 780, INK, 305);
   right(poster.label, 503, 51, 12, '#654780', 173);
@@ -220,9 +232,8 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     line(format.format(value), x + 10, 606, 25, 840, '#654780', tile - 20);
     wrapped(label, x + 10, 626, tile - 20, 9, '#654e62');
   });
-  rect(36, 668, 468, 1, '#c9afa8');
-  line(poster.date, 37, 689, 10, 550, MUTED, 299);
-  right('awesome-astron-workflow.dev', 503, 689, 10, MUTED, 163);
+  line(poster.date, 37, 667, 11, 550, MUTED, 468);
+  drawDevStatsShare(ctx, qr, locale, 36, 677, 468);
   ctx.restore();
   return canvasPng(canvas);
 }
@@ -238,13 +249,19 @@ function drawCardHero(
   identity: { name: string; login: string; prefix?: string },
 ) {
   const { cover, rect, brand, line, mountedArt } = painter;
-  rect(0, 0, WIDTH, 182, '#e7d6ed');
+  const coverTint = ctx.createLinearGradient(0, 0, WIDTH, 182);
+  coverTint.addColorStop(0, '#e6d4ed');
+  coverTint.addColorStop(1, '#f3dcdf');
+  rect(0, 0, WIDTH, 182, coverTint);
   mountedArt(art, 198, 26, 190, 141);
   rect(0, 182, WIDTH, 67, '#fcf0de');
   brand(brandName);
   const edition = recapEdition(title, title === '2026 in review' || title === '2026 年度回顾', locale);
-  edition.forEach((value, index) =>
-    line(value, 20, 74 + index * 38, edition.length > 1 ? 33 : 26, 750, INK, 176, TITLE_FONT));
+  edition.forEach((value, index) => {
+    const year = index === 0 && value === '2026';
+    line(value, 20, 77 + index * 38, year ? 51 : edition.length > 1 ? 30 : 26,
+      750, year ? '#654780' : INK, 176, TITLE_FONT);
+  });
   rect(20, 191, 46, 46, '#b298ae', 12);
   ctx.save();
   ctx.beginPath(); ctx.roundRect(22, 193, 42, 42, 10); ctx.clip();
@@ -284,7 +301,6 @@ function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: Spark
 type Painter = ReturnType<typeof makePainter>;
 type Recap = ReturnType<typeof buildContributorRecap>;
 const modelHistoryLimit = 3;
-const repositoryActivityHeight = (spark: SparkEcosystemData) => 108 + 42 * Math.min(modelHistoryLimit, spark.repositoryActivity.items.length);
 
 function drawRepositoryActivityCounts({ rect, line, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
   const hf = sparkText(locale);
@@ -375,10 +391,11 @@ export async function renderContributorPng(
   spark: SparkEcosystemData | null = null, projects: VerifiedSparkProject[] = [], wikiCases: SparkWikiCase[] = [],
 ) {
   const recap = buildContributorRecap(card, spark, locale, projects, wikiCases);
-  const [art, avatar, paper] = await Promise.all([
+  const [art, avatar, paper, qr] = await Promise.all([
     loadImage(recap.art).then((image) => image ?? (recap.art === defaultRecapArt ? null : loadImage(defaultRecapArt))),
     loadImage(card.profile.avatar),
     loadImage(PAPER),
+    loadDevStatsQr(),
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const recapHeight = recap.persona || recap.traits.length ? 146 : 0;
@@ -410,8 +427,9 @@ export async function renderContributorPng(
   const wikiY = verifiedY + (selectedProjects.length ? projectHeight + 27 : 0);
   const backEnd = wikiY + wikiCaseHeight(wikiCases);
   const frontEnd = 282 + recapHeight + (tracked ? 327 : 0) + supplementaryHeight + (months.length ? 110 : 0) + (spark ? 250 : 0);
-  const height = Math.max(460, frontEnd, backEnd) + 42;
-  const { ctx, painter, panel, png } = createCardCanvas(height);
+  const frontHeight = Math.max(320, frontEnd) + 43;
+  const detailHeight = Math.max(160, backEnd) + 183;
+  const { ctx, painter, panel, png } = createCardCanvas(frontHeight, detailHeight);
   const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
 
   function drawMetrics(metrics: readonly (readonly [string, number])[], y: number) {
@@ -425,8 +443,8 @@ export async function renderContributorPng(
     });
   }
 
-  panel(MARGIN, () => {
-    painter.sheet(paper, 0, 0, WIDTH, height);
+  panel('summary', () => {
+    painter.sheet(paper, 0, 0, WIDTH, frontHeight);
     drawCardHero(ctx, painter, art, avatar, title, brandName, locale, card.profile);
     line(text.time(card.from, card.to) + ' · ' + text.dates, 20, 266, 11, 520, MUTED);
     if (recapHeight) drawRecapSummary(ctx, painter, recap, 280);
@@ -440,16 +458,34 @@ export async function renderContributorPng(
       const every = Math.ceil(buckets.length / 12);
       const step = 380 / buckets.length;
       const bottom = y + 272;
+      const showCounts = unit === 'month' && buckets.length <= 12;
+      const chartFormat = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
+      if (showCounts) {
+        const activeMonths = buckets.filter((point) => point.commit + point.pr + point.issue > 0).length;
+        const activeMonthLabel = locale === 'zh-CN' ? '活跃 ' + activeMonths + ' 个月'
+          : activeMonths + ' active ' + (activeMonths === 1 ? 'month' : 'months');
+        right(activeMonthLabel, 400, y + 156, 11, MUTED);
+      }
       for (let row = y + 172; row <= bottom; row += 25) rect(20, row, 380, 1, '#d9c2be');
       buckets.forEach((point, index) => {
         const x = 20 + step * index;
+        const count = point.commit + point.pr + point.issue;
+        const barWidth = Math.max(1, step - 3);
         let barY = bottom;
         for (const kind of KINDS) {
-          const barHeight = 98 * point[kind] / max;
+          const barHeight = (showCounts ? 86 : 98) * point[kind] / max;
           barY -= barHeight;
-          rect(x, barY, Math.max(1, step - 3), barHeight, COLORS[kind], 1);
+          rect(x, barY, barWidth, barHeight, COLORS[kind], 1);
         }
-        if (index % every === 0) line(bucketLabel(point.key, unit, locale), x, bottom + 16, 9, 550, MUTED, Math.max(15, step * every - 1));
+        if (showCounts) {
+          ctx.textAlign = 'center';
+          line(chartFormat.format(count), x + barWidth / 2, barY - 5, 9, count === max ? 800 : 550,
+            count === max ? '#654780' : MUTED, step);
+          line(bucketLabel(point.key, unit, locale), x + barWidth / 2, bottom + 16, 9, 550, MUTED, step);
+          ctx.textAlign = 'left';
+        } else if (index % every === 0) {
+          line(bucketLabel(point.key, unit, locale), x, bottom + 16, 9, 550, MUTED, Math.max(15, step * every - 1));
+        }
       });
       legend(text, bottom + 36);
       y += 327;
@@ -493,12 +529,14 @@ export async function renderContributorPng(
       drawRepositoryActivityCounts(painter, spark, locale, y + 173);
     }
     if (!tracked && !supplementary.length && !spark && !showCollaboration && card.complete) line(text.empty, 20, y + 25, 12, 550, MUTED);
-    rule(height - 38);
-    line((tracked ? text.scope(card.scopeCount) + ' · ' : '') + 'awesome-astron-workflow.dev', 20, height - 17, 10, 520, MUTED);
+    if (tracked) {
+      rule(frontHeight - 38);
+      line(text.scope(card.scopeCount), 20, frontHeight - 17, 10, 520, MUTED);
+    }
   });
 
-  panel(MARGIN + WIDTH + GAP, () => {
-    painter.sheet(paper, 0, 0, WIDTH, height);
+  panel('details', () => {
+    painter.sheet(paper, 0, 0, WIDTH, detailHeight);
     brand(brandName);
     right('@' + card.profile.login, 400, 28, 11, MUTED, 170);
     if (tracked) {
@@ -573,9 +611,10 @@ export async function renderContributorPng(
       });
     }
     drawWikiCases(painter, wikiCases, locale, wikiY);
-    rule(height - (card.complete ? 38 : 50));
-    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, height - (card.complete ? 17 : 33), 10, 500, MUTED);
-    if (!card.complete) line(text.partial, 20, height - 16, 10, 600, '#835025');
+    rule(detailHeight - 154);
+    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, detailHeight - 136, 10, 500, MUTED);
+    if (!card.complete) line(text.partial, 20, detailHeight - 122, 10, 600, '#835025');
+    drawDevStatsShare(ctx, qr, locale, 20, detailHeight - 112, 380);
   });
 
   return png();
@@ -587,22 +626,27 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
   const hf = sparkText(locale);
   const recap = buildContributorRecap(null, spark, locale);
   const artUrl = recap.art;
-  const [art, avatar, paper] = await Promise.all([
+  const [art, avatar, paper, qr] = await Promise.all([
     loadImage(artUrl).then((image) => image ?? (artUrl === defaultRecapArt ? null : loadImage(defaultRecapArt))),
     loadImage(spark.avatar || ''),
     loadImage(PAPER),
+    loadDevStatsQr(),
   ]);
   if (!art) throw new Error('The contribution illustration could not be loaded');
   const offset = recap.persona || recap.traits.length ? 146 : 0;
   const keywordHeight = recap.keywords.length ? 34 + 24 * Math.ceil(recap.keywords.length / 2) : 0;
   const wikiCases = spark.wikiCases ?? [];
-  const baseHeight = 585 + Math.max(offset, keywordHeight) + repositoryActivityHeight(spark);
-  const height = baseHeight + wikiCaseHeight(wikiCases);
-  const { ctx, painter, panel, png } = createCardCanvas(height);
+  const frontHeight = 664 + offset;
+  const projectsEnd = 70 + keywordHeight + Math.max(24, 20 + 58 * Math.min(3, spark.projects.items.length));
+  const threads = spark.discussion.highlights;
+  const commitY = projectsEnd + (threads.length ? 73 + 55 * threads.length : 32);
+  const wikiY = commitY + (spark.repositoryActivity.items.length ? 32 + 42 * Math.min(modelHistoryLimit, spark.repositoryActivity.items.length) : 0) + 26;
+  const detailHeight = wikiY + wikiCaseHeight(wikiCases) + 161;
+  const { ctx, painter, panel, png } = createCardCanvas(frontHeight, detailHeight);
   const { rect, line, right, rule, brand, section, wrapped } = painter;
 
-  panel(MARGIN, () => {
-    painter.sheet(paper, 0, 0, WIDTH, height);
+  panel('summary', () => {
+    painter.sheet(paper, 0, 0, WIDTH, frontHeight);
     drawCardHero(ctx, painter, art, avatar, title, brandName, locale, {
       login: spark.login, name: spark.name || spark.login, prefix: 'Hugging Face ',
     });
@@ -628,17 +672,16 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
     wrapped(hf.method, 20, 482 + offset, 380, 10);
     if (sparkHasGaps(spark)) line(hf.partial, 20, 516 + offset, 10, 600, '#835025');
     drawRepositoryActivityCounts(painter, spark, locale, 542 + offset);
-    rule(height - 42);
-    line(hf.coverage(spark.scopeCount), 20, height - 22, 10, 520, MUTED);
+    rule(frontHeight - 42);
+    line(hf.coverage(spark.scopeCount), 20, frontHeight - 22, 10, 520, MUTED);
   });
 
-  panel(MARGIN + WIDTH + GAP, () => {
-    painter.sheet(paper, 0, 0, WIDTH, height);
+  panel('details', () => {
+    painter.sheet(paper, 0, 0, WIDTH, detailHeight);
     brand(brandName);
     right('@' + spark.login, 397, 28, 11, MUTED, 180);
     if (keywordHeight) drawRecapKeywords(painter, recap, 70, title === text.year);
     const end = drawSparkProjects(painter, spark, locale, 70 + keywordHeight);
-    const threads = spark.discussion.highlights;
     if (threads.length > 0) {
       const titleY = end + 43;
       section(hf.threads, titleY);
@@ -649,10 +692,11 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
         line(thread.date, 28, y + 40, 9, 500, MUTED);
       });
     }
-    drawRepositoryCommitHistory(painter, spark, locale, end + (threads.length ? 73 + 55 * threads.length : 32));
-    drawWikiCases(painter, wikiCases, locale, baseHeight - 30);
-    rule(height - 42);
-    line('huggingface.co/' + spark.login, 20, height - 22, 10, 520, MUTED);
+    drawRepositoryCommitHistory(painter, spark, locale, commitY);
+    drawWikiCases(painter, wikiCases, locale, wikiY);
+    rule(detailHeight - 145);
+    line('huggingface.co/' + spark.login, 20, detailHeight - 128, 10, 520, MUTED);
+    drawDevStatsShare(ctx, qr, locale, 20, detailHeight - 112, 380);
   });
   return png();
 }

@@ -1,5 +1,6 @@
 import { LETTER_PAPER_LABEL, LETTER_SIGNATURE } from './devstatsLetter';
 import { letterLineSegments } from './letterText';
+import { drawDevStatsShare, loadDevStatsQr } from './devstatsShare';
 
 function wrapLine(ctx: CanvasRenderingContext2D, line: string, width: number) {
   const lines: string[] = [];
@@ -35,7 +36,8 @@ export async function renderLetterPng(greeting: string, body: string, language: 
   const bodyFont = `${chinese ? 28 : 31}px ${family}`;
   const greetingFont = `38px ${family}`;
   const signatureFont = '35px "Caveat", cursive';
-  await Promise.all([
+  const [qr] = await Promise.all([
+    loadDevStatsQr(),
     paper.decode(),
     document.fonts.load(bodyFont, body),
     document.fonts.load(greetingFont, greeting),
@@ -56,7 +58,7 @@ export async function renderLetterPng(greeting: string, body: string, language: 
   const lineHeight = 43;
   const paragraphGap = 15;
   const bodyHeight = paragraphs.reduce((height, lines) => height + lines.length * lineHeight + paragraphGap, 0);
-  const height = 184 + greetingHeight + bodyHeight + 101;
+  const height = 184 + greetingHeight + bodyHeight + 236;
   const scale = Math.min(2, 8000 / height);
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
@@ -101,6 +103,8 @@ export async function renderLetterPng(greeting: string, body: string, language: 
   ctx.font = signatureFont;
   ctx.fillStyle = '#674667';
   ctx.fillText(LETTER_SIGNATURE, width - margin, y + 26);
+
+  drawDevStatsShare(ctx, qr, language, margin, y + 59, textWidth, 1.5);
 
   return new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => {
     if (blob) resolve(blob);

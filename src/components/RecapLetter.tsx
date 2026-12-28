@@ -4,6 +4,7 @@ import '@fontsource/caveat/latin-400.css';
 import '@fontsource/caveat/latin-ext-400.css';
 import { buildLetterEvidence, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
 import { formatLetterBody } from '../utils/letterText';
+import DevStatsShare from './DevStatsShare';
 
 type LetterState =
   | { kind: 'idle' | 'loading' | 'empty' | 'error' }
@@ -130,7 +131,10 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
         <p className="cc-letter-letterhead">{LETTER_PAPER_LABEL}</p>
         <p className="cc-letter-greeting">{state.greeting}</p>
         <div className="cc-letter-body">{state.content.split(/\n+/).filter((line) => line.trim()).map((line, index) => <p key={index}>{line.trim()}</p>)}</div>
-        {state.kind === 'letter' && <footer className="cc-letter-signature">{LETTER_SIGNATURE}</footer>}
+        {state.kind === 'letter' && <footer>
+          <p className="cc-letter-signature">{LETTER_SIGNATURE}</p>
+          <DevStatsShare locale={language} />
+        </footer>}
       </article>}
     {state.kind === 'letter' &&
       <div className="cc-letter-copy">
