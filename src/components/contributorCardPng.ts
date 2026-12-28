@@ -178,7 +178,10 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     loadDevStatsQr(),
   ]);
   const width = 540;
-  const height = 677 + DEVSTATS_SHARE_HEIGHT + 21;
+  const frameInset = 21.5;
+  const shareInset = 36;
+  const shareY = 677;
+  const height = shareY + DEVSTATS_SHARE_HEIGHT + shareInset;
   const canvas = document.createElement('canvas');
   canvas.width = width * 2;
   canvas.height = height * 2;
@@ -195,7 +198,7 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
   ctx.clip();
   sheet(paper, 13, 13, width - 26, height - 28);
   ctx.strokeStyle = '#ad87996b';
-  ctx.strokeRect(21.5, 21.5, width - 43, height - 45);
+  ctx.strokeRect(frameInset, frameInset, width - 2 * frameInset, height - 2 * frameInset);
   const coverTint = ctx.createLinearGradient(25, 30, width - 25, 385);
   coverTint.addColorStop(0, '#e9d9ee');
   coverTint.addColorStop(1, '#fcf0de');
@@ -233,7 +236,7 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     wrapped(label, x + 10, 626, tile - 20, 9, '#654e62');
   });
   line(poster.date, 37, 667, 11, 550, MUTED, 468);
-  drawDevStatsShare(ctx, qr, locale, 36, 677, 468);
+  drawDevStatsShare(ctx, qr, locale, shareInset, shareY, width - 2 * shareInset);
   ctx.restore();
   return canvasPng(canvas);
 }
@@ -463,7 +466,9 @@ export async function renderContributorPng(
   const frontEnd = 282 + recapHeight + (tracked ? metricHeight + (contributorsChart.length ? 195 : 0) : 0)
     + supplementaryHeight + (months.length ? 110 : 0) + (sparkMetrics?.height ?? 0);
   const frontHeight = Math.max(320, frontEnd) + 43;
-  const shareY = Math.max(160, backEnd) + 71;
+  const showSparkSource = supplementary.length > 0 && !tracked;
+  const footerHeight = (showSparkSource ? 14 : 0) + (!card.complete ? 14 : 0);
+  const shareY = Math.max(160, backEnd) + 43 + footerHeight;
   const detailHeight = shareY + DEVSTATS_SHARE_HEIGHT + 14;
   const { ctx, painter, panel, png } = createCardCanvas(frontHeight, detailHeight);
   const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
@@ -637,8 +642,8 @@ export async function renderContributorPng(
       });
     }
     drawWikiCases(painter, wikiCases, locale, wikiY);
-    rule(shareY - 42);
-    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, shareY - 24, 10, 500, MUTED);
+    if (footerHeight) rule(shareY - footerHeight - 14);
+    if (showSparkSource) line(text.sparkSource, 20, shareY - footerHeight + 4, 10, 500, MUTED);
     if (!card.complete) line(text.partial, 20, shareY - 10, 10, 600, '#835025');
     drawDevStatsShare(ctx, qr, locale, 20, shareY, 380);
   });
