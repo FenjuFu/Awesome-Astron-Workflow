@@ -463,7 +463,9 @@ export async function renderContributorPng(
   const frontEnd = 282 + recapHeight + (tracked ? metricHeight + (contributorsChart.length ? 195 : 0) : 0)
     + supplementaryHeight + (months.length ? 110 : 0) + (sparkMetrics?.height ?? 0);
   const frontHeight = Math.max(320, frontEnd) + 43;
-  const shareY = Math.max(160, backEnd) + 71;
+  const showSparkSource = supplementary.length > 0 && !tracked;
+  const footerHeight = (showSparkSource ? 14 : 0) + (!card.complete ? 14 : 0);
+  const shareY = Math.max(160, backEnd) + 43 + footerHeight;
   const detailHeight = shareY + DEVSTATS_SHARE_HEIGHT + 14;
   const { ctx, painter, panel, png } = createCardCanvas(frontHeight, detailHeight);
   const { rect, line, right, rule, brand, section, legend, wrapped } = painter;
@@ -637,8 +639,8 @@ export async function renderContributorPng(
       });
     }
     drawWikiCases(painter, wikiCases, locale, wikiY);
-    rule(shareY - 42);
-    line(supplementary.length > 0 && !tracked ? text.sparkSource : text.source, 20, shareY - 24, 10, 500, MUTED);
+    if (footerHeight) rule(shareY - footerHeight - 14);
+    if (showSparkSource) line(text.sparkSource, 20, shareY - footerHeight + 4, 10, 500, MUTED);
     if (!card.complete) line(text.partial, 20, shareY - 10, 10, 600, '#835025');
     drawDevStatsShare(ctx, qr, locale, 20, shareY, 380);
   });

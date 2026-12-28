@@ -70,7 +70,6 @@ const labels = {
     sparkSource: 'Source: verified Spark projects, public contributions and recorded Wiki cases.',
     tryAll: 'Try All Time for a wider view.',
     partial: 'GitHub returned partial results. These figures cover the records retrieved.',
-    source: 'Source: public GitHub activity in the DevStats repository set.',
     dates: 'Dates in UTC', scope: (count: number) => count + ' repositories tracked',
     time: (from: string | null, to: string) => from ? from + ' – ' + to : 'Through ' + to,
     collaborationScope: (covered: number, scope: number, cutoff: string) => 'Galaxy records · ' + covered + '/' + scope + ' DevStats repositories' + (cutoff ? ' · through ' + cutoff + ' UTC' : ''),
@@ -99,7 +98,6 @@ const labels = {
     sparkSource: '数据来自已核验的 Spark 项目、公开贡献和 Wiki 收录案例。',
     tryAll: '可切换到 ALL TIME 查看更早的记录。',
     partial: 'GitHub 返回的数据不完整，图表仅统计已取得的记录。',
-    source: '数据来自 DevStats 统计范围内的 GitHub 公开贡献。',
     dates: '日期按 UTC', scope: (count: number) => '统计范围 ' + count + ' 个仓库',
     time: (from: string | null, to: string) => from ? from + ' 至 ' + to : '截至 ' + to,
     collaborationScope: (covered: number, scope: number, cutoff: string) => 'Galaxy 账本覆盖 ' + covered + '/' + scope + ' 个 DevStats 仓库' + (cutoff ? ' · 截至 ' + cutoff + ' UTC' : ''),
@@ -390,10 +388,10 @@ function CardFaces({ card, period, locale, text, spark, projects, wikiCases, pro
         <RecapKeywords recap={recap} year={period === '2026'} />
         {spark && <SparkEcosystemProjects data={spark} locale={locale} />}
         {!projectsOnly && <>{verifiedProjects}{caseList}</>}
-        <footer className="cc-footer">
-          {projectsOnly ? text.sparkSource : text.source}
-          {!card.complete && <><br />{text.partial}</>}
-        </footer>
+        {(projectsOnly || !card.complete) && <footer className="cc-footer">
+          {projectsOnly && text.sparkSource}
+          {!card.complete && <>{projectsOnly && <br />}{text.partial}</>}
+        </footer>}
       </article>
     </>
   );
