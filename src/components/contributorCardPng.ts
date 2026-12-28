@@ -178,7 +178,10 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     loadDevStatsQr(),
   ]);
   const width = 540;
-  const height = 677 + DEVSTATS_SHARE_HEIGHT + 21;
+  const frameInset = 21.5;
+  const shareInset = 36;
+  const shareY = 677;
+  const height = shareY + DEVSTATS_SHARE_HEIGHT + shareInset;
   const canvas = document.createElement('canvas');
   canvas.width = width * 2;
   canvas.height = height * 2;
@@ -195,7 +198,7 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
   ctx.clip();
   sheet(paper, 13, 13, width - 26, height - 28);
   ctx.strokeStyle = '#ad87996b';
-  ctx.strokeRect(21.5, 21.5, width - 43, height - 45);
+  ctx.strokeRect(frameInset, frameInset, width - 2 * frameInset, height - 2 * frameInset);
   const coverTint = ctx.createLinearGradient(25, 30, width - 25, 385);
   coverTint.addColorStop(0, '#e9d9ee');
   coverTint.addColorStop(1, '#fcf0de');
@@ -233,7 +236,7 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     wrapped(label, x + 10, 626, tile - 20, 9, '#654e62');
   });
   line(poster.date, 37, 667, 11, 550, MUTED, 468);
-  drawDevStatsShare(ctx, qr, locale, 36, 677, 468);
+  drawDevStatsShare(ctx, qr, locale, shareInset, shareY, width - 2 * shareInset);
   ctx.restore();
   return canvasPng(canvas);
 }
