@@ -20,6 +20,22 @@ test('the page owns the greeting and sign-off even if the model includes both', 
     'A note about your work.\n\nWarmly, I hope you will find more kind collaborators.');
 });
 
+test('standalone recipient names and handles are removed only at the end of the letter', () => {
+  const recipients = ['Fenju Fu', 'fenjufu', '符名'];
+  assert.equal(formatLetterBody(
+    'Dear Fenju Fu,\n\nYour note helped the FenjuFu project.\n\n**Fenju Fu**', 'en', recipients,
+  ), 'Your note helped the FenjuFu project.');
+  assert.equal(formatLetterBody(
+    '谢谢你整理这些说明。\r\n\r\nSpark & Astron Community\r\n\r\n— ＠FENJUFU。', 'zh-CN', recipients,
+  ), '谢谢你整理这些说明。');
+  assert.equal(formatLetterBody(
+    '符名\n\n你的贡献改变了这个过程。\n\n符名\n\nDevStats', 'zh-CN', recipients,
+  ), '符名\n\n你的贡献改变了这个过程。');
+  assert.equal(formatLetterBody(
+    'We found a contribution by @fenjufu.', 'en', recipients,
+  ), 'We found a contribution by @fenjufu.');
+});
+
 test('language punctuation stays attached to the preceding word on exported letters', () => {
   assert.deepEqual(letterLineSegments('shape, and 花开。'), ['shape,', ' ', 'and', ' ', '花', '开。']);
 });
