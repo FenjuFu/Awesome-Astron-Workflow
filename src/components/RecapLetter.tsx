@@ -57,6 +57,10 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
       }
       const name = evidence.github?.displayName.trim() || evidence.huggingFace?.displayName.trim() || login || hfLogin;
       const greeting = language === 'zh-CN' ? `亲爱的 ${name}：` : `Dear ${name},`;
+      const recipients = [
+        name, login, hfLogin, evidence.github?.displayName, evidence.github?.account,
+        evidence.huggingFace?.displayName, evidence.huggingFace?.account,
+      ].filter((value) => value !== undefined);
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -67,11 +71,11 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
       if (!response.ok) throw new Error('Letter unavailable');
       const answer = await readLetterResponse(response, (content) => {
         controller.signal.throwIfAborted();
-        if (content.trim()) setState({ kind: 'writing', content: formatLetterBody(content, language), greeting });
+        if (content.trim()) setState({ kind: 'writing', content: formatLetterBody(content, language, recipients), greeting });
       });
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('Empty letter');
       controller.signal.throwIfAborted();
-      const content = formatLetterBody(answer, language);
+      const content = formatLetterBody(answer, language, recipients);
       if (!content.trim()) throw new Error('Empty letter');
       setState({ kind: 'letter', content, greeting });
     } catch {

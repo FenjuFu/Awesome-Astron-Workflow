@@ -25,14 +25,34 @@ function communityVoice(body, language) {
   }).join('');
 }
 
-export function formatLetterBody(answer, language) {
-  const body = answer.trim()
+function recipientKey(value) {
+  return value.normalize('NFKC').trim()
+    .replace(/^(?:[—–-]\s*)?@?/, '')
+    .replace(/[,.!，。！]$/, '')
+    .trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+export function formatLetterBody(answer, language, recipientNames = []) {
+  let body = answer.trim()
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/\*\*([^*\n]+)\*\*/g, '$1')
     .replace(/^(?:亲爱的|尊敬的|Dear\s)[^\n：:,，]{1,160}[：:,，][ \t]*\n+/i, '')
-    .replace(/\n[ \t]*(?:warmly|with (?:warmth|appreciation|gratitude|care)|(?:kind |best )?regards|best(?: wishes)?|sincerely(?: yours)?|yours(?: sincerely| truly)?|cheers|all the best|此致(?:敬礼)?|祝好|敬上)[,，.!。！]?(?:[ \t]*\n+[ \t]*(?:敬礼[！!。]?[ \t]*\n+[ \t]*)?[^\n]{0,96})?$/i, '')
-    .replace(/\n+(?:[—–-]\s*)?(?:The )?(?:Spark & Astron Community|DevStats(?: team| community)?|星火(?:与星辰)?社区)[.!。！]?$/i, '')
     .trim();
+
+  const recipients = new Set(recipientNames.map(recipientKey).filter(Boolean));
+  let previous;
+  do {
+    previous = body;
+    const finalLine = body.lastIndexOf('\n') + 1;
+    if (recipients.has(recipientKey(body.slice(finalLine)))) {
+      body = body.slice(0, finalLine).trimEnd();
+    }
+    body = body
+      .replace(/\n[ \t]*(?:warmly|with (?:warmth|appreciation|gratitude|care)|(?:kind |best )?regards|best(?: wishes)?|sincerely(?: yours)?|yours(?: sincerely| truly)?|cheers|all the best|此致(?:敬礼)?|祝好|敬上)[,，.!。！]?(?:[ \t]*\n+[ \t]*(?:敬礼[！!。]?[ \t]*\n+[ \t]*)?[^\n]{0,96})?$/i, '')
+      .replace(/\n+(?:[—–-]\s*)?(?:The )?(?:Spark & Astron Community|DevStats(?: team| community)?|星火(?:与星辰)?社区)[.!。！]?$/i, '')
+      .trim();
+  } while (body !== previous);
+
   return (language ? communityVoice(body, language) : body).replace(/\x60([^\x60\n]+)\x60/g, '$1');
 }
 
