@@ -7,6 +7,20 @@ export function devstatsShareLabel(locale: string) {
   return locale === 'zh-CN' ? '扫码查看你的贡献回顾' : 'Scan for your own recap';
 }
 
+export function downloadDevStatsPng(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  }
+}
+
 export async function loadDevStatsQr() {
   const image = new Image();
   image.src = DEVSTATS_QR;

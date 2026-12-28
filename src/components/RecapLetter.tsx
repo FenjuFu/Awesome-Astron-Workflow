@@ -5,6 +5,8 @@ import '@fontsource/caveat/latin-ext-400.css';
 import { buildLetterEvidence, LETTER_PAPER_LABEL, LETTER_SIGNATURE, read2026LetterSources, readLetterResponse, type LetterSources } from '../utils/devstatsLetter';
 import { formatLetterBody } from '../utils/letterText';
 import DevStatsShare from './DevStatsShare';
+import { renderLetterPng } from '../utils/devstatsLetterPng';
+import { downloadDevStatsPng } from '../utils/devstatsShare';
 
 type LetterState =
   | { kind: 'idle' | 'loading' | 'empty' | 'error' }
@@ -100,17 +102,11 @@ export default function RecapLetter({ login, hfLogin, language, annualSources, r
     setSaving(true);
     setNotice('');
     try {
-      const { renderLetterPng } = await import('../utils/devstatsLetterPng');
-      const url = URL.createObjectURL(await renderLetterPng(greeting, content, language));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `devstats-2026-letter-${login || hfLogin}.png`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      const png = await renderLetterPng(greeting, content, language);
+      downloadDevStatsPng(png, 'devstats-2026-letter-' + (login || hfLogin) + '.png');
       setNotice(text.saved);
-    } catch {
+    } catch (error) {
+      console.warn('Could not export the DevStats letter', error);
       setNotice(text.saveFailed);
     } finally {
       setSaving(false);
