@@ -167,7 +167,6 @@ function CardArtwork({ src }: { src: string }) {
     <div className="cc-art-frame">
       {failed !== src && <img className="cc-art" src={src} alt="" decoding="async" fetchPriority="high" onError={() => setFailed(src)} />}
     </div>
-    <span className="cc-paper-spark" />
   </div>;
 }
 

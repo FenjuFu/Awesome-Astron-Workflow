@@ -54,7 +54,7 @@ test('public HF discussion gives a conversation trait without inventing derivati
   assert.match(recap.traits[2].evidence, /HF @OtherAuthor.*24/);
 });
 
-test('all 16 contributor titles resolve to different, available papercraft illustrations in both languages', () => {
+test('all 16 contributor titles resolve to different, available editorial illustrations in both languages', () => {
   const hf = { login: 'Example', discussion: { count: 0 }, projects: { items: [] } };
   const project = { repository: 'example/spark', model: 'Spark-X2.6-4B' };
   const wiki = { category: { en: 'Agents and workflows', zh: '智能体与工作流' }, models: ['Spark-X2.6'] };
@@ -80,10 +80,10 @@ test('all 16 contributor titles resolve to different, available papercraft illus
     const chinese = buildContributorRecap(card, spark, 'zh-CN', projects, wikiCases);
     const english = buildContributorRecap(card, spark, 'en-US', projects, wikiCases);
     assert.ok(chinese.persona?.name && english.persona?.name, key);
-    assert.equal(chinese.art, '/recap-personas/papercraft/' + key + '.webp');
+    assert.equal(chinese.art, '/recap-personas/editorial-2026/' + key + '.webp');
     assert.equal(english.art, chinese.art);
   }
-  const assets = readdirSync(new URL('../../public/recap-personas/papercraft/', import.meta.url));
+  const assets = readdirSync(new URL('../../public/recap-personas/editorial-2026/', import.meta.url));
   assert.deepEqual(assets.sort(), cases.map(([key]) => key + '.webp').sort());
 });
 
