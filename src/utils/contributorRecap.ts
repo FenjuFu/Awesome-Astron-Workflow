@@ -26,7 +26,7 @@ export type RecapPoster = {
   date: string;
   metrics: { label: string; value: number }[];
 };
-const recapArtwork = '/recap-personas/papercraft/';
+const recapArtwork = '/recap-personas/editorial-2026/';
 export const defaultRecapArt = recapArtwork + 'explorer.webp';
 const projectThemes: Record<string, readonly [english: string, chinese: string]> = {
   'iflytek/astron-agent': ['Agent orchestration', '智能体编排'],

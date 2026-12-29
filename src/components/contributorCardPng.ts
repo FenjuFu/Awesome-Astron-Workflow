@@ -1,4 +1,5 @@
 import type { CardData, CardLabels } from './ContributorCard';
+import { devstatsTheme as theme } from '../utils/devstatsTheme';
 import { DEVSTATS_SHARE_HEIGHT, drawDevStatsShare, loadDevStatsQr } from '../utils/devstatsShare';
 import { countLabel, discussionCounts, modelDownloads, repositoryCommitCounts, sparkActivityCounts, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { activeContributionBuckets, buildContributorRecap, contributionBucketTotal, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
@@ -9,9 +10,9 @@ const MARGIN = 17;
 const GAP = 18;
 const SCALE = 3;
 const KINDS = ['commit', 'pr', 'issue'] as const;
-const COLORS = { commit: '#9674aa', pr: '#bd7d95', issue: '#749f89' };
-const INK = '#38283e';
-const MUTED = '#654e62';
+const COLORS = theme.activity;
+const INK = theme.ink;
+const MUTED = theme.muted;
 const PAPER = '/devstats-letter/paper.jpg';
 const FONT = 'system-ui, "Microsoft YaHei", sans-serif';
 const TITLE_FONT = 'Georgia, "Songti SC", SimSun, serif';
@@ -56,12 +57,12 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     return chars.join('') + '…';
   }
 
-  const line = (value: string, x: number, y: number, size = 12, weight = 500, color = INK, max = 380, font = FONT) => {
+  const line = (value: string, x: number, y: number, size = 12, weight = 500, color: string = INK, max = 380, font = FONT) => {
     ctx.font = weight + ' ' + size + 'px ' + font;
     ctx.fillStyle = color;
     ctx.fillText(truncate(value, max), x, y);
   };
-  function wrapped(value: string, x: number, y: number, width: number, size = 10, color = MUTED) {
+  function wrapped(value: string, x: number, y: number, width: number, size = 10, color: string = MUTED) {
     ctx.font = '500 ' + size + 'px ' + FONT;
     const tokens = /\p{Script=Han}/u.test(value) ? Array.from(value) : value.match(/\S+\s*/g) ?? [];
     const rows: string[] = [''];
@@ -73,11 +74,11 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     line(rows[0].trim(), x, y, size, 500, color, width);
     if (rows.length > 1) line(rows.slice(1).join('').trim(), x, y + size + 3, size, 500, color, width);
   }
-  const right = (value: string, x: number, y: number, size = 12, color = INK, max = 380) => {
+  const right = (value: string, x: number, y: number, size = 12, color: string = INK, max = 380) => {
     ctx.textAlign = 'right'; line(value, x, y, size, 650, color, max); ctx.textAlign = 'left';
   };
-  const rule = (y: number) => rect(19, y, 382, 1, '#c9afa8');
-  const brand = (name: string) => line('✦  ' + name, 20, 28, 12, 740, '#654780');
+  const rule = (y: number) => rect(19, y, 382, 1, theme.rule);
+  const brand = (name: string) => line('✦  ' + name, 20, 28, 12, 740, theme.violet);
   const section = (label: string, y: number) => line(label, 20, y, 15, 750);
   const legend = (text: CardLabels, y: number, counts: CardData['counts'], showCounts = false) => {
     let x = 20;
@@ -97,7 +98,7 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     ctx.drawImage(image, (naturalWidth - sourceW) / 2, (naturalHeight - sourceH) * vertical, sourceW, sourceH, x, y, w, h);
   }
   function sheet(paper: HTMLImageElement | null, x: number, y: number, w: number, h: number) {
-    rect(x, y, w, h, '#fcf0de');
+    rect(x, y, w, h, theme.paper);
     if (!paper) return;
     ctx.save();
     ctx.globalAlpha = .15;
@@ -106,37 +107,13 @@ function makePainter(ctx: CanvasRenderingContext2D) {
   }
 
   function mountedArt(art: HTMLImageElement, x: number, y: number, w: number, h: number) {
-    ctx.save();
-    ctx.translate(x + w / 2, y + h / 2);
-    ctx.rotate(-.045);
-    rect(-w / 2 - 5, -h / 2 + 6, w, h, '#e4bfc8', 5);
-    ctx.rotate(.10);
-    rect(-w / 2 + 5, -h / 2 + 7, w, h, '#b18bbc', 5);
-    ctx.rotate(-.031);
-    ctx.shadowColor = '#57395244';
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 5;
-    rect(-w / 2, -h / 2, w, h, '#8b697f', 4);
-    ctx.shadowColor = 'transparent';
-    rect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, '#f9ebd6', 3);
-    cover(art, -w / 2 + 5, -h / 2 + 5, w - 10, h - 12, .32);
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(x + w - 1, y + h - 4);
-    ctx.rotate(.15);
-    const size = Math.min(25, w * .12);
-    ctx.beginPath();
-    ctx.moveTo(0, -size);
-    ctx.lineTo(size * .28, -size * .28); ctx.lineTo(size, 0);
-    ctx.lineTo(size * .28, size * .28); ctx.lineTo(0, size);
-    ctx.lineTo(-size * .28, size * .28); ctx.lineTo(-size, 0);
-    ctx.lineTo(-size * .28, -size * .28); ctx.closePath();
-    ctx.fillStyle = '#eac88f';
-    ctx.fill();
-    ctx.strokeStyle = '#9a734c';
-    ctx.stroke();
-    ctx.restore();
+    rect(x - 5, y - 5, w - 12, 1, theme.violet);
+    rect(x - 5, y - 5, 1, h - 10, theme.violet);
+    rect(x + 12, y + h + 4, w - 7, 1, theme.roseInk);
+    rect(x + w + 4, y + 10, 1, h - 5, theme.roseInk);
+    rect(x, y, w, h, theme.frame);
+    rect(x + 1, y + 1, w - 2, h - 2, theme.lavender);
+    cover(art, x + 5, y + 5, w - 10, h - 10, .12);
   }
   return { rect, line, right, rule, brand, section, legend, cover, wrapped, sheet, mountedArt };
 }
@@ -149,9 +126,9 @@ function createCardCanvas(frontHeight: number, detailHeight: number) {
   if (!ctx) throw new Error('Canvas unavailable');
   ctx.scale(SCALE, SCALE);
   const backdrop = ctx.createLinearGradient(0, 0, WIDTH, canvas.height / SCALE);
-  backdrop.addColorStop(0, '#e5d5ed');
-  backdrop.addColorStop(.54, '#eee0d3');
-  backdrop.addColorStop(1, '#e6d7ea');
+  backdrop.addColorStop(0, theme.lavender);
+  backdrop.addColorStop(.54, theme.board);
+  backdrop.addColorStop(1, theme.board);
   ctx.fillStyle = backdrop;
   ctx.fillRect(0, 0, canvas.width / SCALE, canvas.height / SCALE);
   const painter = makePainter(ctx);
@@ -165,7 +142,7 @@ function createCardCanvas(frontHeight: number, detailHeight: number) {
     ctx.shadowColor = '#62465a44';
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 7;
-    painter.rect(0, 0, WIDTH, height, '#b598ad', 9);
+    painter.rect(0, 0, WIDTH, height, theme.frame, 9);
     ctx.shadowColor = 'transparent';
     ctx.beginPath();
     ctx.roundRect(1, 1, WIDTH - 2, height - 2, 8);
@@ -197,31 +174,31 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
   ctx.scale(2, 2);
 
   const { rect, line, right, wrapped, cover, sheet, mountedArt } = makePainter(ctx);
-  rect(0, 0, width, height, '#eee0d3');
-  rect(11, 13, width - 22, height - 24, '#bea1a8', 8);
+  rect(0, 0, width, height, theme.board);
+  rect(11, 13, width - 22, height - 24, theme.frame, 8);
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(13, 13, width - 26, height - 28, 6);
   ctx.clip();
   sheet(paper, 13, 13, width - 26, height - 28);
-  ctx.strokeStyle = '#ad87996b';
+  ctx.strokeStyle = theme.rule;
   ctx.strokeRect(frameInset, frameInset, width - 2 * frameInset, height - 2 * frameInset);
   const coverTint = ctx.createLinearGradient(25, 30, width - 25, 385);
-  coverTint.addColorStop(0, '#e9d9ee');
-  coverTint.addColorStop(1, '#fcf0de');
+  coverTint.addColorStop(0, theme.lavender);
+  coverTint.addColorStop(1, theme.paper);
   rect(23, 23, width - 46, 359, coverTint, 4);
   if (art) mountedArt(art, 49, 75, width - 98, 292);
   line('✦  ' + poster.brand, 37, 51, 15, 780, INK, 305);
-  right(poster.label, 503, 51, 12, '#654780', 173);
+  right(poster.label, 503, 51, 12, theme.violet, 173);
 
-  rect(36, 400, 44, 44, '#b298ae', 12);
+  rect(36, 400, 44, 44, theme.frame, 12);
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(38, 402, 40, 40, 10);
   ctx.clip();
   if (avatar) cover(avatar, 38, 402, 40, 40, .5);
   else {
-    rect(38, 402, 40, 40, '#e9d9ee');
+    rect(38, 402, 40, 40, theme.lavender);
     ctx.textAlign = 'center';
     line(recapInitials(poster.name, poster.login), 58, 428, 13, 820, INK, 30);
     ctx.textAlign = 'left';
@@ -230,17 +207,17 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
   line(poster.name, 91, 419, 18, 770, INK, 400);
   line('@' + poster.login, 91, 438, 12, 580, MUTED, 400);
   line(poster.role, 36, 493, 36, 750, INK, 468, TITLE_FONT);
-  wrapped(poster.evidence, 37, 522, 465, 14, '#654e62');
+  wrapped(poster.evidence, 37, 522, 465, 14, theme.muted);
 
   const gap = 8;
   const tile = (468 - gap * (poster.metrics.length - 1)) / Math.max(1, poster.metrics.length);
   const format = new Intl.NumberFormat(locale);
   poster.metrics.forEach(({ label, value }, index) => {
     const x = 36 + index * (tile + gap);
-    rect(x, 573, tile, 73, '#c9afa8', 11);
-    rect(x + 1, 574, tile - 2, 71, '#fff6e8', 10);
-    line(format.format(value), x + 10, 606, 25, 840, '#654780', tile - 20);
-    wrapped(label, x + 10, 626, tile - 20, 9, '#654e62');
+    rect(x, 573, tile, 73, theme.rule, 11);
+    rect(x + 1, 574, tile - 2, 71, theme.cream, 10);
+    line(format.format(value), x + 10, 606, 25, 840, theme.violet, tile - 20);
+    wrapped(label, x + 10, 626, tile - 20, 9, theme.muted);
   });
   line(poster.date, 37, 667, 11, 550, MUTED, 468);
   drawDevStatsShare(ctx, qr, locale, shareInset, shareY, width - 2 * shareInset);
@@ -260,24 +237,24 @@ function drawCardHero(
 ) {
   const { cover, rect, brand, line, mountedArt } = painter;
   const coverTint = ctx.createLinearGradient(0, 0, WIDTH, 182);
-  coverTint.addColorStop(0, '#e6d4ed');
-  coverTint.addColorStop(1, '#f3dcdf');
+  coverTint.addColorStop(0, theme.lavender);
+  coverTint.addColorStop(1, theme.pink);
   rect(0, 0, WIDTH, 182, coverTint);
-  mountedArt(art, 198, 26, 190, 141);
-  rect(0, 182, WIDTH, 67, '#fcf0de');
+  mountedArt(art, 204, 26, 184, 141);
+  rect(0, 182, WIDTH, 67, theme.paper);
   brand(brandName);
   const edition = recapEdition(title, title === '2026 in review' || title === '2026 年度回顾', locale);
   edition.forEach((value, index) => {
     const year = index === 0 && value === '2026';
     line(value, 20, 77 + index * 38, year ? 51 : edition.length > 1 ? 30 : 26,
-      750, year ? '#654780' : INK, 176, TITLE_FONT);
+      750, year ? theme.violet : INK, 176, TITLE_FONT);
   });
-  rect(20, 191, 46, 46, '#b298ae', 12);
+  rect(20, 191, 46, 46, theme.frame, 12);
   ctx.save();
   ctx.beginPath(); ctx.roundRect(22, 193, 42, 42, 10); ctx.clip();
   if (avatar) cover(avatar, 22, 193, 42, 42, .5);
   else {
-    rect(22, 193, 42, 42, '#e9d9ee');
+    rect(22, 193, 42, 42, theme.lavender);
     line(recapInitials(identity.name, identity.login), 33, 219, 14, 800);
   }
   ctx.restore();
@@ -294,7 +271,7 @@ function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: Spark
   line(hf.projectsTitle + suffix, 20, titleY, 15, 750);
   projects.forEach((project, i) => {
     const y = titleY + 12 + 58 * i;
-    rect(20, y, 380, 52, '#fff6e8', 7);
+    rect(20, y, 380, 52, theme.cream, 7);
     line(project.id, 28, y + 16, 11, 700, INK, 310);
     right(project.format?.toUpperCase() || (project.type === 'space' ? 'Space' : project.type === 'dataset' ? 'Dataset' : 'Model'), 392, y + 16, 9, '#835025');
     line(project.date + ' · ' + hf.base + ' ' + project.base, 28, y + 31, 9, 500, MUTED, 358);
@@ -341,8 +318,8 @@ function drawSparkMetricLayout(
     metrics.forEach((signal, index) => {
       const x = 20 + (width + gap) * index;
       const tint = 'kind' in signal && signal.kind === 'like' ? '#835025'
-        : 'kind' in signal && signal.kind === 'discussion' ? '#335f50' : '#654780';
-      rect(x, y + 25, width, 52, '#fff6e8', 8);
+        : 'kind' in signal && signal.kind === 'discussion' ? '#335f50' : theme.violet;
+      rect(x, y + 25, width, 52, theme.cream, 8);
       line(countLabel(signal, locale), x + 10, y + 49, 20, 810, tint, width - 20);
       line(signal.label, x + 10, y + 67, 10, 600, MUTED, width - 20);
     });
@@ -360,7 +337,7 @@ function drawRepositoryCommitHistory({ rect, line, right, section }: Painter, sp
   section(hf.repositoryCommits + suffix, y);
   cards.forEach((card, index) => {
     const top = y + 12 + index * 42;
-    rect(20, top, 380, 37, '#fff6e8', 7);
+    rect(20, top, 380, 37, theme.cream, 7);
     line(card.title || card.repo, 28, top + 14, 11, 700, INK, 280);
     right(hf[card.kind], 392, top + 14, 9, '#835025', 76);
     line(card.date + ' · ' + card.repo, 28, top + 29, 9, 500, MUTED, 360);
@@ -369,11 +346,11 @@ function drawRepositoryCommitHistory({ rect, line, right, section }: Painter, sp
 
 function drawRecapSummary(ctx: CanvasRenderingContext2D, { rect, line, wrapped }: Painter, recap: Recap, y: number) {
   const backdrop = ctx.createLinearGradient(20, y, 400, y + 134);
-  backdrop.addColorStop(0, '#e9d9ee');
-  backdrop.addColorStop(1, '#f0dad9');
-  rect(20, y, 380, 134, '#be9eb5', 10);
+  backdrop.addColorStop(0, theme.lavender);
+  backdrop.addColorStop(1, theme.pink);
+  rect(20, y, 380, 134, theme.frame, 10);
   rect(21, y + 1, 378, 132, backdrop, 9);
-  line('✦ ' + recap.labels.persona, 31, y + 20, 11, 780, '#654780');
+  line('✦ ' + recap.labels.persona, 31, y + 20, 11, 780, theme.violet);
   if (recap.persona) {
     line(recap.persona.name, 31, y + 45, 22, 830, INK, 354);
     wrapped(recap.persona.evidence, 31, y + 63, 354, 10);
@@ -381,11 +358,11 @@ function drawRecapSummary(ctx: CanvasRenderingContext2D, { rect, line, wrapped }
   if (recap.traits.length) {
     const top = y + (recap.persona ? 93 : 42);
     const width = (358 - 6 * (recap.traits.length - 1)) / recap.traits.length;
-    line(recap.labels.traits, 31, top - 5, 9, 700, '#654e62');
+    line(recap.labels.traits, 31, top - 5, 9, 700, theme.muted);
     recap.traits.forEach((trait, i) => {
       const x = 31 + (width + 6) * i;
-      rect(x, top, width, 35, '#fff6e8', 6);
-      line(trait.name, x + 5, top + 12, 9, 740, '#38283e', width - 10);
+      rect(x, top, width, 35, theme.cream, 6);
+      line(trait.name, x + 5, top + 12, 9, 740, theme.ink, width - 10);
       wrapped(trait.evidence, x + 5, top + 23, width - 10, 8, MUTED);
     });
   }
@@ -396,8 +373,8 @@ function drawRecapKeywords({ rect, line }: Painter, recap: Recap, y: number, yea
   recap.keywords.forEach((keyword, i) => {
     const x = 20 + (i % 2) * 192;
     const top = y + 10 + Math.floor(i / 2) * 24;
-    rect(x, top, 185, 19, i % 3 === 1 ? '#f0dad9' : '#e9d9ee', 9);
-    line(keyword, x + 9, top + 13, 10, 650, '#38283e', 168);
+    rect(x, top, 185, 19, i % 3 === 1 ? theme.pink : theme.lavender, 9);
+    line(keyword, x + 9, top + 13, 10, 650, theme.ink, 168);
   });
 }
 
@@ -417,7 +394,7 @@ function drawWikiCases(painter: ReturnType<typeof makePainter>, items: SparkWiki
   painter.section(text.wikiCases + (items.length > shown.length ? ' · ' + shown.length + '/' + items.length : ''), y);
   shown.forEach((item, index) => {
     const top = y + 12 + 43 * index;
-    painter.rect(20, top, 380, 38, '#fff6e8', 7);
+    painter.rect(20, top, 380, 38, theme.cream, 7);
     painter.line(item.title[lang], 29, top + 15, 11, 730, INK, 359);
     const label = item.historical ? text.wikiHistory : item.category[lang];
     painter.line(label + ' · ' + text.wikiListing + ' ' + item.listedOn, 29, top + 29, 9, 560, MUTED, 359);
@@ -485,9 +462,9 @@ export async function renderContributorPng(
       const x = 20 + (index % 2) * 194;
       const top = y + Math.floor(index / 2) * 66;
       const width = index % 2 === 0 && index === metrics.length - 1 ? 380 : 186;
-      rect(x, top, width, 58, '#c9afa8', 9);
-      rect(x + 1, top + 1, width - 2, 56, '#fff6e8', 8);
-      line(format.format(value), x + 10, top + 27, 24, 810, '#654780');
+      rect(x, top, width, 58, theme.rule, 9);
+      rect(x + 1, top + 1, width - 2, 56, theme.cream, 8);
+      line(format.format(value), x + 10, top + 27, 24, 810, theme.violet);
       line(label, x + 10, top + 45, 11, 600, MUTED, 166);
     });
   }
@@ -518,7 +495,7 @@ export async function renderContributorPng(
           : activeMonths + ' active ' + (activeMonths === 1 ? 'month' : 'months');
         right(activeMonthLabel, 400, y + 24, 11, MUTED);
       }
-      for (let row = y + 40; row <= bottom; row += 25) rect(20, row, 380, 1, '#d9c2be');
+      for (let row = y + 40; row <= bottom; row += 25) rect(20, row, 380, 1, theme.rule);
       contributorsChart.forEach((point, index) => {
         const x = 20 + step * index;
         const count = contributionBucketTotal(point);
@@ -532,7 +509,7 @@ export async function renderContributorPng(
         if (showCounts) {
           ctx.textAlign = 'center';
           line(chartFormat.format(count), x + barWidth / 2, barY - 5, 9, count === max ? 800 : 550,
-            count === max ? '#654780' : MUTED, step);
+            count === max ? theme.violet : MUTED, step);
           line(bucketLabel(point.key, unit, locale), x + barWidth / 2, bottom + 16, 9, 550, MUTED, step);
           ctx.textAlign = 'left';
         } else if (index % every === 0) {
@@ -556,7 +533,7 @@ export async function renderContributorPng(
         const x = 20 + step * index;
         const w = Math.min(53, step - 6);
         const barHeight = 45 * count / max;
-        rect(x, y + 75 - barHeight, w, barHeight, '#9674aa', 3);
+        rect(x, y + 75 - barHeight, w, barHeight, theme.activity.commit, 3);
         if (index % every === 0) {
           line(format.format(count), x, y + 70 - barHeight, 9, 740, INK);
           line(date.format(new Date(month + '-01T00:00:00Z')), x, y + 94, 9, 550, MUTED, step * every - 4);
@@ -580,7 +557,7 @@ export async function renderContributorPng(
     brand(brandName);
     right('@' + card.profile.login, 400, 28, 11, MUTED, 170);
     if (tracked) {
-      rect(20, 45, 380, 8, '#ead9cd', 4);
+      rect(20, 45, 380, 8, theme.layer, 4);
       let x = 20;
       for (const kind of KINDS) {
         const width = 380 * card.counts[kind] / card.total;
@@ -592,8 +569,8 @@ export async function renderContributorPng(
       if (milestones.length) section(text.highlights, 121);
       milestones.forEach((item, index) => {
         const y = 133 + 47 * index;
-        rect(20, y, 380, 40, '#fff6e8', 7);
-        rect(20, y, 3, 40, '#9674aa', 1);
+        rect(20, y, 380, 40, theme.cream, 7);
+        rect(20, y, 3, 40, theme.activity.commit, 1);
         line(item.date + ' · ' + item.repo, 29, y + 15, 10, 530, MUTED, 356);
         line(item.title || text[item.kind], 29, y + 31, 12, 650, INK, 356);
       });
@@ -601,8 +578,8 @@ export async function renderContributorPng(
       topRepos.forEach(({ repo, count }, index) => {
         const y = 270 + 24 * index;
         line(repo, 20, y, 12, 600, INK, 232);
-        rect(253, y - 7, 105, 5, '#ead9cd', 2);
-        rect(253, y - 7, 105 * count / topRepos[0].count, 5, '#9674aa', 2);
+        rect(253, y - 7, 105, 5, theme.layer, 2);
+        rect(253, y - 7, 105 * count / topRepos[0].count, 5, theme.activity.commit, 2);
         right(format.format(count), 400, y);
       });
     }
@@ -610,9 +587,9 @@ export async function renderContributorPng(
       section(text.collaborators, collaborationY);
       collaborators.forEach(({ login, threads, score }, index) => {
         const y = collaborationY + 13 + 31 * index;
-        rect(20, y, 380, 25, '#fff6e8', 6);
-        rect(26, y + 3, 20, 19, '#e9d9ee', 5);
-        line(String(index + 1), 33, y + 17, 11, 830, '#38283e');
+        rect(20, y, 380, 25, theme.cream, 6);
+        rect(26, y + 3, 20, 19, theme.lavender, 5);
+        line(String(index + 1), 33, y + 17, 11, 830, theme.ink);
         line('@' + login, 53, y + 17, 12, 660, INK, 201);
         right([threads > 0 ? text.threads(threads) : '', score > 0 ? text.points(score) : ''].filter(Boolean).join(' · '), 393, y + 17, 10, MUTED, 160);
       });
@@ -631,11 +608,11 @@ export async function renderContributorPng(
       selectedProjects.forEach((item, index) => {
         const recent = recentByProject[index];
         const tileHeight = recent.length ? 23 + recent.length * 29 : 43;
-        rect(20, y, 380, tileHeight, '#fff6e8', 7);
+        rect(20, y, 380, tileHeight, theme.cream, 7);
         line(item.repository, 29, y + 16, 11, 700, INK, 232);
         const badge = item.mode === 'device_rules' ? projectText.deviceRules : item.mode === 'runtime' ? projectText.runtime :
           item.mode === 'compatibility' ? projectText.compatibility : item.model;
-        right(badge, 391, y + 16, 9, '#654780', 120);
+        right(badge, 391, y + 16, 9, theme.violet, 120);
         if (recent.length) {
           recent.forEach((record, index) => {
             const top = y + 24 + index * 29;
@@ -710,7 +687,7 @@ export async function renderHuggingFacePng(spark: SparkEcosystemData, text: Card
       section(hf.threads, titleY);
       threads.forEach((thread, i) => {
         const y = titleY + 12 + 55 * i;
-        rect(20, y, 380, 47, '#fff6e8', 7);
+        rect(20, y, 380, 47, theme.cream, 7);
         wrapped(thread.title || hf.discussion, 28, y + 16, 361, 11, INK);
         line(thread.date, 28, y + 40, 9, 500, MUTED);
       });

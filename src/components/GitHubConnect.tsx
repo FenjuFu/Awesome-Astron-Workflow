@@ -662,12 +662,12 @@ const LeaderboardView: React.FC<{
         </div>
       ) : visibleEntries.length > 0 ? (
         <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4">
-            <div className="flex items-center gap-2 text-white">
+          <div className="devstats-ledger-heading px-6 py-4">
+            <div className="flex items-center gap-2">
               <Trophy className="h-5 w-5" />
               <h3 className="font-bold text-lg">{t('contribute.github.leaderboardTitle') || 'Astron 社区贡献排行榜'}</h3>
             </div>
-            <p className="text-indigo-100 text-xs mt-1">
+            <p className="devstats-ledger-description text-xs mt-1">
               {t('contribute.github.leaderboardDesc') || '已授权登录用户基于 PR、Issue、代码提交等 GitHub 贡献行为的综合积分排名'}
             </p>
           </div>

@@ -1,3 +1,5 @@
+import { devstatsTheme as theme } from './devstatsTheme';
+
 export const DEVSTATS_URL = 'https://www.awesome-astron-workflow.dev/DevStats';
 export const DEVSTATS_QR = '/devstats-share-qr.png';
 export const DEVSTATS_SHARE_HEIGHT = 139;
@@ -36,8 +38,8 @@ export function drawDevStatsShare(
   const qrSize = 123 * scale;
   const textWidth = width - qrSize - 36 * scale;
   ctx.save();
-  ctx.fillStyle = '#f2e8f5';
-  ctx.strokeStyle = '#c6adc9';
+  ctx.fillStyle = theme.lavender;
+  ctx.strokeStyle = theme.frame;
   ctx.beginPath();
   ctx.roundRect(x, y, width, height, 10 * scale);
   ctx.fill();
@@ -46,10 +48,10 @@ export function drawDevStatsShare(
   const font = 'system-ui, "Microsoft YaHei", sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#38283e';
+  ctx.fillStyle = theme.ink;
   ctx.font = '750 ' + 16 * scale + 'px ' + font;
   ctx.fillText(devstatsShareLabel(locale), x + 15 * scale, y + 57 * scale, textWidth);
-  ctx.fillStyle = '#654780';
+  ctx.fillStyle = theme.violet;
   ctx.font = '550 ' + 11 * scale + 'px ' + font;
   ctx.fillText(DEVSTATS_DISPLAY_URL, x + 15 * scale, y + 80 * scale, textWidth);
   ctx.imageSmoothingEnabled = false;

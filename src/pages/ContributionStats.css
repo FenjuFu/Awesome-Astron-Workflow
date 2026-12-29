@@ -204,6 +204,14 @@
 
 .devstats-ledger { margin-top: clamp(26px, 4vw, 48px); }
 
+.devstats-ledger-heading {
+  color: #38225f;
+  background: #eee6f6;
+  border-bottom: 1px solid #d9cede;
+}
+
+.devstats-ledger-description { color: #645971; }
+
 @media (max-width: 800px) {
   .devstats-edition {
     grid-template-columns: minmax(0, 1fr);
