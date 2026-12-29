@@ -204,8 +204,8 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     ctx.textAlign = 'left';
   }
   ctx.restore();
-  line(poster.name, 91, 416, 18, 770, INK, 400);
-  line('@' + poster.login, 91, 444, 12, 580, MUTED, 400);
+  line(poster.name, 91, 412, 18, 770, INK, 400);
+  line('@' + poster.login, 91, 451, 12, 580, MUTED, 400);
   line(poster.role, 36, 493, 36, 750, INK, 468, TITLE_FONT);
   wrapped(poster.evidence, 37, 522, 465, 14, theme.muted);
 
@@ -258,8 +258,8 @@ function drawCardHero(
     line(recapInitials(identity.name, identity.login), 33, 219, 14, 800);
   }
   ctx.restore();
-  line(identity.name, 76, 208, 23, 800, INK, 321);
-  line((identity.prefix ?? '') + '@' + identity.login, 76, 238, 12, 550, MUTED, 321);
+  line(identity.name, 76, 206, 23, 800, INK, 321);
+  line((identity.prefix ?? '') + '@' + identity.login, 76, 243, 12, 550, MUTED, 321);
 }
 
 function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: SparkEcosystemData, locale: string, titleY: number) {
