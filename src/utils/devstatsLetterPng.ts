@@ -1,4 +1,4 @@
-import { devstatsTheme as theme } from './devstatsTheme';
+import { devstatsPaperGradient, devstatsTheme as theme } from './devstatsTheme';
 import { LETTER_PAPER_LABEL, LETTER_SIGNATURE } from './devstatsLetter';
 import { letterLineSegments } from './letterText';
 import { DEVSTATS_SHARE_HEIGHT, drawDevStatsShare, loadDevStatsQr } from './devstatsShare';
@@ -67,7 +67,7 @@ export async function renderLetterPng(greeting: string, body: string, language: 
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
   ctx.scale(scale, scale);
-  ctx.fillStyle = theme.paperTexture.base;
+  ctx.fillStyle = devstatsPaperGradient(ctx, 0, 0, width, height);
   ctx.fillRect(0, 0, width, height);
   const zoom = Math.max(width / paper.naturalWidth, height / paper.naturalHeight);
   const photoWidth = paper.naturalWidth * zoom;

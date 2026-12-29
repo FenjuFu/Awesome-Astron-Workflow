@@ -70,7 +70,8 @@ const cardColors = {
   '--cc-shadow': devstatsTheme.shadow,
   '--cc-overlay-shadow': devstatsTheme.ink + '55',
   '--cc-sheet': devstatsTheme.paper,
-  '--cc-paper-glaze': devstatsTheme.paperTexture.base + paperGlazeAlpha,
+  '--cc-paper-glaze': 'linear-gradient(to bottom right, ' + devstatsTheme.paperTexture.stops
+    .map(([position, color]) => color + paperGlazeAlpha + ' ' + position * 100 + '%').join(', ') + ')',
   '--commit': devstatsTheme.activity.commit,
   '--pr': devstatsTheme.activity.pr,
   '--issue': devstatsTheme.activity.issue,
@@ -214,7 +215,7 @@ function CardStory({ poster, locale, text, saving, posterBusy, notice, onDetails
     <div className="cc-story-main">
       <div className="cc-story-identity">
         <CardAvatar login={poster.login} name={poster.name} src={poster.avatar} />
-        <div>
+        <div className="cc-identity-labels">
           <strong>{poster.name}</strong>
           <span>{poster.brand} · @{poster.login}</span>
           <small>{poster.date}</small>
@@ -324,7 +325,7 @@ function CardFaces({ card, period, locale, text, spark, projects, wikiCases, pro
           </div>
           <div className="cc-identity">
             <CardAvatar login={card.profile.login} name={card.profile.name} src={card.profile.avatar} crossOrigin="anonymous" />
-            <div>
+            <div className="cc-identity-labels">
               <h3 title={card.profile.name}>{card.profile.name}</h3>
               <span>@{card.profile.login}</span>
             </div>
@@ -439,7 +440,7 @@ function HuggingFaceCardFaces({ spark, title, locale, text, brand }: {
         </div>
         <div className="cc-identity">
           <CardAvatar login={spark.login} name={spark.name || spark.login} src={spark.avatar} />
-          <div>
+          <div className="cc-identity-labels">
             <h3>{spark.name || spark.login}</h3>
             <span><a href={profile} target="_blank" rel="noreferrer">Hugging Face @{spark.login}</a></span>
           </div>

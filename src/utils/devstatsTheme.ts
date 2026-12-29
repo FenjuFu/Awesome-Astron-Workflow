@@ -5,8 +5,11 @@ export const devstatsTheme = {
   ink,
   muted: '#645771',
   violet,
-  paper: '#f3e2d8',
-  paperTexture: { base: '#f8eae0', opacity: 15 / 255 },
+  paper: '#fcf5ee',
+  paperTexture: {
+    opacity: 15 / 255,
+    stops: [[0, '#fffaf2'], [.54, '#f8f1fc'], [1, '#fff6ed']],
+  },
   cream: '#fffdf8',
   board: '#eee9f0',
   layer: '#e8ddeb',
@@ -20,3 +23,9 @@ export const devstatsTheme = {
   sparkSignals: { like: '#654471', discussion: '#47367d', projects: violet },
   activity: { commit: '#6b47b3', pr: '#ca659d', issue: '#8a72c0' },
 } as const;
+
+export function devstatsPaperGradient(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
+  const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
+  for (const [position, color] of devstatsTheme.paperTexture.stops) gradient.addColorStop(position, color);
+  return gradient;
+}

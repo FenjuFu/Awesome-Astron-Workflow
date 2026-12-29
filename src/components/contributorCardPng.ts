@@ -1,5 +1,5 @@
 import type { CardData, CardLabels } from './ContributorCard';
-import { devstatsTheme as theme } from '../utils/devstatsTheme';
+import { devstatsPaperGradient, devstatsTheme as theme } from '../utils/devstatsTheme';
 import { DEVSTATS_SHARE_HEIGHT, drawDevStatsShare, loadDevStatsQr } from '../utils/devstatsShare';
 import { countLabel, discussionCounts, modelDownloads, repositoryCommitCounts, sparkActivityCounts, sparkHasGaps, sparkText, type SparkEcosystemData } from '../utils/sparkEcosystem';
 import { activeContributionBuckets, buildContributorRecap, contributionBucketTotal, defaultRecapArt, recapEdition, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
@@ -98,7 +98,7 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     ctx.drawImage(image, (naturalWidth - sourceW) / 2, (naturalHeight - sourceH) * vertical, sourceW, sourceH, x, y, w, h);
   }
   function sheet(paper: HTMLImageElement | null, x: number, y: number, w: number, h: number) {
-    rect(x, y, w, h, paper ? theme.paperTexture.base : theme.paper);
+    rect(x, y, w, h, devstatsPaperGradient(ctx, x, y, w, h));
     if (!paper) return;
     ctx.save();
     ctx.globalAlpha = theme.paperTexture.opacity;
@@ -204,8 +204,8 @@ export async function renderRecapPoster(poster: RecapPoster, locale: string) {
     ctx.textAlign = 'left';
   }
   ctx.restore();
-  line(poster.name, 91, 419, 18, 770, INK, 400);
-  line('@' + poster.login, 91, 438, 12, 580, MUTED, 400);
+  line(poster.name, 91, 416, 18, 770, INK, 400);
+  line('@' + poster.login, 91, 444, 12, 580, MUTED, 400);
   line(poster.role, 36, 493, 36, 750, INK, 468, TITLE_FONT);
   wrapped(poster.evidence, 37, 522, 465, 14, theme.muted);
 
@@ -241,7 +241,7 @@ function drawCardHero(
   coverTint.addColorStop(1, theme.pink);
   rect(0, 0, WIDTH, 182, coverTint);
   mountedArt(art, 204, 26, 184, 141);
-  rect(0, 182, WIDTH, 67, theme.paper);
+  rect(0, 182, WIDTH, 67, devstatsPaperGradient(ctx, 0, 182, WIDTH, 67));
   brand(brandName);
   const edition = recapEdition(title, title === '2026 in review' || title === '2026 年度回顾', locale);
   edition.forEach((value, index) => {
@@ -258,8 +258,8 @@ function drawCardHero(
     line(recapInitials(identity.name, identity.login), 33, 219, 14, 800);
   }
   ctx.restore();
-  line(identity.name, 76, 213, 23, 800, INK, 321);
-  line((identity.prefix ?? '') + '@' + identity.login, 77, 232, 12, 550, MUTED, 321);
+  line(identity.name, 76, 208, 23, 800, INK, 321);
+  line((identity.prefix ?? '') + '@' + identity.login, 76, 238, 12, 550, MUTED, 321);
 }
 
 function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: SparkEcosystemData, locale: string, titleY: number) {
