@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, IdCard, RotateCcw, Search } from 'lucide-react';
+import { ArrowUpRight, RotateCcw, Search, Sparkles } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -8,7 +8,7 @@ import ContributorCard from '../components/ContributorCard';
 import { useLanguage } from '../contexts/LanguageContext';
 import { contributorLogin, isContributorLogin } from '../utils/githubUsername';
 import { normalizeHfLogin, validHfLogin } from '../utils/sparkEcosystem';
-import { defaultRecapArt } from '../utils/contributorRecap';
+import './ContributionStats.css';
 
 const recentCardKey = 'devstats.recent-card';
 const cardFields = ['contributor', 'period', 'from', 'to', 'hf'] as const;
@@ -78,40 +78,34 @@ const ContributionStats: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="devstats-page min-h-screen flex flex-col">
       <Navigation />
-      
+
       <main className="flex-grow pt-20 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-5">
-            <h1 className="text-3xl font-bold text-gray-900">
-              {t('nav.devStats')}
-            </h1>
-          </div>
-          <section ref={entry} aria-labelledby="contribution-card-entry" className="cc-card-entry relative isolate mb-6 scroll-mt-24 overflow-hidden p-5 sm:p-7">
-            <div className="cc-entry-art" aria-hidden="true"><img src={defaultRecapArt} alt="" /></div>
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[#bfa4c8] bg-[#e9d9ee] text-[#654780] shadow-sm">
-                  <IdCard size={23} aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 id="contribution-card-entry" className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
-                    {zh ? '2026 开源贡献回顾' : '2026 Open Source Recap'}
-                  </h2>
-                  <p className="mt-1 max-w-xl text-sm text-[#654e62]">
-                    {zh ? '填写一个账号即可查看回顾，也可同时填写 GitHub 和 Hugging Face，生成双平台卡片。' : 'Use one account for a personal recap, or enter both for a combined GitHub and Hugging Face card.'}
-                  </p>
-                </div>
+          <section ref={entry} aria-labelledby="contribution-card-entry" className="cc-card-entry devstats-edition scroll-mt-24">
+            <header className="devstats-intro">
+              <div className="devstats-name">
+                <Sparkles size={16} aria-hidden="true" />{t('nav.devStats')}
               </div>
-              {recent && <button ref={reopen} type="button" onClick={() => openCard(recent)}
-                className="inline-flex max-w-full items-center gap-2 rounded-lg border border-violet-300 bg-white px-3 py-2 text-sm font-semibold text-violet-800 transition hover:bg-violet-100">
-                <RotateCcw size={15} className="shrink-0" aria-hidden="true" />
-                <span>{zh ? '查看上次卡片' : 'Reopen last card'}</span>
-                <span className="truncate text-xs">{recentGitHub ? '@' + recentGitHub : 'HF @' + recentHf}</span>
-              </button>}
-            </div>
-            <form className="mt-4 flex flex-col gap-2 sm:max-w-3xl sm:flex-row sm:items-end" onSubmit={(event) => {
+              <h1 id="contribution-card-entry" className="devstats-heading">
+                <span className="devstats-year">2026</span>
+                <span>{zh ? '开源贡献回顾' : 'Open Source Recap'}</span>
+              </h1>
+              <p className="devstats-description">
+                {zh ? '填一个账号即可查看贡献卡片和年度来信，也可以合并两个平台的记录。' : 'Use either account to view your contribution card and year-end letter, or combine activity from both platforms.'}
+              </p>
+            </header>
+
+            <figure className="devstats-artwork" aria-hidden="true">
+              <img src="/illustrations/devstats-2026-editorial.webp"
+                srcSet="/illustrations/devstats-2026-editorial-768.webp 768w, /illustrations/devstats-2026-editorial.webp 1200w"
+                sizes="(max-width: 800px) calc(100vw - 76px), (max-width: 1280px) 46vw, 560px"
+                alt="" width={1200} height={900}
+                decoding="async" fetchPriority="high" />
+            </figure>
+
+            <form className="devstats-lookup" onSubmit={(event) => {
               event.preventDefault();
               if (!canOpen) return;
               const next = new URLSearchParams();
@@ -120,36 +114,51 @@ const ContributionStats: React.FC = () => {
               const matchesRecent = login === recentGitHub && hfLogin.toLowerCase() === recentHf.toLowerCase();
               openCard(matchesRecent ? recent : next.toString());
             }}>
-              <label className="block min-w-0 flex-1 text-sm font-medium text-[#654e62]">
-                GitHub <span className="sr-only">{zh ? '用户名' : 'username'}</span>
-                <span className="relative mt-1 block">
-                  <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-500" aria-hidden="true" />
-                  <input type="search" value={search} onChange={(event) => setSearch(event.target.value)}
-                    spellCheck={false} autoCapitalize="none" placeholder={zh ? '用户名或资料链接' : 'Username or profile link'}
-                    className="w-full rounded-lg border border-violet-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-100" />
-                </span>
-              </label>
-              <label className="block min-w-0 flex-1 text-sm font-medium text-[#654e62]">
-                Hugging Face <span className="sr-only">{zh ? '用户名' : 'username'}</span>
-                <span className="relative mt-1 block">
-                  <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-500" aria-hidden="true" />
-                  <input type="search" value={hfSearch} onChange={(event) => setHfSearch(event.target.value)}
-                    spellCheck={false} autoCapitalize="none" placeholder={zh ? '用户名或资料链接' : 'Username or profile link'}
-                    className="w-full rounded-lg border border-violet-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-100" />
-                </span>
-              </label>
-              <button type="submit" disabled={!canOpen}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#654780] px-4 py-2.5 text-sm font-bold text-[#fff6e8] shadow-sm transition hover:bg-[#52366b] disabled:opacity-60">
-                {zh ? '查看贡献回顾' : 'View contribution recap'} <ArrowUpRight size={16} aria-hidden="true" />
-              </button>
+              <div className="devstats-fields">
+                <label className="devstats-field">
+                  GitHub <span className="sr-only">{zh ? '用户名' : 'username'}</span>
+                  <span className="devstats-input">
+                    <Search size={16} aria-hidden="true" />
+                    <input type="search" value={search} onChange={(event) => setSearch(event.target.value)}
+                      spellCheck={false} autoCapitalize="none" placeholder={zh ? '用户名或资料链接' : 'Username or profile link'}
+                      aria-invalid={Boolean(search.trim() && !validGitHub) || undefined}
+                      aria-describedby={search.trim() && !validGitHub ? 'devstats-account-error' : undefined} />
+                  </span>
+                </label>
+                <label className="devstats-field">
+                  Hugging Face <span className="sr-only">{zh ? '用户名' : 'username'}</span>
+                  <span className="devstats-input">
+                    <Search size={16} aria-hidden="true" />
+                    <input type="search" value={hfSearch} onChange={(event) => setHfSearch(event.target.value)}
+                      spellCheck={false} autoCapitalize="none" placeholder={zh ? '用户名或资料链接' : 'Username or profile link'}
+                      aria-invalid={Boolean(hfSearch.trim() && !validHf) || undefined}
+                      aria-describedby={hfSearch.trim() && !validHf ? 'devstats-account-error' : undefined} />
+                  </span>
+                </label>
+              </div>
+              {((search.trim() && !validGitHub) || (hfSearch.trim() && !validHf)) && (
+                <p className="devstats-account-error" id="devstats-account-error" role="status">
+                  {zh ? '请输入有效的用户名，或粘贴对应平台的个人主页链接。' : 'Enter a valid username or paste a profile link for the selected platform.'}
+                </p>
+              )}
+              <div className="devstats-actions">
+                <button type="submit" disabled={!canOpen} className="devstats-open">
+                  {zh ? '查看贡献回顾' : 'View contribution recap'} <ArrowUpRight size={17} aria-hidden="true" />
+                </button>
+                {recent && (
+                  <button ref={reopen} type="button" onClick={() => openCard(recent)} className="devstats-reopen">
+                    <RotateCcw size={15} aria-hidden="true" />
+                    <span>{zh ? '查看上次卡片' : 'Reopen last card'}</span>
+                    <span className="truncate">{recentGitHub ? '@' + recentGitHub : 'HF @' + recentHf}</span>
+                  </button>
+                )}
+              </div>
             </form>
-            {((search.trim() && !validGitHub) || (hfSearch.trim() && !validHf)) &&
-              <p className="mt-2 text-sm text-[#654e62]" role="status">
-                {zh ? '请输入有效的用户名，或粘贴对应平台的个人主页链接。' : 'Enter a valid username or paste a profile link for the selected platform.'}
-              </p>}
           </section>
-          
-          <GitHubConnect leaderboardSearch={validGitHub ? login : ''} />
+
+          <div className="devstats-ledger">
+            <GitHubConnect leaderboardSearch={validGitHub ? login : ''} />
+          </div>
           <ContributorCard />
         </div>
       </main>

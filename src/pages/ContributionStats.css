@@ -1,0 +1,226 @@
+.devstats-page {
+  background: #f6f4f1;
+}
+
+.devstats-edition {
+  --devstats-ink: #241c31;
+  --devstats-print: #5c36ac;
+  --devstats-subtle: #645971;
+  --devstats-line: #d9cede;
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-areas: "intro artwork" "lookup artwork";
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 62px);
+  row-gap: 26px;
+  padding: clamp(24px, 4vw, 62px);
+  color: var(--devstats-ink);
+  background: #fdfaf4;
+  border: 1px solid #dbd0df;
+  border-radius: 14px;
+  box-shadow: 0 12px 38px #3c265811;
+}
+
+.devstats-intro {
+  grid-area: intro;
+  align-self: end;
+  min-width: 0;
+}
+
+.devstats-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 17px;
+  padding-bottom: 8px;
+  color: #51416a;
+  border-bottom: 1px solid #bba5d2;
+  font-size: .83rem;
+  font-weight: 720;
+  letter-spacing: .05em;
+}
+
+.devstats-name svg { color: var(--devstats-print); }
+
+.devstats-heading {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  font: 750 clamp(2.12rem, 4vw, 3.85rem) / 1.12 Georgia, "Songti SC", SimSun, serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.devstats-year {
+  color: var(--devstats-print);
+  font-size: clamp(3.35rem, 7vw, 6.65rem);
+  line-height: .88;
+  letter-spacing: -.075em;
+}
+
+.devstats-description {
+  max-width: 42ch;
+  margin: 17px 0 0;
+  color: var(--devstats-subtle);
+  font-size: clamp(.9rem, 1.15vw, 1rem);
+  line-height: 1.6;
+}
+
+.devstats-artwork {
+  grid-area: artwork;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  aspect-ratio: 4 / 3;
+  background: #ede2f4;
+  border: 1px solid #bdacd2;
+  isolation: isolate;
+}
+
+.devstats-artwork::before {
+  position: absolute;
+  z-index: -1;
+  inset: -7px 15px 14px -7px;
+  border-top: 1px solid #7655bb;
+  border-left: 1px solid #7655bb;
+  content: '';
+  pointer-events: none;
+}
+
+.devstats-artwork::after {
+  position: absolute;
+  z-index: -1;
+  inset: 16px -7px -7px 16px;
+  border-right: 1px solid #d18bb6;
+  border-bottom: 1px solid #d18bb6;
+  content: '';
+  pointer-events: none;
+}
+
+.devstats-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.devstats-lookup {
+  grid-area: lookup;
+  align-self: start;
+  min-width: 0;
+  padding-top: 19px;
+  border-top: 1px solid var(--devstats-line);
+}
+
+.devstats-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.devstats-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #41354e;
+  font-size: .82rem;
+  font-weight: 730;
+}
+
+.devstats-input { position: relative; display: block; }
+
+.devstats-input svg {
+  position: absolute;
+  inset: 0 auto 0 12px;
+  margin: auto;
+  color: #746384;
+  pointer-events: none;
+}
+
+.devstats-input input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 10px 10px 36px;
+  color: var(--devstats-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  background: #fffefa;
+  border: 1px solid #cabdd4;
+  border-radius: 7px;
+}
+
+.devstats-input input::placeholder { color: #786b82; font-size: .85rem; }
+
+.devstats-input input[aria-invalid="true"] { border-color: #a14870; }
+
+.devstats-account-error {
+  margin: 8px 0 0;
+  color: #873b5f;
+  font-size: .81rem;
+  line-height: 1.45;
+}
+
+.devstats-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 13px;
+  margin-top: 14px;
+}
+
+.devstats-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: .87rem;
+  font-weight: 740;
+}
+
+.devstats-actions svg { flex-shrink: 0; }
+
+.devstats-open { background: #4f2b95; color: #fff; }
+.devstats-open:hover:not(:disabled) { background: #3e1f80; }
+.devstats-open:disabled { background: #eae1f4; color: #655677; cursor: not-allowed; }
+.devstats-actions .devstats-reopen { border-color: #d4c6dc; color: #523873; background: #fffefa; }
+.devstats-reopen:hover { background: #f0e8f6; }
+.devstats-reopen span:first-of-type { flex-shrink: 0; }
+.devstats-reopen span:last-of-type { font-size: .75rem; font-weight: 620; }
+
+.devstats-input input:focus-visible,
+.devstats-actions button:focus-visible {
+  outline: 2px solid var(--devstats-print);
+  outline-offset: 2px;
+}
+
+.devstats-ledger { margin-top: clamp(26px, 4vw, 48px); }
+
+@media (max-width: 800px) {
+  .devstats-edition {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "artwork" "lookup";
+    gap: 20px;
+    padding: clamp(19px, 5vw, 34px);
+  }
+
+  .devstats-heading { gap: 7px; }
+  .devstats-name { margin-bottom: 13px; }
+  .devstats-description { margin-top: 12px; }
+  .devstats-artwork { padding: 5px; }
+  .devstats-lookup { padding-top: 14px; }
+}
+
+@media (max-width: 480px) {
+  .devstats-fields { grid-template-columns: minmax(0, 1fr); }
+  .devstats-open { width: 100%; }
+  .devstats-edition { row-gap: 17px; }
+}
