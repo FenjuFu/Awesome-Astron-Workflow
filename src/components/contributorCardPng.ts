@@ -533,7 +533,7 @@ export async function renderContributorPng(
         const x = 20 + step * index;
         const w = Math.min(53, step - 6);
         const barHeight = 45 * count / max;
-        rect(x, y + 75 - barHeight, w, barHeight, theme.activity.commit, 3);
+        rect(x, y + 75 - barHeight, w, barHeight, theme.activity.pr, 3);
         if (index % every === 0) {
           line(format.format(count), x, y + 70 - barHeight, 9, 740, INK);
           line(date.format(new Date(month + '-01T00:00:00Z')), x, y + 94, 9, 550, MUTED, step * every - 4);

@@ -14,5 +14,5 @@ export const devstatsTheme = {
   rule: '#d9cede',
   roseInk: '#c77cae',
   sparkSignals: { like: '#654471', discussion: '#47367d', projects: violet },
-  activity: { commit: '#6a46b2', pr: '#b66597', issue: '#8a72c0' },
+  activity: { commit: '#6a46b2', pr: '#ca659d', issue: '#8a72c0' },
 } as const;
