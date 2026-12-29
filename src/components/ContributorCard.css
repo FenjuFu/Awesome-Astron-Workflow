@@ -147,9 +147,6 @@
 .cc-letter-copy [role='status'] { flex-basis: 100%; text-align: right; }
 .cc-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 17px; scroll-margin-top: 78px; }
 .cc-face {
-  --commit: #6a46b2;
-  --pr: #b66597;
-  --issue: #4c749f;
   color: var(--cc-ink);
   background: var(--cc-sheet);
   border: 1px solid var(--cc-rule);

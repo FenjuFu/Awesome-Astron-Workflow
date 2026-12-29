@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, CalendarDays, Download, Link2, Loader2, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -9,6 +9,7 @@ import RecapLetter from './RecapLetter';
 import DevStatsShare from './DevStatsShare';
 import { renderContributorPng, renderHuggingFacePng, renderRecapPoster } from './contributorCardPng';
 import { downloadDevStatsPng } from '../utils/devstatsShare';
+import { devstatsTheme } from '../utils/devstatsTheme';
 import { activeContributionBuckets, buildContributorRecap, contributionBucketTotal, recapEdition, recapHighlights, recapInitials, sparkProjectMonths, type RecapPoster } from '../utils/contributorRecap';
 import { SparkProjectSubmission, SparkWikiCaseList, VerifiedSparkProjectList } from './SparkProjectSubmission';
 import { mergeSparkWikiCases, sparkProjectEndpoint, type SparkWikiCase, type VerifiedSparkProject } from '../utils/sparkProjects';
@@ -49,6 +50,11 @@ export type CardData = {
 };
 
 const kinds: Kind[] = ['commit', 'pr', 'issue'];
+const activityColors = {
+  '--commit': devstatsTheme.activity.commit,
+  '--pr': devstatsTheme.activity.pr,
+  '--issue': devstatsTheme.activity.issue,
+} as CSSProperties;
 const utcToday = () => new Date().toISOString().slice(0, 10);
 
 const labels = {
@@ -755,7 +761,7 @@ function CardDialog({ login }: { login: string }) {
   }
 
   return (
-    <dialog className="cc-dialog" ref={dialog} aria-labelledby="cc-title" onCancel={(event) => { event.preventDefault(); close(); }}
+    <dialog className="cc-dialog" style={activityColors} ref={dialog} aria-labelledby="cc-title" onCancel={(event) => { event.preventDefault(); close(); }}
       onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
       <div className="cc-dialog-content">
         <header className="cc-dialog-head">
