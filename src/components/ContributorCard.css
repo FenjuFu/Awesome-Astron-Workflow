@@ -284,15 +284,12 @@
 .cc-spark { border-top: 1px solid var(--cc-rule); margin-top: 3px; padding-top: 12px; }
 .cc-spark-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
 .cc-spark-head h4 { display: inline-flex; gap: 5px; align-items: center; }
-.cc-spark-head h4 svg, .cc-spark-head a { color: var(--cc-amber); }
+.cc-spark-head h4 svg, .cc-spark-head a { color: var(--cc-plum); }
 .cc-spark-head a { font-size: 11px; overflow-wrap: anywhere; text-align: right; }
 .cc-spark-signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 72px), 1fr)); gap: 6px; }
 .cc-spark-signals > div { display: flex; flex-direction: column-reverse; padding: 7px 8px; border: 1px solid var(--cc-rule); border-radius: 8px; background: var(--cc-cream); }
 .cc-spark-signals dt { color: var(--cc-muted); font-size: 10px; }
 .cc-spark-signals dd { font-size: 20px; line-height: 1.1; font-weight: 800; }
-.cc-spark-signals [data-signal='like'] dd { color: var(--cc-amber); }
-.cc-spark-signals [data-signal='discussion'] dd { color: var(--cc-green); }
-.cc-spark-signals [data-signal='projects'] dd { color: var(--cc-plum); }
 .cc-spark-projects { border-top: 1px solid var(--cc-rule); padding-top: 11px; }
 .cc-spark-projects .cc-spark-rows { display: grid; gap: 6px; }
 .cc-hf-repo-summary, .cc-hf-repo-history { margin-top: 13px; }

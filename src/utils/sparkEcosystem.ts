@@ -92,9 +92,9 @@ export const sparkHasGaps = (data: SparkEcosystemData) =>
 export function sparkActivityCounts(data: SparkEcosystemData, locale: string) {
   const text = sparkText(locale);
   return [
-    { label: text.like, kind: 'like', ...data.likes },
-    { label: text.discussion, kind: 'discussion', ...data.discussion },
-    { label: text.projects, kind: 'projects', ...data.projects },
+    { label: text.like, kind: 'like' as const, ...data.likes },
+    { label: text.discussion, kind: 'discussion' as const, ...data.discussion },
+    { label: text.projects, kind: 'projects' as const, ...data.projects },
   ].filter((signal) => (signal.count ?? 0) > 0);
 }
 
