@@ -224,6 +224,7 @@ export async function runChat(body = {}, env = {}) {
     console.warn('[chat-upstream] request failed', {
       purpose: isLetter ? 'devstats-letter' : 'chat',
       region: env.VERCEL_REGION || 'local',
+      usesDefaultEndpoint: upstreamUrl === DEFAULT_UPSTREAM,
       elapsedMs: Date.now() - startedAt,
       code: signal.aborted ? 'TIMEOUT' : typeof causeCode === 'string' && /^[A-Z0-9_]+$/.test(causeCode) ? causeCode : 'REQUEST_FAILED',
     });
