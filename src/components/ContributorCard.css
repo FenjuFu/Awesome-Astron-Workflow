@@ -190,8 +190,8 @@
 .cc-brand svg { flex-shrink: 0; }
 .cc-edition { margin-top: 11px; max-width: 200px; color: var(--cc-ink); font-family: Georgia, "Songti SC", SimSun, serif; font-size: clamp(24px, 4vw, 37px); font-weight: 800; line-height: 1.04; text-wrap: balance; }
 .cc-edition span { display: block; }
-.cc-identity { grid-area: identity; min-height: 64px; padding: 9px 20px; background: var(--cc-sheet-fill); display: flex; align-items: center; gap: 10px; }
-.cc-identity-labels { display: grid; gap: 4px; min-width: 0; }
+.cc-identity { grid-area: identity; min-height: 74px; padding: 12px 20px; background: var(--cc-sheet-fill); display: flex; align-items: center; gap: 10px; }
+.cc-identity-labels { display: grid; gap: 10px; min-width: 0; }
 .cc-avatar { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border: 2px solid var(--cc-rule); border-radius: 13px; background: var(--cc-lilac); overflow: hidden; font-weight: 800; }
 .cc-avatar > * { grid-area: 1 / 1; }
 .cc-avatar img { width: 100%; height: 100%; object-fit: cover; }

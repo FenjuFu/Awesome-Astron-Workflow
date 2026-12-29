@@ -155,6 +155,7 @@ export async function runChat(body = {}, env = {}) {
     ...(isLetter && body.stream === true ? { stream: true } : {}),
   };
 
+  const startedAt = Date.now();
   const signal = AbortSignal.timeout(isLetter ? 45_000 : 90_000);
   try {
     const upstreamRes = await fetch(upstreamUrl, {
@@ -219,6 +220,13 @@ export async function runChat(body = {}, env = {}) {
     });
     return { status: 200, json };
   } catch (error) {
+    const causeCode = error?.cause?.code;
+    console.warn('[chat-upstream] request failed', {
+      purpose: isLetter ? 'devstats-letter' : 'chat',
+      region: env.VERCEL_REGION || 'local',
+      elapsedMs: Date.now() - startedAt,
+      code: signal.aborted ? 'TIMEOUT' : typeof causeCode === 'string' && /^[A-Z0-9_]+$/.test(causeCode) ? causeCode : 'REQUEST_FAILED',
+    });
     const message = signal.aborted ? 'Upstream request timed out' : (error?.message || 'AI request failed');
     return { status: isLetter && signal.aborted ? 504 : 502, json: { error: message } };
   }
