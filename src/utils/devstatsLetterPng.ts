@@ -67,12 +67,12 @@ export async function renderLetterPng(greeting: string, body: string, language: 
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
   ctx.scale(scale, scale);
-  ctx.fillStyle = theme.paper;
+  ctx.fillStyle = theme.paperTexture.base;
   ctx.fillRect(0, 0, width, height);
   const zoom = Math.max(width / paper.naturalWidth, height / paper.naturalHeight);
   const photoWidth = paper.naturalWidth * zoom;
   const photoHeight = paper.naturalHeight * zoom;
-  ctx.globalAlpha = 0.19;
+  ctx.globalAlpha = theme.paperTexture.opacity;
   ctx.drawImage(paper, (width - photoWidth) / 2, (height - photoHeight) / 2, photoWidth, photoHeight);
   ctx.globalAlpha = 1;
 

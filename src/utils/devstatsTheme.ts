@@ -1,18 +1,22 @@
-const violet = '#5c36ac';
+const violet = '#5e35ab';
+const ink = '#241c31';
 
 export const devstatsTheme = {
-  ink: '#241c31',
-  muted: '#645971',
+  ink,
+  muted: '#645771',
   violet,
-  paper: '#fdfaf4',
+  paper: '#f8e8db',
+  paperTexture: { base: '#fdefe2', opacity: 15 / 255 },
   cream: '#fffdf8',
-  board: '#eee8f0',
-  layer: '#e8dfec',
-  lavender: '#eee6f6',
-  pink: '#f3deeb',
-  frame: '#bdacd2',
-  rule: '#d9cede',
-  roseInk: '#c77cae',
+  board: '#eee9f0',
+  layer: '#e8ddeb',
+  lavender: '#eee6f3',
+  pink: '#f3dfeb',
+  frame: '#bdadd2',
+  rule: '#dbcdde',
+  roseInk: '#d87caf',
+  berry: '#664965',
+  shadow: ink + '26',
   sparkSignals: { like: '#654471', discussion: '#47367d', projects: violet },
-  activity: { commit: '#6a46b2', pr: '#ca659d', issue: '#8a72c0' },
+  activity: { commit: '#6b47b3', pr: '#ca659d', issue: '#8a72c0' },
 } as const;
