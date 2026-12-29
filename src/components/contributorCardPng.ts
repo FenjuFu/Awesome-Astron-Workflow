@@ -24,6 +24,12 @@ function canvasPng(canvas: HTMLCanvasElement) {
 
 function loadImage(url: string, timeout = 4500): Promise<HTMLImageElement | null> {
   if (!url) return Promise.resolve(null);
+  if (url.startsWith('/') && !url.startsWith('//')) {
+    const source = new URL(url, window.location.origin).href;
+    const displayed = Array.from(document.images).find((image) =>
+      image.complete && image.naturalWidth > 0 && image.currentSrc === source);
+    if (displayed) return Promise.resolve(displayed);
+  }
   return new Promise((resolve) => {
     const image = new Image();
     const timer = window.setTimeout(() => resolve(null), timeout);
