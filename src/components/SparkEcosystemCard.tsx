@@ -1,4 +1,5 @@
 import { ArrowUpRight, Flame } from 'lucide-react';
+import { devstatsTheme } from '../utils/devstatsTheme';
 import { countLabel, modelDownloads, repositoryCommitCounts, sparkActivityCounts, sparkHasGaps, sparkText, type RepositoryCommit, type SparkEcosystemData, type SparkProject } from '../utils/sparkEcosystem';
 
 type Props = { data: SparkEcosystemData; locale: string };
@@ -19,7 +20,10 @@ export function SparkEcosystemSignals({ data, locale, showIdentity = true }: Pro
       {signals.length > 0 && <>
         <dl className="cc-spark-signals">
           {signals.map((signal) => (
-            <div key={signal.kind} data-signal={signal.kind}><dt>{signal.label}</dt><dd>{countLabel(signal, locale)}</dd></div>
+            <div key={signal.kind} data-signal={signal.kind}>
+              <dt>{signal.label}</dt>
+              <dd style={{ color: devstatsTheme.sparkSignals[signal.kind] }}>{countLabel(signal, locale)}</dd>
+            </div>
           ))}
         </dl>
         <p className="cc-method">{text.coverage(data.scopeCount)} · {text.method}</p>

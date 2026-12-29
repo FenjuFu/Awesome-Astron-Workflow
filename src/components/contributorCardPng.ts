@@ -317,8 +317,7 @@ function drawSparkMetricLayout(
     const width = (380 - (metrics.length - 1) * gap) / metrics.length;
     metrics.forEach((signal, index) => {
       const x = 20 + (width + gap) * index;
-      const tint = 'kind' in signal && signal.kind === 'like' ? '#835025'
-        : 'kind' in signal && signal.kind === 'discussion' ? '#335f50' : theme.violet;
+      const tint = 'kind' in signal ? theme.sparkSignals[signal.kind] : theme.violet;
       rect(x, y + 25, width, 52, theme.cream, 8);
       line(countLabel(signal, locale), x + 10, y + 49, 20, 810, tint, width - 20);
       line(signal.label, x + 10, y + 67, 10, 600, MUTED, width - 20);
