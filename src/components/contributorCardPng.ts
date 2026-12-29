@@ -90,10 +90,11 @@ function makePainter(ctx: CanvasRenderingContext2D) {
   };
 
   function cover(image: HTMLImageElement, x: number, y: number, w: number, h: number, vertical = 0) {
-    const scale = Math.max(w / image.width, h / image.height);
+    const { naturalWidth, naturalHeight } = image;
+    const scale = Math.max(w / naturalWidth, h / naturalHeight);
     const sourceW = w / scale;
     const sourceH = h / scale;
-    ctx.drawImage(image, (image.width - sourceW) / 2, (image.height - sourceH) * vertical, sourceW, sourceH, x, y, w, h);
+    ctx.drawImage(image, (naturalWidth - sourceW) / 2, (naturalHeight - sourceH) * vertical, sourceW, sourceH, x, y, w, h);
   }
   function sheet(paper: HTMLImageElement | null, x: number, y: number, w: number, h: number) {
     rect(x, y, w, h, '#fcf0de');
