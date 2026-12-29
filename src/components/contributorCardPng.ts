@@ -98,10 +98,10 @@ function makePainter(ctx: CanvasRenderingContext2D) {
     ctx.drawImage(image, (naturalWidth - sourceW) / 2, (naturalHeight - sourceH) * vertical, sourceW, sourceH, x, y, w, h);
   }
   function sheet(paper: HTMLImageElement | null, x: number, y: number, w: number, h: number) {
-    rect(x, y, w, h, theme.paper);
+    rect(x, y, w, h, paper ? theme.paperTexture.base : theme.paper);
     if (!paper) return;
     ctx.save();
-    ctx.globalAlpha = .15;
+    ctx.globalAlpha = theme.paperTexture.opacity;
     cover(paper, x, y, w, h, .5);
     ctx.restore();
   }
@@ -139,7 +139,7 @@ function createCardCanvas(frontHeight: number, detailHeight: number) {
     if (!ctx) return;
     ctx.save();
     ctx.translate(MARGIN, y);
-    ctx.shadowColor = '#62465a44';
+    ctx.shadowColor = theme.shadow;
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 7;
     painter.rect(0, 0, WIDTH, height, theme.frame, 9);
@@ -273,10 +273,10 @@ function drawSparkProjects(painter: ReturnType<typeof makePainter>, spark: Spark
     const y = titleY + 12 + 58 * i;
     rect(20, y, 380, 52, theme.cream, 7);
     line(project.id, 28, y + 16, 11, 700, INK, 310);
-    right(project.format?.toUpperCase() || (project.type === 'space' ? 'Space' : project.type === 'dataset' ? 'Dataset' : 'Model'), 392, y + 16, 9, '#835025');
+    right(project.format?.toUpperCase() || (project.type === 'space' ? 'Space' : project.type === 'dataset' ? 'Dataset' : 'Model'), 392, y + 16, 9, theme.berry);
     line(project.date + ' · ' + hf.base + ' ' + project.base, 28, y + 31, 9, 500, MUTED, 358);
     const downloads = modelDownloads(project, locale);
-    if (downloads) line(downloads, 28, y + 44, 10, 700, '#835025', 358);
+    if (downloads) line(downloads, 28, y + 44, 10, 700, theme.berry, 358);
   });
   const end = titleY + 20 + projects.length * 58;
   if (projects.some((project) => modelDownloads(project, locale))) {
@@ -326,7 +326,7 @@ function drawSparkMetricLayout(
     notes.forEach((note, index) => wrapped(note, 20, y + 93 + 17 * index, 380, 10));
     y += height;
   });
-  if (layout.partial) line(layout.partial, 20, y + 12, 10, 600, '#835025');
+  if (layout.partial) line(layout.partial, 20, y + 12, 10, 600, theme.berry);
 }
 
 function drawRepositoryCommitHistory({ rect, line, right, section }: Painter, spark: SparkEcosystemData, locale: string, y: number) {
@@ -339,7 +339,7 @@ function drawRepositoryCommitHistory({ rect, line, right, section }: Painter, sp
     const top = y + 12 + index * 42;
     rect(20, top, 380, 37, theme.cream, 7);
     line(card.title || card.repo, 28, top + 14, 11, 700, INK, 280);
-    right(hf[card.kind], 392, top + 14, 9, '#835025', 76);
+    right(hf[card.kind], 392, top + 14, 9, theme.berry, 76);
     line(card.date + ' · ' + card.repo, 28, top + 29, 9, 500, MUTED, 360);
   });
 }
@@ -533,7 +533,7 @@ export async function renderContributorPng(
         const x = 20 + step * index;
         const w = Math.min(53, step - 6);
         const barHeight = 45 * count / max;
-        rect(x, y + 75 - barHeight, w, barHeight, theme.activity.commit, 3);
+        rect(x, y + 75 - barHeight, w, barHeight, theme.activity.pr, 3);
         if (index % every === 0) {
           line(format.format(count), x, y + 70 - barHeight, 9, 740, INK);
           line(date.format(new Date(month + '-01T00:00:00Z')), x, y + 94, 9, 550, MUTED, step * every - 4);
@@ -628,7 +628,7 @@ export async function renderContributorPng(
     drawWikiCases(painter, wikiCases, locale, wikiY);
     if (footerHeight) rule(shareY - footerHeight - 14);
     if (showSparkSource) line(text.sparkSource, 20, shareY - footerHeight + 4, 10, 500, MUTED);
-    if (!card.complete) line(text.partial, 20, shareY - 10, 10, 600, '#835025');
+    if (!card.complete) line(text.partial, 20, shareY - 10, 10, 600, theme.berry);
     drawDevStatsShare(ctx, qr, locale, 20, shareY, 380);
   });
 

@@ -50,7 +50,27 @@ export type CardData = {
 };
 
 const kinds: Kind[] = ['commit', 'pr', 'issue'];
-const activityColors = {
+const paperGlazeAlpha = Math.round(255 * (1 - devstatsTheme.paperTexture.opacity)).toString(16).padStart(2, '0');
+const cardColors = {
+  '--cc-ink': devstatsTheme.ink,
+  '--cc-muted': devstatsTheme.muted,
+  '--cc-plum': devstatsTheme.violet,
+  '--cc-board': devstatsTheme.board,
+  '--cc-cream': devstatsTheme.cream,
+  '--cc-layer': devstatsTheme.layer,
+  '--cc-lilac': devstatsTheme.lavender,
+  '--cc-rose': devstatsTheme.pink,
+  '--cc-rule': devstatsTheme.rule,
+  '--cc-frame': devstatsTheme.frame,
+  '--cc-frame-soft': devstatsTheme.frame + '7d',
+  '--cc-grid-line': devstatsTheme.frame + '55',
+  '--cc-rose-ink': devstatsTheme.roseInk,
+  '--cc-berry': devstatsTheme.berry,
+  '--cc-verified': devstatsTheme.sparkSignals.discussion,
+  '--cc-shadow': devstatsTheme.shadow,
+  '--cc-overlay-shadow': devstatsTheme.ink + '55',
+  '--cc-sheet': devstatsTheme.paper,
+  '--cc-paper-glaze': devstatsTheme.paperTexture.base + paperGlazeAlpha,
   '--commit': devstatsTheme.activity.commit,
   '--pr': devstatsTheme.activity.pr,
   '--issue': devstatsTheme.activity.issue,
@@ -761,7 +781,7 @@ function CardDialog({ login }: { login: string }) {
   }
 
   return (
-    <dialog className="cc-dialog" style={activityColors} ref={dialog} aria-labelledby="cc-title" onCancel={(event) => { event.preventDefault(); close(); }}
+    <dialog className="cc-dialog" style={cardColors} ref={dialog} aria-labelledby="cc-title" onCancel={(event) => { event.preventDefault(); close(); }}
       onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
       <div className="cc-dialog-content">
         <header className="cc-dialog-head">
