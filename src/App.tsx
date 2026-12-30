@@ -12,6 +12,7 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import Playground from './pages/Playground';
 
 const Home = lazy(() => import('./pages/Home'));
+const Yearbook = lazy(() => import('./pages/Yearbook'));
 const ContributionStats = lazy(() => import('./pages/ContributionStats'));
 const ActivityList = lazy(() => import('./pages/activities/ActivityList'));
 const LiveQuiz = lazy(() => import('./pages/activities/LiveQuiz'));
@@ -121,7 +122,9 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<PageLoading />}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={location.hostname === 'yearbook.awesome-astron-workflow.dev' ? <Yearbook /> : <Home />} />
+            <Route path="/yearbook/2026" element={<Yearbook />} />
+            <Route path="/yearbook" element={<Navigate to="/yearbook/2026" replace />} />
             <Route path="/chat" element={<AIChat />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/playground" element={<Playground />} />
