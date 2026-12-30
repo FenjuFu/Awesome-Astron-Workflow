@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
+import { Volume2, VolumeX, ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
 import { achievements } from './yearbookAchievements';
+import { useYearbookSound } from './useYearbookSound';
 import './Yearbook.css';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
@@ -301,6 +302,7 @@ function usePaperTrail() {
 export default function Yearbook() {
   const book = usePaperTrail();
   const [current, setCurrent] = useState(0);
+  const sound = useYearbookSound(current);
   const scope = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -322,7 +324,11 @@ export default function Yearbook() {
     setOpen(false);
     book.current?.querySelectorAll('section')[index]?.scrollIntoView();
   }
-  return <main className="yb" ref={book} lang="zh-CN" tabIndex={0} onKeyDown={event => {
+  return <main className="yb" ref={book} lang="zh-CN" tabIndex={0} onClick={event => {
+    if (event.target instanceof Element && event.target.closest('.yb-chart button, .yb-projects button, .yb-menu, dialog button, footer button:first-of-type')) {
+      sound.tap();
+    }
+  }} onKeyDown={event => {
     if (event.key === 'Escape') setOpen(false);
   }}>
     <header>
@@ -332,6 +338,11 @@ export default function Yearbook() {
         {chapters.map(({name}, i) => <button key={name} aria-current={current === i ? 'step' : undefined}
           onClick={() => turn(i)}>{name}</button>)}
       </nav>
+      <button className="yb-sound" aria-label="背景音乐与音效" aria-pressed={sound.enabled}
+        title={sound.enabled ? '关闭音乐与音效' : '开启音乐与音效'} onClick={sound.toggle}>
+        {sound.enabled ? <Volume2 size={19}/> : <VolumeX size={19}/>}
+      </button>
+      {sound.failed && <span className="yb-sound-error" role="status">声音加载失败，请点击重试</span>}
       <a className="yb-person" href={personal}><UserRound size={16}/>个人年度报告<ArrowUpRight size={15}/></a>
     </header>
     {chapters.map((chapter, i) => <section key={chapter.name} data-page={i} aria-label={chapter.name}>

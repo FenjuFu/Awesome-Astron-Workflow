@@ -212,3 +212,16 @@
   .yb-community .yb-frame img:first-child { object-position: left; }
   .yb-community .yb-frame img:nth-child(2) { object-position: 65%; }
 }
+
+.yb .yb-sound { width: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid #c6b2da; }
+.yb .yb-sound svg { display: block; }
+.yb-sound[aria-pressed=true] { color: white; background: var(--print); }
+.yb-sound-error { position: absolute; right: 5vw; top: 100%; padding: 8px; background: #fffaf5; }
+@media (min-width: 1081px) {
+  .yb header nav { margin-inline: auto; gap: clamp(12px, 1.7vw, 32px); }
+}
+@media (max-width: 460px) {
+  .yb header { gap: 6px; padding-inline: 3vw; }
+  .yb header > button:first-child { font-size: 15px; }
+  .yb .yb-menu svg, .yb .yb-person svg:last-child { display: none; }
+}
