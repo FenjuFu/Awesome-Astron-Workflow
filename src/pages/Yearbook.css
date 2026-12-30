@@ -119,17 +119,13 @@
 @media (max-width: 380px) {
   .yb header svg { display: none; }
 }
-.yb .yb-photo { aspect-ratio: 3/2; }
+
 .yb-chart { margin-top: 15px; color: var(--print); font-weight: bold; }
 .yb-chart > div { display: flex; align-items: end; margin-top: 8px; }
 .yb-chart button { flex: 1; flex-direction: column; font-size: 12px; min-width: 0; }
 .yb-chart span { width: 78%; background: #9972cd; border-radius: 4px 4px 0 0; }
 .yb-chart [aria-pressed=true] span { background: #d67cab; }
 .yb-chart button:hover span { background: #6040ac; }
-@media (max-width: 720px) {
-  .yb figure:has(.yb-photo) figcaption { display: block; font-size: 10px; letter-spacing: 0; }
-  .yb section:has(.yb-photo) figure { width: 95%; }
-}
 
 .yb dialog { width: min(92vw,560px); margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
 .yb dialog::backdrop { background: #29153966; }
@@ -165,4 +161,38 @@
 .yb-action + .yb-action { margin-left: 10px; }
 @media (max-width: 360px) {
   .yb-action + .yb-action { margin-left: 0; display: flex; width: fit-content; }
+}
+
+.yb .yb-gallery { min-height: min(660px, 76dvh); }
+.yb .yb-gallery figure { min-width: 0; }
+.yb .yb-frame {
+  display: grid;
+  grid-template: 100% / 100%;
+  width: 100%;
+  height: clamp(240px, 42dvh, 440px);
+  touch-action: pan-y pinch-zoom;
+  background: #f5eef6;
+  cursor: zoom-in;
+}
+.yb-frame img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.yb-frame img[aria-hidden=true] { opacity: 0; }
+.yb .yb-gallery figcaption { display: block; font-size: 12px; }
+.yb-gallery-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; color: var(--print); font-size: 14px; }
+.yb-gallery-controls button { min-width: 40px; border: 1px solid var(--line); border-radius: 24px; }
+.yb-gallery-controls button:last-child { padding-inline: 12px; }
+.yb-gallery-controls button:hover { background: #ede2f5; }
+@media (prefers-reduced-motion: no-preference) {
+  .yb-frame img { transition: opacity .55s ease; }
+}
+@media (max-width: 720px) {
+  .yb section:not(:first-of-type) .yb-gallery figure { width: 96%; }
+  .yb .yb-frame { height: clamp(160px, 29dvh, 310px); }
+  .yb .yb-gallery { align-content: center; }
+  .yb-gallery .yb-copy { min-height: 232px; }
 }
