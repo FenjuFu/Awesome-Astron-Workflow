@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play, ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
 import { achievements } from './yearbookAchievements';
 import './Yearbook.css';
 
-const milestones = 'https://opensource.iflytek.com/milestone';
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
 const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
 // Tracker a09a25186e5e8d33adac467cc0377098e6d0eca3, fullstars + daily events.
@@ -21,13 +20,8 @@ const chapters = [
     link: 'https://www.awesome-astron-workflow.dev/galaxy', action: '探索协作星图' },
   { name: '里程碑', art: 'bookmark', caption: '年度成就册', title: `${achievements.length} 个高光时刻`,
     body: '从年初三个项目入选 Gitee 人工智能十强，到年末星火模型获评中国边缘 AI 算力年度创新产品。选一个项目，翻看它的年度记录。' },
-  { name: '项目', art: 'builder', caption: '春天的三次上榜', title: '接力登上全球趋势榜',
-    body: '4 月 3 日，Astron Agent 登顶 GitHub Trending 日榜。第二天，Astron RPA 排到第二。到了 5 月，SkillHub 也站上了同一个位置。',
-    rows: [['04.03', 'Astron Agent', '#1'], ['04.04', 'Astron RPA', '#2'], ['05.30', 'SkillHub', '#2']],
-    link: milestones, action: '查看项目里程碑' },
-  { name: '生态', art: 'integration', caption: '七月 · 国际协作', title: '走进更大的社区',
-    body: '7 月 14 日，SkillHub 以关联会员身份加入智能体 AI 基金会（AAIF）。两天后，CNCF 云原生全景图在工作流编排分类收录了 Astron Agent。',
-    link: milestones, action: '查看生态足迹' },
+  { name: '项目', gallery: 'readmes' as const },
+  { name: '生态', gallery: 'community' as const },
   { name: '共创', art: 'on-device', caption: 'HER Hack-Astron', title: '把代码带到真机上',
     body: '夏天，开发者给智能体接入任务调度，也把它带进智能家居。到了第九期，挑战变成了用一台真机、一项 SkillHub 技能和本地运行的 Spark，完成一次看得见结果的操作。',
     rows: [['第 3 期', 'Apache DolphinScheduler', '调度'], ['第 4 期', 'Domux', '家居'], ['第 9 期', 'SkillHub × Spark', '硬件']],
@@ -36,11 +30,8 @@ const chapters = [
     body: 'Spark-X2.5 和 Spark-X2.6 在 Hugging Face 的累计下载里，59.6% 来自社区衍生模型。开发者用量化、微调和格式转换，让星火跑进更多设备。',
     rows: [['官方', '26 个模型仓', '5,151,165'], ['社区', '470 个衍生仓', '7,607,592']],
     link: 'https://huggingface.co/XHToken', action: '探索星火模型' },
-  { name: '现场', art: 'awards' },
-  { name: '贡献者', art: 'collab', caption: 'Astron Agent · 贡献激励', title: '让奖金回到社区',
-    body: 'Astron Agent 维护团队把青年开源专项基金的税后款项全额回馈社区。上海开源大赛和开放原子大赛的奖金到账后，团队又按最新的贡献记录分配了第二轮激励。两轮各有 199 个 GitHub 账号入选。',
-    rows: [['青年开源专项基金', '税后', '¥9,600'], ['两项赛事奖金', '税后', '¥12,000'], ['两轮分配合计', '', '¥21,600']],
-    link: discussions + '20', action: '基金分配公告', secondLink: discussions + '22' },
+  { name: '现场', gallery: 'awards' as const },
+  { name: '贡献者', gallery: 'grants' as const },
   { name: '尾声', art: 'threads', caption: '写给每一位参与者', title: '这一年，也有你的一页',
     body: '哪一次提交让你印象最深？又和谁一起解决了难题？用 GitHub 或 Hugging Face 账号，打开你的贡献卡片，收下星火写给你的信。',
     link: personal, action: '打开我的年度回顾' },
@@ -153,62 +144,115 @@ const photos = [
   },
 ];
 
-function AwardGallery({ active }: { active: boolean }) {
+const blog = 'https://opensource.iflytek.com/blog/';
+const galleries = {
+  awards: photos,
+  readmes: [
+    { image: '/yearbook/astron-agent.png', title: 'Astron Agent', label: '04.03 · GitHub Trending #1', source: 'https://github.com/iflytek/astron-agent#readme' },
+    { image: '/yearbook/astron-rpa.png', title: 'Astron RPA', label: '04.04 · GitHub Trending #2', source: 'https://github.com/iflytek/astron-rpa#readme' },
+    { image: '/yearbook/skillhub.png', title: 'SkillHub', label: '05.30 · GitHub Trending #2', source: 'https://github.com/iflytek/skillhub#readme' },
+  ],
+  community: [
+    { image: '/yearbook/aaif-skillhub.png', title: 'SkillHub · AAIF', label: '07.14 · 智能体 AI 基金会',
+      body: 'SkillHub 以关联会员身份加入智能体 AI 基金会（AAIF），与全球开发者共同推进智能体技能的开放协作。',
+      source: blog + 'skillhub-joins-aaif' },
+    { image: '/yearbook/astron-agent-cncf.png', title: 'Astron Agent · CNCF', label: '07.16 · 云原生全景图',
+      body: 'Astron Agent 进入 CNCF 云原生全景图。开发者可以在 AI Native 的工作流编排分类下找到它，与其他智能体构建工具一同选型。',
+      source: blog + 'astron-agent-joins-cncf-landscape' },
+    { image: '/yearbook/iflytek-ospo-landscape.png', title: '讯飞开源 · OSPO Landscape', label: '10.10 · 讯飞开源公告',
+      body: '科大讯飞加入 TODO Group 的 OSPO Landscape，收录在 OSPO Adopter 分类，与全球开源项目办公室分享开源治理实践。',
+      source: blog + 'iflytek-joins-ospo-landscape' },
+  ],
+  grants: [
+    { image: '/yearbook/grant20.png', title: '青年开源专项基金', label: '¥9,600 · 基金分配表', source: discussions + '20' },
+    { image: '/yearbook/grant22.png', title: '两项赛事奖金', label: '¥12,000 · 奖金分配表', source: discussions + '22' },
+  ],
+};
+
+type GalleryName = keyof typeof galleries;
+
+function PhotoGallery({ name, active }: { name: GalleryName; active: boolean }) {
+  const slides = galleries[name];
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [hidden, setHidden] = useState(document.hidden);
-  const [holding, setHolding] = useState(false);
-  const start = useRef<{ x: number; y: number } | null>(null);
-  const photo = photos[index];
+  const frame = useRef<HTMLDivElement>(null);
+  const slide = slides[index];
+  const scrolling = name === 'grants' || name === 'readmes';
+  const duration = name === 'grants' ? 28000 : name === 'readmes' ? 8500 : 5500;
+
   useEffect(() => {
     const visibility = () => setHidden(document.hidden);
     document.addEventListener('visibilitychange', visibility);
     return () => document.removeEventListener('visibilitychange', visibility);
   }, []);
-  function move(step: number) {
-    setIndex(value => (value + step + photos.length) % photos.length);
-  }
-  useEffect(() => {
-    if (!active || hidden || paused || holding) return;
-    const timer = window.setTimeout(() => move(1), 5000);
-    return () => window.clearTimeout(timer);
-  }, [active, hidden, paused, holding, index]);
 
-  return <article className="yb-gallery" aria-roledescription="轮播" aria-label="获奖现场">
+  useEffect(() => {
+    if (!active || hidden) return;
+    const images = frame.current!.querySelectorAll('img');
+    const image = images[index];
+    const next = (index + 1) % slides.length;
+    let disposed = false;
+    let animation: Animation | undefined;
+    let timer: number;
+    async function show() {
+      await image.decode().catch(() => undefined);
+      if (disposed) return;
+      if (scrolling && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const end = 'translateY(min(0px, calc(var(--frame-height) - 100%)))';
+        animation = image.animate([
+          { transform: 'translateY(0)', offset: .13 },
+          { transform: end, offset: .92 },
+          { transform: end, offset: 1 },
+        ], { duration, fill: 'forwards' });
+      }
+      timer = window.setTimeout(async () => {
+        await images[next].decode().catch(() => undefined);
+        if (!disposed) setIndex(next);
+      }, duration);
+    }
+    void show();
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      animation?.cancel();
+    };
+  }, [active, hidden, index, slides, scrolling, duration]);
+
+  const award = 'credit' in slide ? slide : null;
+  const title = { readmes: '接力登上全球趋势榜', community: '走进更大的社区', grants: '让奖金回到社区', awards: slide.title }[name];
+  return <article className={`yb-gallery yb-${name}`} aria-label={title}>
     <div className="yb-copy">
-      <small>✦ {photo.label}</small>
-      <h1>{photo.title}</h1>
-      <p>{photo.body}</p>
-      <a className="yb-action" href={photo.source} target="_blank" rel="noreferrer">查看出处<ArrowUpRight size={18}/></a>
+      <small>✦ {slide.label}</small>
+      <h1>{title}</h1>
+      {name === 'readmes' && <>
+        <p>4 月，Astron Agent 和 Astron RPA 接连登上 GitHub 趋势日榜。5 月，SkillHub 也冲进前二。</p>
+        <dl>{galleries.readmes.map((item, i) =>
+          <div key={item.title} aria-current={i === index ? 'step' : undefined}>
+            <dt>{item.label.slice(0, 5)}</dt><dd>{item.title}</dd><dd>{item.label.slice(-2)}</dd>
+          </div>)}</dl>
+      </>}
+      {name === 'grants' && <>
+        <p>Astron Agent 维护团队把青年开源专项基金和两项赛事奖金的税后款项用于社区激励。两轮各有 199 个 GitHub 账号入选。</p>
+        <dl>
+          <div aria-current={index === 0 ? 'step' : undefined}><dt>青年开源专项基金</dt><dd>¥9,600</dd></div>
+          <div aria-current={index === 1 ? 'step' : undefined}><dt>两项赛事奖金</dt><dd>¥12,000</dd></div>
+          <div><dt>两轮分配合计</dt><dd>¥21,600</dd></div>
+        </dl>
+      </>}
+      {'body' in slide && <p>{slide.body}</p>}
+      {name === 'grants' ? <>
+        <a className="yb-action" href={discussions + '20'}>基金分配公告<ArrowUpRight size={18}/></a>
+        <a className="yb-action" href={discussions + '22'}>赛事奖金公告<ArrowUpRight size={18}/></a>
+      </> : <a className="yb-action" href={slide.source} target="_blank" rel="noreferrer">
+        {name === 'readmes' ? '查看 README' : name === 'community' ? '阅读官网博客' : '查看出处'}<ArrowUpRight size={18}/>
+      </a>}
     </div>
     <figure>
-      <a className="yb-frame" href={photo.image} target="_blank" rel="noreferrer"
-        aria-label={'查看原图 · ' + photo.title}
-        onTouchStart={event => {
-          const touch = event.touches[0];
-          start.current = { x: touch.clientX, y: touch.clientY };
-          setHolding(true);
-        }}
-        onTouchCancel={() => { start.current = null; setHolding(false); }}
-        onTouchEnd={event => {
-          setHolding(false);
-          if (!start.current) return;
-          const touch = event.changedTouches[0];
-          const dx = touch.clientX - start.current.x;
-          const dy = touch.clientY - start.current.y;
-          start.current = null;
-          if (Math.abs(dx) > Math.max(36, Math.abs(dy))) move(dx < 0 ? 1 : -1);
-        }}>
-        {photos.map((item, i) => <img key={item.image} src={item.image} alt={item.title}
+      <div className="yb-frame" ref={frame}>
+        {slides.map((item, i) => <img key={item.image} src={item.image} alt={item.title}
           loading={active ? 'eager' : 'lazy'} aria-hidden={index !== i}/>)}
-      </a>
-      <figcaption>图源 · {photo.credit}</figcaption>
-      <div className="yb-gallery-controls">
-        <button aria-label="上一张" onClick={() => move(-1)}><ChevronLeft size={20}/></button>
-        <span>{index + 1} / {photos.length}</span>
-        <button aria-label="下一张" onClick={() => move(1)}><ChevronRight size={20}/></button>
-        <button onClick={() => setPaused(!paused)}>{paused ? <Play size={15}/> : <Pause size={15}/>}{paused ? '播放' : '暂停'}</button>
       </div>
+      <figcaption>{award ? '图源 · ' + award.credit : slide.title}</figcaption>
     </figure>
   </article>;
 }
@@ -291,7 +335,7 @@ export default function Yearbook() {
       <a className="yb-person" href={personal}><UserRound size={16}/>个人年度报告<ArrowUpRight size={15}/></a>
     </header>
     {chapters.map((chapter, i) => <section key={chapter.name} data-page={i} aria-label={chapter.name}>
-      {chapter.art === 'awards' ? <AwardGallery active={current === i && !open}/> : <article>
+      {chapter.gallery ? <PhotoGallery name={chapter.gallery} active={current === i && !open}/> : <article>
         <div className="yb-copy">
           {i === 0 ? <div className="yb-year">2026</div> : <small>✦ {chapter.caption}</small>}
           <h1>{chapter.title}</h1>
@@ -301,7 +345,6 @@ export default function Yearbook() {
             <div key={date}><dt>{date}</dt><dd>{label}</dd><dd>{value}</dd></div>)}</dl>}
           {chapter.art === 'bookmark' ? <AchievementBook/> : chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
             : <button className="yb-action" onClick={() => turn(1)}>翻开年鉴<ArrowDown size={18}/></button>}
-          {chapter.secondLink && <a className="yb-action" href={chapter.secondLink}>赛事奖金公告<ArrowUpRight size={18}/></a>}
         </div>
         <figure>
           <img src={'/recap-personas/editorial-2026/' + chapter.art + '.webp'} alt="" />
