@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
 import { achievements } from './yearbookAchievements';
 import './Yearbook.css';
 
@@ -36,9 +36,7 @@ const chapters = [
     body: 'Spark-X2.5 和 Spark-X2.6 在 Hugging Face 的累计下载里，59.6% 来自社区衍生模型。开发者用量化、微调和格式转换，让星火跑进更多设备。',
     rows: [['官方', '26 个模型仓', '5,151,165'], ['社区', '470 个衍生仓', '7,607,592']],
     link: 'https://huggingface.co/XHToken', action: '探索星火模型' },
-  { name: '现场', art: 'ascend', caption: '昇腾开源软件大会 · 图源：华为计算', title: '领奖台上的 XHToken',
-    body: '12 月 12 日，XHToken 获得昇腾开源启明奖「开源社区杰出贡献单位」。在这张合影里，和团队一起站上舞台的，还有参与开源社区共建的开发者和伙伴。',
-    link: 'https://mp.weixin.qq.com/s/9n7DaODwdwQt97nLFNS-Jg', action: '阅读大会报道' },
+  { name: '现场', art: 'awards' },
   { name: '贡献者', art: 'collab', caption: 'Astron Agent · 贡献激励', title: '让奖金回到社区',
     body: 'Astron Agent 维护团队把青年开源专项基金的税后款项全额回馈社区。上海开源大赛和开放原子大赛的奖金到账后，团队又按最新的贡献记录分配了第二轮激励。两轮各有 199 个 GitHub 账号入选。',
     rows: [['青年开源专项基金', '税后', '¥9,600'], ['两项赛事奖金', '税后', '¥12,000'], ['两轮分配合计', '', '¥21,600']],
@@ -122,6 +120,99 @@ function StarChart({ active }: { active: boolean }) {
   </div>;
 }
 
+const photos = [
+  {
+    image: '/yearbook-awards/trophies.png', title: '两座奖杯，一份心意',
+    label: '10.30 · 11.14 Astron Agent',
+    body: '上海开源软件应用创新大赛开源 AI 工具赛道三等奖、第四届开放原子大赛开源基础软件与解决方案赛道优秀奖。团队将两笔税后奖金共 12,000 元列入社区贡献激励计划。',
+    source: discussions + '22', credit: 'Astron Agent 维护团队',
+  },
+  {
+    image: '/yearbook-ascend-2026.jpg', title: '领奖台上的词元星火',
+    label: '12.12 昇腾开源软件大会',
+    body: '在北京举行的昇腾开源软件大会上，词元星火获得昇腾开源启明奖「开源社区杰出贡献单位」。图为获奖团队与开发者的颁奖合影。',
+    source: discussions + '21', credit: '华为计算',
+  },
+  {
+    image: '/yearbook-awards/jinsuan.jpg', title: '星火捧起金算奖',
+    label: '09.11 SparkLLM',
+    body: '在 2026 全球边缘 AI 算力大会上，词元星火凭借端侧智能领域的创新，获得金算奖「端侧智能创新奖」。',
+    source: discussions + '15', credit: '讯飞开源双周报',
+  },
+  {
+    image: '/yearbook-awards/opengood.png', title: '开源公益优秀案例',
+    label: '11.15 HER Hack-Astron',
+    body: '开源社将 OpenGood 优秀开源公益案例证书颁给讯飞开源的 HER Hack-Astron 女性开发者开源挑战计划。',
+    source: discussions + '18', credit: '开源社',
+  },
+  {
+    image: '/yearbook-awards/edge-ai.jpg', title: '年度创新产品',
+    label: '12.19 SparkLLM',
+    body: '在边缘计算社区主办的 2026 中国边缘 AI 年会上，SparkLLM 端侧开源模型获评「中国边缘 AI 算力年度创新产品」。',
+    source: 'https://www.bagevent.com/event/9257866', credit: '词元星火',
+  },
+];
+
+function AwardGallery({ active }: { active: boolean }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [hidden, setHidden] = useState(document.hidden);
+  const [holding, setHolding] = useState(false);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const photo = photos[index];
+  useEffect(() => {
+    const visibility = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', visibility);
+    return () => document.removeEventListener('visibilitychange', visibility);
+  }, []);
+  function move(step: number) {
+    setIndex(value => (value + step + photos.length) % photos.length);
+  }
+  useEffect(() => {
+    if (!active || hidden || paused || holding) return;
+    const timer = window.setTimeout(() => move(1), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, hidden, paused, holding, index]);
+
+  return <article className="yb-gallery" aria-roledescription="轮播" aria-label="获奖现场">
+    <div className="yb-copy">
+      <small>✦ {photo.label}</small>
+      <h1>{photo.title}</h1>
+      <p>{photo.body}</p>
+      <a className="yb-action" href={photo.source} target="_blank" rel="noreferrer">查看出处<ArrowUpRight size={18}/></a>
+    </div>
+    <figure>
+      <a className="yb-frame" href={photo.image} target="_blank" rel="noreferrer"
+        aria-label={'查看原图 · ' + photo.title}
+        onTouchStart={event => {
+          const touch = event.touches[0];
+          start.current = { x: touch.clientX, y: touch.clientY };
+          setHolding(true);
+        }}
+        onTouchCancel={() => { start.current = null; setHolding(false); }}
+        onTouchEnd={event => {
+          setHolding(false);
+          if (!start.current) return;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - start.current.x;
+          const dy = touch.clientY - start.current.y;
+          start.current = null;
+          if (Math.abs(dx) > Math.max(36, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+        }}>
+        {photos.map((item, i) => <img key={item.image} src={item.image} alt={item.title}
+          loading={active ? 'eager' : 'lazy'} aria-hidden={index !== i}/>)}
+      </a>
+      <figcaption>图源 · {photo.credit}</figcaption>
+      <div className="yb-gallery-controls">
+        <button aria-label="上一张" onClick={() => move(-1)}><ChevronLeft size={20}/></button>
+        <span>{index + 1} / {photos.length}</span>
+        <button aria-label="下一张" onClick={() => move(1)}><ChevronRight size={20}/></button>
+        <button onClick={() => setPaused(!paused)}>{paused ? <Play size={15}/> : <Pause size={15}/>}{paused ? '播放' : '暂停'}</button>
+      </div>
+    </figure>
+  </article>;
+}
+
 function usePaperTrail() {
   const book = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -200,7 +291,7 @@ export default function Yearbook() {
       <a className="yb-person" href={personal}><UserRound size={16}/>个人年度报告<ArrowUpRight size={15}/></a>
     </header>
     {chapters.map((chapter, i) => <section key={chapter.name} data-page={i} aria-label={chapter.name}>
-      <article>
+      {chapter.art === 'awards' ? <AwardGallery active={current === i && !open}/> : <article>
         <div className="yb-copy">
           {i === 0 ? <div className="yb-year">2026</div> : <small>✦ {chapter.caption}</small>}
           <h1>{chapter.title}</h1>
@@ -213,11 +304,10 @@ export default function Yearbook() {
           {chapter.secondLink && <a className="yb-action" href={chapter.secondLink}>赛事奖金公告<ArrowUpRight size={18}/></a>}
         </div>
         <figure>
-          {chapter.art === 'ascend' ? <img className="yb-photo" src="/yearbook-ascend-2026.jpg" alt="2026 昇腾开源启明奖颁奖合影，图源为华为计算"/> :
-          <img src={'/recap-personas/editorial-2026/' + chapter.art + '.webp'} alt="" />}
+          <img src={'/recap-personas/editorial-2026/' + chapter.art + '.webp'} alt="" />
           <figcaption>✦ {chapter.caption} ✦</figcaption>
         </figure>
-      </article>
+      </article>}
     </section>)}
     <dialog ref={scope} aria-label="数据说明">
       <h2>数据说明</h2>
