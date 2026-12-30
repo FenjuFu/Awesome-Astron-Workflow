@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
+import { achievements } from './yearbookAchievements';
 import './Yearbook.css';
 
 const milestones = 'https://opensource.iflytek.com/milestone';
@@ -18,6 +19,8 @@ const chapters = [
   { name: '星标', art: 'streak', caption: 'GitHub · 01.01 — 12.29 UTC', title: '15,983 次点亮',
     body: '12,078 个账号为这 15 个仓库点过星，其中 2,473 个关注了多个项目。4 月和 7 月，记录到的 Star 都超过了 3,000 次。',
     link: 'https://www.awesome-astron-workflow.dev/galaxy', action: '探索协作星图' },
+  { name: '里程碑', art: 'bookmark', caption: '年度成就册', title: `${achievements.length} 个高光时刻`,
+    body: '从年初三个项目入选 Gitee 人工智能十强，到年末星火模型获评中国边缘 AI 算力年度创新产品。选一个项目，翻看它的年度记录。' },
   { name: '项目', art: 'builder', caption: '春天的三次上榜', title: '接力登上全球趋势榜',
     body: '4 月 3 日，Astron Agent 登顶 GitHub Trending 日榜。第二天，Astron RPA 排到第二。到了 5 月，SkillHub 也站上了同一个位置。',
     rows: [['04.03', 'Astron Agent', '#1'], ['04.04', 'Astron RPA', '#2'], ['05.30', 'SkillHub', '#2']],
@@ -45,16 +48,76 @@ const chapters = [
     link: personal, action: '打开我的年度回顾' },
 ];
 
-function StarChart() {
-  const [month, setMonth] = useState(3);
+const projects = [...new Set(achievements.map(([, project]) => project))];
+
+function AchievementBook() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [project, setProject] = useState('');
+  const records = achievements.filter(([, group]) => !project || project === group);
+  function show(group: string) {
+    setProject(group);
+    if (!dialog.current?.open) dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+  }
+  return <>
+    <div className="yb-projects">
+      {projects.map(group => <button key={group} onClick={() => show(group)}>
+        {group}<b>{achievements.filter(([, name]) => name === group).length}</b>
+      </button>)}
+    </div>
+    <button className="yb-action" onClick={() => show('')}>全部里程碑 <BookOpen size={18}/></button>
+    <dialog className="yb-records" ref={dialog} aria-label="年度成就册">
+      <div>
+        <select aria-label="筛选项目" value={project} onChange={event => show(event.target.value)}>
+          <option value="">全部里程碑</option>
+          {projects.map(group => <option key={group}>{group}</option>)}
+        </select>
+        <button onClick={() => dialog.current?.close()}>关闭 ×</button>
+      </div>
+      <ol>{records.map(([date, group, title, source]) =>
+        <li key={group + title}><a href={source} target="_blank" rel="noopener noreferrer">
+          <span>{date} · {group}</span>
+          <strong>{title} ↗</strong>
+        </a></li>)}</ol>
+    </dialog>
+  </>;
+}
+
+function StarChart({ active }: { active: boolean }) {
+  const [month, setMonth] = useState(11);
+  const [playing, setPlaying] = useState(false);
+  function play() {
+    setMonth(0);
+    setPlaying(true);
+  }
+  useEffect(() => {
+    if (active && !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+    else setPlaying(false);
+  }, [active]);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (month === 11) setPlaying(false);
+      else setMonth(month + 1);
+    }, 620);
+    return () => window.clearTimeout(timer);
+  }, [month, playing]);
+  const total = monthlyStars.slice(0, month + 1).reduce((sum, count) => sum + count, 0);
   return <div className="yb-chart">
-    <output>{month + 1} 月 · {monthlyStars[month].toLocaleString('en-US')} 次 Star</output>
+    <output>{month + 1} 月 · {monthlyStars[month].toLocaleString('en-US')} 次 Star · 累计 {total.toLocaleString('en-US')}</output>
     <div>
       {monthlyStars.map((count, index) => <button key={index} aria-pressed={month === index}
-        aria-label={`${index + 1} 月 ${count} 次 Star`} onClick={() => setMonth(index)}>
-        <span style={{ height: count / Math.max(...monthlyStars) * 74 }}/>
+        aria-label={`${index + 1} 月 ${count} 次 Star`} onClick={() => {
+          setPlaying(false);
+          setMonth(index);
+        }}>
+        <span style={{ height: count / Math.max(...monthlyStars) * 74, opacity: index > month ? .18 : 1 }}/>
         {index + 1}
       </button>)}
+    </div>
+    <div className="yb-controls">
+      <button onClick={playing ? () => setPlaying(false) : play}>{playing ? '暂停' : '重播'}</button>
+      <a href="/yearbook-stars-2026.gif" download>下载 GIF ↓</a>
     </div>
   </div>;
 }
@@ -142,10 +205,10 @@ export default function Yearbook() {
           {i === 0 ? <div className="yb-year">2026</div> : <small>✦ {chapter.caption}</small>}
           <h1>{chapter.title}</h1>
           <p>{chapter.body}</p>
-          {chapter.art === 'streak' && <StarChart/>}
+          {chapter.art === 'streak' && <StarChart active={current === i}/>}
           {chapter.rows && <dl>{chapter.rows.map(([date, label, value]) =>
             <div key={date}><dt>{date}</dt><dd>{label}</dd><dd>{value}</dd></div>)}</dl>}
-          {chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
+          {chapter.art === 'bookmark' ? <AchievementBook/> : chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
             : <button className="yb-action" onClick={() => turn(1)}>翻开年鉴<ArrowDown size={18}/></button>}
         </div>
         <figure>

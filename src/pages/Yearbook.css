@@ -140,3 +140,23 @@
   .yb footer { gap: 6px; font-size: 12px; padding-inline: 3vw; }
   .yb footer button { padding-inline: 9px; }
 }
+
+.yb-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+.yb-projects button { justify-content: space-between; background: #fffaf5; border: 1px solid var(--line); border-radius: 9px; font-size: 14px; padding: 5px 10px; }
+.yb-projects b { color: var(--print); }
+.yb .yb-records { width: min(92vw,680px); max-height: 80dvh; overscroll-behavior: contain; padding-top: 0; }
+.yb-records > div { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 12px 0; background: #fcf7f6; border-bottom: 1px solid var(--line); }
+.yb-records select { background: transparent; color: var(--print); font-weight: bold; }
+.yb-records li a { display: grid; justify-content: start; width: 100%; border-bottom: 1px solid var(--line); padding: 15px 0; }
+.yb-records li span { color: var(--print); font-size: 13px; }
+.yb-records a:hover, .yb-projects button:hover { background: #f0e6fa; }
+.yb-chart .yb-controls { justify-content: space-between; font-size: 14px; }
+.yb .yb-controls button { flex: none; font-size: inherit; }
+.yb-chart + .yb-action { margin-top: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .yb-chart span { transition: opacity .34s, background-color .34s; }
+}
+@media (max-width: 720px) {
+  .yb-projects button { font-size: 12px; padding: 4px 6px; }
+  .yb-chart output { font-size: 14px; }
+}
