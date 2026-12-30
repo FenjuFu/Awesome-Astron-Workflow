@@ -160,3 +160,9 @@
   .yb-projects button { font-size: 12px; padding: 4px 6px; }
   .yb-chart output { font-size: 14px; }
 }
+
+.yb-copy:has(.yb-action + .yb-action) .yb-action { padding-inline: clamp(6px, 1vw, 16px); font-size: 14px; }
+.yb-action + .yb-action { margin-left: 10px; }
+@media (max-width: 360px) {
+  .yb-action + .yb-action { margin-left: 0; display: flex; width: fit-content; }
+}
