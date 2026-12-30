@@ -40,9 +40,9 @@ const chapters = [
     body: '12 月 12 日，XHToken 获得昇腾开源启明奖「开源社区杰出贡献单位」。在这张合影里，和团队一起站上舞台的，还有参与开源社区共建的开发者和伙伴。',
     link: 'https://mp.weixin.qq.com/s/9n7DaODwdwQt97nLFNS-Jg', action: '阅读大会报道' },
   { name: '贡献者', art: 'collab', caption: 'Astron Agent · 贡献激励', title: '让奖金回到社区',
-    body: '一次问题复现、一段安装说明、一条找到根因的评审意见，都帮项目走得更远。上海和北京两场赛事获奖后，维护者用 Galaxy OpenRank 为 199 个 GitHub 账号计算了激励份额。',
-    rows: [['两项赛事', '税后奖金合计', '¥12,000']],
-    link: discussions + '22', action: '阅读奖金分配故事' },
+    body: 'Astron Agent 维护团队把青年开源专项基金的税后款项全额回馈社区。上海开源大赛和开放原子大赛的奖金到账后，团队又按最新的贡献记录分配了第二轮激励。两轮各有 199 个 GitHub 账号入选。',
+    rows: [['青年开源专项基金', '税后', '¥9,600'], ['两项赛事奖金', '税后', '¥12,000'], ['两轮分配合计', '', '¥21,600']],
+    link: discussions + '20', action: '基金分配公告', secondLink: discussions + '22' },
   { name: '尾声', art: 'threads', caption: '写给每一位参与者', title: '这一年，也有你的一页',
     body: '哪一次提交让你印象最深？又和谁一起解决了难题？用 GitHub 或 Hugging Face 账号，打开你的贡献卡片，收下星火写给你的信。',
     link: personal, action: '打开我的年度回顾' },
@@ -210,6 +210,7 @@ export default function Yearbook() {
             <div key={date}><dt>{date}</dt><dd>{label}</dd><dd>{value}</dd></div>)}</dl>}
           {chapter.art === 'bookmark' ? <AchievementBook/> : chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
             : <button className="yb-action" onClick={() => turn(1)}>翻开年鉴<ArrowDown size={18}/></button>}
+          {chapter.secondLink && <a className="yb-action" href={chapter.secondLink}>赛事奖金公告<ArrowUpRight size={18}/></a>}
         </div>
         <figure>
           {chapter.art === 'ascend' ? <img className="yb-photo" src="/yearbook-ascend-2026.jpg" alt="2026 昇腾开源启明奖颁奖合影，图源为华为计算"/> :
