@@ -155,6 +155,7 @@ export async function runChat(body = {}, env = {}) {
     ...(isLetter && body.stream === true ? { stream: true } : {}),
   };
 
+  let receivedResponse = false;
   const startedAt = Date.now();
   const signal = AbortSignal.timeout(isLetter ? 45_000 : 90_000);
   try {
@@ -164,6 +165,7 @@ export async function runChat(body = {}, env = {}) {
       body: JSON.stringify(payload),
       signal,
     });
+    receivedResponse = true;
     if (payload.stream && upstreamRes.ok && upstreamRes.body && upstreamRes.headers.get('content-type')?.includes('text/event-stream')) {
       return { status: 200, stream: upstreamRes.body };
     }
@@ -228,7 +230,25 @@ export async function runChat(body = {}, env = {}) {
       elapsedMs: Date.now() - startedAt,
       code: signal.aborted ? 'TIMEOUT' : typeof causeCode === 'string' && /^[A-Z0-9_]+$/.test(causeCode) ? causeCode : 'REQUEST_FAILED',
     });
+    if (!receivedResponse && !signal.aborted && causeCode === 'UND_ERR_CONNECT_TIMEOUT') {
+      return { status: 502, connectTimeout: true, json: { error: 'Upstream connection timed out' } };
+    }
     const message = signal.aborted ? 'Upstream request timed out' : (error?.message || 'AI request failed');
     return { status: isLetter && signal.aborted ? 504 : 502, json: { error: message } };
   }
+}
+
+export async function handleChat(req, res, fallbackPath) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const result = await runChat(req.body || {}, process.env);
+  // Preserve the POST body for one same-origin retry before any model response.
+  if (fallbackPath && result.connectTimeout) {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Location', fallbackPath);
+    return res.status(307).end();
+  }
+  return writeChatResponse(res, result);
 }

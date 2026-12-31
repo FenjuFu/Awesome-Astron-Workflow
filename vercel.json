@@ -1,6 +1,7 @@
 {
   "functions": {
-    "api/chat.js": { "regions": ["sin1"] },
+    "api/chat.js": { "regions": ["hnd1"] },
+    "api/chat-fallback.js": { "regions": ["icn1"] },
     "api/playground.js": { "maxDuration": 100 },
     "api/og/activity.js": {
       "includeFiles": "dist/index.html"
