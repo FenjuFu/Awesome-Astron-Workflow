@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
+import { prepareCues } from './useYearbookSound';
 import './MatchIntro.css';
 
 type Props = {
@@ -20,7 +21,11 @@ export default function MatchIntro({ ignite, chime, enter }: Props) {
     element.showModal();
     let disposed = false;
     const pictures = Array.from(element.querySelectorAll('img'));
-    void Promise.allSettled(pictures.map(image => image.decode())).then(() => {
+    const timeout = new Promise<void>(resolve => {
+      pending.push(window.setTimeout(resolve, 5000));
+    });
+    const sounds = Promise.race([prepareCues(), timeout]);
+    void Promise.allSettled([sounds, ...pictures.map(image => image.decode())]).then(() => {
       if (!disposed) setReady(true);
     });
     return () => {
@@ -41,8 +46,6 @@ export default function MatchIntro({ ignite, chime, enter }: Props) {
 
   return <dialog className={lit ? 'match-intro is-lit' : 'match-intro'} ref={dialog}
     aria-label="2026 讯飞开源年鉴" onCancel={enter} lang="zh-CN">
-    <link rel="preload" as="fetch" crossOrigin="anonymous" href="/yearbook/strike.mp3"/>
-    <link rel="preload" as="fetch" crossOrigin="anonymous" href="/yearbook/tap.mp3"/>
     <button type="button" className="match-action" aria-disabled={!ready || lit} onClick={light} aria-label="点亮火柴，开启音乐并进入年鉴">
       <span className="match-scene" aria-hidden="true">
         <img className="match-night" src="/yearbook/night.webp" alt=""/>
