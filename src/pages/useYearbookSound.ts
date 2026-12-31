@@ -12,6 +12,8 @@ function play(context: AudioContext, buffer: AudioBuffer, volume: number, loop =
 
 export function useYearbookSound(chapter: number) {
   const [enabled, setEnabled] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const [failed, setFailed] = useState(false);
   const audio = useRef<AudioContext | null>(null);
   const effects = useRef<{ page: AudioBuffer; tap: AudioBuffer } | null>(null);
@@ -30,12 +32,34 @@ export function useYearbookSound(chapter: number) {
     function resume() {
       if (!document.hidden && context.state !== 'running') void context.resume().catch(() => undefined);
     }
+    function reflectPlayback() {
+      const running = context.state === 'running';
+      setPlaying(running);
+      if (running) setBlocked(false);
+    }
+    function interact(event: Event) {
+      // The audio button handles its own activation and must not toggle twice.
+      if (event.target instanceof Element && event.target.closest('.yb-sound')) return;
+      resume();
+    }
+    let attemptedScroll = false;
+    function onScroll() {
+      if (attemptedScroll || document.hidden || context.state === 'running') return;
+      attemptedScroll = true;
+      resume();
+      if (context.state === 'suspended') setBlocked(true);
+    }
     function visibility() {
+      attemptedScroll = false;
       if (document.hidden) void context.suspend();
       else resume();
     }
+    context.addEventListener('statechange', reflectPlayback);
+    reflectPlayback();
+    window.addEventListener('wheel', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, true);
     const gestures = ['pointerdown', 'touchend', 'click', 'keydown'];
-    for (const type of gestures) window.addEventListener(type, resume, { passive: true });
+    for (const type of gestures) window.addEventListener(type, interact, { passive: true });
     document.addEventListener('visibilitychange', visibility);
     visibility();
     const controller = new AbortController();
@@ -55,7 +79,10 @@ export function useYearbookSound(chapter: number) {
     });
     return () => {
       controller.abort();
-      for (const type of gestures) window.removeEventListener(type, resume);
+      context.removeEventListener('statechange', reflectPlayback);
+      window.removeEventListener('wheel', onScroll);
+      window.removeEventListener('scroll', onScroll, true);
+      for (const type of gestures) window.removeEventListener(type, interact);
       document.removeEventListener('visibilitychange', visibility);
       audio.current = null;
       effects.current = null;
@@ -65,6 +92,12 @@ export function useYearbookSound(chapter: number) {
 
   function toggle() {
     setFailed(false);
+    setBlocked(false);
+    if (enabled && audio.current && audio.current.state !== 'running') {
+      void audio.current.resume().catch(() => setFailed(true));
+      return;
+    }
+    setPlaying(false);
     setEnabled(value => !value);
   }
 
@@ -82,5 +115,5 @@ export function useYearbookSound(chapter: number) {
       play(audio.current, effects.current.tap, .48);
     }
   }
-  return { enabled, failed, toggle, tap };
+  return { playing: enabled && playing, blocked: enabled && blocked, failed, toggle, tap };
 }

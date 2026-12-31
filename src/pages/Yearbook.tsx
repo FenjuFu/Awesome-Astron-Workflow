@@ -145,28 +145,28 @@ function DownloadCharts({ active }: { active: boolean }) {
 
 const photos = [
   {
-    image: '/yearbook-awards/trophies.png', title: '两座奖杯，一份心意',
-    label: '10.30 · 11.14 Astron Agent',
-    body: '上海开源软件应用创新大赛开源 AI 工具赛道三等奖、第四届开放原子大赛开源基础软件与解决方案赛道优秀奖。团队将两笔税后奖金共 12,000 元列入社区贡献激励计划。',
-    source: discussions + '22', credit: 'Astron Agent 维护团队',
-  },
-  {
-    image: '/yearbook-ascend-2026.jpg', title: '领奖台上的词元星火',
-    label: '12.12 昇腾开源软件大会',
-    body: '在北京举行的昇腾开源软件大会上，词元星火获得昇腾开源启明奖「开源社区杰出贡献单位」。图为获奖团队与开发者的颁奖合影。',
-    source: discussions + '21', credit: '华为计算',
-  },
-  {
     image: '/yearbook-awards/jinsuan.jpg', title: '星火捧起金算奖',
     label: '09.11 SparkLLM',
     body: '在 2026 全球边缘 AI 算力大会上，词元星火凭借端侧智能领域的创新，获得金算奖「端侧智能创新奖」。',
     source: discussions + '15', credit: '讯飞开源双周报',
   },
   {
+    image: '/yearbook-awards/trophies.png', title: '两座奖杯，一份心意',
+    label: '10.30 · 11.14 Astron Agent',
+    body: '上海开源软件应用创新大赛开源 AI 工具赛道三等奖、第四届开放原子大赛开源基础软件与解决方案赛道优秀奖。团队将两笔税后奖金共 12,000 元列入社区贡献激励计划。',
+    source: discussions + '22', credit: 'Astron Agent 维护团队',
+  },
+  {
     image: '/yearbook-awards/opengood.png', title: '开源公益优秀案例',
     label: '11.15 HER Hack-Astron',
     body: '开源社将 OpenGood 优秀开源公益案例证书颁给讯飞开源的 HER Hack-Astron 女性开发者开源挑战计划。',
     source: discussions + '18', credit: '开源社',
+  },
+  {
+    image: '/yearbook-ascend-2026.jpg', title: '领奖台上的词元星火',
+    label: '12.12 昇腾开源软件大会',
+    body: '在北京举行的昇腾开源软件大会上，词元星火获得昇腾开源启明奖「开源社区杰出贡献单位」。图为获奖团队与开发者的颁奖合影。',
+    source: discussions + '21', credit: '华为计算',
   },
   {
     image: '/yearbook-awards/edge-ai.jpg', title: '年度创新产品',
@@ -398,10 +398,11 @@ export default function Yearbook() {
         {chapters.map(({name}, i) => <button key={name} aria-current={current === i ? 'step' : undefined}
           onClick={() => turn(i)}>{name}</button>)}
       </nav>
-      <button className="yb-sound" aria-label="背景音乐与音效" aria-pressed={sound.enabled}
-        title={sound.enabled ? '关闭音乐与音效' : '开启音乐与音效'} onClick={sound.toggle}>
-        {sound.enabled ? <Volume2 size={19}/> : <VolumeX size={19}/>}
+      <button className="yb-sound" aria-label="背景音乐与音效" aria-pressed={sound.playing}
+        title={sound.playing ? '关闭音乐与音效' : '开启音乐与音效'} onClick={sound.toggle}>
+        {sound.playing ? <Volume2 size={19}/> : <VolumeX size={19}/>}
       </button>
+      {sound.blocked && <span className="yb-sound-hint" role="status">点击页面任意位置开启声音</span>}
       {sound.failed && <span className="yb-sound-error" role="status">声音加载失败，请点击重试</span>}
       <a className="yb-person" href={personal}><UserRound size={16}/>个人年度报告<ArrowUpRight size={15}/></a>
     </header>
