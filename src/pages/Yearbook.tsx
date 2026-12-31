@@ -6,6 +6,7 @@ import { useYearbookSound } from './useYearbookSound';
 import history from './yearbookHistory.json';
 import MatchIntro from './MatchIntro';
 import './Yearbook.css';
+import YearbookPoster from './YearbookPoster';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
 const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
@@ -416,7 +417,9 @@ export default function Yearbook() {
     if (event.key === 'Escape') setOpen(false);
   }}>
     <header>
-      <button className="yb-brand" onClick={() => turn(0)}><img src="/yearbook/iflytek.png" alt={en ? 'iFLYTEK Open Source' : '讯飞开源'}/></button>
+      <button className="yb-brand" onClick={() => turn(0)}><img src="/yearbook/iflytek.png" alt={en ? 'iFLYTEK Open Source' : '讯飞开源'}/>
+        <img src="/yearbook/sparkllm.png" alt="SparkLLM"/>
+      </button>
       <button className="yb-menu" aria-expanded={open} onClick={() => setOpen(!open)}><BookOpen size={16}/>{en ? 'Menu' : '目录'}</button>
       <nav aria-label={en ? 'Chapters' : '年鉴目录'} className={open ? 'expanded' : ''}>
         {chapters.map(({name}, i) => <button key={i} aria-current={current === i ? 'step' : undefined}
@@ -428,7 +431,7 @@ export default function Yearbook() {
         {sound.playing ? <Volume2 size={19}/> : <VolumeX size={19}/>}
       </button>
       {sound.failed && <span className="yb-sound-error" role="status">{en ? 'Audio unavailable. Tap to retry.' : '声音加载失败，请点击重试'}</span>}
-      <a className="yb-person" href={personal}><UserRound size={16}/>{en ? 'My recap' : '个人年度报告'}<ArrowUpRight size={15}/></a>
+      <a className="yb-person" href={personal}><UserRound size={16}/><span>{en ? 'My recap' : '个人年度报告'}</span><ArrowUpRight size={15}/></a>
     </header>
     {chapters.map((chapter, i) => <section key={chapter.gallery ?? chapter.art} data-page={i} aria-label={chapter.name}>
       {chapter.gallery ? <PhotoGallery en={en} name={chapter.gallery} active={current === i && !open}/> : <article className={'yb-' + chapter.art}>
@@ -441,6 +444,7 @@ export default function Yearbook() {
             <div key={date}><dt>{date}</dt><dd>{label}</dd><dd>{value}</dd></div>)}</dl>}
           {chapter.art === 'bookmark' ? <AchievementBook en={en}/> : chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
             : <button className="yb-action" onClick={() => turn(1)}>{en ? 'Open yearbook' : '翻开年鉴'}<ArrowDown size={18}/></button>}
+          {chapter.art === 'threads' && <YearbookPoster key={en ? 'en' : 'zh'} en={en}/>}
         </div>
         {chapter.art === 'streak' ? <GalaxyFilm en={en} active={current === i}/> :
           chapter.art === 'wiki-case' ? <MonthlyChart en={en} active={current === i} values={monthlyMerges} unit={en ? 'merges' : '合并'}/> :
