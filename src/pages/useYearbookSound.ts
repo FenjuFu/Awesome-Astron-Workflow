@@ -11,64 +11,62 @@ function play(context: AudioContext, buffer: AudioBuffer, volume: number, loop =
 }
 
 export function useYearbookSound(chapter: number) {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(true);
   const [failed, setFailed] = useState(false);
   const audio = useRef<AudioContext | null>(null);
   const effects = useRef<{ page: AudioBuffer; tap: AudioBuffer } | null>(null);
 
-  function stop() {
-    const context = audio.current;
-    audio.current = null;
-    effects.current = null;
-    if (context) void context.close();
-  }
-
-  async function toggle() {
-    if (audio.current) {
-      stop();
-      setEnabled(false);
-      return;
-    }
-    setFailed(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let context: AudioContext;
     try {
-      const context = new AudioContext();
-      audio.current = context;
-      setEnabled(true);
-      async function load(name: string) {
-        const response = await fetch('/yearbook/' + name + '.mp3');
-        if (!response.ok) throw new Error('Audio unavailable');
-        return context.decodeAudioData(await response.arrayBuffer());
-      }
-      try {
-        await context.resume();
-        const [page, tap, music] = await Promise.all([load('page'), load('tap'), load('music')]);
-        if (context !== audio.current) return;
-        effects.current = { page, tap };
-        play(context, music, .21, true);
-      } catch {
-        if (context !== audio.current) return;
-        throw new Error('Playback failed');
-      }
+      context = new AudioContext();
     } catch {
-      stop();
       setEnabled(false);
       setFailed(true);
+      return;
     }
-  }
-
-  useEffect(() => {
+    audio.current = context;
+    function resume() {
+      if (!document.hidden && context.state !== 'running') void context.resume().catch(() => undefined);
+    }
     function visibility() {
-      const context = audio.current;
-      if (!context) return;
       if (document.hidden) void context.suspend();
-      else void context.resume();
+      else resume();
     }
+    const gestures = ['pointerdown', 'touchend', 'click', 'keydown'];
+    for (const type of gestures) window.addEventListener(type, resume, { passive: true });
     document.addEventListener('visibilitychange', visibility);
+    visibility();
+    const controller = new AbortController();
+    async function load(name: string) {
+      const response = await fetch('/yearbook/' + name + '.mp3', { signal: controller.signal });
+      if (!response.ok) throw new Error('Audio unavailable');
+      return context.decodeAudioData(await response.arrayBuffer());
+    }
+    Promise.all([load('page'), load('tap'), load('music')]).then(([page, tap, music]) => {
+      if (context !== audio.current) return;
+      effects.current = { page, tap };
+      play(context, music, .21, true);
+    }).catch(() => {
+      if (context !== audio.current) return;
+      setEnabled(false);
+      setFailed(true);
+    });
     return () => {
+      controller.abort();
+      for (const type of gestures) window.removeEventListener(type, resume);
       document.removeEventListener('visibilitychange', visibility);
-      stop();
+      audio.current = null;
+      effects.current = null;
+      void context.close();
     };
-  }, []);
+  }, [enabled]);
+
+  function toggle() {
+    setFailed(false);
+    setEnabled(value => !value);
+  }
 
   useEffect(() => {
     const timer = window.setTimeout(() => {

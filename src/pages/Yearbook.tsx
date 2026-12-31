@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX, ArrowDown, ArrowUp, ArrowUpRight, BookOpen, Sparkles, UserRound } from 'lucide-react';
+import { Volume2, VolumeX, ArrowDown, ArrowUp, ArrowUpRight, BookOpen, UserRound } from 'lucide-react';
 import { achievements } from './yearbookAchievements';
 import { useYearbookSound } from './useYearbookSound';
+import history from './yearbookHistory.json';
 import './Yearbook.css';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
@@ -9,6 +10,11 @@ const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
 // Tracker a09a25186e5e8d33adac467cc0377098e6d0eca3, fullstars + daily events.
 // Normalize renamed repositories, deduplicate by repo, login and UTC timestamp.
 const monthlyStars = [773, 665, 1891, 3550, 1501, 522, 3500, 479, 1237, 862, 472, 531];
+const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 175];
+// Daily UTC observations since September 1. The closing snapshot adds December 31.
+const finalDownloads: number[] = [];
+const historySeries = history.map((series, index) => finalDownloads.length ? [...series, [121, finalDownloads[index]]] : series);
+const lastDay = historySeries[0][historySeries[0].length - 1][0];
 const chapters = [
   { name: '序章', art: 'explorer', caption: '一起出发', title: '讯飞开源年鉴',
     body: '从春天接连登上趋势榜，到冬天星火模型下载突破千万。翻开这一年，看看我们一起做成的事。' },
@@ -17,16 +23,12 @@ const chapters = [
     rows: [['15 个仓库', '合并 PR', '2,146'], ['同期', '新建 Issue', '808']],
     link: 'https://github.com/iflytek', action: '探索讯飞开源项目' },
   { name: '星标', art: 'streak', caption: 'GitHub · 01.01 — 12.29 UTC', title: '15,983 次点亮',
-    body: '12,078 个账号为这 15 个仓库点过星，其中 2,473 个关注了多个项目。4 月和 7 月，记录到的 Star 都超过了 3,000 次。',
     link: 'https://www.awesome-astron-workflow.dev/galaxy', action: '探索协作星图' },
   { name: '里程碑', art: 'bookmark', caption: '年度成就册', title: `${achievements.length} 个高光时刻`,
     body: '从年初三个项目入选 Gitee 人工智能十强，到年末星火模型获评中国边缘 AI 算力年度创新产品。选一个项目，翻看它的年度记录。' },
   { name: '项目', gallery: 'readmes' as const },
   { name: '生态', gallery: 'community' as const },
-  { name: '共创', art: 'on-device', caption: 'HER Hack-Astron', title: '把代码带到真机上',
-    body: '夏天，开发者给智能体接入任务调度，也把它带进智能家居。到了第九期，挑战变成了用一台真机、一项 SkillHub 技能和本地运行的 Spark，完成一次看得见结果的操作。',
-    rows: [['第 3 期', 'Apache DolphinScheduler', '调度'], ['第 4 期', 'Domux', '家居'], ['第 9 期', 'SkillHub × Spark', '硬件']],
-    link: 'https://github.com/XHToken/Spark-X2.6/discussions/35', action: '走进硬件挑战赛' },
+  { name: '共创', gallery: 'winners' as const },
   { name: '模型', art: 'modding', caption: 'Hugging Face · 12.30 UTC', title: '12,758,757 次下载',
     body: 'Spark-X2.5 和 Spark-X2.6 在 Hugging Face 的累计下载里，59.6% 来自社区衍生模型。开发者用量化、微调和格式转换，让星火跑进更多设备。',
     rows: [['官方', '26 个模型仓', '5,151,165'], ['社区', '470 个衍生仓', '7,607,592']],
@@ -73,42 +75,71 @@ function AchievementBook() {
   </>;
 }
 
-function StarChart({ active }: { active: boolean }) {
+function MonthlyChart({ active, values, unit }: { active: boolean; values: number[]; unit: string }) {
   const [month, setMonth] = useState(11);
-  const [playing, setPlaying] = useState(false);
-  function play() {
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!active || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setMonth(0);
-    setPlaying(true);
-  }
-  useEffect(() => {
-    if (active && !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
-    else setPlaying(false);
+    let step = 0;
+    timer.current = window.setInterval(() => {
+      setMonth(++step);
+      if (step === 11) window.clearInterval(timer.current);
+    }, 520);
+    return () => window.clearInterval(timer.current);
   }, [active]);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setTimeout(() => {
-      if (month === 11) setPlaying(false);
-      else setMonth(month + 1);
-    }, 620);
-    return () => window.clearTimeout(timer);
-  }, [month, playing]);
-  const total = monthlyStars.slice(0, month + 1).reduce((sum, count) => sum + count, 0);
+  const total = values.slice(0, month + 1).reduce((sum, count) => sum + count, 0);
   return <div className="yb-chart">
-    <output>{month + 1} 月 · {monthlyStars[month].toLocaleString('en-US')} 次 Star · 累计 {total.toLocaleString('en-US')}</output>
+    <output>{month + 1} 月 · {values[month].toLocaleString('en-US')} 次{unit} · 累计 {total.toLocaleString('en-US')}</output>
     <div>
-      {monthlyStars.map((count, index) => <button key={index} aria-pressed={month === index}
-        aria-label={`${index + 1} 月 ${count} 次 Star`} onClick={() => {
-          setPlaying(false);
-          setMonth(index);
-        }}>
-        <span style={{ height: count / Math.max(...monthlyStars) * 74, opacity: index > month ? .18 : 1 }}/>
+      {values.map((count, index) => <button key={index} aria-pressed={month === index}
+        aria-label={`${index + 1} 月 ${count} 次${unit}`} onClick={() => { window.clearInterval(timer.current); setMonth(index); }}>
+        <span style={{ height: count / Math.max(...values) * 84 + '%', opacity: index > month ? .2 : 1 }}/>
         {index + 1}
       </button>)}
     </div>
-    <div className="yb-controls">
-      <button onClick={playing ? () => setPlaying(false) : play}>{playing ? '暂停' : '重播'}</button>
-      <a href="/yearbook-stars-2026.gif" download>下载 GIF ↓</a>
-    </div>
+  </div>;
+}
+
+function GalaxyFilm({ active }: { active: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const player = video.current!;
+    if (active) void player.play().catch(() => undefined);
+    else player.pause();
+  }, [active]);
+  return <figure>
+    <video ref={video} src="/yearbook/galaxy.mp4" poster="/yearbook/galaxy.jpg" muted loop playsInline preload="none"
+      aria-label="协作星图全景、Astron Agent、SkillHub 和 Astron RPA"/>
+    <figcaption>Galaxy · 全景与 OpenRank 前三名 · 12.30 UTC</figcaption>
+  </figure>;
+}
+
+const downloadLabels = ['全渠道 + HF 社区', 'HF 官方 + 社区', 'HF 官方 · XHToken'];
+const downloadNotes = ['六个平台下载及拉取', '官方与社区衍生模型累计下载', '官方模型累计下载'];
+
+function DownloadCharts({ active }: { active: boolean }) {
+  return <div className="yb-lines">
+    {downloadLabels.map((label, i) => {
+      const values = historySeries[i];
+      const peak = Math.ceil(Math.max(...values.map(point => point[1])) / 2000000) * 2000000;
+      const points = values.map(([day, value]) => `${42 + day / lastDay * 270},${152 - value / peak * 140}`).join(' ');
+      return <div key={label}>
+        <h2>{label}</h2>
+        <strong>{values[values.length - 1][1].toLocaleString('en-US')}</strong>
+        <svg viewBox="0 0 320 180" role="img" aria-label={label + '累计趋势'}>
+          {[0, .5, 1].map(t => <g key={t}>
+            <line x1="42" x2="312" y1={152 - 140*t} y2={152 - 140*t} stroke="#dacfe7"/>
+            <text x="37" textAnchor="end" y={156 - 140*t}>{peak * t / 1000000}M</text>
+          </g>)}
+          <polyline key={String(active)} className={active ? 'yb-rise' : ''} points={points} pathLength="1" fill="none"
+            stroke="#7343bf" strokeWidth="3" strokeLinejoin="round"/>
+          {['9/1','10/1','11/1','12/1','12/' + (lastDay - 90)].map((label, j) =>
+            <text key={label} x={[42,109,178,245,318][j]} y="173" textAnchor={j === 4 ? 'end' : 'middle'}>{label}</text>)}
+        </svg>
+        <p>{downloadNotes[i]}</p>
+      </div>;
+    })}
   </div>;
 }
 
@@ -148,6 +179,35 @@ const photos = [
 const blog = 'https://opensource.iflytek.com/blog/';
 const galleries = {
   awards: photos,
+  winners: [
+    { image: '/yearbook/winner-1.png', title: '芳绪 · 情绪香薰陪伴', label: 'HER Hack-Astron · 第 1 期优胜奖',
+      body: '第一期优胜作品用香薰陪伴回应情绪需求。图为主办方公布的获奖记录。',
+      source: 'https://github.com/iflytek/astron-agent/issues/1482#issuecomment-4942166917' },
+    { image: '/yearbook/winner-2.png', title: 'Langfuse 端到端追踪', label: 'HER Hack-Astron · 第 2 期优胜奖',
+      body: '把 Langfuse 接入 Astron Agent，沿着一次请求查看智能体的执行轨迹。',
+      source: 'https://github.com/iflytek/astron-agent/pull/1607' },
+    { image: '/yearbook/winner-3.png', title: '安全变更工作流调度', label: 'HER Hack-Astron · 第 3 期优胜奖',
+      body: '用 Dolphin MCP Pilot 调整 Apache DolphinScheduler 的任务时间，先备份工作流定义，再验证恢复步骤。',
+      source: 'https://github.com/iflytek/dolphin-mcp-pilot/pull/39' },
+    { image: '/yearbook/winner-4.png', title: 'Domux SeniorSafe', label: 'HER Hack-Astron · 第 4 期优胜奖',
+      body: '在消费级 CPU 上测试 80 个智能家居场景，比较两种推理流程的安全表现。',
+      source: 'https://huggingface.co/iFlytekOpenSource/Domux/discussions/7' },
+    { image: '/yearbook/winner-5.png', title: 'Apple M3 上的工具调用', label: 'HER Hack-Astron · 第 5 期优胜奖',
+      body: '在 Apple M3 上跑了 96 次中英文推理，观察模型什么时候该调用工具、什么时候该停下。',
+      source: 'https://huggingface.co/XHToken/Spark-X2.5-1.7B/discussions/1' },
+    { image: '/yearbook/winner-6.png', title: 'Spark 数学推理实验', label: 'HER Hack-Astron · 第 6 期优胜奖',
+      body: '63 次工具调用全部成功，为什么数学题还会答错？作者逐例检查了 Spark-X2.5 的推理过程。',
+      source: 'https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/19' },
+    { image: '/yearbook/winner-7.png', title: '招聘公平镜', label: 'HER Hack-Astron · 第 7 期优胜奖',
+      body: '把招聘信息交给本地模型，标出可能带有偏见的措辞，让审阅者回看原文。',
+      source: 'https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/27' },
+    { image: '/yearbook/winner-8.png', title: '三表验真台', label: 'HER Hack-Astron · 第 8 期优胜奖',
+      body: '在 Apple M4 上用 Spark 和 SkillHub 核对三张财务报表，把每个提取的金额关联到原文。',
+      source: 'https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/57' },
+    { image: '/yearbook/winner-9.png', title: 'SensorProof', label: 'HER Hack-Astron · 第 9 期优胜奖',
+      body: '用 iPhone 气压计和加速度计的实测记录，检查传感器读数的异常与缺口。',
+      source: 'https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/discussions/16' },
+  ].reverse(),
   readmes: [
     { image: '/yearbook/astron-agent.png', title: 'Astron Agent', label: '04.03 · GitHub Trending #1', source: 'https://github.com/iflytek/astron-agent#readme' },
     { image: '/yearbook/astron-rpa.png', title: 'Astron RPA', label: '04.04 · GitHub Trending #2', source: 'https://github.com/iflytek/astron-rpa#readme' },
@@ -220,7 +280,7 @@ function PhotoGallery({ name, active }: { name: GalleryName; active: boolean }) 
   }, [active, hidden, index, slides, scrolling, duration]);
 
   const award = 'credit' in slide ? slide : null;
-  const title = { readmes: '接力登上全球趋势榜', community: '走进更大的社区', grants: '让奖金回到社区', awards: slide.title }[name];
+  const title = { winners: '把代码带到真机上', readmes: '接力登上全球趋势榜', community: '走进更大的社区', grants: '让奖金回到社区', awards: slide.title }[name];
   return <article className={`yb-gallery yb-${name}`} aria-label={title}>
     <div className="yb-copy">
       <small>✦ {slide.label}</small>
@@ -332,7 +392,7 @@ export default function Yearbook() {
     if (event.key === 'Escape') setOpen(false);
   }}>
     <header>
-      <button onClick={() => turn(0)}><Sparkles size={21}/>讯飞开源</button>
+      <button className="yb-brand" onClick={() => turn(0)}><img src="/yearbook/iflytek.png" alt="讯飞开源"/></button>
       <button className="yb-menu" aria-expanded={open} onClick={() => setOpen(!open)}><BookOpen size={16}/>目录</button>
       <nav aria-label="年鉴目录" className={open ? 'expanded' : ''}>
         {chapters.map(({name}, i) => <button key={name} aria-current={current === i ? 'step' : undefined}
@@ -346,28 +406,30 @@ export default function Yearbook() {
       <a className="yb-person" href={personal}><UserRound size={16}/>个人年度报告<ArrowUpRight size={15}/></a>
     </header>
     {chapters.map((chapter, i) => <section key={chapter.name} data-page={i} aria-label={chapter.name}>
-      {chapter.gallery ? <PhotoGallery name={chapter.gallery} active={current === i && !open}/> : <article>
+      {chapter.gallery ? <PhotoGallery name={chapter.gallery} active={current === i && !open}/> : <article className={'yb-' + chapter.art}>
         <div className="yb-copy">
           {i === 0 ? <div className="yb-year">2026</div> : <small>✦ {chapter.caption}</small>}
           <h1>{chapter.title}</h1>
-          <p>{chapter.body}</p>
-          {chapter.art === 'streak' && <StarChart active={current === i}/>}
+          {chapter.body && <p>{chapter.body}</p>}
+          {chapter.art === 'streak' && <MonthlyChart active={current === i} values={monthlyStars} unit=" Star"/>}
           {chapter.rows && <dl>{chapter.rows.map(([date, label, value]) =>
             <div key={date}><dt>{date}</dt><dd>{label}</dd><dd>{value}</dd></div>)}</dl>}
           {chapter.art === 'bookmark' ? <AchievementBook/> : chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
             : <button className="yb-action" onClick={() => turn(1)}>翻开年鉴<ArrowDown size={18}/></button>}
         </div>
-        <figure>
+        {chapter.art === 'streak' ? <GalaxyFilm active={current === i}/> :
+          chapter.art === 'wiki-case' ? <MonthlyChart active={current === i} values={monthlyMerges} unit="合并"/> :
+          chapter.art === 'modding' ? <DownloadCharts active={current === i}/> : <figure>
           <img src={'/recap-personas/editorial-2026/' + chapter.art + '.webp'} alt="" />
           <figcaption>✦ {chapter.caption} ✦</figcaption>
-        </figure>
+        </figure>}
       </article>}
     </section>)}
     <dialog ref={scope} aria-label="数据说明">
       <h2>数据说明</h2>
       <p>GitHub 统计期为 2026 年 1 月 1 日至 12 月 29 日（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。</p>
       <p>Star 按仓库、账号与标星时间去重，统计追踪快照中可回溯的事件。采集前已撤销的 Star 可能遗漏。账号跨仓去重。</p>
-      <p>Hugging Face 取 12 月 30 日 UTC 快照，按模型仓去重，汇总两代星火模型及社区衍生仓的累计下载。</p>
+      <p>Hugging Face 取 12 月 30 日 UTC 快照，按模型仓去重，汇总两代星火模型及社区衍生仓的累计下载。全渠道含 Hugging Face、ModelScope、Ollama、Modelers、AtomGit 和 SCNet，按当日覆盖范围汇总。早期读数含当时收录的衍生模型估算，缺失日期由相邻观测连线。</p>
       <details><summary>查看 15 个仓库</summary>
         <p>iflytek · astron-agent、astron-rpa、skillhub、astron-harness-tutorial、iFly-Skills、memflywheel、domux、dolphin-mcp-pilot、redash-mcp-pilot</p>
         <p>XHToken · Spark-X2.6、Spark-MLX-LLM、spark-ace-harness、dsh-intelligent-router、codex-XCoSpan、opencode-XCoSpan</p>
