@@ -10,15 +10,15 @@ import YearbookPoster from './YearbookPoster';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
 const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
-// Tracker e907de7544149abd16d5f32d7fef1b3b31cafdcd, fullstars + daily events.
+// Tracker 830d8c1d8fef226d882f229c65d691d0833567ca, fullstars + daily events.
 // Normalize renamed repositories, deduplicate by repo, login and UTC timestamp.
-const monthlyStars = [773, 665, 1891, 3550, 1501, 522, 3500, 479, 1237, 862, 472, 563];
+const monthlyStars = [773, 665, 1891, 3550, 1501, 522, 3500, 479, 1237, 862, 472, 564];
 const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 213];
 // Daily UTC observations since September 1. The closing snapshot adds December 31.
 const finalDownloads: number[] = [12993035, 12914423, 5210799];
 const historySeries = history.map((series, index) => finalDownloads.length ? [...series, [121, finalDownloads[index]]] : series);
 const lastDay = historySeries[0][historySeries[0].length - 1][0];
-const githubPeriod = 'GitHub · 2026.01.01 — 12.31 05:38 UTC';
+const githubPeriod = 'GitHub · 2026.01.01 — 12.31 05:48 UTC';
 const openedIssues = '812';
 function yearbookChapters(en: boolean) {
   return [
@@ -28,7 +28,7 @@ function yearbookChapters(en: boolean) {
       body: en ? 'Contributors fixed bugs and reviewed code across 15 repositories, from Astron Agent, Astron RPA and SkillHub to Domux, MemFlywheel and Spark.' : '从 Astron Agent、Astron RPA 和 SkillHub，到 Domux、MemFlywheel 和星火模型，讯飞开源生态的 15 个跟踪仓库里，大家一起修复问题、评审代码，把改动合进了项目。',
       rows: [[en ? '15 repositories' : '15 个仓库', en ? 'Merged PRs' : '合并 PR', '2,184'], [en ? 'Same period' : '同期', en ? 'New issues' : '新建 Issue', openedIssues]],
       link: 'https://github.com/iflytek', action: en ? 'Explore our projects' : '探索讯飞开源项目' },
-    { name: en ? 'Stars' : '星标', art: 'streak', caption: githubPeriod, title: '16,015 ' + (en ? 'stars' : '次点亮'),
+    { name: en ? 'Stars' : '星标', art: 'streak', caption: githubPeriod, title: '16,016 ' + (en ? 'stars' : '次点亮'),
       link: 'https://www.awesome-astron-workflow.dev/galaxy', action: en ? 'Explore Galaxy' : '探索协作星图' },
     { name: en ? 'Milestones' : '里程碑', art: 'bookmark', caption: en ? 'Year in review' : '年度成就册', title: `${achievements.length} ${en ? 'milestones' : '个高光时刻'}`,
       body: en ? 'Three projects made Gitee’s AI Top 10. Spark closed the year with an edge AI innovation award. Pick a project to explore its milestones.' : '从年初三个项目入选 Gitee 人工智能十强，到年末星火模型获评中国边缘 AI 算力年度创新产品。选一个项目，翻看它的年度记录。' },
@@ -460,7 +460,7 @@ export default function Yearbook() {
     </section>)}
     <dialog ref={scope} aria-label={en ? 'Data notes' : '数据说明'}>
       <h2>{en ? 'Data notes' : '数据说明'}</h2>
-      <p>{en ? 'GitHub activity from Jan 1 through Dec 31, 2026 at 05:38 UTC. Renamed repositories are combined and archived projects excluded. PRs count on merge, issues on creation. Figures include bots.' : 'GitHub 统计期为 2026 年 1 月 1 日至 12 月 31 日 05:38（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。'}</p>
+      <p>{en ? 'GitHub activity from Jan 1 through Dec 31, 2026 at 05:48 UTC. Renamed repositories are combined and archived projects excluded. PRs count on merge, issues on creation. Figures include bots.' : 'GitHub 统计期为 2026 年 1 月 1 日至 12 月 31 日 05:48（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。'}</p>
       <p>{en ? 'The Dec 31 tracker snapshot counts each repository, account and star timestamp once. Stars removed before collection may be missing. Accounts are deduplicated across repositories.' : 'Star 来自 12 月 31 日的追踪快照，按仓库、账号与标星时间去重。采集前已撤销的 Star 可能遗漏。账号跨仓去重。'}</p>
       <p>{en ? 'The Dec 31 UTC snapshot counts cumulative Hugging Face downloads by unique model repository across both Spark generations and community derivatives. All channels include Hugging Face, ModelScope, Ollama, Modelers, AtomGit and SCNet as covered each day. Early readings include estimates. Lines connect available observations.' : 'Hugging Face 取 12 月 31 日 UTC 快照，按模型仓去重，汇总两代星火模型及社区衍生仓的累计下载。全渠道含 Hugging Face、ModelScope、Ollama、Modelers、AtomGit 和 SCNet，按当日覆盖范围汇总。早期读数含当时收录的衍生模型估算，缺失日期由相邻观测连线。'}</p>
       <details><summary>{en ? 'View all 15 repositories' : '查看 15 个仓库'}</summary>
