@@ -4,12 +4,14 @@ import { prepareCues } from './useYearbookSound';
 import './MatchIntro.css';
 
 type Props = {
+  en: boolean;
+  switchLanguage: () => void;
   ignite: () => void;
   chime: () => void;
   enter: () => void;
 };
 
-export default function MatchIntro({ ignite, chime, enter }: Props) {
+export default function MatchIntro({ en, switchLanguage, ignite, chime, enter }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [lit, setLit] = useState(false);
   const [ready, setReady] = useState(false);
@@ -45,8 +47,8 @@ export default function MatchIntro({ ignite, chime, enter }: Props) {
   }
 
   return <dialog className={lit ? 'match-intro is-lit' : 'match-intro'} ref={dialog}
-    aria-label="2026 讯飞开源年鉴" onCancel={enter} lang="zh-CN">
-    <button type="button" className="match-action" aria-disabled={!ready || lit} onClick={light} aria-label="点亮火柴，开启音乐并进入年鉴">
+    aria-label={en ? '2026 iFLYTEK Open Source Yearbook' : '2026 讯飞开源年鉴'} onCancel={enter} lang={en ? "en" : "zh-CN"}>
+    <button type="button" className="match-action" aria-disabled={!ready || lit} onClick={light} aria-label={en ? 'Light the match and enter with sound' : '点亮火柴，开启音乐并进入年鉴'}>
       <span className="match-scene" aria-hidden="true">
         <img className="match-night" src="/yearbook/night.webp" alt=""/>
         <span className="match-head">
@@ -70,9 +72,10 @@ export default function MatchIntro({ ignite, chime, enter }: Props) {
           <img className="match-spirit" src="/yearbook/spirit.webp" alt=""/>
         </span>
       </span>
-      <span className="match-title">2026 · 讯飞开源年鉴</span>
-      <span className="match-cta"><Volume2 size={18}/>{ready ? '点击，点亮火柴' : '正在准备火柴…'}</span>
+      <span className="match-title">{en ? '2026 · iFLYTEK Open Source Yearbook' : '2026 · 讯飞开源年鉴'}</span>
+      <span className="match-cta"><Volume2 size={18}/>{ready ? (en ? 'Light the match' : '点击，点亮火柴') : (en ? 'Getting ready…' : '正在准备火柴…')}</span>
     </button>
-    <button className="match-skip" onClick={enter}>{lit ? '跳过动画' : '静音进入'}</button>
+    <button className="match-language" onClick={switchLanguage}>{en ? '中文' : 'EN'}</button>
+    <button className="match-skip" onClick={enter}>{lit ? (en ? 'Skip intro' : '跳过动画') : (en ? 'Enter without sound' : '静音进入')}</button>
   </dialog>;
 }
