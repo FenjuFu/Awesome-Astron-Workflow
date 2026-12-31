@@ -34,7 +34,7 @@ async function renderPoster({ en, stars, merges, downloads, issues, cutoff }: Po
     `${weight} ${size}px Arial, "PingFang SC", "Microsoft YaHei", sans-serif`;
   const fmt = (n: number) => n.toLocaleString('en-US');
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
-  const groups = [...new Set(achievements.map(([, project]) => project))];
+  const groups = ['SparkLLM', 'Astron Agent', 'SkillHub', 'Astron RPA', '讯飞开源'];
 
   // Measure using the same font that draws each line, before allocating the full canvas.
   ctx.font = font(34, 500);
@@ -51,12 +51,17 @@ async function renderPoster({ en, stars, merges, downloads, issues, cutoff }: Po
     return [...lines, line.trimEnd()];
   }
   const sections = groups.map(project => {
-    const rows = achievements.filter(([, name]) => name === project).map(([date, , zh, , english]) => {
-      const lines = wrap(en ? english : zh);
-      return { date, lines, height: Math.max(98, lines.length * 48 + 42) };
+    const rows = achievements.flatMap(([date, name, zh, , english, category]) => {
+      if (category === 'download') return [];
+      const isOpenGood = category === 'opengood';
+      if ((isOpenGood ? '讯飞开源' : name) !== project) return [];
+      const title = en ? english : zh;
+      const lines = wrap(isOpenGood ? 'HER Hack-Astron · ' + title : title);
+      return [{ date, lines, height: Math.max(98, lines.length * 48 + 42) }];
     });
     return { project, rows, height: 132 + sum(rows.map(row => row.height)) };
   });
+  const milestoneCount = sum(sections.map(section => section.rows.length));
   const archiveTop = 2240;
   const footerTop = archiveTop + sum(sections.map(section => section.height + 32));
   canvas.width = 1200;
@@ -151,11 +156,11 @@ async function renderPoster({ en, stars, merges, downloads, issues, cutoff }: Po
     label(fmt(value), 1102, y, 47, plum);
     ctx.textAlign = 'left';
   });
-  label(en ? 'Contributor grants · CNY 9,600 + 12,000' : '两轮贡献激励 · ¥9,600 + ¥12,000', 70, 2052, 33, muted);
+  label(en ? '199 contributors · Grants based on contribution' : '199 位贡献者按贡献分配', 70, 2052, en ? 29 : 33, muted);
   ctx.textAlign = 'right';
   label('¥21,600', 1127, 2054, 46, plum);
   ctx.textAlign = 'left';
-  label(en ? `${achievements.length} milestones` : `年度里程碑 · ${achievements.length} 项`, 64, 2185, 56);
+  label(en ? `${milestoneCount} milestones` : `年度里程碑 · ${milestoneCount} 项`, 64, 2185, 56);
 
   let top = archiveTop;
   for (const { project, rows, height } of sections) {

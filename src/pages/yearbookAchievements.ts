@@ -1,5 +1,5 @@
 // Dates follow the original announcements, including ongoing rankings.
-export const achievements: [date: string, project: string, title: string, source: string, english: string][] = [
+export const achievements: [date: string, project: string, title: string, source: string, english: string, category?: "download" | "opengood"][] = [
   ["2025.09—2026.01", "Astron Agent", "OpenLeaderboard 活跃度 · 中国 Agent 第一", "https://opensource.iflytek.com/milestone", "No. 1 in China for agent project activity on OpenLeaderboard"],
   ["2025.09—2026.08", "Astron Agent", "OSS Insight 全球 Java 趋势榜 TOP 5", "https://opensource.iflytek.com/milestone", "Top 5 worldwide on the OSS Insight Java trending chart"],
   ["2026.01.29", "讯飞开源", "Astron Agent、Astron RPA、AgentBridge 入选 Gitee 2025 年度人工智能 TOP 10", "https://blog.gitee.com/2026/01/29/gitee-annual-open-source-project-awards-top-10-projects-across-7-major-tracks-announced/", "Astron Agent, Astron RPA and AgentBridge made Gitee’s 2025 AI Top 10"],
@@ -24,17 +24,17 @@ export const achievements: [date: string, project: string, title: string, source
   ["2026.09.15", "Astron Agent", "入驻 Linux 基金会 LFX Insights", "https://insights.linuxfoundation.org/project/astron-agent", "Joined the Linux Foundation’s LFX Insights"],
   ["2026.09.19", "HER Hack-Astron", "第 5 期优胜奖 · Apple M3 上的 Spark-X2.5 工具调用安全边界", "https://github.com/XHToken/Spark-X2.6/issues/3#issuecomment-5739456696", "Round 5 winner · Testing Spark-X2.5 tool use on Apple M3"],
   ["2026.09.21", "HER Hack-Astron", "第 6 期优胜奖 · Spark-X2.5 数学推理挑战", "https://github.com/XHToken/Spark-X2.6/issues/9#issuecomment-5756767922", "Round 6 winner · A Spark-X2.5 math reasoning study"],
-  ["2026.09.29", "SparkLLM", "Spark-X2.5 及社区衍生模型跨渠道累计下载突破 100 万", "https://opensource.iflytek.com/milestone", "Spark-X2.5 and its derivatives passed 1 million downloads across platforms"],
+  ["2026.09.29", "SparkLLM", "Spark-X2.5 及社区衍生模型跨渠道累计下载突破 100 万", "https://opensource.iflytek.com/milestone", "Spark-X2.5 and its derivatives passed 1 million downloads across platforms", "download"],
   ["2026.10", "讯飞开源", "《全球开源发展报告》中国开源企业影响力第 21 名，OpenRank 1,109.71", "https://www.x-lab.info/2026-Global-Open-Source-Development-Report/2026/zh/chapters/03/#ch03-s02", "iFLYTEK ranked 21st for open source influence among Chinese companies in the Global Open Source Development Report, with an OpenRank of 1,109.71"],
   ["2026.10.05", "SparkLLM", "PocketPal 联网搜索榜 · Spark-X2.5 的 4B、1.7B 分列表中第 1、3 位，Fresh 正确率 89%、87%", "https://pocketpal.dev/evals/web-search", "Spark-X2.5 4B and 1.7B placed first and third on PocketPal’s web search table, with Fresh accuracy of 89% and 87%"],
   ["2026.10.10", "讯飞开源", "宣布入选 TODO Group OSPO 全景图 · OSPO Adopter", "https://opensource.iflytek.com/blog/iflytek-joins-ospo-landscape", "Announced its listing as an OSPO Adopter in the TODO Group Landscape"],
   ["2026.10.30", "Astron Agent", "上海开源软件应用创新大赛 · 开源 AI 工具赛道三等奖", "https://www.oschina.net/os2026/winners", "Third prize in the open source AI tools track of the Shanghai Open Source Software Application Innovation Competition"],
-  ["2026.10.30", "SparkLLM", "两代星火及社区衍生模型在 Hugging Face 累计下载突破 350 万", "https://opensource.iflytek.com/milestone", "Two Spark generations and their derivatives passed 3.5 million Hugging Face downloads"],
+  ["2026.10.30", "SparkLLM", "两代星火及社区衍生模型在 Hugging Face 累计下载突破 350 万", "https://opensource.iflytek.com/milestone", "Two Spark generations and their derivatives passed 3.5 million Hugging Face downloads", "download"],
   ["2026.11.04", "HER Hack-Astron", "第 7 期优胜奖 · 招聘公平镜", "https://github.com/XHToken/Spark-X2.6/issues/16#issuecomment-6620944041", "Round 7 winner · Recruitment Fairness Lens"],
-  ["2026.11.09", "SparkLLM", "两代星火及社区衍生模型在六个平台累计下载与拉取突破 500 万", "https://x.com/SparkLLM/status/2119514456971485233", "Two Spark generations and their derivatives passed 5 million downloads and pulls across six platforms"],
+  ["2026.11.09", "SparkLLM", "两代星火及社区衍生模型在六个平台累计下载与拉取突破 500 万", "https://x.com/SparkLLM/status/2119514456971485233", "Two Spark generations and their derivatives passed 5 million downloads and pulls across six platforms", "download"],
   ["2026.11.10", "Astron Agent", "2026 年度 OSCAR“开源+”尖峰实践", "https://opensource.iflytek.com/milestone", "OSCAR Open Source+ Peak Practice recognition"],
   ["2026.11.14", "Astron Agent", "第四届开放原子大赛 · 开源基础软件与解决方案赛道优秀奖", "https://www.oschina.net/oa2026/winners", "Excellence Award in the open source infrastructure software and solutions track of the fourth OpenAtom Competition"],
-  ["2026.11.15", "HER Hack-Astron", "开源社 OpenGood 优秀开源公益案例 · KYS-OG-002-2026", "https://github.com/orgs/iflytek/discussions/18", "KaiYuanShe OpenGood recognition for an outstanding public good project · KYS-OG-002-2026"],
+  ["2026.11.15", "HER Hack-Astron", "开源社 OpenGood 优秀开源公益案例 · KYS-OG-002-2026", "https://github.com/orgs/iflytek/discussions/18", "KaiYuanShe OpenGood recognition for an outstanding public good project · KYS-OG-002-2026", "opengood"],
   ["2026.11.16", "Astron Agent", "OSTAC 长文录用 · 工作流平台变更耦合与贡献者重叠实证研究", "https://mp.weixin.qq.com/s/OIDtHFcFq4SoW5cijoCQag", "OSTAC full paper accepted · Change coupling and contributor overlap in workflow platforms"],
   ["2026.11.17", "SkillHub", "OSTAC 短文录用 · 企业智能体技能注册与治理方案", "https://mp.weixin.qq.com/s/OIDtHFcFq4SoW5cijoCQag", "OSTAC short paper accepted · Registration and governance of enterprise agent skills"],
   ["2026.11.17", "Astron Agent", "OSTAC 短文录用 · 开源智能体工作流平台的架构与集成方案", "https://mp.weixin.qq.com/s/OIDtHFcFq4SoW5cijoCQag", "OSTAC short paper accepted · Architecture and integration of an open source agent workflow platform"],
@@ -42,7 +42,7 @@ export const achievements: [date: string, project: string, title: string, source
   ["2026.12.03", "Astron Agent", "青年开源专项基金种子计划第二批 24 个重点级项目之一", "https://mp.weixin.qq.com/s/NEmZzuN_hX4Ja3QJyg0Teg", "Selected as one of 24 priority projects in the second cohort of the youth open source seed fund"],
   ["2026.12.04", "HER Hack-Astron", "第 8 期优胜奖 · 三表验真台 CrossFoot-Local", "https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519", "Round 8 winner · CrossFoot-Local"],
   ["2026.12.12", "SparkLLM", "词元星火获昇腾开源启明奖 · 开源社区杰出贡献单位", "https://mp.weixin.qq.com/s/9n7DaODwdwQt97nLFNS-Jg", "XHToken received the Ascend Qiming Award for outstanding contributions to the open source community"],
-  ["2026.12.13", "SparkLLM", "两代星火及社区衍生模型在 Hugging Face 累计下载突破 1,000 万", "https://www.caiwennews.com/article/1748180.shtml", "Two Spark generations and their derivatives passed 10 million Hugging Face downloads"],
+  ["2026.12.13", "SparkLLM", "两代星火及社区衍生模型在 Hugging Face 累计下载突破 1,000 万", "https://www.caiwennews.com/article/1748180.shtml", "Two Spark generations and their derivatives passed 10 million Hugging Face downloads", "download"],
   ["2026.12.19", "SparkLLM", "中国边缘 AI 年会 · 中国边缘 AI 算力年度创新产品", "https://raw.githubusercontent.com/iflytek/website/707396f27f41eb84e4c747f1eacd99c4c6bcbe8a/public/images/milestones/spark-edge-ai-innovation-award-2026.jpg", "China Edge AI Computing Innovation Product of the Year"],
   ["2026.12.28", "HER Hack-Astron", "第 9 期优胜奖 · SensorProof 真机传感器验证", "https://github.com/XHToken/Spark-X2.6/discussions/35#discussioncomment-20825759", "Round 9 winner · SensorProof, validating readings from real sensors"],
 ];
