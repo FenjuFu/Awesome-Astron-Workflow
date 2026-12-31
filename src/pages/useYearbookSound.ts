@@ -10,11 +10,27 @@ function play(context: AudioContext, buffer: AudioBuffer, volume: number, loop =
   source.start();
 }
 
+async function decode(context: BaseAudioContext, name: string) {
+  const response = await fetch('/yearbook/' + name + '.mp3');
+  if (!response.ok) throw new Error('Audio unavailable');
+  return context.decodeAudioData(await response.arrayBuffer());
+}
+
+let cues: Promise<PromiseSettledResult<AudioBuffer>[]> | undefined;
+
+export async function prepareCues() {
+  if (!cues) {
+    const decoder = new OfflineAudioContext(1, 1, 44100);
+    cues = Promise.allSettled(['strike', 'tap', 'page'].map(name => decode(decoder, name)));
+  }
+  return cues;
+}
+
 export function useYearbookSound(chapter: number) {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const audio = useRef<AudioContext | null>(null);
-  const effects = useRef<{ page: AudioBuffer; tap: AudioBuffer } | null>(null);
+  const effects = useRef<{ page?: AudioBuffer; tap?: AudioBuffer } | null>(null);
 
   function stop() {
     const context = audio.current;
@@ -38,22 +54,18 @@ export function useYearbookSound(chapter: number) {
       if (audio.current === context) setPlaying(context.state === 'running');
     }
     context.onstatechange = reflectPlayback;
-    async function load(name: string) {
-      const response = await fetch('/yearbook/' + name + '.mp3');
-      if (!response.ok) throw new Error('Audio unavailable');
-      return context.decodeAudioData(await response.arrayBuffer());
-    }
     try {
-      // Resume in the originating click, before awaiting network or animation.
       const ready = context.resume();
-      if (ignite) {
-        void load('strike').then(buffer => {
-          if (context === audio.current && performance.now() - started < 850) play(context, buffer, .72);
-        }).catch(() => undefined);
-      }
-      const music = load('music');
-      void Promise.all([load('page'), load('tap')]).then(([page, tap]) => {
-        if (context === audio.current) effects.current = { page, tap };
+      const music = decode(context, 'music');
+      void prepareCues().then(([strike, tap, page]) => {
+        if (audio.current !== context) return;
+        if (ignite && strike.status === 'fulfilled') {
+          play(context, strike.value, .72);
+        }
+        effects.current = {
+          tap: tap.status === 'fulfilled' ? tap.value : undefined,
+          page: page.status === 'fulfilled' ? page.value : undefined,
+        };
       }).catch(() => undefined);
       const [track] = await Promise.all([music, ready]);
       if (context !== audio.current) return;
@@ -92,13 +104,13 @@ export function useYearbookSound(chapter: number) {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (effects.current && audio.current?.state === 'running') play(audio.current, effects.current.page, .57);
+      if (effects.current?.page && audio.current?.state === 'running') play(audio.current, effects.current.page, .57);
     }, 130);
     return () => window.clearTimeout(timer);
   }, [chapter]);
 
   function tap() {
-    if (effects.current && audio.current?.state === 'running') play(audio.current, effects.current.tap, .48);
+    if (effects.current?.tap && audio.current?.state === 'running') play(audio.current, effects.current.tap, .48);
   }
   return { playing, failed, toggle, tap, ignite: () => start(true) };
 }
