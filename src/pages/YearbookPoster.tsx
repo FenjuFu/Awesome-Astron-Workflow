@@ -156,7 +156,12 @@ async function renderPoster({ en, stars, merges, downloads, issues, cutoff }: Po
     label(fmt(value), 1102, y, 47, plum);
     ctx.textAlign = 'left';
   });
-  label(en ? '199 contributors · Grants based on contribution' : '199 位贡献者按贡献分配', 70, 2052, en ? 29 : 33, muted);
+  if (en) {
+    label('199 Astron Agent contributors', 70, 2037, 33, muted);
+    label('Prize money allocated by contribution', 70, 2079, 30, muted, 500);
+  } else {
+    label('Astron Agent 199位贡献者按贡献分配荣誉奖金', 70, 2052, 33, muted);
+  }
   ctx.textAlign = 'right';
   label('¥21,600', 1127, 2054, 46, plum);
   ctx.textAlign = 'left';
