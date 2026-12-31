@@ -3,13 +3,13 @@
 .yb .yb-brand img + img { box-sizing: content-box; border-left: 1px solid #c8bad5; padding-left: 10px; }
 .yb .yb-poster {
   text-align: center;
-  width: min(92vw, 540px, 63dvh);
+  width: min(94vw, 640px);
   padding: 10px 16px 18px;
   border-radius: 20px;
 }
 .yb-poster > div { display: flex; align-items: center; justify-content: space-between; }
 .yb-poster button { width: auto; min-width: 40px; }
-.yb .yb-poster img { aspect-ratio: 4 / 5; border-radius: 9px; margin-top: 5px; }
+.yb .yb-poster img { aspect-ratio: auto; height: auto; border-radius: 9px; }
 .yb .yb-poster .yb-action { margin-top: 12px; }
 .yb .poster-open { background: #f7efff; color: #543596; border: 1px solid #c5aedf; }
 @media (max-width: 1430px) {
@@ -37,3 +37,4 @@
   .yb header { gap: 3px; }
   .yb .yb-threads .yb-action { display: inline-flex; }
 }
+.yb .poster-scroll { max-height: calc(90dvh - 146px); overflow-anchor: none; overflow-y: auto; overscroll-behavior: contain; }
