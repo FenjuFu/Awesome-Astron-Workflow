@@ -272,3 +272,16 @@
   .yb-lines { margin-top: 10px; }
   .yb-lines svg { max-height: 25dvh; }
 }
+
+.yb-sound-hint {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 5vw;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--print);
+  background: #fffaf5;
+  font-size: 13px;
+  pointer-events: none;
+}
