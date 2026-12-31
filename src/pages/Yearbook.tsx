@@ -6,6 +6,7 @@ import { useYearbookSound } from './useYearbookSound';
 import history from './yearbookHistory.json';
 import MatchIntro from './MatchIntro';
 import './Yearbook.css';
+import YearbookPoster from './YearbookPoster';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
 const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
@@ -17,15 +18,17 @@ const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 210]
 const finalDownloads: number[] = [12992979, 12914423, 5210799];
 const historySeries = history.map((series, index) => finalDownloads.length ? [...series, [121, finalDownloads[index]]] : series);
 const lastDay = historySeries[0][historySeries[0].length - 1][0];
+const githubPeriod = 'GitHub · 2026.01.01 — 12.31 01:29 UTC';
+const openedIssues = '812';
 function yearbookChapters(en: boolean) {
   return [
     { name: en ? 'Cover' : '序章', art: 'explorer', caption: en ? 'The journey begins' : '一起出发', title: en ? 'iFLYTEK Open Source Yearbook' : '讯飞开源年鉴',
       body: en ? 'Our projects climbed GitHub Trending in spring. By winter, Spark downloads had passed ten million. See what we built together.' : '从春天接连登上趋势榜，到冬天星火模型下载突破千万。翻开这一年，看看我们一起做成的事。' },
-    { name: en ? 'Code' : '协作', art: 'wiki-case', caption: 'GitHub · 01.01 — 12.31 01:29 UTC', title: '2,181 ' + (en ? 'merged PRs' : '次合并'),
+    { name: en ? 'Code' : '协作', art: 'wiki-case', caption: githubPeriod, title: '2,181 ' + (en ? 'merged PRs' : '次合并'),
       body: en ? 'Contributors fixed bugs and reviewed code across 15 repositories, from Astron Agent, Astron RPA and SkillHub to Domux, MemFlywheel and Spark.' : '从 Astron Agent、Astron RPA 和 SkillHub，到 Domux、MemFlywheel 和星火模型，讯飞开源生态的 15 个跟踪仓库里，大家一起修复问题、评审代码，把改动合进了项目。',
-      rows: [[en ? '15 repositories' : '15 个仓库', en ? 'Merged PRs' : '合并 PR', '2,181'], [en ? 'Same period' : '同期', en ? 'New issues' : '新建 Issue', '812']],
+      rows: [[en ? '15 repositories' : '15 个仓库', en ? 'Merged PRs' : '合并 PR', '2,181'], [en ? 'Same period' : '同期', en ? 'New issues' : '新建 Issue', openedIssues]],
       link: 'https://github.com/iflytek', action: en ? 'Explore our projects' : '探索讯飞开源项目' },
-    { name: en ? 'Stars' : '星标', art: 'streak', caption: 'GitHub · 01.01 — 12.31 01:29 UTC', title: '16,011 ' + (en ? 'stars' : '次点亮'),
+    { name: en ? 'Stars' : '星标', art: 'streak', caption: githubPeriod, title: '16,011 ' + (en ? 'stars' : '次点亮'),
       link: 'https://www.awesome-astron-workflow.dev/galaxy', action: en ? 'Explore Galaxy' : '探索协作星图' },
     { name: en ? 'Milestones' : '里程碑', art: 'bookmark', caption: en ? 'Year in review' : '年度成就册', title: `${achievements.length} ${en ? 'milestones' : '个高光时刻'}`,
       body: en ? 'Three projects made Gitee’s AI Top 10. Spark closed the year with an edge AI innovation award. Pick a project to explore its milestones.' : '从年初三个项目入选 Gitee 人工智能十强，到年末星火模型获评中国边缘 AI 算力年度创新产品。选一个项目，翻看它的年度记录。' },
@@ -416,7 +419,9 @@ export default function Yearbook() {
     if (event.key === 'Escape') setOpen(false);
   }}>
     <header>
-      <button className="yb-brand" onClick={() => turn(0)}><img src="/yearbook/iflytek.png" alt={en ? 'iFLYTEK Open Source' : '讯飞开源'}/></button>
+      <button className="yb-brand" onClick={() => turn(0)}><img src="/yearbook/iflytek.png" alt={en ? 'iFLYTEK Open Source' : '讯飞开源'}/>
+        <img src="/yearbook/sparkllm.png" alt="SparkLLM"/>
+      </button>
       <button className="yb-menu" aria-expanded={open} onClick={() => setOpen(!open)}><BookOpen size={16}/>{en ? 'Menu' : '目录'}</button>
       <nav aria-label={en ? 'Chapters' : '年鉴目录'} className={open ? 'expanded' : ''}>
         {chapters.map(({name}, i) => <button key={i} aria-current={current === i ? 'step' : undefined}
@@ -428,7 +433,7 @@ export default function Yearbook() {
         {sound.playing ? <Volume2 size={19}/> : <VolumeX size={19}/>}
       </button>
       {sound.failed && <span className="yb-sound-error" role="status">{en ? 'Audio unavailable. Tap to retry.' : '声音加载失败，请点击重试'}</span>}
-      <a className="yb-person" href={personal}><UserRound size={16}/>{en ? 'My recap' : '个人年度报告'}<ArrowUpRight size={15}/></a>
+      <a className="yb-person" href={personal}><UserRound size={16}/><span>{en ? 'My recap' : '个人年度报告'}</span><ArrowUpRight size={15}/></a>
     </header>
     {chapters.map((chapter, i) => <section key={chapter.gallery ?? chapter.art} data-page={i} aria-label={chapter.name}>
       {chapter.gallery ? <PhotoGallery en={en} name={chapter.gallery} active={current === i && !open}/> : <article className={'yb-' + chapter.art}>
@@ -441,6 +446,9 @@ export default function Yearbook() {
             <div key={date}><dt>{date}</dt><dd>{label}</dd><dd>{value}</dd></div>)}</dl>}
           {chapter.art === 'bookmark' ? <AchievementBook en={en}/> : chapter.link ? <a className="yb-action" href={chapter.link}> {chapter.action}<ArrowUpRight size={18}/></a>
             : <button className="yb-action" onClick={() => turn(1)}>{en ? 'Open yearbook' : '翻开年鉴'}<ArrowDown size={18}/></button>}
+          {chapter.art === 'threads' && <YearbookPoster key={en ? 'en' : 'zh'} en={en}
+            stars={monthlyStars} merges={monthlyMerges} downloads={finalDownloads}
+            issues={openedIssues} cutoff={githubPeriod}/>}
         </div>
         {chapter.art === 'streak' ? <GalaxyFilm en={en} active={current === i}/> :
           chapter.art === 'wiki-case' ? <MonthlyChart en={en} active={current === i} values={monthlyMerges} unit={en ? 'merges' : '合并'}/> :

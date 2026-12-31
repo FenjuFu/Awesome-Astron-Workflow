@@ -440,7 +440,9 @@ export async function renderContributorPng(
 
   const collaborationY = tracked ? (topRepos.length ? 279 + 24 * topRepos.length : 252) : 56;
   const notesY = collaborationY + collaborators.length * 31 + 28;
-  const backContentY = showCollaboration ? notesY + 43 : collaborationY;
+  // The method note can wrap to a second baseline 28px below notesY.
+  const notesHeight = keywordHeight ? 58 : 43;
+  const backContentY = showCollaboration ? notesY + notesHeight : collaborationY;
   const hfBackY = backContentY + keywordHeight;
   const projectBlockHeight = spark ? sparkProjectsHeight(spark) : 0;
   const hfCommits = spark ? Math.min(modelHistoryLimit, spark.repositoryActivity.items.length) : 0;

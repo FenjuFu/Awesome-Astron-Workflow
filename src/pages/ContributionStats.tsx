@@ -83,6 +83,13 @@ const ContributionStats: React.FC = () => {
 
       <main className="flex-grow pt-20 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <a className="devstats-yearbook" href={`https://yearbook.awesome-astron-workflow.dev/?lang=${zh ? 'zh' : 'en'}`}>
+            <span className="devstats-match" aria-hidden="true"><i/></span>
+            <span>
+              <strong>{zh ? '一起点亮社区星火' : 'Light a spark with the community'}</strong>
+              <span>{zh ? '翻开 2026 讯飞开源年鉴' : 'Open the 2026 iFLYTEK Open Source Yearbook'} <ArrowUpRight size={16}/></span>
+            </span>
+          </a>
           <section ref={entry} aria-labelledby="contribution-card-entry" className="cc-card-entry devstats-edition scroll-mt-24">
             <header className="devstats-intro">
               <div className="devstats-name">
