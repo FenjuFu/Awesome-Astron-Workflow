@@ -121,9 +121,7 @@
 }
 
 .yb-chart { margin-top: 15px; color: var(--print); font-weight: bold; }
-.yb-chart > div { display: flex; align-items: end; margin-top: 8px; }
 .yb-chart button { flex: 1; flex-direction: column; font-size: 12px; min-width: 0; }
-.yb-chart span { width: 78%; background: #9972cd; border-radius: 4px 4px 0 0; }
 .yb-chart [aria-pressed=true] span { background: #d67cab; }
 .yb-chart button:hover span { background: #6040ac; }
 
@@ -146,8 +144,6 @@
 .yb-records li a { display: grid; justify-content: start; width: 100%; border-bottom: 1px solid var(--line); padding: 15px 0; }
 .yb-records li span { color: var(--print); font-size: 13px; }
 .yb-records a:hover, .yb-projects button:hover { background: #f0e6fa; }
-.yb-chart .yb-controls { justify-content: space-between; font-size: 14px; }
-.yb .yb-controls button { flex: none; font-size: inherit; }
 .yb-chart + .yb-action { margin-top: 6px; }
 @media (prefers-reduced-motion: no-preference) {
   .yb-chart span { transition: opacity .34s, background-color .34s; }
@@ -224,4 +220,55 @@
   .yb header { gap: 6px; padding-inline: 3vw; }
   .yb header > button:first-child { font-size: 15px; }
   .yb .yb-menu svg, .yb .yb-person svg:last-child { display: none; }
+}
+
+.yb .yb-brand img { width: clamp(112px, 10vw, 158px); height: auto; aspect-ratio: auto; }
+.yb-chart > div {
+  display: flex;
+  margin-top: 16px;
+  height: clamp(162px, 28dvh, 315px);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #d6c6dc80 calc(25% - 1px) 25%);
+}
+.yb-chart button { height: 100%; justify-content: end; }
+.yb-chart span { width: 76%; max-height: calc(100% - 24px); background: #8962c3; border-radius: 5px 5px 0 0; }
+.yb .yb-streak, .yb .yb-wiki-case { gap: 3vw; padding: clamp(30px, 3.7vw, 58px); }
+.yb .yb-streak video { width: 100%; aspect-ratio: 1100/836; background: #080c17; }
+.yb .yb-streak figcaption { display: block; font-size: 12px; }
+.yb .yb-modding { display: block; padding: clamp(24px, 3vw, 52px); position: relative; }
+.yb-modding dl { display: flex; gap: 30px; margin-top: 8px; }
+.yb-modding .yb-action { position: absolute; top: 4%; right: 5%; }
+.yb-lines { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+.yb-lines > div { background: #fffdf9cc; border-radius: 12px; padding: 14px; }
+.yb-lines strong { font-size: clamp(22px,2.2vw,36px); color: var(--print); }
+.yb-lines h2 { font-weight: 700; }
+.yb-lines p, .yb-lines text { font-size: 13px; fill: #615372; }
+.yb-lines svg { width: 100%; }
+@keyframes yb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .yb-rise { stroke-dasharray: 1; animation: yb-draw 3.6s ease-in-out both; }
+}
+@media (max-width: 900px) {
+  .yb-modding .yb-action { position: static; margin-top: 10px; }
+  .yb-modding dl { display: none; }
+  .yb-lines { grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
+  .yb-lines > div { display: grid; grid-template-columns: 45% 55%; padding: 10px 7px; align-items: center; }
+  .yb-lines svg { grid-column: 2; grid-row: 1 / 4; max-height: 128px; }
+  .yb-lines h2 { font-size: 12px; }
+  .yb-lines strong { font-size: clamp(17px, 5vw, 28px); }
+  .yb-lines p { font-size: 11px; line-height: 1.3; }
+  .yb-lines text { font-size: 16px; }
+}
+@media (max-width: 720px) {
+  .yb section:not(:first-of-type) .yb-streak figure { width: 98%; }
+  .yb .yb-streak, .yb .yb-wiki-case { padding: 23px 20px; }
+  .yb-chart > div { height: clamp(128px,20dvh,195px); }
+  .yb .yb-brand img { width: min(30vw,122px); }
+  .yb .yb-winners .yb-frame { height: auto; aspect-ratio: 1.38; }
+}
+
+@media (min-width: 901px) and (max-height: 840px) {
+  .yb .yb-modding { padding-block: 26px; }
+  .yb-modding h1 { margin-block: 8px; font-size: 44px; }
+  .yb-lines { margin-top: 10px; }
+  .yb-lines svg { max-height: 25dvh; }
 }
