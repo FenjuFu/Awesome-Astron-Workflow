@@ -119,3 +119,23 @@
   .is-lit .match-spirit { opacity: 1; }
   .is-lit .match-glow { opacity: .55; }
 }
+.match-language {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: 5vw;
+  min-width: 50px;
+  padding: 9px;
+  border: 1px solid #ae8acf77;
+  border-radius: 24px;
+  background: #28154c88;
+  color: #efe6ff;
+}
+.match-intro:lang(en) .match-title { letter-spacing: .025em; font-size: clamp(17px, 3.2vw, 30px); }
+@media (max-width: 650px) {
+  .match-title { top: 13%; }
+  .match-intro:lang(en) .match-title { white-space: normal; width: 85%; text-wrap: balance; }
+}
+@media (max-height: 480px) {
+  .match-title { top: 5%; }
+  .match-cta { padding: 9px 18px; bottom: 16%; }
+}

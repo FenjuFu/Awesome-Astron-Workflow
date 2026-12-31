@@ -272,3 +272,40 @@
   .yb-lines { margin-top: 10px; }
   .yb-lines svg { max-height: 25dvh; }
 }
+
+.yb .yb-language { min-width: 36px; }
+.yb:lang(en) h1 { font-size: clamp(34px, 3.7vw, 56px); letter-spacing: -.035em; }
+.yb:lang(en) p { line-height: 1.55; }
+.yb:lang(en) .yb-modding h1 { max-width: 75%; }
+.yb:lang(en) .yb-records li strong { font-weight: 600; }
+@media (max-width: 1370px) {
+  .yb:lang(en) .yb-menu { display: flex; margin-left: auto; }
+  .yb:lang(en) nav { display: none; }
+  .yb:lang(en) nav.expanded { display: grid; position: absolute; top: 100%; right: 5vw; padding: 12px 24px; gap: 4px; background: #fffaf5; border: 1px solid var(--line); margin: 0; }
+}
+.yb nav.expanded { max-height: calc(100dvh - 90px); overflow-y: auto; }
+@media (max-width: 900px) {
+  .yb:lang(en) .yb-modding h1 { max-width: none; }
+}
+@media (max-width: 720px) {
+  .yb:lang(en) h1 { font-size: clamp(24px,6.5vw,32px); }
+  .yb:lang(en) p { font-size: 14px; line-height: 1.45; }
+  .yb:lang(en) small { font-size: 12px; letter-spacing: .02em; }
+  .yb header { gap: 4px; }
+  .yb header .yb-brand img { width: min(26vw, 118px); }
+  .yb:lang(en) .yb-lines p { font-size: 11px; }
+  .yb:lang(en) .yb-chart output { font-size: 13px; }
+  .yb:lang(en) footer { font-size: 12px; gap: 5px; }
+}
+@media (max-width: 370px) {
+  .yb header .yb-brand img { width: 23vw; }
+  .yb header .yb-person { font-size: 12px; padding: 0 6px; }
+  .yb:lang(en) footer button { padding-inline: 6px; }
+}
+
+@media (max-width: 720px) {
+  .yb:lang(en) :is(.yb-grants,.yb-readmes) .yb-frame { --frame-height: clamp(155px, 28dvh, 360px); }
+  .yb:lang(en) .yb-grants .yb-action { display: inline-flex; margin: 12px 6px 0 0; }
+  .yb:lang(en) .yb-grants .yb-action svg { display: none; }
+  .yb:lang(en) .yb-gallery { gap: 10px; }
+}
