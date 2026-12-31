@@ -3,35 +3,36 @@ import { Volume2, VolumeX, ArrowDown, ArrowUp, ArrowUpRight, BookOpen, UserRound
 import { achievements } from './yearbookAchievements';
 import { useYearbookSound } from './useYearbookSound';
 import history from './yearbookHistory.json';
+import MatchIntro from './MatchIntro';
 import './Yearbook.css';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
 const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
-// Tracker a09a25186e5e8d33adac467cc0377098e6d0eca3, fullstars + daily events.
+// Tracker 902edc115c61aaa9d6a5bee1645714624aea0ae8, fullstars + daily events.
 // Normalize renamed repositories, deduplicate by repo, login and UTC timestamp.
-const monthlyStars = [773, 665, 1891, 3550, 1501, 522, 3500, 479, 1237, 862, 472, 531];
-const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 175];
+const monthlyStars = [773, 665, 1891, 3550, 1501, 522, 3500, 479, 1237, 862, 472, 559];
+const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 210];
 // Daily UTC observations since September 1. The closing snapshot adds December 31.
-const finalDownloads: number[] = [];
+const finalDownloads: number[] = [12992979, 12914423, 5210799];
 const historySeries = history.map((series, index) => finalDownloads.length ? [...series, [121, finalDownloads[index]]] : series);
 const lastDay = historySeries[0][historySeries[0].length - 1][0];
 const chapters = [
   { name: '序章', art: 'explorer', caption: '一起出发', title: '讯飞开源年鉴',
     body: '从春天接连登上趋势榜，到冬天星火模型下载突破千万。翻开这一年，看看我们一起做成的事。' },
-  { name: '协作', art: 'wiki-case', caption: 'GitHub · 01.01 — 12.29 UTC', title: '2,146 次合并',
+  { name: '协作', art: 'wiki-case', caption: 'GitHub · 01.01 — 12.31 01:29 UTC', title: '2,181 次合并',
     body: '从 Astron Agent、Astron RPA 和 SkillHub，到 Domux、MemFlywheel 和星火模型，讯飞开源生态的 15 个跟踪仓库里，大家一起修复问题、评审代码，把改动合进了项目。',
-    rows: [['15 个仓库', '合并 PR', '2,146'], ['同期', '新建 Issue', '808']],
+    rows: [['15 个仓库', '合并 PR', '2,181'], ['同期', '新建 Issue', '812']],
     link: 'https://github.com/iflytek', action: '探索讯飞开源项目' },
-  { name: '星标', art: 'streak', caption: 'GitHub · 01.01 — 12.29 UTC', title: '15,983 次点亮',
+  { name: '星标', art: 'streak', caption: 'GitHub · 01.01 — 12.31 01:29 UTC', title: '16,011 次点亮',
     link: 'https://www.awesome-astron-workflow.dev/galaxy', action: '探索协作星图' },
   { name: '里程碑', art: 'bookmark', caption: '年度成就册', title: `${achievements.length} 个高光时刻`,
     body: '从年初三个项目入选 Gitee 人工智能十强，到年末星火模型获评中国边缘 AI 算力年度创新产品。选一个项目，翻看它的年度记录。' },
   { name: '项目', gallery: 'readmes' as const },
   { name: '生态', gallery: 'community' as const },
   { name: '共创', gallery: 'winners' as const },
-  { name: '模型', art: 'modding', caption: 'Hugging Face · 12.30 UTC', title: '12,758,757 次下载',
-    body: 'Spark-X2.5 和 Spark-X2.6 在 Hugging Face 的累计下载里，59.6% 来自社区衍生模型。开发者用量化、微调和格式转换，让星火跑进更多设备。',
-    rows: [['官方', '26 个模型仓', '5,151,165'], ['社区', '470 个衍生仓', '7,607,592']],
+  { name: '模型', art: 'modding', caption: 'Hugging Face · 12.31 UTC', title: '12,914,423 次下载',
+    body: 'Spark-X2.5 和 Spark-X2.6 在 Hugging Face 的累计下载里，59.7% 来自社区衍生模型。开发者用量化、微调和格式转换，让星火跑进更多设备。',
+    rows: [['官方', '26 个模型仓', '5,210,799'], ['社区', '470 个衍生仓', '7,703,624']],
     link: 'https://huggingface.co/XHToken', action: '探索星火模型' },
   { name: '现场', gallery: 'awards' as const },
   { name: '贡献者', gallery: 'grants' as const },
@@ -111,7 +112,7 @@ function GalaxyFilm({ active }: { active: boolean }) {
   return <figure>
     <video ref={video} src="/yearbook/galaxy.mp4" poster="/yearbook/galaxy.jpg" muted loop playsInline preload="none"
       aria-label="协作星图全景、Astron Agent、SkillHub 和 Astron RPA"/>
-    <figcaption>Galaxy · 全景与 OpenRank 前三名 · 12.30 UTC</figcaption>
+    <figcaption>Galaxy · 全景与 OpenRank 前三名 · 12.31 UTC</figcaption>
   </figure>;
 }
 
@@ -207,7 +208,7 @@ const galleries = {
     { image: '/yearbook/winner-9.png', title: 'SensorProof', label: 'HER Hack-Astron · 第 9 期优胜奖',
       body: '用 iPhone 气压计和加速度计的实测记录，检查传感器读数的异常与缺口。',
       source: 'https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/discussions/16' },
-  ].reverse(),
+  ],
   readmes: [
     { image: '/yearbook/astron-agent.png', title: 'Astron Agent', label: '04.03 · GitHub Trending #1', source: 'https://github.com/iflytek/astron-agent#readme' },
     { image: '/yearbook/astron-rpa.png', title: 'Astron RPA', label: '04.04 · GitHub Trending #2', source: 'https://github.com/iflytek/astron-rpa#readme' },
@@ -363,6 +364,7 @@ export default function Yearbook() {
   const book = usePaperTrail();
   const [current, setCurrent] = useState(0);
   const sound = useYearbookSound(current);
+  const [intro, setIntro] = useState(true);
   const scope = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -384,7 +386,9 @@ export default function Yearbook() {
     setOpen(false);
     book.current?.querySelectorAll('section')[index]?.scrollIntoView();
   }
-  return <main className="yb" ref={book} lang="zh-CN" tabIndex={0} onClick={event => {
+  return <>
+    {intro && <MatchIntro ignite={sound.ignite} chime={sound.tap} enter={() => setIntro(false)}/>}
+    <main className="yb" ref={book} lang="zh-CN" tabIndex={0} onClick={event => {
     if (event.target instanceof Element && event.target.closest('.yb-chart button, .yb-projects button, .yb-menu, dialog button, footer button:first-of-type')) {
       sound.tap();
     }
@@ -402,7 +406,6 @@ export default function Yearbook() {
         title={sound.playing ? '关闭音乐与音效' : '开启音乐与音效'} onClick={sound.toggle}>
         {sound.playing ? <Volume2 size={19}/> : <VolumeX size={19}/>}
       </button>
-      {sound.blocked && <span className="yb-sound-hint" role="status">点击页面任意位置开启声音</span>}
       {sound.failed && <span className="yb-sound-error" role="status">声音加载失败，请点击重试</span>}
       <a className="yb-person" href={personal}><UserRound size={16}/>个人年度报告<ArrowUpRight size={15}/></a>
     </header>
@@ -428,9 +431,9 @@ export default function Yearbook() {
     </section>)}
     <dialog ref={scope} aria-label="数据说明">
       <h2>数据说明</h2>
-      <p>GitHub 统计期为 2026 年 1 月 1 日至 12 月 29 日（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。</p>
-      <p>Star 按仓库、账号与标星时间去重，统计追踪快照中可回溯的事件。采集前已撤销的 Star 可能遗漏。账号跨仓去重。</p>
-      <p>Hugging Face 取 12 月 30 日 UTC 快照，按模型仓去重，汇总两代星火模型及社区衍生仓的累计下载。全渠道含 Hugging Face、ModelScope、Ollama、Modelers、AtomGit 和 SCNet，按当日覆盖范围汇总。早期读数含当时收录的衍生模型估算，缺失日期由相邻观测连线。</p>
+      <p>GitHub 统计期为 2026 年 1 月 1 日至 12 月 31 日 01:29（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。</p>
+      <p>Star 来自 12 月 31 日的追踪快照，按仓库、账号与标星时间去重，统计追踪快照中可回溯的事件。采集前已撤销的 Star 可能遗漏。账号跨仓去重。</p>
+      <p>Hugging Face 取 12 月 31 日 UTC 快照，按模型仓去重，汇总两代星火模型及社区衍生仓的累计下载。全渠道含 Hugging Face、ModelScope、Ollama、Modelers、AtomGit 和 SCNet，按当日覆盖范围汇总。早期读数含当时收录的衍生模型估算，缺失日期由相邻观测连线。</p>
       <details><summary>查看 15 个仓库</summary>
         <p>iflytek · astron-agent、astron-rpa、skillhub、astron-harness-tutorial、iFly-Skills、memflywheel、domux、dolphin-mcp-pilot、redash-mcp-pilot</p>
         <p>XHToken · Spark-X2.6、Spark-MLX-LLM、spark-ace-harness、dsh-intelligent-router、codex-XCoSpan、opencode-XCoSpan</p>
@@ -446,5 +449,5 @@ export default function Yearbook() {
         {current === chapters.length - 1 ? '回到封面' : <ArrowDown size={18}/>}
       </button>
     </footer>
-  </main>;
+  </main></>;
 }
