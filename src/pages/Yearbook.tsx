@@ -10,23 +10,23 @@ import YearbookPoster from './YearbookPoster';
 
 const discussions = 'https://github.com/orgs/iflytek/discussions/';
 const personal = 'https://www.awesome-astron-workflow.dev/DevStats';
-// Tracker 1ef81c90c7d32c94172869bb7272bbca2f92cb21, fullstars + daily events.
+// Tracker fe8b128cd1902f6b71ccc6ec4140b5b741113f51, fullstars + daily events.
 // Normalize renamed repositories, deduplicate by repo, login and UTC timestamp.
 const monthlyStars = [773, 665, 1891, 3550, 1501, 522, 3500, 479, 1237, 862, 472, 567];
-const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 218];
+const monthlyMerges = [235, 98, 381, 220, 95, 152, 119, 188, 114, 145, 224, 219];
 // Daily UTC observations since September 1. The closing snapshot adds December 31.
-const finalDownloads: number[] = [12993188, 12914423, 5210799];
+const finalDownloads: number[] = [12993247, 12914423, 5210799];
 const historySeries = history.map((series, index) => finalDownloads.length ? [...series, [121, finalDownloads[index]]] : series);
 const lastDay = historySeries[0][historySeries[0].length - 1][0];
-const githubPeriod = 'GitHub · 2026.01.01 — 12.31 11:16 UTC';
-const openedIssues = '812';
+const githubPeriod = 'GitHub · 2026.01.01 — 12.31 23:59 UTC';
+const openedIssues = '813';
 function yearbookChapters(en: boolean) {
   return [
     { name: en ? 'Cover' : '序章', art: 'explorer', caption: en ? 'The journey begins' : '一起出发', title: en ? 'iFLYTEK Open Source Yearbook' : '讯飞开源年鉴',
       body: en ? 'Our projects climbed GitHub Trending in spring. By winter, Spark downloads had passed ten million. See what we built together.' : '从春天接连登上趋势榜，到冬天星火模型下载突破千万。翻开这一年，看看我们一起做成的事。' },
-    { name: en ? 'Code' : '协作', art: 'wiki-case', caption: githubPeriod, title: '2,189 ' + (en ? 'merged PRs' : '次合并'),
+    { name: en ? 'Code' : '协作', art: 'wiki-case', caption: githubPeriod, title: '2,190 ' + (en ? 'merged PRs' : '次合并'),
       body: en ? 'Contributors fixed bugs and reviewed code across 15 repositories, from Astron Agent, Astron RPA and SkillHub to Domux, MemFlywheel and Spark.' : '从 Astron Agent、Astron RPA 和 SkillHub，到 Domux、MemFlywheel 和星火模型，讯飞开源生态的 15 个跟踪仓库里，大家一起修复问题、评审代码，把改动合进了项目。',
-      rows: [[en ? '15 repositories' : '15 个仓库', en ? 'Merged PRs' : '合并 PR', '2,189'], [en ? 'Same period' : '同期', en ? 'New issues' : '新建 Issue', openedIssues]],
+      rows: [[en ? '15 repositories' : '15 个仓库', en ? 'Merged PRs' : '合并 PR', '2,190'], [en ? 'Same period' : '同期', en ? 'New issues' : '新建 Issue', openedIssues]],
       link: 'https://github.com/iflytek', action: en ? 'Explore our projects' : '探索讯飞开源项目' },
     { name: en ? 'Stars' : '星标', art: 'streak', caption: githubPeriod, title: '16,019 ' + (en ? 'stars' : '次点亮'),
       link: 'https://www.awesome-astron-workflow.dev/galaxy', action: en ? 'Explore Galaxy' : '探索协作星图' },
@@ -37,7 +37,7 @@ function yearbookChapters(en: boolean) {
     { name: en ? 'Winners' : '共创', gallery: 'winners' as const },
     { name: en ? 'Models' : '模型', art: 'modding', caption: 'Hugging Face · 12.31 UTC', title: '12,914,423 ' + (en ? 'downloads' : '次下载'),
       body: en ? 'Community derivatives accounted for 59.7% of Spark-X2.5 and Spark-X2.6 downloads on Hugging Face. Quantization, fine-tuning and format conversions brought Spark to more devices.' : 'Spark-X2.5 和 Spark-X2.6 在 Hugging Face 的累计下载里，59.7% 来自社区衍生模型。开发者用量化、微调和格式转换，让星火跑进更多设备。',
-      rows: [[en ? 'Official' : '官方', en ? '26 models' : '26 个模型仓', '5,210,799'], [en ? 'Community' : '社区', en ? '471 derivatives' : '471 个衍生仓', '7,703,624']],
+      rows: [[en ? 'Official' : '官方', en ? '26 models' : '26 个模型仓', '5,210,799'], [en ? 'Community' : '社区', en ? '472 derivatives' : '472 个衍生仓', '7,703,624']],
       link: 'https://huggingface.co/XHToken', action: en ? 'Explore Spark models' : '探索星火模型' },
     { name: en ? 'Awards' : '现场', gallery: 'awards' as const },
     { name: en ? 'Grants' : '贡献者', gallery: 'grants' as const },
@@ -460,7 +460,7 @@ export default function Yearbook() {
     </section>)}
     <dialog ref={scope} aria-label={en ? 'Data notes' : '数据说明'}>
       <h2>{en ? 'Data notes' : '数据说明'}</h2>
-      <p>{en ? 'GitHub activity from Jan 1 through Dec 31, 2026 at 11:16 UTC. Renamed repositories are combined and archived projects excluded. PRs count on merge, issues on creation. Figures include bots.' : 'GitHub 统计期为 2026 年 1 月 1 日至 12 月 31 日 11:16（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。'}</p>
+      <p>{en ? 'GitHub activity from Jan 1 through Dec 31, 2026 at 23:59 UTC. Renamed repositories are combined and archived projects excluded. PRs count on merge, issues on creation. Figures include bots.' : 'GitHub 统计期为 2026 年 1 月 1 日至 12 月 31 日 23:59（UTC）。按追踪清单合并更名前后的记录，排除已归档项目。PR 按合并时间、Issue 按创建时间统计，含自动化账号。'}</p>
       <p>{en ? 'The Dec 31 tracker snapshot counts each repository, account and star timestamp once. Stars removed before collection may be missing. Accounts are deduplicated across repositories.' : 'Star 来自 12 月 31 日的追踪快照，按仓库、账号与标星时间去重。采集前已撤销的 Star 可能遗漏。账号跨仓去重。'}</p>
       <p>{en ? 'The Dec 31 UTC snapshot counts cumulative Hugging Face downloads by unique model repository across both Spark generations and community derivatives. All channels include Hugging Face, ModelScope, Ollama, Modelers, AtomGit and SCNet as covered each day. Early readings include estimates. Lines connect available observations.' : 'Hugging Face 取 12 月 31 日 UTC 快照，按模型仓去重，汇总两代星火模型及社区衍生仓的累计下载。全渠道含 Hugging Face、ModelScope、Ollama、Modelers、AtomGit 和 SCNet，按当日覆盖范围汇总。早期读数含当时收录的衍生模型估算，缺失日期由相邻观测连线。'}</p>
       <details><summary>{en ? 'View all 15 repositories' : '查看 15 个仓库'}</summary>
